@@ -1,0 +1,41 @@
+% Dessin industriel d'un engrenage conique droit, en coupe : roue de 40 dents, pignon de 20, module 4 mm, axes à 90° ; cotes en millimètres
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+% Cônes primitifs de sommet O : tan δ2 = 40/20, δ2 = 63°26', δ1 = 26°34' ; génératrice 89,44 ; largeur de denture 26. Tête 4, pied 4,8, comptés sur la normale (0,447 ; 0,894).
+\begin{tikzpicture}[x=.0415cm, y=.0415cm, line join=round, font=\fontsize{7}{8.4}\selectfont,
+    fort/.style={line width=.8pt}, fin/.style={line width=.3pt}, axe/.style={fin, dash pattern=on 7pt off 1.5pt on 1.5pt off 1.5pt},
+    cote/.style={fin, {Stealth[length=1.6mm, width=.9mm]}-{Stealth[length=1.6mm, width=.9mm]}}, hach/.style={pattern=#1, pattern color=black!75}, blanc/.style={fill=white, inner sep=1pt}]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  % roue : axe vertical, coupe des deux côtés
+  \foreach \s in {1,-1} { \begin{scope}[xscale=\s]
+    \draw[fort, hach={north east lines}] (55.22,-31.42) -- (77.85,-44.29) -- (74.28,-51.45) -- (62,-56) -- (22,-56) -- (22,-74) -- (13,-74) -- (13,-26) -- (22,-26) -- (22,-42) -- (49.5,-42) -- (52.2,-37.4) -- cycle;
+  \end{scope} }
+  \draw[fort] (-13,-26) -- (13,-26) (-13,-74) -- (13,-74);
+  \draw[fort] (-55.22,-31.42) -- (-58.01,-25.84) -- (-81.79,-36.42) -- (-77.85,-44.29);
+  % pignon : axe horizontal
+  \foreach \s in {1,-1} { \begin{scope}[yscale=\s]
+    \draw[fort, hach={north west lines}] (58.25,-25.32) -- (61,-20) -- (61,-11) -- (114,-11) -- (114,-21) -- (93,-21) -- (91,-26) -- (85.7,-28.6) -- (82.15,-35.71) -- cycle;
+    \draw[fort, fill=white] (58.25,-25.32) -- (82.15,-35.71) -- (78.21,-43.58) -- (55.46,-30.91) -- cycle;
+  \end{scope} }
+  \draw[fort] (61,-11) -- (61,11) (114,-11) -- (114,11);
+  % axes et cônes primitifs
+  \draw[axe] (0,10) -- (0,-84); \draw[axe] (-10,0) -- (124,0);
+  \draw[axe] (0,0) -- (86,-43) (0,0) -- (86,43) (0,0) -- (-86,-43);
+  \fill (0,0) circle (1.1); \node[above left, inner sep=2pt] at (0,0) {$O$};
+  % cotes
+  \draw[fin] (-80,-40) -- (-80,-104) (80,-40) -- (80,-104); \draw[cote] (-80,-101) -- (80,-101) node[midway, blanc] {$\varnothing\,160$};
+  \draw[fin] (-22,-74) -- (-22,-93) (22,-74) -- (22,-93); \draw[cote] (-22,-90) -- (22,-90) node[midway, blanc] {$\varnothing\,44$};
+  \draw[cote] (-13,-66) -- (13,-66); \draw[fin] (13,-66) -- (27,-66) node[right, inner sep=1pt] {$\varnothing\,26$ H7};
+  \draw[fin] (80,40) -- (149,40) (80,-40) -- (149,-40); \draw[cote] (146,-40) -- (146,40) node[midway, blanc, rotate=90] {$\varnothing\,80$};
+  \draw[fin] (114,11) -- (129,11) (114,-11) -- (129,-11); \draw[cote] (126,-11) -- (126,11); \node[inner sep=1pt, rotate=90] at (131.5,0) {$\varnothing\,22$ H7};
+  \draw[fin] (55.46,30.91) -- (45.6,50.6) (78.21,43.58) -- (68.8,62.4); \draw[cote] (46.9,48) -- (70.1,59.8) node[midway, blanc, sloped] {$26$};
+  \draw[cote] (0,-22) arc (-90:-153.43:22); \node[inner sep=1pt] at (-33.5,-28.5) {$63^\circ26'$};
+  \draw[cote] (33,0) arc (0:26.57:33); \node[inner sep=1pt, anchor=west] at (35,8) {$26^\circ34'$};
+  % nomenclature
+  \begin{scope}[shift={(-122,66)}]
+    \foreach \y/\a/\b/\c in {0/{}/Roue/Pignon, -9/Dents/40/20, -18/Module/4/4, -27/Angle primitif/{$63^\circ26'$}/{$26^\circ34'$}, -36/Angle de pression/{$20^\circ$}/{$20^\circ$}}
+      { \node[anchor=west, inner sep=2pt] at (0,\y) {\a}; \node[inner sep=2pt] at (63,\y) {\b}; \node[inner sep=2pt] at (87,\y) {\c}; }
+    \foreach \y in {4.5,-4.5,-13.5,-22.5,-31.5,-40.5} \draw[fin] (0,\y) -- (99,\y);
+    \foreach \x in {0,51,75,99} \draw[fin] (\x,4.5) -- (\x,-40.5);
+  \end{scope}
+\end{tikzpicture}

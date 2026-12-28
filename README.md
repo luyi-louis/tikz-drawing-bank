@@ -7,7 +7,7 @@ More than 3,000 drawings and plots in LaTeX (TikZ, pgfplots, circuitikz), ready 
 | Folder | Drawings | Content |
 |---|---|---|
 | `drawings/` | 579 | university courses, one folder per subject: diffraction, interferometry, lasers, optical fibres, semiconductor devices, electromagnetic waves, analogue electronics, atomic physics and more |
-| `formula-sheets/` | 2,402 | small drawings for formula sheets: mathematics, physics, chemistry, engineering, exercises |
+| `formula-sheets/` | 2,404 | small drawings for formula sheets: mathematics, physics, chemistry, engineering, exercises |
 | `thesis/` | 70 | algorithms, communication systems, diffraction gratings, fibres, polarisation |
 | `Settings/` | | the colours, styles and macros they share |
 

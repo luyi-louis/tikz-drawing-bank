@@ -3347,6 +3347,10 @@
   "licence": "Apache-2.0",
   "sha256": "f7d52713a59dac6fec6571943d281b17df3df54c9e54490eaa730afd5c43700b"
  },
+ "formula-sheets/engineering/engrenage_conique.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "1bd7a5403eeaf36d4ec6d1d3543fb8d98c4634a6710b0abf6d88947879e5e97b"
+ },
  "formula-sheets/engineering/fer_carbone.tex": {
   "licence": "Apache-2.0",
   "sha256": "05f43787bb8c642a900cdb83962db52f8b1fc084c76abc2da69541ea36d98f11"
@@ -3386,6 +3390,10 @@
  "formula-sheets/engineering/tour_fraiseuse.tex": {
   "licence": "Apache-2.0",
   "sha256": "74ac971534abc42295b0ff547547ce2618482d0fd32471de3e0da407dcda697c"
+ },
+ "formula-sheets/engineering/train_epicycloidal.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "a591ba3e2f5a080a2ab2f0bb76a56ea311e5c886d7d556a4cc102ecbc426b920"
  },
  "formula-sheets/engineering/transition_fragile.tex": {
   "licence": "Apache-2.0",

@@ -1,0 +1,25 @@
+% Train épicycloïdal : planétaire de 12 dents, trois satellites de 12, couronne de 36 (36 = 12 + 2 × 12) ; module 0,2 cm
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[line join=round, scale=.86]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \definecolor{tsol}{HTML}{56B4E9}\definecolor{tsat}{HTML}{E69F00}
+  % une dent, centrée sur l'angle c : pied, cercle primitif, tête, et retour
+  \newcommand{\dent}[7]{(#1-#2:#3) -- (#1-#4:#5) -- (#1-#6:#7) -- (#1+#6:#7) -- (#1+#4:#5) -- (#1+#2:#3)}
+  \fill[black!15] (0,0) circle (4.45);
+  \draw[fill=white, line width=.7pt] (-3.45:3.85) \foreach \k in {0,...,35} { -- \dent{10*\k}{3.45}{3.85}{2.5}{3.6}{1.4}{3.4} } -- cycle;
+  \draw[line width=.9pt] (0,0) circle (4.45);
+  \draw[densely dashdotted, black!60] (0,0) circle (2.4);
+  \draw[fill=tsol!55, line width=.7pt] (-12:.95) \foreach \k in {0,...,11} { -- \dent{30*\k}{12}{.95}{7.3}{1.2}{2.95}{1.4} } -- cycle;
+  \draw[fill=white, line width=.7pt] (0,0) circle (.5);
+  \foreach \p in {90,210,330} {
+    \begin{scope}[shift={(\p:2.4)}, rotate=\p]
+      \draw[fill=tsat!45, line width=.7pt] (3:.95) \foreach \k in {0,...,11} { -- \dent{15+30*\k}{12}{.95}{7.3}{1.2}{2.95}{1.4} } -- cycle;
+      \draw[fill=white, line width=.7pt] (0,0) circle (.38);
+      \draw[thin] (-.14,0) -- (.14,0) (0,-.14) -- (0,.14);
+    \end{scope}}
+  \draw[thin] (-.18,0) -- (.18,0) (0,-.18) -- (0,.18);
+  \draw[thin] (20:1.1) -- (4.9,1.75) node[right, inner sep=2pt] {planétaire};
+  \draw[thin] ($(330:2.4)+(-20:.75)$) -- (4.9,-1.45) node[right, inner sep=2pt] {satellite};
+  \draw[thin] (-48:4.15) -- (4.9,-3.4) node[right, inner sep=2pt] {couronne};
+\end{tikzpicture}
