@@ -1,0 +1,17 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+
+\begin{tikzpicture}
+
+\draw (-2,0) --++ (1,0);
+\draw (8,0) --++ (1,0);
+\MZM{0}{1.5}{1}{black}
+\MZMpi{0}{-1.5}{black}
+\VoltBox{2.5}{1}{_{I}}{black}
+\VoltBox{2.5}{-2}{_{Q}}{black}
+\draw[black,thick] (-1,0) --++ (1,1.5) --++ (-1,-1.5) --++ (1,-1.5);
+\draw[black,thick] (7,1.5) --++ (1,-1.5) --++ (-1,-1.5);
+
+\constQPSK{10}{2}{1}{0.1}{black}
+
+\end{tikzpicture}

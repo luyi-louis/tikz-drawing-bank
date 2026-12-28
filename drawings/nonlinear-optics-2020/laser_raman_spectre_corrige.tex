@@ -1,0 +1,16 @@
+% Spectre mesuré en sortie du laser Raman : pompe à 1118,8 nm et cinq ordres Stokes ; valeurs de l'auteur
+% Copyright 2020-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[raie/.style={anchor=south, font=\small, fill=white, inner sep=1.2pt, outer sep=1.5pt}]
+    \begin{semilogyaxis}[graphetechnique, minor x tick num=4,
+            xmin=1000, xmax=1600, ymin=1e-7, ymax=10, xtick distance=100, ytickten={-7,-6,-5,-4,-3,-2,-1,0,1},
+            xlabel={Longueur d'onde $\boldsymbol{\lambda}$ [nm]}, ylabel={Intensité normalisée [--]}]
+        \addplot[black, line width=1pt] table[x=Lambda, y=Puissance]{drawings/nonlinear-optics-2020/data/Raman.txt};
+        \node[raie, xshift=-6pt] at (axis cs:1118.8,0.0264) {$1118.8$};
+        \node[raie, xshift=6pt] at (axis cs:1174.0,0.01258) {$1174.0$};
+        \node[raie] at (axis cs:1240.0,0.1155) {$1240.0$};
+        \node[raie] at (axis cs:1308.4,0.001086) {$1308.4$};
+        \node[raie] at (axis cs:1391.2,1) {$1391.2$};
+        \node[raie] at (axis cs:1480.0,0.001183) {$1480.0$};
+    \end{semilogyaxis}
+\end{tikzpicture}

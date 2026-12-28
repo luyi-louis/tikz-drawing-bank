@@ -1,14 +1,14 @@
 # TikZ drawing bank
 
-Nearly 3,000 drawings and plots in LaTeX (TikZ, pgfplots, circuitikz), ready to reuse in lecture notes, slides, papers and books. Apache 2.0.
+More than 3,000 drawings and plots in LaTeX (TikZ, pgfplots, circuitikz), ready to reuse in lecture notes, slides, papers and books. Apache 2.0.
 
 ![A sample of the bank](docs/preview.png)
 
 | Folder | Drawings | Content |
 |---|---|---|
-| `drawings/` | 578 | university courses, one folder per subject: diffraction, interferometry, lasers, optical fibres, semiconductor devices, electromagnetic waves, analogue electronics, atomic physics and more |
+| `drawings/` | 579 | university courses, one folder per subject: diffraction, interferometry, lasers, optical fibres, semiconductor devices, electromagnetic waves, analogue electronics, atomic physics and more |
 | `formula-sheets/` | 2,402 | small drawings for formula sheets: mathematics, physics, chemistry, engineering, exercises |
-| `thesis/` | 11 | algorithms, communication systems, polarisation |
+| `thesis/` | 70 | algorithms, communication systems, diffraction gratings, fibres, polarisation |
 | `Settings/` | | the colours, styles and macros they share |
 
 Most labels are in French.
@@ -23,7 +23,7 @@ python3 tools/compile_drawing.py drawings/laser/<name>.tex
 
 The PDF goes to `build/`. It needs Python 3 and a TeX distribution with `pdflatex`.
 
-In a document: load `Settings/` as `preamble.tex` does, then `\input` the drawing. For the drawings of `formula-sheets/`, load `Settings/sheets/Fiches.tex` instead. Drawings that plot a table read it from the `data/` folder beside them, by a path counted from the root of the repository.
+In a document: load `Settings/` as `preamble.tex` does, then `\input` the drawing. For the drawings of `formula-sheets/`, load `Settings/sheets/Fiches.tex` instead. Those of `thesis/` also need the three `Settings/1_*.tex` files that `tools/compile_drawing.py` names. Drawings that plot a table read it from the `data/` folder beside them, by a path counted from the root of the repository.
 
 ## Colours
 

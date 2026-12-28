@@ -1,0 +1,25 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+
+\begin{tikzpicture}[scale=1]
+    \pgfmathsetmacro{\spacing}{0.2}     % Pas du réseau
+    \pgfmathsetmacro{\circleRadius}{0.01} % Rayon des cercles
+    \pgfmathsetmacro{\angleRot}{0}   % angle de rotation
+    \pgfmathsetmacro{\nSlits}{5}       % nombre de fentes
+    \pgfmathsetmacro{\ymax}{1}          % Hauteur des fentes
+
+    % Calcul du centre pour la rotation
+    \pgfmathsetmacro{\xmin}{\spacing}   % Coordonnée minimale en x
+    \pgfmathsetmacro{\xmax}{1}          % Coordonnée maximale en x
+    \pgfmathsetmacro{\xcenter}{(\xmin+\xmax)/2}
+    \pgfmathsetmacro{\ycenter}{\ymax/2}
+
+    % Appliquer la rotation
+    \begin{scope}[rotate=\angleRot,shift={(\xcenter,\ycenter)}]
+        \foreach \i in {1,...,\nSlits}{
+            \pgfmathsetmacro{\x}{\xmin + \i * \spacing}
+            \draw[fill=black] (\x-\xcenter-\circleRadius/2, 0-\ycenter) circle(\circleRadius);
+        }
+    \end{scope}
+\end{tikzpicture}
+
