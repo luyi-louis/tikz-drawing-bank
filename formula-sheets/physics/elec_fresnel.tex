@@ -1,0 +1,12 @@
+% Construction de Fresnel d'un RLC série au-dessus de la résonance : UR en phase avec I, UL en avance, UC en retard
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\r}{2.4}\pgfmathsetmacro{\l}{2.5}\pgfmathsetmacro{\k}{1.1}
+  \draw[axe] (-0.3,0) -- (3.9,0) node[below] {$I$};
+  \draw[vecteur, dzUn] (0,0) -- (\r,0) node[midway, below] {$R\,I$};
+  \draw[vecteur, dzDeux] (\r,0) -- (\r,\l) node[pos=0.72, right] {$L\omega\,I$};
+  \draw[vecteur, dzTrois] (\r-0.12,\l) -- (\r-0.12,\l-\k) node[midway, left] {$\frac{I}{C\omega}$};
+  \draw[vecteur] (0,0) -- (\r-0.12,\l-\k) node[pos=0.55, above left] {$U$};
+  \draw[thin] (0.8,0) arc[start angle=0, end angle={atan((\l-\k)/(\r-0.12))}, radius=0.8]; \node at (15:1.05) {$\varphi$};
+\end{tikzpicture}

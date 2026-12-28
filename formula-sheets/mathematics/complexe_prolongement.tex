@@ -1,0 +1,23 @@
+% Prolonger 1/(1-z), somme de z^n, au-delà du disque unité : chaque disque, centré dans le précédent, s'arrête au pôle 1
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \newcommand{\Pole}[2][dzTrois]{\draw[#1, very thick] #2 ++(-0.08,-0.08) -- ++(0.16,0.16) #2 ++(-0.08,0.08) -- ++(0.16,-0.16);}
+  \begin{scope}[scale=1.25]
+    \fill[dzUn!12, opacity=0.6] (0.0,0.0) circle (1.0000);
+    \fill[dzDeux!12, opacity=0.6] (0.0,0.55) circle (1.1413);
+    \fill[dzQuatre!12, opacity=0.6] (0.6,1.1) circle (1.1705);
+    \fill[dzTrois!12, opacity=0.6] (1.5,0.9) circle (1.0296);
+    \draw[thick, dzUn] (0.0,0.0) circle (1.0000);
+    \draw[thick, dzDeux] (0.0,0.55) circle (1.1413);
+    \draw[thick, dzQuatre] (0.6,1.1) circle (1.1705);
+    \draw[thick, dzTrois] (1.5,0.9) circle (1.0296);
+    \draw[axe] (-1.35,0) -- (2.75,0); \draw[axe] (0,-1.1) -- (0,2.5); \draw[very thick, ->] (0.00,0.00) -- (0.00,0.55) -- (0.60,1.10) -- (1.50,0.90);
+    \fill (0.0,0.0) circle (1.2pt);
+    \fill (0.0,0.55) circle (1.2pt);
+    \fill (0.6,1.1) circle (1.2pt);
+    \fill (1.5,0.9) circle (1.2pt);
+    \Pole{(1,0)} \node[anchor=north west, inner sep=4pt] at (1,0) {$1$}; \node[anchor=north east, inner sep=2pt] at (0,0) {$0$};
+  \end{scope}
+\end{tikzpicture}

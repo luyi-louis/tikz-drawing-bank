@@ -1,0 +1,8 @@
+% Filtre linéaire de réponse impulsionnelle h : entrée e, sortie s
+% Copyright 2020-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \node[boite, minimum width=20mm, minimum height=10mm] (h) at (0,0) {$h$};
+    \draw[thick, ->] (-2.4,0) -- (h.west) node[midway, above] {$e$};
+    \draw[thick, ->] (h.east) -- (2.4,0) node[midway, above] {$s$};
+\end{tikzpicture}

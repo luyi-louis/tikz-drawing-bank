@@ -1,0 +1,8 @@
+% Coupe de la boule de Bloch : états purs sur le bord, mélanges à l'intérieur, au centre le mélange maximal
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiere!35] (0,0) circle (1.6); \draw[axe] (0,-1.95) -- (0,2.2) node[right] {$z$}; \draw[axe] (-1.95,0) -- (2.25,0) node[below] {$x$};
+  \draw[vecteur, dzUn] (0,0) -- (55:1.6); \node[point, dzUn] at (55:1.6) {}; \node[right=2pt, dzUn] at (55:1.6) {pur}; \draw[vecteur, dzDeux] (0,0) -- (200:0.9); \node[above=1pt, dzDeux] at (-0.72,-0.92) {mélange}; \node[point] at (0,0) {}; \node[below right] at (0,0) {$\frac12\,\hat I$};
+\end{tikzpicture}

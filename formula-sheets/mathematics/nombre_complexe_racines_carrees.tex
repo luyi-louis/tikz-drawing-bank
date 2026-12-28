@@ -1,0 +1,9 @@
+% Racines carrées de a : opposées, argument moitié, module racine carrée
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\r}{1.75}\pgfmathsetmacro{\t}{116}\pgfmathsetmacro{\s}{sqrt(\r)}
+  \draw[axe] (-1.9,0) -- (3,0) node[below] {$\operatorname{Re}$}; \draw[axe] (0,-1.45) -- (0,1.95) node[left] {$\operatorname{Im}$};
+  \draw[aide] (0,0) circle (\s); \draw[vecteur, dzUn] (0,0) -- (\t:\r) node[left] {$a$}; \draw[vecteur, dzDeux] (0,0) -- (\t/2:\s) node[above right, inner sep=1pt] {$z_1$}; \draw[vecteur, dzDeux] (0,0) -- (\t/2+180:\s) node[below left, inner sep=1pt] {$-z_1$};
+  \draw[thin, ->, dzUn] (0.94,0) arc (0:\t:0.94); \node[dzUn] at (76:1.13) {$\theta$}; \draw[thin, ->, dzDeux] (0.42,0) arc (0:\t/2:0.42); \node[dzDeux] at (27:0.66) {$\frac\theta2$}; \node[below right, inner sep=2pt] at (\s,0) {$\sqrt{\abs{a}}$};
+\end{tikzpicture}

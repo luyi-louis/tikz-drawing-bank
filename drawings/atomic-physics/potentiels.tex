@@ -1,0 +1,24 @@
+% Énergie potentielle de deux noyaux liés en fonction de leur distance r : Morse, V/D = (1 - exp(-a(r - r_o)))^2 avec a r_o = 1,6, et parabole de même courbure au fond, finie en r = o ( 2,56 D ) comme sur le croquis de l'auteur
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, fond/.style={fill=white, fill opacity=.85, text opacity=1, inner sep=2pt}]
+    \begin{axis}[name=g, graphetechnique, scale only axis, width=9.4cm, height=5.8cm, xmin=-0.5, xmax=3.5, ymin=0, ymax=3, clip=true,
+        xtick={0,0.5,...,3.5}, ytick={0,0.5,...,3}, minor x tick num=4, minor y tick num=4,
+        xticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1, use comma}, yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1, use comma},
+        xlabel={Distance entre les noyaux $r/r_o$ [–]}, ylabel={Énergie potentielle $V/D$ [–]}]
+        \addplot[black!80, thick] coordinates {(0,0) (0,3)};
+        \addplot[courbeb, domain=-0.5:2.2, samples=101] {(1.6*(x-1))^2};
+        \addplot[courbea, domain=0.3:3.5, samples=161] {(1-exp(-1.6*(x-1)))^2};
+        \addplot[black, thin, dashed] coordinates {(-0.5,1) (3.5,1)};
+        \node[anchor=north east, font=\small, fond] at (axis cs:3.45,2.93) {$a\,r_o=1{,}6$};
+        \node[anchor=south east, align=right, font=\small, fond] at (axis cs:3.45,1.05) {énergie de\\dissociation $D$};
+        \node[anchor=west, font=\small, oiVermillon, fond] at (axis cs:2.02,2.2) {$V=\dfrac{1}{2}\,k\left(r-r_o\right)^2$};
+        \node[anchor=north west, font=\small, oiBleu, fond] at (axis cs:2.0,0.6) {$V_{\text{réel}}$};
+        \node[anchor=west, font=\small, fond] at (axis cs:0.04,0.25) {$r=o$};
+    \end{axis}
+    % les deux noyaux, au-dessus de l'axe des distances, le second à la distance d'équilibre
+    \path let \p1=(g.north west), \p2=(g.north east) in coordinate (O) at ({\x1+(\x2-\x1)*0.5/4},{\y1+0.75cm}) coordinate (R) at ({\x1+(\x2-\x1)*1.5/4},{\y1+0.75cm}) coordinate (F) at ({\x2},{\y1+0.75cm});
+    \draw[axe] (O) -- (F) node[right] {$r$};
+    \draw[matiere] (O) circle[radius=2.2mm]; \draw[trait, oiBleu, fill=oiBleu!20] (R) circle[radius=1.5mm];
+    \node[above=2.4mm] at (O) {noyau 1}; \node[above=2.4mm, oiBleu] at (R) {noyau 2};
+\end{tikzpicture}

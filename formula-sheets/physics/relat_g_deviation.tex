@@ -1,0 +1,9 @@
+% Rayon dévié par une masse : l'étoile paraît écartée de l'astre ; trajectoire calculée, déviation très exagérée
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[rayon] (-2.969,0.538) -- (-1.580,0.801) -- (-0.896,0.919) -- (-0.627,0.957) -- (-0.399,0.982) -- (-0.195,0.995) -- (-0.000,1.000) -- (0.195,0.995) -- (0.399,0.982) -- (0.627,0.957) -- (0.896,0.919) -- (1.580,0.801) -- (2.969,0.538);
+  \draw[trait, fill=dzMatiere] (0,0) circle (0.62); \fill (0,0) circle (1.5pt) node[below] {$M$}; \fill[dzDeux] (-2.969,0.538) circle (2.4pt) node[below, text=black] {étoile}; \draw[aide] (2.969,0.538) -- (-2.6,1.605); \draw[dzDeux, thick, fill=white] (-2.6,1.605) circle (2.4pt) node[above right, text=black] {image};
+  \fill (2.969,0.538) circle (2pt) node[below, xshift=-2mm] {observateur}; \draw[aide] (0,1.107) -- (-0.589,0.994); \draw[cote] (0,0) -- (-0.204,1.068); \node[left, inner sep=3pt] at (-0.05,0.35) {$b$}; \draw[aide] (0,1.107) -- (2.7,1.624); \draw[thin, ->] (1.719,1.436) arc[start angle=10.84, end angle=-10.84, radius=1.75]; \node[right] at (1.78,1.107) {$\alpha$};
+\end{tikzpicture}

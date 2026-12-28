@@ -1,0 +1,16 @@
+% Interface entre le vide et un conducteur parfait : points M1, S et M2 infiniment proches
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro\H{1.9}\pgfmathsetmacro\d{0.6}\pgfmathsetmacro\y{0.75}
+    \fill[dzMatiere!60] (0,-\H) rectangle (2.3,\H);
+    \draw[axe] (-2.6,0) -- (3.0,0) node[right] {$x$};
+    \Miroir{(0,-\H)}{(0,\H)}
+    \node[point] at (0,0) {}; \node[below left] at (0,0) {$O$};
+    \node at (-1.7,1.45) {vide};
+    \node at (1.4,1.45) {$\gamma=\infty$};
+    % M1 et M2 à la même distance de part et d'autre de S
+    \node[point, dzUn] at (-\d,\y) {}; \node[dzUn, left=2pt] at (-\d,\y) {$M_1$};
+    \node[point] at (0,\y) {}; \node[above left=0pt and 1pt] at (0,\y) {$S$};
+    \node[point, dzDeux] at (\d,\y) {}; \node[dzDeux, right=2pt] at (\d,\y) {$M_2$};
+\end{tikzpicture}

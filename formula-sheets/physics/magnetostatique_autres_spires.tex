@@ -1,0 +1,14 @@
+% Champ au centre : arc d'angle beta avec ses fils radiaux, carré de côté a, polygone inscrit dans le cercle de rayon R
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}
+    \pgfmathsetmacro{\b}{110}\draw[very thick, postaction={decorate, decoration={markings, mark=at position 0.5 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (0:1.05) arc[start angle=0, end angle=\b, radius=1.05]; \draw[very thick] (0:1.05) -- (0:0.25) (\b:1.05) -- (\b:0.25); \draw[aide] (0,0) -- (0:0.25) (0,0) -- (\b:0.25); \draw[->, fin] (0:0.55) arc[start angle=0, end angle=\b, radius=0.55] node[pos=0.45, above right, inner sep=1pt] {$\beta$}; \node[above] at (60:1.05) {$I$}; \node[below] at (0.62,0) {$R$}; \VersNous[dzUn]{(0,0)} \node[dzUn, below, inner sep=5pt] at (0,0) {$\vv{B}$};
+  \end{scope}
+  \begin{scope}[xshift=2.95cm, yshift=0.25cm]
+    \draw[very thick, postaction={decorate, decoration={markings, mark=at position 0.125 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}, mark=at position 0.625 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (-0.8,-0.8) -- (0.8,-0.8) -- (0.8,0.8) -- (-0.8,0.8) -- cycle; \VersNous[dzUn]{(0,0)} \draw[cote] (-0.8,-1.05) -- (0.8,-1.05) node[midway, below, inner sep=2pt] {$a$};
+  \end{scope}
+  \begin{scope}[xshift=5.7cm, yshift=0.25cm]
+    \draw[aide] (0,0) circle (1.05); \draw[very thick, postaction={decorate, decoration={markings, mark=at position 0.08 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}, mark=at position 0.58 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (0:1.05) \foreach \u in {60,120,...,300} {-- (\u:1.05)} -- cycle; \draw[fin, ->] (0,0) -- (0:1.05) node[midway, below, inner sep=2pt] {$R$}; \VersNous[dzUn]{(0,0)}
+  \end{scope}
+\end{tikzpicture}

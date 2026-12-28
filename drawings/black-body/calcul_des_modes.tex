@@ -1,0 +1,26 @@
+% Compte des modes : huitième de sphère de l'espace des vecteurs d'onde, entre k et k + dk
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-.4226cm,-.31cm)}, y={(.9063cm,-.1445cm)}, z={(0cm,.9397cm)}]
+    \def\K{2.45}\def\D{3.1}\def\t{42}\def\f{52}% rayons k et k + dk, angles du vecteur quelconque
+    \SphereReperage{\D}
+    % couronne entre k et k + dk, dans les trois plans de coordonnées
+    \fill[dzUn!18] plot[domain=0:90, samples=46, variable=\s] ({\D*sin(\s)},0,{\D*cos(\s)}) -- plot[domain=90:0, samples=46, variable=\s] ({\K*sin(\s)},0,{\K*cos(\s)}) -- cycle;
+    \fill[dzUn!18] plot[domain=0:90, samples=46, variable=\s] (0,{\D*sin(\s)},{\D*cos(\s)}) -- plot[domain=90:0, samples=46, variable=\s] (0,{\K*sin(\s)},{\K*cos(\s)}) -- cycle;
+    \fill[dzUn!18] plot[domain=0:90, samples=46, variable=\s] ({\D*cos(\s)},{\D*sin(\s)},0) -- plot[domain=90:0, samples=46, variable=\s] ({\K*cos(\s)},{\K*sin(\s)},0) -- cycle;
+    \draw[axe] (0,0,0) -- (5,0,0) node[below left=-2pt] {$k_x$};
+    \draw[axe] (0,0,0) -- (0,4.1,0) node[right] {$k_y$};
+    \draw[axe] (0,0,0) -- (0,0,4) node[above] {$k_z$};
+    \draw[very thick, dzUn] plot[domain=0:90, samples=46, variable=\s] ({\D*sin(\s)},0,{\D*cos(\s)}) plot[domain=0:90, samples=46, variable=\s] (0,{\D*sin(\s)},{\D*cos(\s)}) plot[domain=0:90, samples=46, variable=\s] ({\D*cos(\s)},{\D*sin(\s)},0);
+    \draw[thick, dashed, dzUn] plot[domain=0:90, samples=46, variable=\s] ({\K*sin(\s)},0,{\K*cos(\s)}) plot[domain=0:90, samples=46, variable=\s] (0,{\K*sin(\s)},{\K*cos(\s)}) plot[domain=0:90, samples=46, variable=\s] ({\K*cos(\s)},{\K*sin(\s)},0);
+    % rayons k et k + dk, dans le plan k_x k_z
+    \draw[transition] (0,0,0) -- ({\D*sin(66)},0,{\D*cos(66)}) node[above left=-1pt] {$k+dk$};
+    \draw[transition, dashed] (0,0,0) -- ({\K*sin(30)},0,{\K*cos(30)}) node[pos=.5, left=1pt] {$k$};
+    % direction quelconque, repérée par theta et phi
+    \draw[rayon deux, ->] (0,0,0) -- ({\K*sin(\t)*cos(\f)},{\K*sin(\t)*sin(\f)},{\K*cos(\t)});
+    \draw[aide] ({\K*sin(\t)*cos(\f)},{\K*sin(\t)*sin(\f)},{\K*cos(\t)}) -- ({\K*sin(\t)*cos(\f)},{\K*sin(\t)*sin(\f)},0) -- (0,0,0);
+    \draw[thin] plot[domain=0:\t, samples=20, variable=\s] ({1.1*sin(\s)*cos(\f)},{1.1*sin(\s)*sin(\f)},{1.1*cos(\s)});
+    \node at ({1.5*sin(\t/2)*cos(\f)},{1.5*sin(\t/2)*sin(\f)},{1.5*cos(\t/2)}) {$\theta$};
+    \draw[thin] plot[domain=0:\f, samples=20, variable=\s] ({1.1*cos(\s)},{1.1*sin(\s)},0);
+    \node at ({1.8*cos(\f/2)},{1.8*sin(\f/2)},0) {$\varphi$};
+\end{tikzpicture}

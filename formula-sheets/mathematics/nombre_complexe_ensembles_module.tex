@@ -1,0 +1,12 @@
+% Module donné : cercle, médiatrice, cercle d'Apollonius (k = 2)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \tikzset{lieu/.style={rayon, line width=1.4pt}, nom/.style={anchor=base}} \path (-1.08,0) (10.35,0);
+  \begin{scope} \node[point] at (0,0) {}; \node[below] at (0,0) {$A$}; \draw[lieu] (0,0) circle (1); \draw[fin] (0,0) -- (35:1) node[midway, above left, inner sep=1pt] {$r$}; \node[nom] at (0,-1.75) {$\abs{z-a}=r$}; \end{scope}
+  \begin{scope}[shift={(4.3,0)}] \coordinate (A) at (-0.95,-0.3); \coordinate (B) at (0.95,0.3); \draw[fin] (A) -- (B); \draw[lieu] ($(0,0)!1!90:(B)$) -- ($(0,0)!1!-90:(B)$); \draw[thin] ($(0,0)!0.16!(B)$) -- ++(107.5:0.16) -- ($(0,0)!0.16!90:(B)$);
+    \node[point] at (A) {}; \node[point] at (B) {}; \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[nom] at (0,-1.75) {$\abs{z-a}=\abs{z-b}$}; \end{scope}
+  \begin{scope}[shift={(8.6,0)}] \pgfmathsetmacro{\a}{-1.35}\pgfmathsetmacro{\b}{0.15}\pgfmathsetmacro{\k}{2}\pgfmathsetmacro{\c}{(\a-\k*\k*\b)/(1-\k*\k)}\pgfmathsetmacro{\r}{\k*(\b-\a)/(\k*\k-1)}
+    \draw[thin] (\a,0) -- (\c,0); \draw[lieu] (\c,0) circle (\r); \draw[fin] (\a,0) -- ($(\c,0)+(100:\r)$) -- (\b,0); \foreach \p in {(\a,0),(\b,0),($(\c,0)+(100:\r)$)} {\node[point] at \p {};}
+    \node[below] at (\a,0) {$A$}; \node[below] at (\b,0) {$B$}; \node[above] at ($(\c,0)+(100:\r)$) {$M$}; \node[nom] at (0,-1.75) {$\abs{z-a}=k\,\abs{z-b}$}; \end{scope}
+\end{tikzpicture}

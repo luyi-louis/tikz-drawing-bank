@@ -1,0 +1,18 @@
+% Épaisseur e(rho) d'une lentille biconvexe : flèches alpha et beta des faces de rayons R_2 et R_1, à la distance rho de l'axe
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\R}{5}\pgfmathsetmacro{\h}{2.9}\pgfmathsetmacro{\r}{2}% rayon des faces, demi-hauteur, hauteur rho
+    \pgfmathsetmacro{\e}{\R-sqrt(\R*\R-\h*\h)}\pgfmathsetmacro{\s}{\R-sqrt(\R*\R-\r*\r)}\pgfmathsetmacro{\w}{asin(\h/\R)}% demi-épaisseur, flèche à la hauteur rho, demi-angle
+    \draw[matiere] (0,\h) arc[start angle={180-\w}, end angle={180+\w}, radius=\R] arc[start angle=-\w, end angle=\w, radius=\R] -- cycle;
+    \coordinate (Cu) at (\e-\R,0);\coordinate (Cd) at (\R-\e,0);\coordinate (G) at (\s-\e,\r);\coordinate (D) at (\e-\s,\r);% centres des faces droite (R_1) et gauche (R_2), points des faces à la hauteur rho
+    \draw[axe optique] (\e-\R-.6,0) -- (\R-\e+.6,0);
+    \draw[aide] (Cu) -- (D) (Cd) -- (G);
+    \draw[thin] (Cu) -- (0,-\h) node[pos=.4, below left=-1pt] {$R_1$};\draw[thin] (Cd) -- (0,\h) node[pos=.4, above right=-1pt] {$R_2$};
+    \draw[thick, dzUn, densely dotted] (G) -- (\s-\e,0);\draw[thick, dzDeux, densely dotted] (D) -- (\e-\s,0);
+    \draw[dzUn, line width=3pt, line cap=butt] (-\e,0) -- (\s-\e,0) node[midway, below=2pt] {$\alpha$};\draw[dzDeux, line width=3pt, line cap=butt] (\e-\s,0) -- (\e,0) node[midway, below=2pt] {$\beta$};
+    \draw[aide] (G) -- (D);\draw[->] ($(G)-(.9,0)$) node[left] {$e(\rho)$} -- ($(G)-(.08,0)$);\draw[->] ($(D)+(.9,0)$) -- ($(D)+(.08,0)$);
+    \draw[thin, dzAide] (-\e,-.55) -- (-\e,-1.15) (\e,-.55) -- (\e,-1.15);\Cote[below]{(-\e,-1)}{(\e,-1)}{$e_o$}
+    \draw[vecteur] (Cu) -- ++(0,\r) node[midway, left] {$\rho$};
+    \foreach \p in {(Cu),(Cd),(G),(D),(0,\h),(0,-\h)} \fill \p circle[radius=2pt];
+\end{tikzpicture}

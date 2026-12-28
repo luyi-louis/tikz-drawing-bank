@@ -1,0 +1,11 @@
+% Hélicoïde droit, b = 0,5 : vecteurs M_u le long de la génératrice, M_v le long de l'hélice, normale n
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[shift={(0cm,0cm)}, x={(-0.6749cm,-0.3776cm)}, y={(0.8043cm,-0.3169cm)}, z={(0cm,0.9271cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(-0.6749cm,-0.3776cm)}, y={(0.8043cm,-0.3169cm)}, z={(0cm,0.9271cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!50, line width=0.25pt, domain=0:1.7, y domain=-0.9:3.0, samples=9, samples y=27] ({x*cos(y)},{x*sin(y)},{0.5*y});
+    \end{axis}
+    \draw[axe] (0,0,-0.9) -- (0,0,2.6) node[left] {$z$}; \draw[vecteur, dzUn] (0.092,1.046,0.742) -- (0.179,2.042,0.742) node[below, inner sep=3pt, fill=white, fill opacity=0.8, text opacity=1] {$\vv{M_u}$}; \draw[vecteur, dzDeux] (0.092,1.046,0.742) -- (-0.954,1.138,1.242) node[right, inner sep=3pt, fill=white, fill opacity=0.8, text opacity=1] {$\vv{M_v}$}; \draw[vecteur, dzTrois] (0.092,1.046,0.742) -- (0.584,1.003,1.780) node[left, inner sep=3pt, fill=white, fill opacity=0.8, text opacity=1, outer sep=1pt] {$\vv n$}; \node[point] at (0.092,1.046,0.742) {}; \node[below left, inner sep=2pt, fill=white, fill opacity=0.8, text opacity=1, outer sep=2pt] at (0.092,1.046,0.742) {$M$};
+  \end{scope}
+\end{tikzpicture}

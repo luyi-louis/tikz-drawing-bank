@@ -1,0 +1,9 @@
+% Théorème d'Ampère : contour orienté Gamma, surface S, courants comptés positifs dans le sens de dS
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \foreach \x/\y/\n in {-0.85/-0.1/1,0.55/0.05/2,2.75/0/3} \draw[very thick] (\x,\y-1.35) -- (\x,\y);
+  \draw[trait, fill=dzMatiere, draw=none] (0,0) ellipse[x radius=2, y radius=0.62]; \draw[very thick, dzUn, postaction={decorate, decoration={markings, mark=at position 0.12 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}, mark=at position 0.66 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}, mark=at position 0.86 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (0,0) ellipse[x radius=2, y radius=0.62]; \draw[very thick] (2.75,-0.1) -- (2.75,0.1);
+  \draw[very thick, postaction={decorate, decoration={markings, mark=at position 0.7 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (-0.85,-0.1) -- (-0.85,1.35) node[above] {$I_1$}; \draw[very thick, postaction={decorate, decoration={markings, mark=at position 0.45 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (0.55,1.35) node[above] {$I_2$} -- (0.55,0.05); \draw[very thick, postaction={decorate, decoration={markings, mark=at position 0.7 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (2.75,0) -- (2.75,1.35) node[above] {$I_3$};
+  \draw[vecteur] (-0.15,-0.2) -- ++(0,0.95) node[above, inner sep=2pt] {$\vv{\mathrm{d}S}$}; \node[dzUn, left] at (-1.95,0.15) {$\Gamma$}; \node at (1.35,-0.1) {$S$}; \node[font=\small] at (0.4,-1.75) {$I_{\text{enlacé}}=I_1-I_2$};
+\end{tikzpicture}

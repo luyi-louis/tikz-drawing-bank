@@ -1,0 +1,28 @@
+% Histogramme de l'image circuit (128 x 128 pixels) par bar et par imhist, qui borne l'axe à 2,5 fois la moyenne quadratique des effectifs, soit 245,5
+% Copyright 2020-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \def\circuit{%
+        (11,4)(12,30)(13,105)(14,285)(15,424)(17,303)(18,265)(19,269)(20,296)(21,230)(23,192)(24,184)(25,249)(26,197)
+        (27,200)(28,188)(30,134)(31,151)(32,158)(33,131)(34,120)(35,141)(37,158)(38,158)(39,201)(40,200)(41,212)(42,213)
+        (44,183)(45,148)(46,164)(47,179)(48,161)(50,175)(51,155)(52,149)(53,142)(54,173)(55,143)(57,142)(58,150)(59,154)
+        (60,133)(61,124)(62,140)(64,147)(65,135)(66,121)(67,126)(68,111)(70,106)(71,110)(72,111)(73,80)(74,72)(75,105)
+        (77,88)(78,111)(79,112)(80,106)(81,106)(82,99)(84,81)(85,94)(86,83)(87,96)(88,86)(89,70)(91,94)(92,86)
+        (93,99)(94,96)(95,89)(97,89)(98,88)(99,93)(100,96)(101,70)(102,70)(104,56)(105,67)(106,76)(107,62)(108,71)
+        (109,64)(111,63)(112,75)(113,80)(114,94)(115,84)(117,77)(118,91)(119,90)(120,97)(121,94)(122,94)(124,106)(125,121)
+        (126,116)(127,251)(128,98)(130,98)(131,88)(132,110)(133,117)(134,110)(135,101)(137,94)(138,79)(139,84)(140,71)(141,77)
+        (143,86)(144,83)(145,83)(146,94)(147,94)(148,105)(150,128)(151,109)(152,126)(153,114)(154,127)(155,95)(157,93)(158,90)
+        (159,73)(160,67)(161,65)(163,39)(164,50)(165,43)(166,46)(167,35)(168,46)(170,29)(171,23)(172,14)(173,12)(174,5)
+        (175,6)(177,1)(178,3)(179,1)(180,1)(181,1)(184,1)(190,1)}
+    \edef\barres{\noexpand\addplot[ycomb, black, line cap=butt, line width=0.63pt] coordinates {\circuit};}% un trait par niveau, large d'un niveau : 5,6 cm / 255
+    \pgfplotsset{histogramme/.style={graphetechnique, scale only axis, width=5.6cm, height=6.6cm, clip marker paths=true, xmin=0, xmax=255, ymin=0, xtick={0,50,...,250}, minor x tick num=4, ytick={0,50,...,450}, minor y tick num=4,
+        xlabel={Niveau de gris [--]}, title style={font=\small\bfseries, yshift=-1.5mm}}}
+    \begin{axis}[histogramme, name=gauche, ymax=450, ylabel={Nombre de pixels [--]}, title={bar}]\barres\end{axis}
+    \begin{axis}[histogramme, at={(gauche.south east)}, anchor=south west, xshift=1.75cm, ymax=245.5, ylabel={Nombre de pixels [--]}, title={imhist}, xticklabel style={yshift=-4.2mm}]\barres
+        \coordinate (zero) at (rel axis cs:0,0);\end{axis}
+    % échelle des niveaux de gris, sous l'axe comme dans imhist
+    \begin{scope}[shift={(zero)}]
+        \foreach \n in {0,...,63} {\pgfmathtruncatemacro{\g}{100*\n/63}\fill[white!\g!black] ({\n*5.6/64},-0.42) rectangle ({min(5.6,(\n+1)*5.6/64+0.01)},-0.05);}
+        \draw[fin] (0,-0.42) rectangle (5.6,-0.05);
+    \end{scope}
+\end{tikzpicture}

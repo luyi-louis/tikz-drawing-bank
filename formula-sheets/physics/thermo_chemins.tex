@@ -1,0 +1,9 @@
+% Deux chemins entre les mêmes états, dans le diagramme de Clapeyron : même variation d'énergie interne, travaux différents
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzUn!15] (0.8,0) -- plot[domain=0.8:3.2, samples=40] (\x,{1.92/\x}) -- (3.2,0) -- cycle; \draw[axe] (0,0) -- (4.1,0) node[below left] {$V$}; \draw[axe] (0,0) -- (0,3.1) node[right] {$P$};
+  \draw[rayon, fleche] plot[domain=0.8:3.2, samples=40] (\x,{1.92/\x}); \draw[rayon deux, fleche=0.35] (0.8,2.4) -- (3.2,2.4); \draw[rayon deux, fleche=0.5] (3.2,2.4) -- (3.2,0.6); \fill (0.8,2.4) circle (1.6pt) node[left] {$1$} (3.2,0.6) circle (1.6pt) node[right] {$2$};
+  \node[dzUn] at (2.05,0.35) {chemin $a$}; \node[dzDeux, above] at (2,2.4) {chemin $b$};
+\end{tikzpicture}

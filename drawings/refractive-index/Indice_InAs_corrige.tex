@@ -1,0 +1,30 @@
+% Indice de l'arséniure d'indium (Aspnes et Studna, 1983) : module, partie réelle, partie imaginaire
+% Copyright 2020-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\pgfplotstableread[row sep=\\]{
+W n k I \\
+0.2066 1.434 2.112 2.5528 \\  0.2101 1.383 2.084 2.5011 \\  0.2138 1.333 2.102 2.489 \\
+0.2175 1.293 2.163 2.52 \\  0.2214 1.276 2.248 2.5849 \\  0.2254 1.282 2.344 2.6717 \\
+0.2296 1.312 2.449 2.7783 \\  0.2339 1.366 2.555 2.8972 \\  0.2384 1.436 2.646 3.0106 \\
+0.2431 1.484 2.732 3.109 \\  0.248 1.524 2.871 3.2504 \\  0.253 1.608 3.081 3.4754 \\
+0.2583 1.803 3.349 3.8035 \\  0.2638 2.205 3.575 4.2003 \\  0.2695 2.705 3.581 4.4878 \\
+0.2755 3.194 3.445 4.6978 \\  0.2818 3.644 3.042 4.7468 \\  0.2883 3.761 2.478 4.504 \\
+0.2952 3.615 2.099 4.1802 \\  0.3024 3.449 1.903 3.9392 \\  0.31 3.313 1.799 3.7699 \\
+0.3179 3.208 1.743 3.6509 \\  0.3263 3.129 1.719 3.5701 \\  0.3351 3.069 1.715 3.5157 \\
+0.3444 3.03 1.728 3.4881 \\  0.3542 3.008 1.754 3.482 \\  0.3647 3.004 1.79 3.4969 \\
+0.3757 3.018 1.836 3.5326 \\  0.3875 3.051 1.891 3.5895 \\  0.3999 3.108 1.957 3.6728 \\
+0.4133 3.197 2.034 3.7892 \\  0.4275 3.337 2.129 3.9583 \\  0.4428 3.626 2.208 4.2454 \\
+0.4592 3.911 2.016 4.4 \\  0.4769 4.021 1.885 4.4409 \\  0.4959 4.364 1.786 4.7153 \\
+0.5166 4.466 1.283 4.6466 \\  0.5391 4.331 0.991 4.4429 \\  0.5636 4.199 0.822 4.2787 \\
+0.5904 4.088 0.712 4.1495 \\  0.6199 3.995 0.634 4.045 \\  0.6525 3.917 0.572 3.9585 \\
+0.6888 3.851 0.53 3.8873 \\  0.7293 3.798 0.493 3.8299 \\  0.7749 3.755 0.463 3.7834 \\
+0.8266 3.714 0.432 3.739 \\
+}\donnees
+\begin{tikzpicture}[dessin]
+	\begin{axis}[graphetechnique, width=15.00cm, height=9.87cm, xmin=0.2, xmax=0.9, ymin=0, ymax=6, xtick distance=0.1, ytick distance=1, minor x tick num=4, minor y tick num=4, x tick label style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1},
+		xlabel={Longueur d'onde $\lambda$ [$\mu$m]}, ylabel={Indice de réfraction [--]}, legend pos=north east, clip mode=individual]
+		\addplot[courbea, mark=o, mark size=2pt, mark options={solid}] table[x=W, y=I]{\donnees}; \addlegendentry{$|n|$}
+		\addplot[courbeb, mark=square*, mark size=1.2pt, mark options={solid}] table[x=W, y=n]{\donnees}; \addlegendentry{$n_{\Re}$}
+		\addplot[courbec, mark=triangle*, mark size=1.6pt, mark options={solid}] table[x=W, y=k]{\donnees}; \addlegendentry{$n_{\Im}$}
+	\end{axis}
+\end{tikzpicture}

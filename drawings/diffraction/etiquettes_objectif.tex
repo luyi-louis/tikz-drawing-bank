@@ -1,0 +1,17 @@
+% Étiquette d'un objectif de microscope : les deux dispositions, puis six exemples du commerce
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, etiquette/.style={draw, thick, align=center, inner sep=5pt, minimum height=15mm, minimum width=#1}]
+    \node[etiquette=56mm, minimum height=20mm] at (-3.6,0) {REF-CONSTRUCTEUR\\[2pt]{\large\bfseries $\boldsymbol{G_y}$ / O.N.\enspace milieu}\\[2pt]$l_\mathrm{tube}$ / $e_\mathrm{lamelle}$};
+    \node[etiquette=56mm, minimum height=20mm] at (3.6,0) {REF-CONSTRUCTEUR\enspace{\large $\boldsymbol{G_y}$}\\[2pt]{\large\bfseries O.N.\enspace milieu}\\[2pt]$l_\mathrm{tube}$ / $e_\mathrm{lamelle}$};
+    \node at (0,0) {or};
+    \node at (0,-1.6) {examples from the catalogues of several manufacturers};
+    % #1 position, #2 constructeur, #3 désignation, #4 grandissement et ouverture, #5 longueur de tube et épaisseur de lamelle
+    \newcommand{\objectif}[5]{\node[etiquette=38mm] (E) at (#1) {#3\\[1pt]{\bfseries #4}\\[1pt]#5};\node[below] at (E.south) {#2};}
+    \objectif{-4.8,-2.9}{ZEISS}{Achromat}{63 / 0,80}{160 / 0,17}
+    \objectif{0,-2.9}{OLYMPUS}{NCSPlan \textbf{40}}{0.70}{160 / 0}
+    \objectif{4.8,-2.9}{LEICA}{N PLAN}{20x / 0.40}{$\infty$ / 0.17}
+    \objectif{-4.8,-5.35}{OLYMPUS}{PlanFl}{100x / 0.95}{$\infty$ / 0.14 -- 0.20}
+    \objectif{0,-5.35}{NIKON}{Plan}{100x / 1.25 Oil}{$\infty$ / 0.17\enspace WD 0.15}
+    \objectif{4.8,-5.35}{MITUTOYO}{M Plan Apo \textbf{20}}{0.42}{$\infty$ / 0\enspace f = 200}
+\end{tikzpicture}

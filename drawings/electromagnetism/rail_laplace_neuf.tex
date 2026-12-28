@@ -1,0 +1,28 @@
+% Rail de Laplace : cadre rigide ABCD parcouru par un courant I dans un champ uniforme sortant de la page, forces sur chaque côté
+% Copyright 2026 ℓouis ; écrit en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\lon}{4.4}\pgfmathsetmacro{\haut}{3.2}\pgfmathsetmacro{\F}{1.35}% côtés AB et BC, longueur commune de F_1 et F_2
+    \coordinate (A) at (0,0); \coordinate (B) at (\lon,0); \coordinate (C) at (\lon,\haut); \coordinate (D) at (0,\haut);
+    \foreach \x in {-.7,.75,3.65,5.1} \foreach \y in {-.5,.55,2.65,3.7} {\VersNous[dzUn]{(\x,\y)}}
+    \foreach \x/\y in {.75/1.6, 3.65/1.6, 2.2/.55, 2.2/2.65} {\VersNous[dzUn]{(\x,\y)}}
+    \node[dzUn, right=2pt] at (.8,2.65) {$\vec{\mathcal{B}}$};
+    % cadre, courant A -> B -> C -> D -> A
+    \draw[ultra thick] (A) -- (B) -- (C) -- (D) -- cycle;
+    \foreach \X/\Y in {A/B, B/C, C/D, D/A} \draw[vecteur, dzDeux] ($(\X)!.12!(\Y)$) -- ($(\X)!.36!(\Y)$);
+    \node[dzDeux, above] at ($(A)!.24!(B)$) {$I$};
+    \node[dzDeux, below] at ($(C)!.24!(D)$) {$I$};
+    \node[below left=1pt] at (A) {$A$}; \node[below right=1pt] at (B) {$B$}; \node[above right=1pt] at (C) {$C$}; \node[above left=1pt] at (D) {$D$};
+    \node[below] at ($(A)!.67!(B)$) {$\mathcal{C}$};
+    % forces de Laplace
+    \draw[vecteur, dzTrois] ($(B)!.5!(C)$) -- ++(\F,0) node[right] {$\vec{F_2}$};
+    \draw[vecteur, dzTrois] ($(D)!.5!(A)$) -- ++(-\F,0) node[left] {$\vec{F_1}$};
+    \draw[thin, dzTrois, ->] ($(A)!.5!(B)$) -- ++(0,-.95); \draw[thin, dzTrois, ->] ($(C)!.5!(D)$) -- ++(0,.95);
+    % déplacement du cadre
+    \draw[vecteur] (\lon/2+.7,\haut/2) -- (\lon/2-.7,\haut/2) node[midway, above] {$\vec{V}$};
+    % repère
+    \begin{scope}[shift={(-2.6,-1.1)}]
+        \draw[axe] (0,0) -- (.95,0) node[right] {$\hat{x}$}; \draw[axe] (0,0) -- (0,.95) node[above] {$\hat{y}$};
+        \VersNous{(0,0)}\node[below left=1pt] at (0,0) {$\hat{z}$};
+    \end{scope}
+\end{tikzpicture}

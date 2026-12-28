@@ -1,0 +1,32 @@
+% Descripteurs Z et E du 1-chloropropène : groupes prioritaires cerclés, du même côté ou de part et d'autre
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thick, black] (-0.360,0.050) -- (0.360,0.050);
+  \draw[thick, black] (-0.360,-0.050) -- (0.360,-0.050);
+  \draw[thick, black] (-0.360,0.000) -- (-0.629,-0.428);
+  \draw[thick, black] (-0.360,0.000) -- (-0.629,0.428);
+  \draw[thick, black] (0.360,0.000) -- (0.629,0.428);
+  \draw[thick, black] (0.360,0.000) -- (0.629,-0.428);
+  \node[inner sep=0pt, text=black] at (-0.750,-0.620) {$\mathrm{H}$};
+  \node[inner sep=0pt, text=black] at (-0.895,0.620) {$\mathrm{H_3C}$};
+  \node[inner sep=0pt, text=black] at (0.750,0.620) {$\mathrm{Cl}$};
+  \node[inner sep=0pt, text=black] at (0.750,-0.620) {$\mathrm{H}$};
+  \node[inner sep=0pt] at (0.000,-1.200) {$Z$, même côté};
+  \draw[thick, black] (2.640,0.050) -- (3.360,0.050);
+  \draw[thick, black] (2.640,-0.050) -- (3.360,-0.050);
+  \draw[thick, black] (2.640,0.000) -- (2.371,-0.428);
+  \draw[thick, black] (2.640,0.000) -- (2.371,0.428);
+  \draw[thick, black] (3.360,0.000) -- (3.629,-0.428);
+  \draw[thick, black] (3.360,0.000) -- (3.629,0.428);
+  \node[inner sep=0pt, text=black] at (2.250,-0.620) {$\mathrm{H}$};
+  \node[inner sep=0pt, text=black] at (2.105,0.620) {$\mathrm{H_3C}$};
+  \node[inner sep=0pt, text=black] at (3.750,-0.620) {$\mathrm{Cl}$};
+  \node[inner sep=0pt, text=black] at (3.750,0.620) {$\mathrm{H}$};
+  \node[inner sep=0pt] at (3.000,-1.200) {$E$, côtés opposés};
+  \draw[dzTrois, thin] (-0.940,0.620) ellipse (0.36cm and .21cm);
+  \draw[dzTrois, thin] (0.750,0.620) ellipse (0.24cm and .21cm);
+  \draw[dzTrois, thin] (2.060,0.620) ellipse (0.36cm and .21cm);
+  \draw[dzTrois, thin] (3.750,-0.620) ellipse (0.24cm and .21cm);
+\end{tikzpicture}

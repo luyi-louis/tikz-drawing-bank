@@ -1,0 +1,11 @@
+% Gradient : perpendiculaire aux lignes de niveau de f = x²/a² + y²/b², vers les valeurs croissantes
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\a}{1.25}\pgfmathsetmacro{\b}{0.8}
+  \foreach \k in {1,1.5,2} \draw[rayon] (0,0) ellipse[x radius=\k*\a, y radius=\k*\b];
+  \foreach \k/\l in {1/f_1,1.5/f_2,2/f_3} \node[dzUn, fill=white, inner sep=1pt] at ({\k*\a*cos(250)},{\k*\b*sin(250)}) {$\l$};
+  \foreach \u in {35,150} {\pgfmathsetmacro{\px}{1.5*\a*cos(\u)}\pgfmathsetmacro{\py}{1.5*\b*sin(\u)}\pgfmathsetmacro{\gx}{\px/\a/\a}\pgfmathsetmacro{\gy}{\py/\b/\b}\pgfmathsetmacro{\n}{sqrt(\gx*\gx+\gy*\gy)}
+    \draw[vecteur, dzTrois] (\px,\py) -- ({\px+1.15*\gx/\n},{\py+1.15*\gy/\n}); \node[point] at (\px,\py) {}; \draw[fin] ({\px+0.17*\gx/\n},{\py+0.17*\gy/\n}) -- ({\px+0.17*\gx/\n-0.17*\gy/\n},{\py+0.17*\gy/\n+0.17*\gx/\n}) -- ({\px-0.17*\gy/\n},{\py+0.17*\gx/\n});}
+  \node[dzTrois, above] at (2.35,1.6) {$\grad f$}; \node[below right, inner sep=2pt] at ({1.5*\a*cos(35)},{1.5*\b*sin(35)}) {$M$}; \node at (0,0) {$f_1<f_2<f_3$};
+\end{tikzpicture}

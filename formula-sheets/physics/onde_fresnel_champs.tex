@@ -1,0 +1,14 @@
+% Sens positifs choisis pour les champs dans les coefficients de Fresnel : s vers le lecteur, p de même composante tangentielle ; réfraction calculée de l'air au verre 1,5
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\i}{45}\pgfmathsetmacro{\t}{asin(sin(\i)/1.5)}
+  \begin{scope}[shift={(0,0)}] \fill[dzMatiere] (-2.2,0) rectangle (2.2,-2.1); \draw[trait] (-2.2,0) -- (2.2,0); \draw[axe optique] (0,-2.1) -- (0,2.3); \draw[rayon, fleche=0.35] ({-2.6*sin(\i)},{2.6*cos(\i)}) -- (0,0); \draw[rayon deux, fleche=0.75] (0,0) -- ({2.6*sin(\i)},{2.6*cos(\i)}); \draw[rayon trois, fleche=0.35] (0,0) -- ({2.2*sin(\t)},{-2.2*cos(\t)}); \Milieu{(-1.9,0.3)}{$n_1$} \Milieu{(-1.9,-0.35)}{$n_2$}
+  \draw[fin, ->] (0,0.7) arc[start angle=90, end angle=90+\i, radius=0.7]; \node at ({-0.95*sin(\i/2)},{0.95*cos(\i/2)}) {$i_1$}; \draw[fin, ->] (0,-0.8) arc[start angle=-90, end angle=-90+\t, radius=0.8]; \node at ({1.05*sin(\t/2)},{-1.05*cos(\t/2)}) {$i_2$};
+  \VersNous[dzUn]{({-1.45*sin(\i)},{1.45*cos(\i)})} \VersNous[dzDeux]{({1.45*sin(\i)},{1.45*cos(\i)})} \VersNous[dzTrois]{({1.55*sin(\t)},{-1.55*cos(\t)})} \node[dzUn, left=2mm] at ({-1.45*sin(\i)},{1.45*cos(\i)}) {$\vv{E_i}$}; \node[dzDeux, right=2mm] at ({1.45*sin(\i)},{1.45*cos(\i)}) {$\vv{E_r}$}; \node[dzTrois, right=2mm] at ({1.55*sin(\t)},{-1.55*cos(\t)}) {$\vv{E_t}$};
+  \node[below] at (0,-2.2) {polarisation $s$}; \end{scope}
+  \begin{scope}[shift={(5.4,0)}] \fill[dzMatiere] (-2.2,0) rectangle (2.2,-2.1); \draw[trait] (-2.2,0) -- (2.2,0); \draw[axe optique] (0,-2.1) -- (0,2.3); \draw[rayon, fleche=0.35] ({-2.6*sin(\i)},{2.6*cos(\i)}) -- (0,0); \draw[rayon deux, fleche=0.75] (0,0) -- ({2.6*sin(\i)},{2.6*cos(\i)}); \draw[rayon trois, fleche=0.35] (0,0) -- ({2.2*sin(\t)},{-2.2*cos(\t)}); \Milieu{(-1.9,0.3)}{$n_1$} \Milieu{(-1.9,-0.35)}{$n_2$}
+  \draw[fin, ->] (0,0.7) arc[start angle=90, end angle=90+\i, radius=0.7]; \node at ({-0.95*sin(\i/2)},{0.95*cos(\i/2)}) {$i_1$}; \draw[fin, ->] (0,-0.8) arc[start angle=-90, end angle=-90+\t, radius=0.8]; \node at ({1.05*sin(\t/2)},{-1.05*cos(\t/2)}) {$i_2$};
+  \draw[vecteur, dzUn] ({-1.45*sin(\i)},{1.45*cos(\i)}) -- ++({0.85*cos(\i)},{0.85*sin(\i)}) node[above, inner sep=2pt] {$\vv{E_i}$}; \draw[vecteur, dzDeux] ({1.45*sin(\i)},{1.45*cos(\i)}) -- ++({0.85*cos(\i)},{-0.85*sin(\i)}) node[right, inner sep=2pt] {$\vv{E_r}$}; \draw[vecteur, dzTrois] ({1.45*sin(\t)},{-1.45*cos(\t)}) -- ++({0.85*cos(\t)},{0.85*sin(\t)}) node[right, inner sep=2pt] {$\vv{E_t}$};
+  \node[below] at (0,-2.2) {polarisation $p$}; \end{scope}
+\end{tikzpicture}

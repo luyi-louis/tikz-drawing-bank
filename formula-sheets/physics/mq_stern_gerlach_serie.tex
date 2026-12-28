@@ -1,0 +1,26 @@
+% Appareils de Stern et Gerlach en série : mesurer deux fois selon z redonne le même résultat ; intercaler une mesure selon x l'efface
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[rayon, ->] (-0.55,0) -- (0,0);
+  \draw[trait, fill=gray!15] (0.0,-0.42) rectangle (0.95,0.42); \node at (0.475,0) {$z$};
+  \draw[rayon, ->] (0.95,0.22) -- (1.5,0.22) node[pos=0.45, above, text=black, font=\footnotesize, inner sep=1.5pt] {$+$}; \draw[thin] (0.95,-0.22) -- (1.2,-0.22) (1.2,-0.34) -- (1.2,-0.1);
+  \draw[trait, fill=gray!15] (1.5,-0.42) rectangle (2.45,0.42); \node at (1.975,0) {$z$};
+  \draw[rayon deux, ->] (2.45,0.22) -- (2.85,0.22) node[right, text=black, font=\footnotesize, inner sep=1.5pt] {$+$ : 100 \%};
+  \node[right, font=\footnotesize, inner sep=1.5pt] at (2.85,-0.22) {$-$ : 0};
+  \draw[rayon, ->] (-0.55,-1.35) -- (0,-1.35);
+  \draw[trait, fill=gray!15] (0.0,-1.77) rectangle (0.95,-0.9300000000000002); \node at (0.475,-1.35) {$z$};
+  \draw[rayon, ->] (0.95,-1.1300000000000001) -- (1.5,-1.1300000000000001) node[pos=0.45, above, text=black, font=\footnotesize, inner sep=1.5pt] {$+$}; \draw[thin] (0.95,-1.57) -- (1.2,-1.57) (1.2,-1.6900000000000002) -- (1.2,-1.4500000000000002);
+  \draw[trait, fill=gray!15] (1.5,-1.77) rectangle (2.45,-0.9300000000000002); \node at (1.975,-1.35) {$x$};
+  \draw[rayon deux, ->] (2.45,-1.1300000000000001) -- (2.85,-1.1300000000000001) node[right, text=black, font=\footnotesize, inner sep=1.5pt] {$+$ : 50 \%};
+  \draw[rayon deux, ->] (2.45,-1.57) -- (2.85,-1.57) node[right, text=black, font=\footnotesize, inner sep=1.5pt] {$-$ : 50 \%};
+  \draw[rayon, ->] (-0.55,-2.7) -- (0,-2.7);
+  \draw[trait, fill=gray!15] (0.0,-3.12) rectangle (0.95,-2.2800000000000002); \node at (0.475,-2.7) {$z$};
+  \draw[rayon, ->] (0.95,-2.48) -- (1.5,-2.48) node[pos=0.45, above, text=black, font=\footnotesize, inner sep=1.5pt] {$+$}; \draw[thin] (0.95,-2.9200000000000004) -- (1.2,-2.9200000000000004) (1.2,-3.04) -- (1.2,-2.8000000000000003);
+  \draw[trait, fill=gray!15] (1.5,-3.12) rectangle (2.45,-2.2800000000000002); \node at (1.975,-2.7) {$x$};
+  \draw[rayon, ->] (2.45,-2.48) -- (3.0,-2.48) node[pos=0.45, above, text=black, font=\footnotesize, inner sep=1.5pt] {$+$}; \draw[thin] (2.45,-2.9200000000000004) -- (2.7,-2.9200000000000004) (2.7,-3.04) -- (2.7,-2.8000000000000003);
+  \draw[trait, fill=gray!15] (3.0,-3.12) rectangle (3.95,-2.2800000000000002); \node at (3.475,-2.7) {$z$};
+  \draw[rayon deux, ->] (3.95,-2.48) -- (4.35,-2.48) node[right, text=black, font=\footnotesize, inner sep=1.5pt] {$+$ : 50 \%};
+  \draw[rayon deux, ->] (3.95,-2.9200000000000004) -- (4.35,-2.9200000000000004) node[right, text=black, font=\footnotesize, inner sep=1.5pt] {$-$ : 50 \%};
+\end{tikzpicture}

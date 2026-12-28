@@ -1,0 +1,17 @@
+% Durée L2/D pour que la chaleur diffuse sur la longueur L : cuivre 1,2e-4, acier 1,2e-5, eau immobile 1,4e-7 m2/s
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, xmode=log, ymode=log, width=6.47cm, height=4.00cm, xmin=1e-4, xmax=10, ymin=1e-4, ymax=1e10, xtick={1e-4,1e-3,1e-2,1e-1,1,10}, ytick={1e-4,1e-2,1,1e2,1e4,1e6,1e8,1e10}, extra y ticks={1e-3,1e-1,1e1,1e3,1e5,1e7,1e9}, extra y tick labels={}, extra tick style={major grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt}}, xlabel={Longueur $L$ [m]}, ylabel={Durée $L^2/D$ [s]}, legend pos=south east]
+    \addplot[dzTrois, dash pattern=on 2pt off 2pt, line width=1.2pt] coordinates {(0.0001,0.07143) (10,7.143e+08)}; \addlegendentry{eau}
+    \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt] coordinates {(0.0001,0.0008333) (10,8.333e+06)}; \addlegendentry{acier}
+    \addplot[dzUn, line width=1.2pt] coordinates {(0.0001,8.333e-05) (10,8.333e+05)}; \addlegendentry{cuivre}
+    \addplot[thin, dashed, black, forget plot] coordinates {(1e-4,31560000.0) (10,31560000.0)}; \node[right, font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:1.4e-4,400000000.0) {1 an};
+    \addplot[thin, dashed, black, forget plot] coordinates {(1e-4,3600) (10,3600)}; \node[right, font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:1.4e-4,45000.0) {1 h};
+  \end{axis}
+\end{tikzpicture}

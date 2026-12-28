@@ -1,0 +1,45 @@
+% Conditions de Bragg : l'ordre +1 (à gauche) ou l'ordre -1 (à droite) est en accord de phase, l'autre ne l'est pas
+% Copyright 2026 ℓouis ; conçu en TikZ avec Claude (Opus 5.6), 2026-12-27, d'après la relation k = k_0 +/- K
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % vecteurs d'onde de même norme k ; K tel que l'ordre accordé ait la même composante selon x : 2 k sin(b) = K
+    \pgfmathsetmacro{\k}{2.8}\pgfmathsetmacro{\K}{1.55}
+    \pgfmathsetmacro{\b}{asin(\K/2/\k)}
+    \pgfmathsetmacro{\c}{asin(3*\K/2/\k)}% direction de l'ordre désaccordé
+    \pgfmathsetmacro{\X}{\k*cos(\b)}\pgfmathsetmacro{\Y}{\k*cos(\c)}
+    \pgfmathsetmacro{\n}{1.5}\pgfmathsetmacro{\e}{asin(\n*sin(\b))}% angle hors du cristal (Snell)
+    \pgfmathsetmacro{\F}{0.9}\pgfmathsetmacro{\f}{\F*tan(\b)}\pgfmathsetmacro{\g}{\f+1.6*tan(\e)}
+    \foreach \s/\u/\v/\cas/\dx/\dessus/\dessous in {1/+/-/$+$/0/above/below, -1/-/+/$-$/7.6/below/above} {
+        \begin{scope}[shift={(\dx,0)}, yscale=\s]
+            % vecteurs d'onde
+            \draw[thin] (0,0) ++(-72:\k) arc[start angle=-72, end angle=45, radius=\k];
+            \draw[axe optique] (0,0) -- ({\k+0.45},0);
+            \draw[aide] ({\Y},{-1.5*\K}) -- ({\X},{-1.5*\K});
+            \draw[aide] ({\Y},{-1.5*\K}) -- ({\Y},{-1.5*\K-0.45}) ({\X},{-1.5*\K}) -- ({\X},{-1.5*\K-0.45});
+            \draw[vecteur, dzDeux] ({\X},{-\K/2}) -- ({\X},{\K/2});
+            \draw[vecteur, dzDeux] ({\X},{-\K/2}) -- ({\X},{-1.5*\K});
+            \node[right, dzDeux] at ({\k+0.05},{0.3*\K}) {$\u\vec{K}$};
+            \node[right, dzDeux] at ({\k+0.05},{-\K}) {$\v\vec{K}$};
+            \draw[vecteur, dzUn] (0,0) -- (-\b:\k) node[pos=0.6, \dessous=1pt] {$\overrightarrow{k_0}$};
+            \draw[vecteur, dzTrois] (0,0) -- (\b:\k) node[pos=0.6, \dessus=1pt] {$\overrightarrow{k_\u}$};
+            \draw[vecteur, dzTrois, dashed] (0,0) -- (-\c:\k) node[pos=0.6, left=1mm] {$\overrightarrow{k_\v}$};
+            \draw[cote] ({\Y},{-1.5*\K-0.35}) -- ({\X},{-1.5*\K-0.35}) node[midway, \dessous] {$\Delta k_{\v,x}$};
+            \node (C) at (0.1,2.35) {cercle $k=\omega\sqrt{\varepsilon\mu_o}$};
+            \draw[thin, ->] (C.east) -- (44:\k);
+            % marche de la lumière dans le cristal
+            \begin{scope}[shift={(1.5,{\s*(-5)})}]
+                \draw[matiere] (-\F,-1.2) rectangle (\F,1.2);
+                \foreach \m in {-3,...,3} \draw[thin, dashed] ({0.1-\F},{\m*0.33}) -- ({\F-0.1},{\m*0.33});
+                \draw[rayon, fleche=0.5] ({-\F-1.6},\g) -- (-\F,\f);
+                \draw[rayon] (-\F,\f) -- (\F,-\f);
+                \draw[rayon, ->] (\F,-\f) -- ({\F+1.6},-\g) node[right] {$E_0$};
+                \draw[rayon trois] (0,0) -- (\F,\f);
+                \draw[rayon trois, ->] (\F,\f) -- ({\F+1.6},\g) node[right] {$E_\u$};
+            \end{scope}
+        \end{scope}
+        \draw[vecteur, dzDeux] ({\dx+1.5},-7) -- ++(0,0.65) node[midway, right] {$\vec{K}$};
+        \node at ({\dx+1.5},3.75) {cas (\cas)};}
+    \draw[thin] (5,4) -- (5,-7);
+    \draw[axe] (-1.2,-3) -- ++(0.8,0) node[right] {$x$};
+    \draw[axe] (-1.2,-3) -- ++(0,0.8) node[above] {$z$};
+\end{tikzpicture}

@@ -1,0 +1,21 @@
+% Deux contours types : cercle unité, trou de serrure ; croix : pôles
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \newcommand{\Pole}[2][dzTrois]{\draw[#1, very thick] #2 ++(-0.08,-0.08) -- ++(0.16,0.16) #2 ++(-0.08,0.08) -- ++(0.16,-0.16);}
+
+  \tikzset{mini/.style={thin, ->}, leg/.style={font=\footnotesize, align=center, anchor=north}}
+  \begin{scope}[shift={(0,0.45)}]
+    \draw[mini] (-1.4,0) -- (1.5,0); \draw[mini] (0,-0.8) -- (0,1.05);
+    \draw[rayon, fleche=0.12, fleche=0.62] (0.75,0) arc[start angle=0, end angle=360, radius=0.75];
+    \Pole{(-0.35,0)} \Pole{(-1.15,0)} \node[leg] at (0,-1.25) {$\int_0^{2\pi}R(\cos\theta,\sin\theta)\,\mathrm{d}\theta$};
+  \end{scope}
+  \begin{scope}[shift={(3.5,0.45)}]
+    \pgfmathsetmacro{\e}{asin(0.1/1.1)}\pgfmathsetmacro{\f}{asin(0.1/0.22)}
+    \draw[mini] (-1.4,0) -- (1.5,0); \draw[mini] (0,-1.2) -- (0,1.35);
+    \draw[rayon, fleche=0.55] ({0.22*cos(\f)},0.1) -- ({1.1*cos(\e)},0.1); \draw[rayon, fleche=0.3, fleche=0.75] (\e:1.1) arc[start angle=\e, end angle={360-\e}, radius=1.1];
+    \draw[rayon, fleche=0.55] ({1.1*cos(\e)},-0.1) -- ({0.22*cos(\f)},-0.1); \draw[rayon] ({360-\f}:0.22) arc[start angle={360-\f}, end angle=\f, radius=0.22];
+    \Pole{(-0.6,0)} \node[leg] at (0,-1.25) {$\int_0^{+\infty}x^{s-1}\,R(x)\,\mathrm{d}x$};
+  \end{scope}
+\end{tikzpicture}

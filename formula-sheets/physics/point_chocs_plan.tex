@@ -1,0 +1,10 @@
+% Choc élastique, cible au repos, m1 = 2 m2 : vitesses après le choc construites à partir de celle du centre de masse
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\v}{4.6}\pgfmathsetmacro{\G}{2*\v/3}\pgfmathsetmacro{\ua}{\v/3}\pgfmathsetmacro{\ub}{2*\v/3}\pgfmathsetmacro{\t}{72}\coordinate (O) at (0,0); \coordinate (G) at (\G,0); \coordinate (A) at ($(G)+(\t:\ua)$); \coordinate (B) at ($(G)+(\t+180:\ub)$);
+  \draw[aide] (G) circle (\ua); \draw[aide] ($(G)+(180:\ub)$) arc[start angle=180, end angle=290, radius=\ub]; \draw[axe optique] (0,0) -- (5.2,0); \draw[vecteur] (O) -- (G) node[pos=0.72, below, inner sep=4pt] {$\vv{v_G}$}; \draw[thick, dzUn, ->] (G) -- (A) node[midway, right, inner sep=3pt] {$\vv{v_1'^{\,*}}$}; \draw[thick, dzDeux, ->] (G) -- (B) node[pos=0.72, right, inner sep=4pt] {$\vv{v_2'^{\,*}}$};
+  \draw[vecteur, dzUn] (O) -- (A) node[pos=0.62, below, inner sep=4pt, xshift=1mm] {$\vv{v_1'}$}; \draw[vecteur, dzDeux] (O) -- (B) node[pos=0.6, left, inner sep=4pt] {$\vv{v_2'}$}; \draw[->, fin] ($(G)+(0.5,0)$) arc[start angle=0, end angle=\t, radius=0.5]; \node at ($(G)+(28:0.82)$) {$\theta^*$};
+  \pgfmathsetmacro{\ta}{atan2(\ua*sin(\t),\G+\ua*cos(\t))}\draw[->, fin] (1.35,0) arc[start angle=0, end angle=\ta, radius=1.35]; \node at (\ta/2:1.68) {$\theta_1$}; \draw[->, fin] (0.7,0) arc[start angle=0, end angle={-(180-\t)/2}, radius=0.7]; \node at ({-(180-\t)/4}:1.0) {$\theta_2$};
+  \pgfmathsetmacro{\tm}{asin(\ua/\G)}\draw[thin, dzTrois, dashed] (O) -- (\tm:{\G*cos(\tm)+0.5}) node[above, inner sep=2pt] {$\theta_{1,max}$}; \fill (O) circle (1.8pt) (G) circle (1.8pt); \node[left, inner sep=4pt] at (O) {$O$};
+\end{tikzpicture}

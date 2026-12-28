@@ -1,0 +1,73 @@
+% ------------------------------------------------------------------------------
+% ----- DESSINS : STYLE COMMUN AUX COURS ET À LA BANQUE DE DESSINS -----
+%   Author   : ℓouis ; écrit avec Claude (Opus 5.6)
+%   Date     : 2026-12-27
+%   Version  : 1.0.0
+%   SPDX-License-Identifier: Apache-2.0
+% ------------------------------------------------------------------------------
+% Style des dessins de la thèse : traits noirs nets, gris clair pour la matière, trois couleurs au plus.
+%   \begin{tikzpicture}[dessin] ... \end{tikzpicture}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns,positioning,intersections,backgrounds,3d}
+\usetikzlibrary{decorations.markings,decorations.pathreplacing,decorations.pathmorphing}
+
+% ----- Couleurs : la première pour l'objet principal, la deuxième pour le second, la troisième si besoin -----
+\colorlet{dzUn}{blue}\colorlet{dzDeux}{orange}\definecolor{dzTrois}{RGB}{220,40,150}\definecolor{dzRouge}{RGB}{205,20,20}\definecolor{dzQuatre}{RGB}{0,140,0}
+\colorlet{dzMatiere}{lightgray!55}\colorlet{dzMatiereDeux}{lightgray}\colorlet{dzAide}{black!50}
+
+\tikzset{
+    dessin/.style   = {>={Stealth[length=2.2mm, width=1.6mm]}, line cap=round, line join=round, font=\small},
+    trait/.style    = {thick},                          % contour d'un objet
+    fin/.style      = {thin},
+    axe/.style      = {thin, ->},                       % axe d'un repère
+    axe optique/.style = {thin, dash pattern=on 7pt off 2pt on 1pt off 2pt},
+    aide/.style     = {thin, dashed, dzAide},           % trait de construction
+    cote/.style     = {thin, <->},                      % cote d'une longueur
+    matiere/.style  = {draw, thick, fill=dzMatiere},    % verre, cristal, coeur, gaine
+    rayon/.style    = {thick, dzUn}, rayon deux/.style = {thick, dzDeux}, rayon trois/.style = {thick, dzTrois}, rayon quatre/.style = {thick, dzQuatre},
+    fleche/.style   = {postaction={decorate, decoration={markings, mark=at position #1 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}},
+    fleche/.default = 0.55,                             % flèche au milieu d'un rayon : \draw[rayon, fleche] ...
+    vecteur/.style  = {very thick, ->},
+    point/.style    = {circle, fill, inner sep=1.2pt},
+    boite/.style    = {draw, thick, fill=gray!15, rounded corners=1.5pt, minimum height=8mm, minimum width=12mm, align=center},
+    fleche tension/.style = {thick, dzUn, ->}, fleche courant/.style = {thick, dzDeux, ->},   % circuits (« tension » seul est déjà une clé de TikZ)
+    niveau/.style   = {very thick},                     % niveau d'énergie
+    transition/.style = {thick, ->}, onde/.style = {thick, ->, decorate, decoration={snake, amplitude=0.7mm, segment length=2.2mm, post length=1.5mm}}
+}
+\ctikzset{bipoles/thickness=1.4, bipoles/length=1.05cm}
+
+% ----- Optique. Les points s'écrivent avec leurs parenthèses : \Miroir{(0,0)}{(0,2)} -----
+\newcommand{\Hachures}[3][2.2mm]{% #1 profondeur, #2 et #3 extrémités ; hachures à droite de #2 -> #3
+    \draw[thin, decorate, decoration={border, segment length=1.5mm, amplitude=#1, angle=-50}] #2 -- #3;}
+\newcommand{\Miroir}[2]{\Hachures{#1}{#2}\draw[very thick] #1 -- #2;}% face réfléchissante à gauche de #1 -> #2
+\newcommand{\MiroirSpherique}[4]{% #1 centre, #2 rayon, #3 et #4 angles ; hachures à l'extérieur
+    \draw[thin, decorate, decoration={border, segment length=1.5mm, amplitude=2.2mm, angle=-50}] ($#1+(#3:#2)$) arc[start angle=#3, end angle=#4, radius=#2];
+    \draw[very thick] ($#1+(#3:#2)$) arc[start angle=#3, end angle=#4, radius=#2];}
+\newcommand{\LentilleConvergente}[2]{\draw[very thick, <->] ($#1-(0,#2)$) -- ($#1+(0,#2)$);}% #1 centre, #2 demi-hauteur
+\newcommand{\LentilleDivergente}[2]{\draw[very thick, >-<] ($#1-(0,#2)$) -- ($#1+(0,#2)$);}
+\newcommand{\Lame}[4]{\draw[trait, fill=dzMatiereDeux, rotate around={#4:#1}] ($#1-(#2/2,#3/2)$) rectangle ($#1+(#2/2,#3/2)$);}% #1 centre, #2 épaisseur, #3 hauteur, #4 angle
+\newcommand{\Cote}[4][above]{\draw[cote] #2 -- #3 node[midway, #1] {#4};}
+\newcommand{\VersNous}[2][black]{\draw[#1, thick, fill=white] #2 circle (1.3mm); \fill[#1] #2 circle (0.4mm);}% vecteur vers le lecteur
+\newcommand{\VersFond}[2][black]{\draw[#1, thick, fill=white] #2 circle (1.3mm) ++(-45:1.3mm) -- ++(135:2.6mm) #2 ++(45:1.3mm) -- ++(-135:2.6mm);}
+\newcommand{\Milieu}[2]{\node[draw, thin, circle, inner sep=1.2pt] at #1 {#2};}% indice d'un milieu, cerclé
+
+% ----- Banc en perspective : \begin{tikzpicture}[dessin, banc], x vers le haut, y vers l'avant, z vers la droite ; #1 est toujours la cote z du plan -----
+\tikzset{banc/.style = {x={(0cm,1cm)}, y={(-.46cm,-.4cm)}, z={(1cm,0cm)}}}
+\newcommand{\BancPlan}[4][1.75]{% #1 longueur des axes, #2 z, #3 et #4 noms des axes, propres au plan (x_D et y_D) : ni x et y en double, ni flèche vers un point
+    \draw[thin, dashed, ->] (0,0,#2) -- (#1,0,#2) node[above=-1pt] {$#3$};\draw[thin, dashed, ->] (0,0,#2) -- (0,#1,#2) node[below left=-3pt] {$#4$};}
+\newcommand{\BancLentille}[2]{\draw[trait, fill=dzMatiereDeux, fill opacity=.8] plot[domain=0:360, samples=73, variable=\t] ({#2*cos(\t)},{#2*sin(\t)},#1) -- cycle;}% #2 rayon
+\newcommand{\BancObjet}[2]{\draw[thick, dzQuatre, fill=dzQuatre!30, fill opacity=.8] plot[domain=0:360, samples=121, variable=\t] ({#2*(1+.16*cos(3*\t+20)+.13*sin(5*\t))*cos(\t)},{#2*(1+.16*cos(3*\t+20)+.13*sin(5*\t))*sin(\t)},#1) -- cycle;}% #2 taille
+\newcommand{\BancDiaphragme}[3]{\draw[trait, fill=dzMatiereDeux, fill opacity=.8, even odd rule] (#2,#2,#1) -- (#2,-#2,#1) -- (-#2,-#2,#1) -- (-#2,#2,#1) -- cycle plot[domain=0:360, samples=73, variable=\t] ({#3*cos(\t)},{#3*sin(\t)},#1) -- cycle;}% #2 demi-côté, #3 rayon du trou
+\newcommand{\BancCote}[4][-2.1]{\draw[cote] (#1,0,#2) -- (#1,0,#3) node[midway, below] {$#4$};\draw[thin, dzAide] (#1-.12,0,#2) -- (#1+.12,0,#2) (#1-.12,0,#3) -- (#1+.12,0,#3);}% #1 hauteur, de #2 à #3
+
+% ----- Dans un cours : dessin refait en version corrigée, image de l'auteur en version d'origine -----
+%   \Dessin{Figures/II_chap_1/tikz/michelson}{\includegraphics{Figures/II_chap_1/figs/michelson}}
+\providecommand{\whatVersion}{1}
+\newcommand{\Dessin}[2]{\ifnum\whatVersion=1 \input{#1}\else #2\fi}
+
+% ----- Sphère de repérage, sous un dessin en coordonnées sphériques vu sous x={(-.4226cm,-.31cm)}, y={(.9063cm,-.1445cm)}, z={(0cm,.9397cm)} (ou un multiple) -----
+\newcommand{\SphereReperage}[2][1]{% #1 multiple des vecteurs de base, #2 rayon ; équateur : avant en trait plein, arrière en tirets
+    \begin{scope}[x={(#1cm,0cm)}, y={(0cm,#1cm)}]\fill[dzMatiere, fill opacity=.35] (0,0) circle[radius=#2];\draw[thin, dashed, dzAide, draw opacity=.75] (0,0) circle[radius=#2];\end{scope}
+    \draw[thin, dashed, dzAide, draw opacity=.75] plot[domain=115:295, samples=61, variable=\u] ({#2*cos(\u)},{#2*sin(\u)},0);\draw[thin, dzAide, draw opacity=.75] plot[domain=-65:115, samples=61, variable=\u] ({#2*cos(\u)},{#2*sin(\u)},0);}
+
+% ----- Ressort : \draw[ressort] (0,0) -- (3,0); ou ressort=longueur d'une spire, plus grande quand il est étiré -----
+\tikzset{ressort/.style={thick, decorate, decoration={zigzag, segment length=#1, amplitude=2.6mm, pre length=4mm, post length=4mm}}, ressort/.default=5.5mm}

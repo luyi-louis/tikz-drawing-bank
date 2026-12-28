@@ -1,0 +1,7 @@
+% Écoulement potentiel autour d'un cylindre : lignes de courant psi = constante calculées, points d'arrêt A et A'
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\R}{0.95}\begin{scope}\clip (-3.6,-2.2) rectangle (3.6,2.2); \foreach \c in {0.12,0.42,0.8,1.25,1.75} {\pgfmathsetmacro{\q}{atan(\c/4.2)} \foreach \s in {1,-1} {\draw[rayon, thin, fleche=0.12, fleche=0.9] plot[domain=180-\q:\q, samples=90] ({\R*cos(\x)*(\c/\R/sin(\x)+sqrt((\c/\R/sin(\x))^2+4))/2},{\s*\R*sin(\x)*(\c/\R/sin(\x)+sqrt((\c/\R/sin(\x))^2+4))/2});}}\end{scope}
+  \draw[rayon, thin] (-3.6,0) -- (-\R,0) (\R,0) -- (3.6,0); \draw[trait, fill=dzMatiere] (0,0) circle (\R); \draw[fin, ->] (0,0) -- (50:\R) node[midway, above left, inner sep=1pt] {$R$}; \fill[dzTrois] (-\R,0) circle (2pt) (\R,0) circle (2pt); \node[dzTrois, right, inner sep=4pt] at (-\R,0) {$A$}; \node[dzTrois, left, inner sep=4pt] at (\R,-0.1) {$A'$}; \draw[vecteur, dzDeux] (-4.6,0.3) -- ++(0.8,0) node[midway, above] {$\vv U$};
+\end{tikzpicture}

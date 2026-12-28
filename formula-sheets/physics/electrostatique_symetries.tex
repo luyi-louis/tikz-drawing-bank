@@ -1,0 +1,23 @@
+% Symétries du champ électrique : charges égales, plan de symétrie Pi ; charges opposées, plan d'antisymétrie Pi* ; champs calculés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[xshift=0cm]
+    \draw[thick, dash pattern=on 6pt off 3pt] (0,-0.75) -- (0,2.35) node[right, inner sep=2pt] {$\Pi$};
+    \draw[vecteur, dzUn] (-0.95,1.05) -- (-1.216,1.751); \node[point] at (-0.95,1.05) {}; \node[below left, inner sep=1.5pt] at (-0.95,1.05) {$M$};
+    \draw[vecteur, dzUn] (0.95,1.05) -- (1.216,1.751); \node[point] at (0.95,1.05) {}; \node[below right, inner sep=1.5pt] at (0.95,1.05) {$M'$};
+    \draw[vecteur, dzUn] (0,0.75) -- (0.000,1.500); \node[point] at (0,0.75) {};
+    \draw[trait, fill=dzMatiere] (-0.75,0) circle (0.18); \node[font=\footnotesize] at (-0.75,0) {$+$};
+    \draw[trait, fill=dzMatiere] (0.75,0) circle (0.18); \node[font=\footnotesize] at (0.75,0) {$+$};
+    \node[font=\small, align=center] at (0,-1.1) {$\vv{E}$ dans $\Pi$};
+  \end{scope}
+  \begin{scope}[xshift=3.2cm]
+    \draw[thick, dash pattern=on 6pt off 3pt] (0,-0.75) -- (0,2.35) node[right, inner sep=2pt] {$\Pi^*$};
+    \draw[vecteur, dzUn] (-0.95,1.05) -- (-0.899,1.798); \node[point] at (-0.95,1.05) {}; \node[below left, inner sep=1.5pt] at (-0.95,1.05) {$M$};
+    \draw[vecteur, dzUn] (0.95,1.05) -- (1.001,0.302); \node[point] at (0.95,1.05) {}; \node[below right, inner sep=1.5pt] at (0.95,1.05) {$M'$};
+    \draw[vecteur, dzUn] (0,0.75) -- (0.750,0.750); \node[point] at (0,0.75) {};
+    \draw[trait, fill=dzMatiere] (-0.75,0) circle (0.18); \node[font=\footnotesize] at (-0.75,0) {$+$};
+    \draw[trait, fill=dzMatiere] (0.75,0) circle (0.18); \node[font=\footnotesize] at (0.75,0) {$-$};
+    \node[font=\small, align=center] at (0,-1.1) {$\vv{E}\perp\Pi^*$};
+  \end{scope}
+\end{tikzpicture}

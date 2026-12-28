@@ -1,0 +1,9 @@
+% Température de flamme : réaction à la température initiale, puis chauffage des produits et des gaz spectateurs
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (0,0) -- (5.0,0) node[below left] {$\xi$}; \draw[axe] (0,0) -- (0,3.3) node[left] {$T$}; \draw[aide] (0,0.7) -- (3.6,0.7) (0,2.7) -- (3.6,2.7) (3.6,0) -- (3.6,0.7);
+  \draw[vecteur, dzUn] (0.6,0.7) -- (3.55,0.7) node[midway, below] {$\Delta H_1=\Delta_{\mathrm r}H^\circ\,\xi$}; \draw[vecteur, dzTrois] (3.6,0.7) -- (3.6,2.65) node[midway, right, align=left] {$\Delta H_2=$\\$C_P\,(T_f-T_i)$}; \draw[thick, dashed, ->] (0.6,0.7) -- (3.5,2.62) node[midway, sloped, above] {$\Delta H=0$};
+  \node[left] at (0,0.7) {$T_i$}; \node[left] at (0,2.7) {$T_f$}; \node[point] at (0.6,0.7) {}; \node[point] at (3.6,2.7) {};
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+% Rebroussement de seconde espèce : x = t^2, y = t^4 + t^5, les deux branches du même côté de la tangente (Ox), séparées par la parabole y = x^2
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[x=3.4cm, y=1.7cm] \draw[axe] (-0.12,0) -- (1.35,0) node[below] {$x$}; \draw[axe] (0,-0.25) -- (0,1.75) node[left] {$y$};
+    \draw[rayon] plot[domain=0:0.92, samples=60, variable=\t] ({\t*\t},{\t^4+\t^5}); \draw[rayon trois] plot[domain=0:1.05, samples=60, variable=\t] ({\t*\t},{\t^4-\t^5}); \draw[thick, dzDeux, dashed] plot[domain=0:1.12, samples=40] (\x,{\x*\x});
+    \node[dzUn, left] at (0.79,1.45) {$t>0$}; \node[dzTrois, above] at (0.83,0.12) {$t<0$}; \node[dzDeux, right, inner sep=6pt] at (1.08,1.15) {$y=x^2$}; \node[point] at (0,0) {}; \end{scope}
+\end{tikzpicture}

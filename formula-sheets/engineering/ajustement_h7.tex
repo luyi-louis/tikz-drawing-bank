@@ -1,0 +1,22 @@
+% Zones de tolérance d'un diamètre de 20 mm, en µm : alésage H7 et arbres f7, g6, h6, m6, p6, s6 (ISO 286)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thin, ->] (-.55,-2.090) -- (-.55,2.510) node[above] {écart [µm]};
+  \draw[thin] (-.62,-1.680) -- (-.48,-1.680) node[left=2pt, font=\footnotesize] {$-40$};
+  \draw[thin] (-.62,-0.840) -- (-.48,-0.840) node[left=2pt, font=\footnotesize] {$-20$};
+  \draw[thin] (-.62,0.000) -- (-.48,0.000) node[left=2pt, font=\footnotesize] {$0$};
+  \draw[thin] (-.62,0.840) -- (-.48,0.840) node[left=2pt, font=\footnotesize] {$+20$};
+  \draw[thin] (-.62,1.680) -- (-.48,1.680) node[left=2pt, font=\footnotesize] {$+40$};
+  \draw[thick] (-.55,0) -- (6.5,0);
+  \filldraw[fill=dzMatiereDeux, thick] (-.2,0) rectangle (.6,0.882); \node[above, inner sep=2pt] at (.2,0.882) {H7};
+  \draw[aide] (.6,0.882) -- (6.5,0.882);
+  \filldraw[fill=dzUn!35, draw=dzUn, thick] (1.05,-1.722) rectangle (1.65,-0.840); \node[below, inner sep=2pt, dzUn] at (1.35,-1.722) {f7};
+  \filldraw[fill=dzUn!35, draw=dzUn, thick] (1.95,-0.840) rectangle (2.55,-0.294); \node[below, inner sep=2pt, dzUn] at (2.25,-0.840) {g6};
+  \filldraw[fill=dzUn!35, draw=dzUn, thick] (2.85,-0.546) rectangle (3.45,0.000); \node[below, inner sep=2pt, dzUn] at (3.15,-0.546) {h6};
+  \filldraw[fill=dzUn!35, draw=dzUn, thick] (3.75,0.336) rectangle (4.35,0.882); \node[above, inner sep=2pt, dzUn] at (4.05,0.882) {m6};
+  \filldraw[fill=dzUn!35, draw=dzUn, thick] (4.65,0.924) rectangle (5.25,1.470); \node[above, inner sep=2pt, dzUn] at (4.95,1.470) {p6};
+  \filldraw[fill=dzUn!35, draw=dzUn, thick] (5.55,1.470) rectangle (6.15,2.016); \node[above, inner sep=2pt, dzUn] at (5.85,2.016) {s6};
+  \node[font=\footnotesize] at (2.25,-2.184) {jeu}; \node[font=\footnotesize] at (5.4,.45) {serrage}; \node[font=\footnotesize, anchor=west] at (3.95,-.2) {incertain};
+\end{tikzpicture}

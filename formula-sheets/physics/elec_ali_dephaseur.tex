@@ -1,0 +1,10 @@
+% Déphaseur : gain constant, phase réglée par R
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+  \draw (0,0) node[op amp] (ali) {}; \node at ([xshift=1.5mm]ali.center) {$\infty$};
+  \coordinate (S) at ($(ali.out)+(0.25,0)$); \draw (ali.out) -- (S) -- ++(0.35,0) node[ocirc] (s) {}; \node[right] at (s) {$V_s$}; \coordinate (A) at ($(ali.-)+(-0.25,0)$); \draw (ali.-) -- (A) -- ++(0,0.75) coordinate (a) to[R, l=$R_1$] (a -| S) -- (S) (A) to[R, l_=$R_1$] ++(-1.4,0) coordinate (e);
+  \coordinate (B) at ($(ali.+)+(-0.25,0)$); \draw (ali.+) -- (B) to[C, l=$C$] ++(0,-1.35) node[ground] {} (B) -- ++(-0.1,0) coordinate (k) -- (k) to[R, l=$R$] ++(-1.3,0) coordinate (f) (e) -- (f); \draw ($(e)!0.5!(f)$) -- ++(-0.4,0) node[ocirc] (g) {}; \node[left] at (g) {$V_e$}; \foreach \p in {A,B,S} \node[circ] at (\p) {}; \node[circ] at ($(e)!0.5!(f)$) {};
+\end{tikzpicture}

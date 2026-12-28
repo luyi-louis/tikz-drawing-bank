@@ -1,0 +1,17 @@
+% Voltammogramme cyclique calculé d'un système rapide : 1 mmol/L, D = 1e-9 m2/s, 0,1 V/s, un électron
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.82cm, height=3.60cm, height=4.0cm, xmin=-400, xmax=400, ymin=-0.3, ymax=0.3, xtick distance=200, ytick distance=0.1, minor x tick num=3, minor y tick num=1, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={$V-E^\circ$ [mV]}, ylabel={$j$ [$\mathrm{mA\cdot cm^{-2}}$]}]
+    \addplot[dzUn, line width=1.2pt] coordinates {(300,-5.829e-05) (285,-1.033e-05) (270,-1.695e-05) (255,-2.971e-05) (240,-5.286e-05) (225,-9.448e-05) (210,-0.0001692) (195,-0.000303) (180,-0.0005429) (165,-0.0009723) (150,-0.00174) (135,-0.003109) (120,-0.005542) (105,-0.009835) (90,-0.01731) (75,-0.03005) (60,-0.05095) (45,-0.08308) (30,-0.1276) (15,-0.1799) (0,-0.2285) (-15,-0.2599) (-28.6,-0.2686) (-30,-0.2685) (-45,-0.2591) (-60,-0.2404) (-75,-0.2194) (-90,-0.1998) (-105,-0.1829) (-120,-0.1688) (-135,-0.1571) (-150,-0.1475) (-165,-0.1394) (-180,-0.1325) (-195,-0.1266) (-210,-0.1215) (-225,-0.117) (-240,-0.113) (-255,-0.1094) (-270,-0.1061) (-285,-0.1031) (-300,-0.1004) (-285,-0.09786) (-270,-0.09552) (-255,-0.09334) (-240,-0.09129) (-225,-0.08936) (-210,-0.0875) (-195,-0.08569) (-180,-0.08387) (-165,-0.08194) (-150,-0.07976) (-135,-0.07704) (-120,-0.07333) (-105,-0.06781) (-90,-0.05917) (-75,-0.04531) (-60,-0.02335) (-45,0.009804) (-30,0.05526) (-15,0.1086) (0,0.158) (15,0.1903) (29.2,0.1998) (30,0.1998) (45,0.1912) (60,0.1733) (75,0.153) (90,0.1341) (105,0.1179) (120,0.1045) (135,0.09353) (150,0.08451) (165,0.07706) (180,0.07081) (195,0.06551) (210,0.06095) (225,0.05699) (240,0.05351) (255,0.05043) (270,0.04768) (285,0.0452) (299.8,0.04298)};
+    \draw[thin, black!70] (axis cs:-400,0) -- (axis cs:400,0); \fill (axis cs:-28.6,-0.2686) circle (1.5pt) (axis cs:29.2,0.1998) circle (1.5pt);
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:180,-0.24) {$\mathrm{Ox}\to\mathrm{Red}$};
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:-200,0.22) {$\mathrm{Red}\to\mathrm{Ox}$};
+    \draw[thick, dzTrois, ->] (axis cs:230,-0.05) -- (axis cs:130,-0.05); \draw[thick, dzTrois, ->] (axis cs:-250,0.05) -- (axis cs:-150,0.05);
+  \end{axis}
+\end{tikzpicture}

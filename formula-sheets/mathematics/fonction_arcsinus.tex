@@ -1,0 +1,18 @@
+% Arcsinus et sinus sur [-pi/2, pi/2], symétriques par rapport à y = x ; demi-tangentes verticales en -1 et 1
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.8, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=1.05},
+    trig format plots=rad, scale only axis, xlabel={$x$ [--]}, ylabel={$y$ [--]}, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    width=8.25cm, height=5.10cm, xmin=-2, xmax=2, ymin=-2, ymax=3, xtick distance=1, ytick={-1.5708,-1,0,1,1.5708}, yticklabels={$-\pi/2$,$-1$,$0$,$1$,$\pi/2$}, minor x tick num=4, minor ytick={-1.8,-1.6,...,2.8}, legend pos=north west]
+    \draw[black, line width=0.6pt] (axis cs:\pgfkeysvalueof{/pgfplots/xmin},0) -- (axis cs:\pgfkeysvalueof{/pgfplots/xmax},0) (axis cs:0,\pgfkeysvalueof{/pgfplots/ymin}) -- (axis cs:0,\pgfkeysvalueof{/pgfplots/ymax});
+
+    \addplot[dzUn, line width=1.2pt, domain=-pi/2:pi/2, samples=81] ({sin(x)},{x}); \addlegendentry{$\arcsin x$}
+    \addplot[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt, domain=-pi/2:pi/2, samples=81] {sin(x)}; \addlegendentry{$\sin x$}
+    \addplot[black, line width=0.6pt, domain=-2:2, samples=2, forget plot] {x} node[pos=0.9, above, sloped, font=\small] {$y=x$};
+    \draw[black, thick, ->] (axis cs:-1,-pi/2) -- (axis cs:-1,-0.85); \draw[black, thick, ->] (axis cs:1,pi/2) -- (axis cs:1,0.85);
+  \end{axis}
+\end{tikzpicture}

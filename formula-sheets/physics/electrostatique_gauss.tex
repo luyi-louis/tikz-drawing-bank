@@ -1,0 +1,10 @@
+% Théorème de Gauss : surface fermée Sigma, seules les charges intérieures comptent dans le flux
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait, fill=dzMatiere] plot[domain=0:360, samples=90, smooth] ({1.9*cos(\x)+0.2*cos(2*\x)},{1.25*sin(\x)+0.1*sin(3*\x)});
+  \foreach \x/\y/\t in {-0.8/0.3/+,0.1/-0.45/+,0.5/0.35/-} {\draw[trait, fill=white] (\x,\y) circle (0.16); \node[font=\footnotesize] at (\x,\y) {$\t$};} \draw[trait, fill=white] (-2.35,-1.15) circle (0.16); \node[font=\footnotesize] at (-2.35,-1.15) {$+$};
+  \node[font=\small] at (-0.35,-0.05) {$Q_{\text{int}}$}; \node at (-1.6,1.2) {$\Sigma$}; \node[font=\small, below, align=center] at (-1.75,-1.35) {hors de $\Sigma$ : flux nul};
+  \pgfmathsetmacro{\u}{28}\pgfmathsetmacro{\px}{1.9*cos(\u)+0.2*cos(2*\u)}\pgfmathsetmacro{\py}{1.25*sin(\u)+0.1*sin(3*\u)}\pgfmathsetmacro{\tx}{-1.9*sin(\u)-0.4*sin(2*\u)}\pgfmathsetmacro{\ty}{1.25*cos(\u)+0.3*cos(3*\u)}\pgfmathsetmacro{\n}{sqrt(\tx*\tx+\ty*\ty)}
+  \draw[line width=1.6pt] ({\px-0.2*\tx/\n},{\py-0.2*\ty/\n}) -- ({\px+0.2*\tx/\n},{\py+0.2*\ty/\n}); \draw[vecteur] (\px,\py) -- ({\px+\ty/\n},{\py-\tx/\n}) node[above, inner sep=2pt] {$\vv{\mathrm{d}S}$}; \draw[vecteur, dzUn] (\px,\py) -- ++(1.15,-0.05) node[below, inner sep=3pt] {$\vv{E}$};
+\end{tikzpicture}

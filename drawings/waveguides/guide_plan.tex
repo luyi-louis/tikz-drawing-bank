@@ -1,0 +1,21 @@
+% Guide d'ondes plan asymétrique : coeur d'indice n2 entre y = -a et y = a, gaines n1 et n3, propagation selon z
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % milieux sans bord dessiné : infinis selon x, et gaines vers y -> +-infini ; plus foncé = indice plus haut (n1 <= n3 < n2)
+    \pgfmathsetmacro\ca{0.85}\pgfmathsetmacro\cg{1.75}\pgfmathsetmacro\L{4.6}
+    \fill[dzMatiere!50] (-\L,\ca) rectangle (\L,\ca+\cg);
+    \fill[dzMatiereDeux!80!black] (-\L,-\ca) rectangle (\L,\ca);
+    \fill[dzMatiere] (-\L,-\ca-\cg) rectangle (\L,-\ca);
+    \draw[trait] (-\L,\ca) node[left] {$a$} -- (\L,\ca);
+    \draw[trait] (-\L,-\ca) node[left] {$-a$} -- (\L,-\ca);
+    % repère direct : x vers la droite, y vers le haut, z vers le lecteur
+    \draw[axe] (-\L-0.6,0) -- (\L+0.8,0) node[right] {$x$};
+    \draw[axe] (0,-\ca-\cg-0.4) -- (0,\ca+\cg+0.8) node[above] {$y$};
+    \VersNous{(0,0)}
+    \node[above right=1pt and 2pt] at (0,0) {$O$};
+    \node[below left=1pt and 2pt] at (0,0) {$z$};
+    \node at (\L-0.5,\ca+0.5*\cg) {$n_1$};
+    \node[above] at (\L-0.5,0.08) {$n_2$};
+    \node at (\L-0.5,-\ca-0.5*\cg) {$n_3$};
+\end{tikzpicture}

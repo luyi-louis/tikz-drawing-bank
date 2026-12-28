@@ -1,0 +1,28 @@
+% Les quatre quadripôles élémentaires : un dipôle en série, un en parallèle, un de chaque
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\providecommand{\AccesQuadripole}[2]{% #1 longueur, #2 hauteur : bornes, fil commun, courants entrants, tensions vers le fil du haut
+    \draw (0,0) node[ocirc] {} -- (#1,0) node[ocirc] {};
+    \draw[fleche courant] (-1,#2) -- (-0.1,#2) node[midway, above] {$I_1$}; \draw[fleche courant] (#1+1,#2) -- (#1+0.1,#2) node[midway, above] {$I_2$};
+    \draw[fleche tension] (0,0.15) -- (0,#2-0.15) node[midway, left] {$V_1$}; \draw[fleche tension] (#1,0.15) -- (#1,#2-0.15) node[midway, right] {$V_2$};
+    \node[ocirc] at (0,#2) {}; \node[ocirc] at (#1,#2) {};}
+\begin{tikzpicture}[dessin]
+    % décalage, dipôles
+    \foreach \x/\y/\n in {0/0/1, 8/0/2, 0/-3.2/3, 8/-3.2/4} {
+        \begin{scope}[shift={(\x,\y)}]
+            \fill[dzMatiere] (0.9,-0.4) rectangle (3.7,1.95);
+            \ifcase\n\or
+                \draw (0,1.5) to[R, fill=white] (4.6,1.5); \node at (2.3,0.65) {$Q$};
+            \or
+                \draw (0,1.5) -- (4.6,1.5) (2.3,1.5) to[R, fill=white] (2.3,0); \node at (3.05,0.75) {$Q$};
+                \foreach \h in {0,1.5} \node[circ] at (2.3,\h) {};
+            \or
+                \draw (0,1.5) -- (1,1.5) to[R, fill=white] (3,1.5) -- (4.6,1.5) (3.1,1.5) to[R, fill=white] (3.1,0); \node at (2,0.75) {$Q$};
+                \foreach \h in {0,1.5} \node[circ] at (3.1,\h) {};
+            \or
+                \draw (0,1.5) -- (1.6,1.5) to[R, fill=white] (3.6,1.5) -- (4.6,1.5) (1.5,1.5) to[R, fill=white] (1.5,0); \node at (2.6,0.75) {$Q$};
+                \foreach \h in {0,1.5} \node[circ] at (1.5,\h) {};
+            \fi
+            \AccesQuadripole{4.6}{1.5}
+        \end{scope}}
+\end{tikzpicture}

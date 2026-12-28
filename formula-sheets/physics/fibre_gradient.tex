@@ -1,0 +1,11 @@
+% Fibre à gradient d'indice parabolique : profil d'indice et trajectoires exactes de trois rayons issus de l'axe ; la période baisse quand l'angle monte (sinus de l'angle maximal 0,6, exagéré)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \def\s{.6}\def\L{8.6}
+  \fill[black!5] (0,-1.5) rectangle (\L,1.5); \fill[dzMatiereDeux!60] (0,-1) rectangle (\L,1); \draw[trait] (0,1) -- (\L,1) (0,-1) -- (\L,-1); \draw[axe optique] (0,0) -- (\L+.2,0) node[right] {$z$};
+  \foreach \q/\c/\d in {.3/dzTrois/{on 2pt off 2pt}, .6/dzDeux/{on 7pt off 3pt}, .92/dzUn/{on 100pt off 0pt}} {\pgfmathsetmacro\La{2*pi*cos(asin(\q*\s))/\s}
+    \foreach \e in {-1,1} \draw[thick, \c, dash pattern/.expanded=\d] plot[domain=0:\L, samples=90, variable=\z] ({\z},{\e*\q*sin(360*\z/\La)});}
+  \pgfmathsetmacro\La{2*pi*cos(asin(.92*\s))/\s}\draw[aide] (\La,0) -- (\La,-1.75); \draw[cote, dzUn] (0,-1.75) -- (\La,-1.75) node[midway, below] {$\Lambda$};
+  \begin{scope}[shift={(-1.9,0)}] \draw[axe] (0,-1.5) -- (0,1.75) node[left] {$r$}; \draw[axe] (0,0) -- (1.45,0) node[right, inner sep=1pt] {$n$}; \draw[thick] plot[domain=-1:1, samples=31, smooth] ({1.1-0.6*\x*\x},\x) (0.5,1) -- (0.5,1.5) (0.5,-1) -- (0.5,-1.5); \end{scope}
+\end{tikzpicture}

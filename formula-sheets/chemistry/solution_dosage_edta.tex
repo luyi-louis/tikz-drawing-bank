@@ -1,0 +1,14 @@
+% Dosage calculé de 50 mL de calcium à 2 mmol/L par l'EDTA à 10 mmol/L, pH 10
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.82cm, height=3.60cm, xmin=0, xmax=20, ymin=2, ymax=12, xtick distance=5, ytick distance=2, minor x tick num=4, minor y tick num=1, xlabel={Volume $V$ [mL]}, ylabel={pCa [--]}]
+    \addplot[black, line width=1.2pt] coordinates {(0,2.69897) (0.5,2.72557) (1,2.75333) (1.5,2.78239) (2,2.81291) (2.5,2.8451) (3,2.87918) (3.5,2.91544) (4,2.95424) (4.5,2.99603) (5,3.04139) (5.5,3.09108) (6,3.14613) (6.5,3.20798) (7,3.27875) (7.5,3.36173) (8,3.4624) (8.5,3.59106) (9,3.77085) (9.5,4.07554) (9.7,4.29884) (9.85,4.60091) (9.93,4.93225) (9.97,5.2992) (9.99,5.76412) (10,6.51399) (10.01,7.26374) (10.03,7.7285) (10.07,8.09516) (10.15,8.42591) (10.3,8.72689) (10.5,8.94873) (11,9.24976) (11.5,9.42585) (12,9.55079) (12.5,9.6477) (13,9.72688) (13.5,9.79382) (14,9.85182) (14.5,9.90297) (15,9.94873) (15.5,9.99012) (16,10.0279) (16.5,10.0627) (17,10.0949) (17.5,10.1248) (18,10.1528) (18.5,10.1792) (19,10.204) (19.5,10.2275) (20,10.2498)};
+    \draw[aide] (axis cs:10,2) -- (axis cs:10,12); \node[font=\footnotesize, fill=white, inner sep=1pt, right] at (axis cs:10.5,3) {$V_{\mathrm{eq}}$};
+  \end{axis}
+\end{tikzpicture}

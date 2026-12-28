@@ -1,0 +1,11 @@
+% Retour d'état sur l'état estimé par un observateur de Luenberger
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \tikzset{b/.style={draw, thick, fill=gray!15, minimum height=7mm, minimum width=9mm, inner sep=3pt}, s/.style={draw, thick, circle, fill=white, minimum size=4.5mm, inner sep=0pt}, f/.style={thick, ->}, q/.style={font=\footnotesize, inner sep=1pt}}
+  \node[s] (s1) at (1.0,0) {}; \node[q] at ($(s1)+(145:0.40)$) {$+$}; \node[q] at ($(s1)+(-55:0.40)$) {$-$};
+
+  \node[b] (n) at (0,0) {$N$}; \node[b, minimum width=30mm] (g) at (5.2,0) {$\dot x=A\,x+B\,u\quad y=C\,x$}; \node[b, draw=dzUn, minimum width=30mm] (o) at (5.2,-1.45) {$\dot{\hat x}=A\,\hat x+B\,u+L\,(y-C\,\hat x)$}; \node[b] (k) at (1.75,-2.5) {$K$};
+  \draw[f] (-1.1,0) node[left] {$e$} -- (n); \draw[f] (n) -- (s1); \draw[f] (s1) -- (g) node[pos=0.55, above] {$u$}; \draw[f] (g) -- (9.0,0) node[right] {$y$}; \node[point] at (2.35,0) {}; \draw[f, dzUn] (2.35,0) |- (o); \node[point] at (8.35,0) {}; \draw[f, dzUn] (8.35,0) |- (o);
+  \draw[f] (o.south) |- (k) node[pos=0.72, above] {$\hat x$}; \draw[f] (k) -| (s1); \node[q, above] at (5.2,0.4) {procédé}; \node[q, dzUn, above] at (5.2,-1.05) {observateur};
+\end{tikzpicture}

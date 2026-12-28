@@ -1,0 +1,8 @@
+% Réels : axe horizontal ; imaginaires purs : axe vertical ; module 1 : cercle unité
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\R}{1.3}
+  \draw[rayon, ->] (-2.1,0) -- (2.4,0) node[pos=0.94, below] {$\overline z=z$}; \draw[rayon deux, ->] (0,-1.8) -- (0,2.1) node[pos=0.95, right] {$\overline z=-z$}; \draw[rayon trois] (0,0) circle (\R); \node[dzTrois] at (215:\R+0.62) {$z\,\overline z=1$};
+  \node[point] at (0,0) {}; \node[below left, inner sep=2pt] at (0,0) {$0$}; \node[point] at (\R,0) {}; \node[above right, inner sep=2pt] at (\R,0) {$1$}; \node[point] at (0,\R) {}; \node[above left, inner sep=2pt] at (0,\R) {$\ii$};
+\end{tikzpicture}

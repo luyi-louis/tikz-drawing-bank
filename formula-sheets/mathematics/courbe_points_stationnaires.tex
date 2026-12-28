@@ -1,0 +1,13 @@
+% Quatre natures d'un point selon la parité de p et q ; courbes u = t^p, v = t^q dans la base (M^(p), M^(q)), la dernière avec un terme en t^5
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[shift={(0,0)}] \draw[aide] (-1.56,-0.3) -- (1.95,0.375); \draw[rayon] plot[domain=-1.15:1.15, samples=80, variable=\t] ({1.3*(\t)-0.25*(0.85*\t*\t)},{0.25*(\t)+1.15*(0.85*\t*\t)});
+    \draw[vecteur, dzTrois] (0,0) -- (1.3,0.25) node[below right, inner sep=1pt, xshift=1pt] {$\vv{M^{(p)}}$}; \draw[vecteur, dzDeux] (0,0) -- (-0.25,1.15) node[above, inner sep=2pt] {$\vv{M^{(q)}}$}; \node[point] at (0,0) {}; \node[align=center] at (0,-1.75) {ordinaire\\$p$ impair, $q$ pair}; \end{scope}
+  \begin{scope}[shift={(3.7,0)}] \draw[aide] (-1.56,-0.3) -- (1.95,0.375); \draw[rayon] plot[domain=-1.05:1.15, samples=80, variable=\t] ({1.3*(\t)-0.25*(0.75*\t^3)},{0.25*(\t)+1.15*(0.75*\t^3)});
+    \draw[vecteur, dzTrois] (0,0) -- (1.3,0.25) node[below right, inner sep=1pt, xshift=1pt] {$\vv{M^{(p)}}$}; \draw[vecteur, dzDeux] (0,0) -- (-0.25,1.15) node[above, inner sep=2pt] {$\vv{M^{(q)}}$}; \node[point] at (0,0) {}; \node[align=center] at (0,-1.75) {inflexion\\$p$ impair, $q$ impair}; \end{scope}
+  \begin{scope}[shift={(6.9,0)}] \draw[aide] (-0.45,-0.09) -- (1.95,0.375); \draw[rayon] plot[domain=-1.18:1.18, samples=80, variable=\t] ({1.3*(\t*\t)-0.25*(0.75*\t^3)},{0.25*(\t*\t)+1.15*(0.75*\t^3)});
+    \draw[vecteur, dzTrois] (0,0) -- (1.3,0.25) node[below right, inner sep=1pt, xshift=1pt] {$\vv{M^{(p)}}$}; \draw[vecteur, dzDeux] (0,0) -- (-0.25,1.15) node[above, inner sep=2pt] {$\vv{M^{(q)}}$}; \node[point] at (0,0) {}; \node[align=center] at (0.75,-1.75) {rebroussement 1\textsuperscript{re} espèce\\$p$ pair, $q$ impair}; \end{scope}
+  \begin{scope}[shift={(11.0,0)}] \draw[aide] (-0.45,-0.09) -- (1.95,0.375); \draw[rayon] plot[domain=-1.22:1.08, samples=80, variable=\t] ({1.3*(\t*\t)-0.25*((0.5*(\t)^4+0.38*(\t)^5))},{0.25*(\t*\t)+1.15*((0.5*(\t)^4+0.38*(\t)^5))});
+    \draw[vecteur, dzTrois] (0,0) -- (1.3,0.25) node[below right, inner sep=1pt, xshift=1pt] {$\vv{M^{(p)}}$}; \draw[vecteur, dzDeux] (0,0) -- (-0.25,1.15) node[above, inner sep=2pt] {$\vv{M^{(q)}}$}; \node[point] at (0,0) {}; \node[align=center] at (0.75,-1.75) {rebroussement 2\textsuperscript{e} espèce\\$p$ pair, $q$ pair}; \end{scope}
+\end{tikzpicture}

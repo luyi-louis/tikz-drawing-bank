@@ -1,0 +1,30 @@
+% Jonction PN en polarisation directe : les majoritaires diffusent, la barrière et la zone de charge d'espace diminuent
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+% Bandes : potentiel parabolique de part et d'autre de la jonction, largeur en racine de la barrière ; tireté : équilibre
+\begin{tikzpicture}[dessin, declare function={
+    baisse(\s) = \s<-0.5 ? 0 : (\s<0 ? 2*(\s+0.5)^2 : (\s<0.5 ? 1-2*(0.5-\s)^2 : 1));}]% \s : position rapportée à la largeur de la zone, de 0 (côté P) à 1 (côté N)
+    \pgfmathsetmacro{\EC}{5.0}\pgfmathsetmacro{\EV}{2.7}\pgfmathsetmacro{\Vo}{1.7}\pgfmathsetmacro{\Wo}{2.2}% q.Vo = 1.7, largeur 2.2 à l'équilibre
+    \pgfmathsetmacro{\B}{0.45*\Vo}\pgfmathsetmacro{\W}{\Wo*sqrt(0.45)}% Va = 0.55 Vo
+    \draw[axe] (0,0) -- (0,6.3) node[above] {Énergie};
+    \draw[axe] (0,0) -- (5.05,0) node[right] {$x$};
+    \foreach \E/\n in {\EC/E_C, \EV/E_V} {
+        \draw[aide] plot[domain=0:4.6, samples=93, variable=\x] (\x,{\E-\Vo*baisse((\x-2.7)/\Wo)});
+        \draw[trait] plot[domain=0:4.6, samples=93, variable=\x] (\x,{\E-\B*baisse((\x-2.7)/\W)});
+        \node[left] at (0,\E) {$\n$};}
+    % porteurs majoritaires
+    \node[point, dzUn, inner sep=2pt] (e) at (4.0,{\EC-\B+0.3}) {};
+    \draw[rayon, ->] (e) to[bend right=18] (1.2,\EC+0.6);
+    \node[dzUn] at (3.1,\EC+1.0) {$e^-$ majoritaires};
+    \node[point, dzDeux, inner sep=2pt] (h) at (1.2,{\EV-0.3}) {};
+    \draw[rayon deux, ->] (h) to[bend right=18] (4.0,{\EV-\B-0.6});
+    \node[dzDeux, right] at (0.1,\EV+0.35) {$h^+$ majoritaires};
+    % barrière
+    \draw[aide] (3.4,\EC) -- (5.05,\EC) (4.6,{\EC-\B}) -- (5.05,{\EC-\B}) (4.6,{\EC-\Vo}) -- (5.05,{\EC-\Vo});
+    \draw[cote, dzTrois] (4.9,{\EC-\B}) -- (4.9,\EC) node[midway, right] {$q\cdot(V_o-V_a)$};
+    \draw[cote, dzTrois] (4.9,{\EC-\Vo}) -- (4.9,{\EC-\B}) node[midway, right] {$q\cdot V_a>o$};
+    % zone de charge d'espace
+    \foreach \s in {-1,1} \draw[aide] ({2.7+\s*\W/2},{\EV-(1+\s)/2*\B}) -- ({2.7+\s*\W/2},-0.65);
+    \draw[cote] ({2.7-\W/2},-0.55) -- ({2.7+\W/2},-0.55) node[midway, below] {$W_{direct}\xrightarrow[V_a\,\nearrow]{}o$};
+    \node[above right] at (0,0) {$P$}; \node[above left] at (4.9,0) {$N$};
+\end{tikzpicture}

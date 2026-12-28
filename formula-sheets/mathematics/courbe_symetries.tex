@@ -1,0 +1,7 @@
+% Courbe x = sin 2t, y = sin 3t : arc étudié sur [0 ; pi/2] en couleur, le reste par symétries
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[x=1.75cm, y=1.45cm] \draw[axe] (-1.3,0) -- (1.4,0) node[below] {$x$}; \draw[axe] (0,-1.3) -- (0,1.4) node[left] {$y$}; \draw[aide] (-1,-1) rectangle (1,1);
+    \draw[trait] plot[domain=0:360, samples=180] ({sin(2*\x)},{sin(3*\x)}); \draw[very thick, dzTrois, fleche=0.35] plot[domain=0:90, samples=60] ({sin(2*\x)},{sin(3*\x)}); \node[point] at (0,0) {}; \node[point] at (0,-1) {}; \node[dzTrois, below right, inner sep=2pt, font=\footnotesize] at (0,-1) {$t=\frac{\pi}{2}$}; \node[dzTrois, font=\footnotesize] at (-0.52,-0.13) {$t=0$}; \end{scope}
+\end{tikzpicture}

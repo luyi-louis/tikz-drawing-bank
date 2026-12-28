@@ -1,0 +1,10 @@
+% Écoulement permanent dans une machine : une entrée, une sortie, puissance thermique et puissance utile
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=gray!15, rounded corners=2pt] (1.3,0.2) rectangle (3.3,1.8); \node at (2.3,1.0) {machine}; \foreach \y in {0.75,1.25} \draw[trait] (0,\y) -- (1.3,\y) (3.3,\y) -- (4.6,\y);
+  \draw[vecteur, dzUn] (0.1,1.0) -- (1.0,1.0); \draw[vecteur, dzUn] (3.55,1.0) -- (4.5,1.0); \node[above] at (0.55,1.25) {$D_m$}; \node[above] at (4.0,1.25) {$D_m$};
+  \node[below, align=center] at (0.6,0.7) {$h_e,\,c_e$\\$z_e$}; \node[below, align=center] at (4.0,0.7) {$h_s,\,c_s$\\$z_s$};
+  \draw[vecteur, dzDeux] (1.8,2.6) -- (1.8,1.84) node[pos=0, above, text=black] {$\mathcal P_i$}; \draw[vecteur, dzTrois] (2.8,2.6) -- (2.8,1.84) node[pos=0, above, text=black] {$\mathcal P_{\mathrm{th}}$};
+\end{tikzpicture}

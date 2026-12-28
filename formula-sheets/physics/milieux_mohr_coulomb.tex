@@ -1,0 +1,8 @@
+% Critère de Mohr-Coulomb : droite de cohésion c et d'angle de frottement phi, tangente au cercle de Mohr à la rupture ; compressions comptées positives
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (-1.1,0) -- (4.31,0) node[below, inner sep=3pt] {$\sigma_n$}; \draw[axe] (0,-0.25) -- (0,3.02) node[left, inner sep=3pt] {$\tau$}; \draw[thick, dzTrois] (-0.97,0) -- (3.58,2.629) node[above, inner sep=2pt] {$c+\sigma_n\tan\varphi$}; \draw[rayon] (3.620,0) arc[start angle=0, end angle=180, radius=1.530];
+  \node[left, inner sep=2pt] at (0,0.64) {$c$}; \fill (0,0.56) circle (1.3pt); \fill (1.325,1.325) circle (1.7pt); \draw[aide] (2.090,0.000) -- (1.325,1.325); \draw[thin] (-0.519,0) arc[start angle=0, end angle=30, radius=0.45]; \node[inner sep=1pt] at (-0.22,0.17) {$\varphi$}; \fill (0.560,0) circle (1.5pt) node[below, inner sep=3pt] {$\sigma_{min}$} (3.620,0) circle (1.5pt) node[below, inner sep=3pt] {$\sigma_{max}$};
+\end{tikzpicture}

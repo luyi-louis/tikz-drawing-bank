@@ -1,0 +1,14 @@
+% Température finale de 200 g d'eau à 20 °C selon la masse de glace à 0 °C ajoutée, enceinte calorifugée
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.18cm, height=3.20cm, xmin=0, xmax=100, ymin=0, ymax=20, xtick={0,20,...,100}, ytick={0,5,...,20}, minor x tick num=3, minor y tick num=4, xlabel={$m_g$ [g]}, ylabel={$\theta_f$ [$^\circ$C]}]
+    \addplot[black, line width=1.2pt] coordinates {(0,20) (1,19.5) (2,19.01) (3,18.52) (4,18.04) (5,17.56) (6,17.09) (7,16.62) (8,16.16) (9,15.7) (10,15.24) (11,14.79) (12,14.35) (13,13.9) (14,13.46) (15,13.03) (16,12.6) (17,12.17) (18,11.75) (19,11.33) (20,10.92) (21,10.51) (22,10.1) (23,9.696) (24,9.296) (25,8.9) (26,8.507) (27,8.117) (28,7.731) (29,7.348) (30,6.969) (31,6.593) (32,6.22) (33,5.85) (34,5.484) (35,5.121) (36,4.76) (37,4.403) (38,4.049) (39,3.698) (40,3.349) (41,3.004) (42,2.661) (43,2.321) (44,1.984) (45,1.65) (46,1.319) (47,0.9899) (48,0.6637) (49,0.3401) (50,0.01914) (51,0) (52,0) (53,0) (54,0) (55,0) (56,0) (57,0) (58,0) (59,0) (60,0) (61,0) (62,0) (63,0) (64,0) (65,0) (66,0) (67,0) (68,0) (69,0) (70,0) (71,0) (72,0) (73,0) (74,0) (75,0) (76,0) (77,0) (78,0) (79,0) (80,0) (81,0) (82,0) (83,0) (84,0) (85,0) (86,0) (87,0) (88,0) (89,0) (90,0) (91,0) (92,0) (93,0) (94,0) (95,0) (96,0) (97,0) (98,0) (99,0) (100,0)};
+    \fill (axis cs:50.06,0) circle (1.8pt); \node[align=center] at (axis cs:77,5.2) {il reste\\de la glace}; \fill (axis cs:20,10.92) circle (1.6pt) node[above right=-1pt] {20 g};
+  \end{axis}
+\end{tikzpicture}

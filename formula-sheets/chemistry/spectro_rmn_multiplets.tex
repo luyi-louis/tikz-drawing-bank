@@ -1,0 +1,56 @@
+% Multiplets du premier ordre : n voisins équivalents donnent n+1 raies, hauteurs du triangle de Pascal
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thin] (0.095,0) -- (0.455,0);
+  \draw[very thick, dzUn] (0.275,0) -- (0.275,1.900); \node[below, inner sep=2pt] at (0.275,0) {\footnotesize 1};
+  \node[inner sep=0pt] at (0.275,-0.620) {$n=0$};
+  \node[inner sep=0pt] at (0.275,-1.000) {\footnotesize singulet};
+  \draw[thin] (1.315,0) -- (2.035,0);
+  \draw[very thick, dzUn] (1.495,0) -- (1.495,1.900); \node[below, inner sep=2pt] at (1.495,0) {\footnotesize 1};
+  \draw[very thick, dzUn] (1.855,0) -- (1.855,1.900); \node[below, inner sep=2pt] at (1.855,0) {\footnotesize 1};
+  \node[inner sep=0pt] at (1.675,-0.620) {$n=1$};
+  \node[inner sep=0pt] at (1.675,-1.000) {\footnotesize doublet};
+  \draw[thin, ->] (1.075,2.1) -- (1.495,2.1); \draw[thin, ->] (2.275,2.1) -- (1.855,2.1); \node[above, inner sep=2pt] at (1.675,2.1) {$J$};
+  \draw[thin] (2.620,0) -- (3.700,0);
+  \draw[very thick, dzUn] (2.800,0) -- (2.800,0.950); \node[below, inner sep=2pt] at (2.800,0) {\footnotesize 1};
+  \draw[very thick, dzUn] (3.160,0) -- (3.160,1.900); \node[below, inner sep=2pt] at (3.160,0) {\footnotesize 2};
+  \draw[very thick, dzUn] (3.520,0) -- (3.520,0.950); \node[below, inner sep=2pt] at (3.520,0) {\footnotesize 1};
+  \node[inner sep=0pt] at (3.160,-0.620) {$n=2$};
+  \node[inner sep=0pt] at (3.160,-1.000) {\footnotesize triplet};
+  \draw[thin] (4.190,0) -- (5.630,0);
+  \draw[very thick, dzUn] (4.370,0) -- (4.370,0.633); \node[below, inner sep=2pt] at (4.370,0) {\footnotesize 1};
+  \draw[very thick, dzUn] (4.730,0) -- (4.730,1.900); \node[below, inner sep=2pt] at (4.730,0) {\footnotesize 3};
+  \draw[very thick, dzUn] (5.090,0) -- (5.090,1.900); \node[below, inner sep=2pt] at (5.090,0) {\footnotesize 3};
+  \draw[very thick, dzUn] (5.450,0) -- (5.450,0.633); \node[below, inner sep=2pt] at (5.450,0) {\footnotesize 1};
+  \node[inner sep=0pt] at (4.910,-0.620) {$n=3$};
+  \node[inner sep=0pt] at (4.910,-1.000) {\footnotesize quadruplet};
+  \draw[thin] (6.020,0) -- (7.820,0);
+  \draw[very thick, dzUn] (6.200,0) -- (6.200,0.317); \node[below, inner sep=2pt] at (6.200,0) {\footnotesize 1};
+  \draw[very thick, dzUn] (6.560,0) -- (6.560,1.267); \node[below, inner sep=2pt] at (6.560,0) {\footnotesize 4};
+  \draw[very thick, dzUn] (6.920,0) -- (6.920,1.900); \node[below, inner sep=2pt] at (6.920,0) {\footnotesize 6};
+  \draw[very thick, dzUn] (7.280,0) -- (7.280,1.267); \node[below, inner sep=2pt] at (7.280,0) {\footnotesize 4};
+  \draw[very thick, dzUn] (7.640,0) -- (7.640,0.317); \node[below, inner sep=2pt] at (7.640,0) {\footnotesize 1};
+  \node[inner sep=0pt] at (6.920,-0.620) {$n=4$};
+  \node[inner sep=0pt] at (6.920,-1.000) {\footnotesize quintuplet};
+  \draw[thin] (8.210,0) -- (10.670,0);
+  \draw[very thick, dzUn] (8.390,0) -- (8.390,0.190); \node[below, inner sep=2pt] at (8.390,0) {\footnotesize 1};
+  \draw[very thick, dzUn] (8.810,0) -- (8.810,0.950); \node[below, inner sep=2pt] at (8.810,0) {\footnotesize 5};
+  \draw[very thick, dzUn] (9.230,0) -- (9.230,1.900); \node[below, inner sep=2pt] at (9.230,0) {\footnotesize 10};
+  \draw[very thick, dzUn] (9.650,0) -- (9.650,1.900); \node[below, inner sep=2pt] at (9.650,0) {\footnotesize 10};
+  \draw[very thick, dzUn] (10.070,0) -- (10.070,0.950); \node[below, inner sep=2pt] at (10.070,0) {\footnotesize 5};
+  \draw[very thick, dzUn] (10.490,0) -- (10.490,0.190); \node[below, inner sep=2pt] at (10.490,0) {\footnotesize 1};
+  \node[inner sep=0pt] at (9.440,-0.620) {$n=5$};
+  \node[inner sep=0pt] at (9.440,-1.000) {\footnotesize sextuplet};
+  \draw[thin] (11.060,0) -- (13.940,0);
+  \draw[very thick, dzUn] (11.240,0) -- (11.240,0.095); \node[below, inner sep=2pt] at (11.240,0) {\footnotesize 1};
+  \draw[very thick, dzUn] (11.660,0) -- (11.660,0.570); \node[below, inner sep=2pt] at (11.660,0) {\footnotesize 6};
+  \draw[very thick, dzUn] (12.080,0) -- (12.080,1.425); \node[below, inner sep=2pt] at (12.080,0) {\footnotesize 15};
+  \draw[very thick, dzUn] (12.500,0) -- (12.500,1.900); \node[below, inner sep=2pt] at (12.500,0) {\footnotesize 20};
+  \draw[very thick, dzUn] (12.920,0) -- (12.920,1.425); \node[below, inner sep=2pt] at (12.920,0) {\footnotesize 15};
+  \draw[very thick, dzUn] (13.340,0) -- (13.340,0.570); \node[below, inner sep=2pt] at (13.340,0) {\footnotesize 6};
+  \draw[very thick, dzUn] (13.760,0) -- (13.760,0.095); \node[below, inner sep=2pt] at (13.760,0) {\footnotesize 1};
+  \node[inner sep=0pt] at (12.500,-0.620) {$n=6$};
+  \node[inner sep=0pt] at (12.500,-1.000) {\footnotesize septuplet};
+\end{tikzpicture}

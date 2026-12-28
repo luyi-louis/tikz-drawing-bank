@@ -1,0 +1,10 @@
+% Interféromètre stellaire de Michelson : deux miroirs extérieurs distants de a, deux miroirs intérieurs, objectif du télescope, franges au foyer
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe optique] (-1.3,0) -- (3.7,0); \Miroir{(0.22,1.38)}{(-0.22,1.82)} \Miroir{(-0.22,0.72)}{(0.22,0.28)} \Miroir{(-0.22,-1.82)}{(0.22,-1.38)} \Miroir{(0.22,-0.28)}{(-0.22,-0.72)}
+  \draw[rayon, fleche] (-1.3,1.6) -- (0,1.6); \draw[rayon, fleche] (0,1.6) -- (0,0.5); \draw[rayon, fleche] (0,0.5) -- (1.5,0.5); \draw[rayon] (1.5,0.5) -- (3.3,0);
+  \draw[rayon deux, fleche] (-1.3,-1.6) -- (0,-1.6); \draw[rayon deux, fleche] (0,-1.6) -- (0,-0.5); \draw[rayon deux, fleche] (0,-0.5) -- (1.5,-0.5); \draw[rayon deux] (1.5,-0.5) -- (3.3,0);
+  \LentilleConvergente{(1.5,0)}{0.95} \node[above] at (1.5,0.95) {objectif}; \draw[very thick] (3.3,-0.55) -- (3.3,0.55); \node[above] at (3.3,0.55) {franges};
+  \draw[cote] (-1.55,-1.6) -- (-1.55,1.6) node[midway, left] {$a$}; \node[below] at (-0.75,1.55) {étoile};
+\end{tikzpicture}

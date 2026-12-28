@@ -1,0 +1,8 @@
+% Onde P incidente sur une surface libre : onde P réfléchie au même angle, onde S réfléchie plus près de la normale ; cP = racine de 3 cS
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzMatiere] (-2.3,-1.9) rectangle (2.3,0); \draw[trait] (-2.3,0) -- (2.3,0); \draw[aide] (0,0.35) -- (0,-1.9); \node[font=\footnotesize, above] at (-1.5,0) {air}; \draw[rayon, dzUn, fleche=0.6] (220.0:2.35) -- (0,0) node[pos=0.25, above left, inner sep=2pt] {$P$}; \draw[rayon, dzUn, fleche=0.6] (0,0) -- (320.0:2.35) node[pos=0.8, above right, inner sep=2pt] {$P$}; \draw[rayon, dzTrois, dashed, fleche=0.75] (0,0) -- (296.2:1.95) node[pos=0.9, right, inner sep=3pt] {$S$};
+  \draw[thin] (270:0.75) arc[start angle=270, end angle=220.0, radius=0.75]; \node at (245.0:1.0) {$i_P$}; \draw[thin] (270:0.95) arc[start angle=270, end angle=296.2, radius=0.95]; \node at (283.1:1.2) {$i_S$};
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+% Constante de couplage entre deux H vicinaux en fonction de l'angle dièdre, équation de Bothner-By
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.82cm, height=3.60cm, xmin=0, xmax=180, ymin=0, ymax=15, xtick={0,30,...,180}, ytick={0,5,10,15}, minor x tick num=2, minor y tick num=4, xlabel={Angle dièdre $\varphi$ [$^\circ$]}, ylabel={${}^3J$ [Hz]}]
+    \addplot[black, line width=1.2pt] coordinates {(0,11) (2,10.99) (4,10.95) (6,10.9) (8,10.82) (10,10.71) (12,10.59) (14,10.44) (16,10.28) (18,10.09) (20,9.891) (22,9.67) (24,9.432) (26,9.18) (28,8.913) (30,8.634) (32,8.344) (34,8.044) (36,7.736) (38,7.422) (40,7.102) (42,6.779) (44,6.455) (46,6.131) (48,5.808) (50,5.489) (52,5.175) (54,4.867) (56,4.568) (58,4.278) (60,4) (62,3.735) (64,3.483) (66,3.248) (68,3.029) (70,2.828) (72,2.646) (74,2.484) (76,2.343) (78,2.224) (80,2.128) (82,2.055) (84,2.005) (86,1.979) (88,1.977) (90,2) (92,2.047) (94,2.118) (96,2.214) (98,2.333) (100,2.475) (102,2.64) (104,2.827) (106,3.035) (108,3.264) (110,3.512) (112,3.778) (114,4.061) (116,4.36) (118,4.674) (120,5) (122,5.338) (124,5.686) (126,6.043) (128,6.406) (130,6.775) (132,7.146) (134,7.52) (136,7.894) (138,8.266) (140,8.634) (142,8.998) (144,9.354) (146,9.702) (148,10.04) (150,10.37) (152,10.68) (154,10.98) (156,11.26) (158,11.52) (160,11.77) (162,12) (164,12.2) (166,12.39) (168,12.55) (170,12.68) (172,12.8) (174,12.89) (176,12.95) (178,12.99) (180,13)};
+    \addplot[only marks, mark=*, mark size=1.6pt, dzTrois] coordinates {(60,4) (180,13)}; \node[fill=white, fill opacity=.85, text opacity=1, inner sep=1.5pt, font=\footnotesize, anchor=west] at (axis cs:62,6.2) {gauche, $4$}; \node[fill=white, fill opacity=.85, text opacity=1, inner sep=1.5pt, font=\footnotesize, anchor=south east] at (axis cs:176,13.3) {anti, $13$};
+  \end{axis}
+\end{tikzpicture}

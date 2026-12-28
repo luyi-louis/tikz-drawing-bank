@@ -1,0 +1,19 @@
+% Deux sources ponctuelles l'une derrière l'autre, sur la normale à l'écran : anneaux
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\ecran}{3.3}\pgfmathsetmacro{\ecart}{2.35}% D, d
+    \coordinate (S1) at (-\ecran-\ecart,0); \coordinate (S2) at (-\ecran,0); \coordinate (M) at (0,1.5);
+    \draw[aide, black, ->] (-\ecran-\ecart-0.5,0) -- (0.6,0) node[right] {$z$};
+    \draw[trait, ->] (0,-2.2) -- (0,2.4) node[right] {$x$};
+    \node[point, inner sep=1.8pt] at (0,0) {};
+    \draw[rayon, fleche] (S1) -- (M) node[pos=0.4, above=2pt, black] {$\ell_1$};
+    \draw[rayon, fleche] (S2) -- (M) node[pos=0.5, below right=1pt, black] {$\ell_2$};
+    \node[point, dzUn, label={[black, xshift=-1.5mm]below:$S_1\left(o,o,-D-d\right)$}] at (S1) {};
+    \node[point, dzUn, label={[black, xshift=2.5mm]below:$S_2\left(o,o,-D\right)$}] at (S2) {};
+    \node[point, dzUn, label={[black]above left:$M\left(x,y,o\right)$}] at (M) {};
+    \draw[aide] (S1) ++(0,-0.75) -- ++(0,-1.25) (S2) ++(0,-0.75) -- ++(0,-1.25);
+    \Cote{(-\ecran-\ecart,-1.85)}{(-\ecran,-1.85)}{$d$}
+    \Cote{(-\ecran,-1.85)}{(0,-1.85)}{$D$}
+    \Milieu{(-\ecran,1.9)}{$n$}
+\end{tikzpicture}

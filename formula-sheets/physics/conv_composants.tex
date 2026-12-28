@@ -1,0 +1,10 @@
+% Segments accessibles dans le plan (u, i), convention récepteur, pour les interrupteurs usuels
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[xshift=0.00cm] \draw[axe] (-1.0,0) -- (1.0,0) node[right] {$u$}; \draw[axe] (0,-1.0) -- (0,1.0) node[right] {$i$}; \draw[rayon trois, very thick] (-0.75,0) -- (0,0) -- (0,0.75); \node[below, align=center] at (0,-1.05) {diode}; \end{scope}
+  \begin{scope}[xshift=2.75cm] \draw[axe] (-1.0,0) -- (1.0,0) node[right] {$u$}; \draw[axe] (0,-1.0) -- (0,1.0) node[right] {$i$}; \draw[rayon trois, very thick] (0.75,0) -- (0,0) -- (0,0.75); \node[below, align=center] at (0,-1.05) {transistor}; \end{scope}
+  \begin{scope}[xshift=5.50cm] \draw[axe] (-1.0,0) -- (1.0,0) node[right] {$u$}; \draw[axe] (0,-1.0) -- (0,1.0) node[right] {$i$}; \draw[rayon trois, very thick] (-0.75,0) -- (0.75,0) (0,0) -- (0,0.75); \node[below, align=center] at (0,-1.05) {thyristor}; \end{scope}
+  \begin{scope}[xshift=8.25cm] \draw[axe] (-1.0,0) -- (1.0,0) node[right] {$u$}; \draw[axe] (0,-1.0) -- (0,1.0) node[right] {$i$}; \draw[rayon trois, very thick] (0.75,0) -- (0,0) (0,-0.75) -- (0,0.75); \node[below, align=center] at (0,-1.05) {transistor et diode\\antiparallèles}; \end{scope}
+  \begin{scope}[xshift=11.00cm] \draw[axe] (-1.0,0) -- (1.0,0) node[right] {$u$}; \draw[axe] (0,-1.0) -- (0,1.0) node[right] {$i$}; \draw[rayon trois, very thick] (-0.75,0) -- (0.75,0) (0,0) -- (0,0.75); \node[below, align=center] at (0,-1.05) {transistor et diode\\en série}; \end{scope}
+\end{tikzpicture}

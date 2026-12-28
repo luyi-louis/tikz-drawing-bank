@@ -1,0 +1,9 @@
+% État projeté sur les deux vecteurs propres d'une grandeur : angle 35 degrés, probabilités cos2 = 0.67 et sin2 = 0.33
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (0,0) -- (3.7,0) node[below left] {$\lvert a_1\rangle$}; \draw[axe] (0,0) -- (0,2.5) node[left] {$\lvert a_2\rangle$}; \draw[thin, dzAide] (3.0,0) arc[start angle=0, end angle=55, radius=3.0];
+  \draw[aide] (2.457,1.721) -- (2.457,0) (2.457,1.721) -- (0,1.721); \draw[vecteur, dzUn] (0,0) -- (2.457,0); \draw[vecteur, dzDeux] (0,0) -- (0,1.721); \draw[vecteur] (0,0) -- (2.457,1.721) node[right=1pt] {$\lvert \psi\rangle$};
+  \node[dzUn, below] at (1.229,0) {$c_1$}; \node[dzDeux, left] at (0,0.860) {$c_2$}; \node[right, dzUn] at (0.05,-0.85) {$\abs{c_1}^2=0{,}67$}; \node[right, dzDeux] at (2.05,-0.85) {$\abs{c_2}^2=0{,}33$};
+\end{tikzpicture}

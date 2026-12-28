@@ -1,0 +1,7 @@
+% Réflexion oblique : la composante de k le long de la surface est conservée, la composante normale change de signe
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\i}{40}\pgfmathsetmacro{\l}{2.3} \fill[dzMatiereDeux] (-2.3,0) rectangle (2.3,-0.35); \draw[very thick] (-2.3,0) -- (2.3,0); \draw[axe optique] (0,-0.35) -- (0,2.35) node[left] {}; \draw[rayon, fleche=0.5] ({-\l*sin(\i)},{\l*cos(\i)}) -- (0,0); \draw[rayon deux, fleche=0.55] (0,0) -- ({\l*sin(\i)},{\l*cos(\i)});
+  \draw[->, fin] (0,0.75) arc[start angle=90, end angle=90+\i, radius=0.75]; \node at ({-1.0*sin(\i/2)},{1.0*cos(\i/2)}) {$i$}; \draw[->, fin] (0,0.75) arc[start angle=90, end angle=90-\i, radius=0.75]; \node at ({1.02*sin(\i/2)},{1.02*cos(\i/2)}) {$i'$}; \node[dzUn, left] at ({-0.55*\l*sin(\i)},{0.5*\l*cos(\i)}) {$\vv{k}$}; \node[dzDeux, right] at ({0.55*\l*sin(\i)},{0.45*\l*cos(\i)}) {$\vv{k'}$}; \draw[vecteur] (-0.6,-0.7) -- (0.6,-0.7) node[right, inner sep=2pt] {$\vv{k}_\parallel=\vv{k'}_{\!\parallel}$};
+\end{tikzpicture}

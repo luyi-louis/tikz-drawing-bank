@@ -1,0 +1,8 @@
+% Tige sur des rails inclinés, vue de côté : champ vertical, force de Laplace horizontale, seule sa projection freine
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\al}{25} \draw[very thick] (0,{4*tan(\al)}) coordinate (H) -- (4,0) coordinate (B); \draw[fin] (B) -- (0.6,0); \draw[fin] ($(B)+(-1.0,0)$) arc[start angle=180, end angle=180-\al, radius=1.0]; \node at ($(B)+(180-0.5*\al:1.3)$) {$\alpha$};
+  \coordinate (T) at ($(H)!0.45!(B)+({0.16*sin(\al)},{0.16*cos(\al)})$); \draw[vecteur] (T) -- ++(0,-1.0) node[left, inner sep=3pt, pos=0.85] {$m\vv{g}$}; \draw[vecteur, dzTrois] (T) -- ++(-1.15,0) node[below, inner sep=5pt, pos=0.8] {$\vv{F_L}$}; \draw[vecteur] (T) ++({0.35*cos(\al)},{-0.35*sin(\al)+0.22}) -- ++({0.95*cos(\al)},{-0.95*sin(\al)}) node[right, inner sep=2pt] {$\vv{v}$}; \draw[trait, fill=white] (T) circle (0.16); \fill (T) circle (0.05); \node[above, inner sep=6pt] at (T) {$i$};
+  \foreach \x in {3.0,3.5} \draw[vecteur, dzUn, thick] (\x,1.35) -- ++(0,0.95); \node[dzUn, right] at (3.5,1.95) {$\vv{B}$};
+\end{tikzpicture}

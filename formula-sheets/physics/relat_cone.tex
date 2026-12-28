@@ -1,0 +1,10 @@
+% Cône de lumière d'un événement O, en perspective : A du genre temps, B du genre lumière, C du genre espace ; ligne d'univers d'une particule en O
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \fill[dzMatiere!55] (0,0) -- (-1.655,-1.489) -- (-1.655,-1.489) arc[start angle=161.04, end angle=378.96, x radius=1.750, y radius=0.541] -- cycle; \draw[trait] (0,0) -- (-1.655,-1.489) (0,0) -- (1.655,-1.489); \draw[trait] (-1.655,-1.489) arc[start angle=161.04, end angle=378.96, x radius=1.750, y radius=0.541]; \draw[aide] (-1.655,-1.489) arc[start angle=161.04, end angle=18.96, x radius=1.750, y radius=0.541];
+  \draw[thin] (-1.667,-0.281) -- (0.000,0.000) (1.151,-0.651) -- (0.000,0.000); \draw[axe] (0,0) -- (2.194,0.370) node[right] {$x$}; \draw[axe] (0,0) -- (-1.103,0.624) node[left] {$y$};
+  \draw[trait, fill=dzMatiere!55] (0,0) -- (-1.655,1.489) arc[start angle=198.96, end angle=341.04, x radius=1.750, y radius=0.541] -- cycle; \draw[trait, fill=dzMatiere!25] (0,1.664) ellipse (1.750 and 0.541); \draw[axe] (0,1.664) -- (0,2.75) node[left] {$ct$}; \draw[thin, dashed] (0,0) -- (0,1.664);
+  \draw[thick, dzUn] (-0.321,-1.784) -- (-0.313,-1.668) -- (-0.304,-1.551) -- (-0.292,-1.434) -- (-0.277,-1.315) -- (-0.259,-1.194) -- (-0.239,-1.073) -- (-0.217,-0.951) -- (-0.192,-0.827) -- (-0.166,-0.702) -- (-0.137,-0.576) -- (-0.107,-0.450) -- (-0.077,-0.322) -- (-0.046,-0.194) -- (-0.015,-0.065) -- (0.015,0.065) -- (0.044,0.195) -- (0.070,0.326) -- (0.095,0.457) -- (0.117,0.588) -- (0.135,0.719) -- (0.150,0.851) -- (0.161,0.982) -- (0.167,1.114) -- (0.169,1.246) -- (0.166,1.377) -- (0.159,1.509) -- (0.147,1.640) -- (0.131,1.772) -- (0.110,1.903); \fill (0,0) circle (2pt); \node[inner sep=0pt] at (-0.64,0.12) {$O$}; \fill[dzUn] (0.391,1.480) circle (2pt) node[right, inner sep=3pt] {$A$}; \fill[dzDeux] (1.192,1.072) circle (2pt) node[right, inner sep=4pt] {$B$}; \fill[dzTrois] (1.750,0.800) circle (2pt) node[right, inner sep=3pt] {$C$};
+  \node[inner sep=1pt] at (-0.85,1.72) {futur}; \node[inner sep=1pt] at (0.8,-1.72) {passé}; \node at (1.75,-0.75) {ailleurs};
+\end{tikzpicture}

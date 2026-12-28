@@ -1,0 +1,9 @@
+% Interféromètre de Mach-Zehnder : deux séparatrices, deux miroirs, deux sorties complémentaires, objet dans un bras
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \filldraw[matiere] (1.15,-0.3) rectangle (2.05,0.3); \draw[rayon, fleche=0.35] (-1.3,0) -- (0,0); \draw[rayon, fleche=0.2] (0,0) -- (3.2,0); \draw[rayon, fleche] (3.2,0) -- (3.2,2.2);
+  \draw[rayon deux, fleche] (0,0) -- (0,2.2); \draw[rayon deux, fleche] (0,2.2) -- (3.2,2.2); \draw[rayon trois, ->] (3.2,2.2) -- (4.5,2.2) node[above] {$A$}; \draw[rayon trois, ->] (3.2,2.2) -- (3.2,3.3) node[right] {$B$};
+  \Lame{(0,0)}{0.12}{1.0}{-45} \Lame{(3.2,2.2)}{0.12}{1.0}{-45} \Miroir{(2.85,-0.35)}{(3.55,0.35)} \Miroir{(0.35,2.55)}{(-0.35,1.85)}
+  \node at (1.6,0) {$n$}; \draw[cote] (1.15,-0.5) -- (2.05,-0.5) node[midway, below] {$L$}; \node[above] at (-1.1,0) {$\mathcal{E}_0$};
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+% Similitude directe de centre Omega : tourne d'un angle constant et multiplie les distances
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\k}{1.45}\pgfmathsetmacro{\t}{65}
+  \foreach \n/\x/\y in {A/1.35/-0.55, B/2.35/-0.3, C/1.45/0.3} {\coordinate (\n) at (\x,\y); \coordinate (\n p) at ({\k*(\x*cos(\t)-\y*sin(\t))},{\k*(\x*sin(\t)+\y*cos(\t))});}
+  \draw[aide] (0,0) -- (A) (0,0) -- (Ap) ; \draw[trait, fill=dzMatiere] (A) -- (B) -- (C) -- cycle; \draw[rayon, fill=dzUn!12] (Ap) -- (Bp) -- (Cp) -- cycle;
+  \pgfmathsetmacro{\d}{atan2(-0.55,1.35)} \draw[thin, ->] (\d:0.5) arc (\d:\d+\t:0.5); \node at (15:0.97) {$\arg a$}; \node[point] at (0,0) {}; \node[left] at (0,0) {$\Omega$};
+  \node[below] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above] at (C) {$C$}; \node[right] at (Ap) {$A'$}; \node[above] at (Bp) {$B'$}; \node[left] at (Cp) {$C'$};
+\end{tikzpicture}

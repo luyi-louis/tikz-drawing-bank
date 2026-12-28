@@ -1,0 +1,11 @@
+% Train épicycloïdal, 24, 12 et 48 dents : planétaire, trois satellites, porte-satellites, couronne ; cercles primitifs tangents
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\A}{0.95}\pgfmathsetmacro{\B}{0.475}\pgfmathsetmacro{\C}{1.9}
+  \draw[trait, fill=dzMatiere, even odd rule] (0,0) circle (2.42) plot[domain=0:48, samples=577] (7.5*\x:{\C+0.055*max(-1,min(1,2.2*cos(360*(\x-floor(\x)))))}) -- cycle;
+  \draw[trait, fill=dzUn!15] plot[domain=0:360, samples=361] (\x:{\A+0.055*max(-1,min(1,2.2*cos(24*\x)))}) -- cycle;
+  \foreach \t in {90,210,330} {\begin{scope}[shift={(\t:\A+\B)}]\draw[trait, fill=white] plot[domain=0:360, samples=241] (\x:{\B+0.055*max(-1,min(1,-2.2*cos(12*(\x-\t-180))))}) -- cycle;\end{scope}}
+  \draw[line width=5pt, dzDeux, opacity=0.55] (90:\A+\B) -- (0,0) (210:\A+\B) -- (0,0) -- (330:\A+\B); \foreach \t in {90,210,330} {\fill (\t:\A+\B) circle (1.6pt);}
+  \fill (0,0) circle (2pt); \node at (0.42,0.42) {1}; \node[right, inner sep=4pt] at (90:\A+\B) {2}; \node at (45:2.19) {3}; \node[dzDeux!70!black] at (180:0.58) {$ps$};
+\end{tikzpicture}

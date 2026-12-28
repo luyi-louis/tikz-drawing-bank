@@ -1,0 +1,7 @@
+% Plan P passant par A, dirigé par u et v, de normale n = u wedge v
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}]
+  \draw[matiere] (2.2,-1.6,0) -- (2.2,2.8,0) -- (-2,2.8,0) -- (-2,-1.6,0) -- cycle; \node at (1.75,2.35,0) {$P$};
+  \draw[vecteur, dzUn] (0,0,0) -- (1.7,0.1,0) node[left] {$\vv{u}$}; \draw[vecteur, dzUn] (0,0,0) -- (-0.2,1.6,0) node[right] {$\vv{v}$}; \draw[vecteur, dzTrois] (0,0,0) -- (0,0,2) node[right] {$\vv{n}$}; \draw[fin] (0,0.26,0) -- (0,0.26,0.26) -- (0,0,0.26); \node[point] at (0,0,0) {}; \node[above left, inner sep=2pt] at (0,0,0) {$A$};
+\end{tikzpicture}

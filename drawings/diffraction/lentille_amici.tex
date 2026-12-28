@@ -1,0 +1,17 @@
+% Ménisque aplanétique d'Amici : première face centrée sur l'objet, seconde face stigmatique entre ses deux points de Weierstrass
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, scale=1.45]
+    % seconde face : centre à l'origine, rayon R, indice n ; objet W_r2 à R/n du centre, image virtuelle W_v2 à n R ; première face : centre C_1 = W_r2, rayon Ra
+    \pgfmathsetmacro{\n}{1.5}\pgfmathsetmacro{\R}{1.5}\pgfmathsetmacro{\Ra}{1.95}\pgfmathsetmacro{\u}{38}
+    \pgfmathsetmacro{\xo}{-\R/\n}\pgfmathsetmacro{\xi}{-\n*\R}
+    \pgfmathsetmacro{\xb}{((\Ra)^2-(\R)^2-(\xo)^2)/(-2*(\xo))}\pgfmathsetmacro{\yb}{sqrt((\R)^2-(\xb)^2)}% bord commun aux deux faces
+    \pgfmathsetmacro{\tb}{atan2(\yb,\xb)}\pgfmathsetmacro{\ta}{atan2(\yb,\xb-(\xo))}
+    \pgfmathsetmacro{\t}{-(\xo)*cos(\u)+sqrt((\xo*cos(\u))^2+(\R)^2-(\xo)^2)}% longueur du rayon jusqu'à la seconde face, en P ; la première est traversée sous incidence nulle
+    \coordinate (O) at (\xo,0);\coordinate (V) at (\xi,0);\coordinate (P) at ({\xo+\t*cos(\u)},{\t*sin(\u)});
+    \draw[matiere] (\xb,\yb) arc[start angle=\tb, end angle=-\tb, radius=\R] arc[start angle=-\ta, end angle=\ta, radius=\Ra] -- cycle;
+    \draw[axe optique] (\xi-.8,0) -- (3.3,0);
+    \draw[rayon, fleche=.45] (O) -- (P);\draw[rayon, fleche=.6] (P) -- ($(V)!1.75!(P)$);\draw[rayon, dashed] (V) -- (P);
+    \node[point] at (O) {};\node[point] at (V) {};
+    \node[below=2pt] at (V) {$W_{v2}$};\node[below=2pt] at (O) {$C_1,W_{r2}$};
+\end{tikzpicture}

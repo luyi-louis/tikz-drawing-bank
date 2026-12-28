@@ -1,0 +1,11 @@
+% Rampe en hélicoïde droit, un tour : x = u cos v, y = u sin v, z = b v, 0 <= u <= R
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[shift={(0cm,0cm)}, x={(-0.9962cm,0.0409cm)}, y={(-0.0872cm,-0.4677cm)}, z={(0cm,0.8829cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(-0.9962cm,0.0409cm)}, y={(-0.0872cm,-0.4677cm)}, z={(0cm,0.8829cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!55, line width=0.25pt, domain=0:1.7, y domain=0:2*pi, samples=8, samples y=37] ({x*cos(y+0.3491)},{x*sin(y+0.3491)},{0.36*y});
+    \end{axis}
+    \draw[rayon trois, very thick] plot[domain=0:360, samples=80] ({1.7*cos(\x+20)},{1.7*sin(\x+20)},{0.36*\x*pi/180}); \draw[axe] (0,0,-0.35) -- (0,0,3.0) node[left] {$z$}; \draw[thick, dzDeux] (0,0,0) -- (1.597,0.581,0.000) node[pos=0.55, above, inner sep=3pt] {$R$};
+  \end{scope}
+\end{tikzpicture}

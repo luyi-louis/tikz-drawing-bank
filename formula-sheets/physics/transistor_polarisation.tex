@@ -1,0 +1,10 @@
+% Émetteur commun polarisé par un pont de base ; condensateurs de liaison et de découplage
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw (0,0) node[npn] (T) {}; \draw (T.C) to[R, l=$R_C$] ++(0,1.3) coordinate (h) node[vcc] {$V_{CC}$} (T.E) to[R, l_=$R_E$] ++(0,-1.4) node[ground] (g) {} (T.B) -- ++(-0.55,0) coordinate (b) -- (b |- T.C) to[R, l=$R_1$] (b |- h) -- (h) (b) -- (b |- T.E) to[R, l_=$R_2$] (b |- g) node[ground] {} (b) to[C, l_=$C_1$] ++(-1.3,0) node[ocirc] (e) {};
+  \draw (T.C) to[C, l=$C_2$] ++(1.3,0) node[ocirc] (s) {} (T.E) -- ++(0.95,0) coordinate (k) to[C, l=$C_E$] (k |- g) node[ground] {}; \foreach \p in {h,b,T.C,T.E} \node[circ] at (\p) {}; \node[left] at (e) {$v_e$}; \node[right] at (s) {$v_s$};
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+% Repère polaire : u(theta) selon OM, v(theta) à +90 degrés ; theta = 35 degrés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\t}{35}\pgfmathsetmacro{\r}{3.1}
+  \draw[axe] (-0.4,0) -- (4.2,0) node[below] {$x$}; \draw[axe] (0,-0.4) -- (0,3.3) node[left] {$y$}; \draw[trait] (0,0) -- (\t:\r) node[midway, above left, inner sep=1pt] {$\rho$};
+  \draw[vecteur, dzUn] (\t:\r) -- ++(\t:1) node[right] {$\vv{u}(\theta)$}; \draw[vecteur, dzDeux] (\t:\r) -- ++(\t+90:1) node[above] {$\vv{v}(\theta)$};
+  \draw[vecteur] (0,0) -- (0.8,0) node[midway, below] {$\vv{i}$}; \draw[vecteur] (0,0) -- (0,0.8) node[midway, left] {$\vv{j}$};
+  \node[point] at (\t:\r) {}; \node[below right] at (\t:\r) {$M$}; \draw[->, fin] (1.2,0) arc (0:\t:1.2); \node at (\t/2:1.45) {$\theta$}; \node[below left] at (0,0) {$O$};
+\end{tikzpicture}

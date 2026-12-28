@@ -1,0 +1,16 @@
+% Atténuation d'une fibre de silice : somme des pertes Rayleigh, UV, IR et du pic OH, d'après les formules et les valeurs du cours
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % x = lambda en µm, pertes en dB/km : 1,3/x^4 ; 1e-3 exp(4,67/x) ; 6e11 exp(-47,8/x) = exp(27,1202-47,8/x) ; 2,5/(1+((x-1,385)/0,016)²)
+    \tikzset{declare function={rayleigh(\x)=1.3/\x^4; uv(\x)=0.001*exp(4.67/\x); ir(\x)=exp(27.1202-47.8/\x); oh(\x)=2.5/(1+((\x-1.385)/0.016)^2);}}
+    \begin{axis}[graphetechnique, width=10.67cm, height=7.20cm, minor x tick num=3, minor y tick num=4, xmin=0.7, xmax=1.8, ymin=0, ymax=7, xtick={0.8,1,1.2,1.4,1.6,1.8}, ytick distance=1,
+        xticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1}, xlabel={Longueur d'onde [µm]}, ylabel={Atténuation [dB/km]},
+        domain=0.7:1.8, samples=56, no marks]
+        \addplot[courbea] {rayleigh(x)}; \addlegendentry{diffusion Rayleigh}
+        \addplot[courbeb] {uv(x)}; \addlegendentry{pertes UV}
+        \addplot[courbec] {ir(x)}; \addlegendentry{pertes IR}
+        \addplot[courbed, samples at={0.7,0.8,...,1.2,1.22,1.24,...,1.32,1.33,1.335,...,1.44,1.45,1.47,...,1.59,1.7,1.8}] {oh(x)}; \addlegendentry{absorption OH}
+        \addplot[black, line width=1.2pt, samples at={0.7,0.71,...,1.32,1.33,1.335,...,1.44,1.45,1.46,...,1.79,1.8}] {rayleigh(x)+uv(x)+ir(x)+oh(x)}; \addlegendentry{perte totale}
+    \end{axis}
+\end{tikzpicture}

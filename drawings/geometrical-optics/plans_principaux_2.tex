@@ -1,0 +1,15 @@
+% Système divergent : tracé avec les plans principaux H et H', rayon parallèle à l'axe et rayon dirigé vers F
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % H'F' = f' = -HF < 0, mêmes indices de part et d'autre ; d'un plan à l'autre, grandissement 1 ; tirets : prolongements
+    \def\f{-6.3} \def\e{4.6} \def\h{1.3}
+    \coordinate (H) at (0,0); \coordinate (Hp) at (\e,0); \coordinate (F) at (-\f,0); \coordinate (Fp) at (\e+\f,0);
+    \coordinate (I) at (0,\h); \coordinate (J) at (\e,\h); \coordinate (K) at (0,-\h); \coordinate (L) at (\e,-\h);
+    \draw[axe optique, ->] (-3.4,0) -- (\e+3.4,0);
+    \draw[very thick] (0,-2.1) -- (0,2.1) (\e,-2.1) -- (\e,2.1);
+    \draw[rayon, fleche] (-3,\h) -- (I); \draw[rayon, thin, dashed] (I) -- (J) (Fp) -- (J); \draw[rayon, ->] (J) -- ($(Fp)!1.45!(J)$);
+    \draw[rayon deux, fleche] ($(F)!1.48!(K)$) -- (K); \draw[rayon deux, thin, dashed] (K) -- (L) (K) -- (F); \draw[rayon deux, ->] (L) -- ++(2.8,0);
+    \node[point] at (F) {}; \node[point] at (Fp) {}; \node[point] at (H) {}; \node[point] at (Hp) {};
+    \node[below] at (F) {$\mathrm{F}$}; \node[above] at (Fp) {$\mathrm{F'}$}; \node[below left] at (H) {$\mathrm{H}$}; \node[above right] at (Hp) {$\mathrm{H'}$};
+\end{tikzpicture}

@@ -1,0 +1,7 @@
+% Manomètre à tube en U : la différence de niveau h donne la pression du gaz
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\draw[line width=9pt, black] (-1.35,2.3) -- (0,2.3) -- (0,0.35) arc[start angle=180, end angle=360, radius=0.65] -- (1.3,2.75); \draw[line width=7.4pt, white] (-1.4,2.3) -- (0,2.3) -- (0,0.35) arc[start angle=180, end angle=360, radius=0.65] -- (1.3,2.8); \draw[line width=7.4pt, dzUn!30, line cap=butt] (0,0.55) -- (0,0.35) arc[start angle=180, end angle=360, radius=0.65] -- (1.3,1.85);
+  \draw[trait, fill=white] (-1.95,2.3) circle (0.7); \draw[line width=7.4pt, white] (-1.5,2.3) -- (-1.1,2.3); \node at (-1.95,2.3) {$p_A$}; \draw[fin, dzUn] (-0.13,0.55) -- (0.13,0.55) (1.17,1.85) -- (1.43,1.85); \draw[aide] (0.13,0.55) -- (2.1,0.55) (1.43,1.85) -- (2.1,1.85); \Cote[right]{(1.95,0.55)}{(1.95,1.85)}{$h$} \node[above] at (1.3,2.8) {$p_{atm}$}; \node at (0.65,-0.75) {$\rho_m$};
+\end{tikzpicture}

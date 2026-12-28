@@ -1,0 +1,9 @@
+% Échelle contre un mur lisse, à la limite du glissement : les trois forces se coupent en un point, réaction du sol dans le cône
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\a}{58}\pgfmathsetmacro{\L}{3.3}\pgfmathsetmacro{\x}{\L*cos(\a)}\pgfmathsetmacro{\y}{\L*sin(\a)}\pgfmathsetmacro{\f}{atan(1/(2*tan(\a)))}\pgfmathsetmacro{\P}{1.25}
+  \Miroir{(0,3.5)}{(0,0)} \draw[trait] (0,0) -- (3.0,0); \Hachures{(0,0)}{(3.0,0)} \fill[dzDeux!20] (\x,0) -- ++(90-\f:3.0) arc[start angle=90-\f, end angle=90+\f, radius=3.0] -- cycle; \draw[line width=3pt, black!60] (\x,0) -- (0,\y);
+  \draw[aide] (0,\y) -- (\x+0.3,\y) (\x/2,\y) -- (\x/2,\y/2) (\x,0) -- (\x/2,\y); \fill (\x/2,\y/2) circle (1.6pt); \draw[vecteur, dzTrois] (\x/2,\y/2) -- ++(0,-\P) node[pos=0.5, left, inner sep=3pt] {$\vv P$}; \draw[vecteur, dzUn] (0,\y) -- ++({\P*tan(\f)},0) node[above, inner sep=3pt] {$\vv{N_2}$}; \draw[vecteur, dzUn] (\x,0) -- ++(0,\P) node[right, inner sep=3pt] {$\vv{N_1}$}; \draw[vecteur, dzDeux] (\x,0) -- ++({-\P*tan(\f)},0); \node[dzDeux, below, inner sep=6pt] at ({\x-0.5*\P*tan(\f)},0) {$\vv{T_1}$};
+  \draw[->, thin] ({\x-0.62},0) arc[start angle=180, end angle=180-\a, radius=0.62]; \node at ($(\x,0)+(180-0.55*\a:0.41)$) {$\alpha$};
+\end{tikzpicture}

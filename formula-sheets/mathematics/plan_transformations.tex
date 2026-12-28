@@ -1,0 +1,25 @@
+% Un triangle et son image par rotation, homothétie, symétrie d'axe et projection orthogonale
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, objet/.style={trait, fill=dzMatiere}, image/.style={rayon, fill=dzUn!12}]
+  \begin{scope}
+    \foreach \a/\b in {0.7/0.25, 1.7/0.25, 0.7/0.85} {\draw[aide] (\a,\b) arc[start angle={atan2(\b,\a)}, delta angle=70, radius={veclen(\a,\b)}];}
+    \draw[objet] (0.7,0.25) -- (1.7,0.25) -- (0.7,0.85) -- cycle; \draw[image, rotate=70] (0.7,0.25) -- (1.7,0.25) -- (0.7,0.85) -- cycle;
+    \node[point] at (0,0) {}; \node[below, inner sep=3pt] at (0,0) {$\Omega$}; \draw[thin, ->] (0,0) +(20:0.36) arc[start angle=20, end angle=90, radius=0.36]; \node at (55:0.56) {$\alpha$}; \node at (0.55,-1.1) {rotation};
+  \end{scope}
+  \begin{scope}[shift={(3.1,0)}]
+    \foreach \a/\b in {0.55/0.2, 1.25/0.2, 0.55/0.75} {\draw[aide] (0,0) -- ({1.9*\a},{1.9*\b});}
+    \draw[image, scale=1.9] (0.55,0.2) -- (1.25,0.2) -- (0.55,0.75) -- cycle; \draw[objet] (0.55,0.2) -- (1.25,0.2) -- (0.55,0.75) -- cycle;
+    \node[point] at (0,0) {}; \node[below, inner sep=3pt] at (0,0) {$\Omega$}; \node at (1.2,-1.1) {homothétie, $k>1$};
+  \end{scope}
+  \begin{scope}[shift={(6.6,0)}]
+    \draw[rayon deux] (-0.2,-0.1) -- +(25:2.9) node[right, inner sep=2pt] {$\Delta$};
+    \begin{scope}[shift={(-0.2,-0.1)}, rotate=25] \foreach \a/\b in {0.7/0.3, 1.8/0.5, 0.9/1} {\draw[aide] (\a,\b) -- (\a,-\b);} \draw[objet] (0.7,0.3) -- (1.8,0.5) -- (0.9,1) -- cycle; \draw[image] (0.7,-0.3) -- (1.8,-0.5) -- (0.9,-1) -- cycle; \end{scope}
+    \node at (1.2,-1.1) {symétrie d'axe $\Delta$};
+  \end{scope}
+  \begin{scope}[shift={(10.4,0)}]
+    \draw[rayon deux] (-0.2,-0.1) -- +(25:2.9) node[right, inner sep=2pt] {$\Delta$};
+    \begin{scope}[shift={(-0.2,-0.1)}, rotate=25] \foreach \a/\b in {0.7/0.3, 1.8/0.5, 0.9/1} {\draw[aide] (\a,\b) -- (\a,0);} \draw[objet] (0.7,0.3) -- (1.8,0.5) -- (0.9,1) -- cycle; \draw[rayon, line width=2pt] (0.7,0) -- (1.8,0); \draw[thin] (0.7,0.14) -- (0.84,0.14) -- (0.84,0); \end{scope}
+    \node at (1.2,-1.1) {projection sur $\Delta$};
+  \end{scope}
+\end{tikzpicture}

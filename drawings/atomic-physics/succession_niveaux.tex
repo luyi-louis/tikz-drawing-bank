@@ -1,0 +1,13 @@
+% Ordre des sous-couches dans un potentiel central, échelle arbitraire ; entre parenthèses la dégénérescence 2(2l+1) ; à droite, atomes dont la sous-couche se remplit
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x=1.5cm, y=1.12cm]
+    \foreach \n in {1,...,7} \node at (\n,-1.15) {$n=\n$};
+    \draw[axe] (.35,3.2) -- (.35,11.6) node[right] {$E$};
+    % n / sous-couche / y / dégénérescence
+    \foreach \n/\s/\y/\g in {1/1s/0/2, 2/2s/2.2/2, 2/2p/3.2/6, 3/3s/4.4/2, 3/3p/5.4/6, 4/4s/6.5/2, 3/3d/6.75/10, 4/4p/7.5/6, 5/5s/8.5/2, 4/4d/8.7/10, 5/5p/9.5/6, 6/6s/10.4/2, 4/4f/10.55/14, 5/5d/10.7/10, 6/6p/11.45/6, 7/7s/12.35/2, 5/5f/12.55/14, 6/6d/12.7/10}
+        \draw[niveau] (\n-.36,\y) -- (\n+.36,\y) node[midway, above=-1pt] {\s} node[midway, below=-1pt] {(\g)};
+    % sous-couches d'énergies voisines : y / de / à
+    \foreach \y/\a/\b in {6.62/3/4, 8.6/4/5, 10.55/4/6, 12.52/5/7} {\draw[thick, decorate, decoration={brace, amplitude=2mm}] (\a-.48,\y-.55) -- (\a-.48,\y+.6); \draw[thick, decorate, decoration={brace, amplitude=2mm, mirror}] (\b+.48,\y-.55) -- (\b+.48,\y+.6);}
+    \foreach \y/\t in {0/{H, He}, 2.2/{Li, Be}, 3.2/{B, C, N, O, F, Ne}, 4.4/{Na, Mg}, 5.4/{Al, Si, P, S, Cl, Ar}, 6.45/{K, Ca (4s)}, 6.95/{Sc, Ti, V, Cr, Mn, Fe, Co, Ni, Cu, Zn (3d)}, 7.6/{etc.}} \node[right] at (5.45,\y) {\t};
+\end{tikzpicture}

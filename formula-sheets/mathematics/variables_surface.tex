@@ -1,0 +1,15 @@
+% Surface z = f(x, y) coupée au niveau z = k, et lignes de niveau dans le plan ; f(x, y) = 2 exp(-x^2/3 - y^2/1,5)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[axis lines=none, clip=false, trig format plots=rad, scale only axis, view={125}{28}, width=5.4cm, height=4.4cm, xmin=-2.6, xmax=2.6, ymin=-2.6, ymax=2.6, zmin=0, zmax=2.3, anchor=origin, at={(0,0)}]
+    \draw[axe] (axis cs:0,0,0) -- (axis cs:3.6,0,0) node[left] {$x$}; \draw[axe] (axis cs:0,0,0) -- (axis cs:0,3.6,0) node[right] {$y$};
+    \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!70, line width=0.25pt, domain=-2.4:2.4, y domain=-2.4:2.4, samples=23] {2*exp(-x^2/3-y^2/1.5)};
+    \addplot3[very thick, dzTrois, domain=0:2*pi, samples=61, samples y=0] ({sqrt(3*ln(2))*cos(x)},{sqrt(1.5*ln(2))*sin(x)},{1});
+    \draw[axe] (axis cs:0,0,2) -- (axis cs:0,0,2.7) node[left] {$z$}; \node[dzTrois, anchor=west] at (axis cs:-0.5,1.6,1) {$z=k$};
+  \end{axis}
+  \begin{scope}[shift={(7.6,0.2)}]
+    \draw[axe] (-2.3,0) -- (2.5,0) node[below] {$x$}; \draw[axe] (0,-1.8) -- (0,2) node[left] {$y$};
+    \foreach \k/\c in {1.6/dzUn, 1/dzTrois, 0.4/dzUn} {\pgfmathsetmacro{\r}{sqrt(3*ln(2/\k))}\pgfmathsetmacro{\q}{sqrt(1.5*ln(2/\k))}\draw[thick, \c] (0,0) ellipse[x radius=\r, y radius=\q]; \node[\c, font=\footnotesize, fill=white, inner sep=0.8pt] at (-50:{\r*\q/sqrt((\q*cos(50))^2+(\r*sin(50))^2)}) {\pgfmathprintnumber[use comma]{\k}};}
+  \end{scope}
+\end{tikzpicture}

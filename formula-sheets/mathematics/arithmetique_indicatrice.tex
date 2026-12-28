@@ -1,0 +1,19 @@
+% Indicatrice d'Euler de 12 : quatre restes premiers avec 12, à savoir 1, 5, 7 et 11
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait] (0,0) circle (1.25);
+  \draw[fin, fill=white] (0.0000,1.2500) circle (1.8pt); \node[black!55, font=\small] at (0.0000,1.6000) {0};
+  \fill[dzUn] (0.6250,1.0825) circle (2.4pt); \node[dzUn, font=\small\bfseries] at (0.8000,1.3856) {1};
+  \draw[fin, fill=white] (1.0825,0.6250) circle (1.8pt); \node[black!55, font=\small] at (1.3856,0.8000) {2};
+  \draw[fin, fill=white] (1.2500,0.0000) circle (1.8pt); \node[black!55, font=\small] at (1.6000,0.0000) {3};
+  \draw[fin, fill=white] (1.0825,-0.6250) circle (1.8pt); \node[black!55, font=\small] at (1.3856,-0.8000) {4};
+  \fill[dzUn] (0.6250,-1.0825) circle (2.4pt); \node[dzUn, font=\small\bfseries] at (0.8000,-1.3856) {5};
+  \draw[fin, fill=white] (0.0000,-1.2500) circle (1.8pt); \node[black!55, font=\small] at (0.0000,-1.6000) {6};
+  \fill[dzUn] (-0.6250,-1.0825) circle (2.4pt); \node[dzUn, font=\small\bfseries] at (-0.8000,-1.3856) {7};
+  \draw[fin, fill=white] (-1.0825,-0.6250) circle (1.8pt); \node[black!55, font=\small] at (-1.3856,-0.8000) {8};
+  \draw[fin, fill=white] (-1.2500,-0.0000) circle (1.8pt); \node[black!55, font=\small] at (-1.6000,-0.0000) {9};
+  \draw[fin, fill=white] (-1.0825,0.6250) circle (1.8pt); \node[black!55, font=\small] at (-1.3856,0.8000) {10};
+  \fill[dzUn] (-0.6250,1.0825) circle (2.4pt); \node[dzUn, font=\small\bfseries] at (-0.8000,1.3856) {11};
+  \node at (0,0) {$\varphi(12)=4$};
+\end{tikzpicture}

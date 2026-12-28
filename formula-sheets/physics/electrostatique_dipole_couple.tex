@@ -1,0 +1,9 @@
+% Dipôle dans un champ uniforme : forces opposées, couple qui aligne p sur E
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\t}{40} \foreach \y in {-1.6,-1.1,1.3,1.8} \draw[vecteur, dzUn, thick] (-2.2,\y) -- (2.4,\y); \node[dzUn, above] at (2.1,1.8) {$\vv{E}$};
+  \coordinate (P) at (\t:0.85); \coordinate (N) at (\t:-0.85); \draw[trait] (N) -- (P); \draw[aide] (0,0) -- (1.5,0); \draw[<-, fin] (0.95,0) arc[start angle=0, end angle=\t-3, radius=0.95]; \node[fill=white, inner sep=1pt] at (0.26*\t:1.22) {$\vv{\Gamma}$};
+  \draw[vecteur, dzTrois] (P) -- ++(1.2,0) node[right, inner sep=2pt] {$q\vv{E}$}; \draw[vecteur, dzTrois] (N) -- ++(-1.2,0) node[left, inner sep=2pt] {$-q\vv{E}$};
+  \draw[trait, fill=dzMatiere] (P) circle (0.17) (N) circle (0.17); \node[font=\footnotesize] at (P) {$+$}; \node[font=\footnotesize] at (N) {$-$}; \draw[vecteur] ($(N)+(130:0.42)$) -- ($(P)+(130:0.42)$) node[midway, above left, inner sep=1pt, fill=white] {$\vv{p}$};
+\end{tikzpicture}

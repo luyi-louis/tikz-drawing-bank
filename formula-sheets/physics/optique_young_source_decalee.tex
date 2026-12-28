@@ -1,0 +1,13 @@
+% Trous d'Young, source décalée de b : la frange d'ordre zéro se déplace de -b D / l, à l'opposé de la source
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\a}{1.1}\pgfmathsetmacro{\D}{2.8}\pgfmathsetmacro{\l}{1.9}\pgfmathsetmacro{\b}{0.75}\pgfmathsetmacro{\x}{-\b*\D/\l}
+  \draw[axe optique] (-\l-0.2,0) -- (\D+0.3,0);
+  \draw[very thick] (0,-1.5) -- (0,-\a/2-0.05) (0,-\a/2+0.05) -- (0,\a/2-0.05) (0,\a/2+0.05) -- (0,1.4); \draw[very thick, ->] (\D,-1.5) -- (\D,1.5) node[right] {$x$}; \node[above right] at (\D,0) {$O$};
+  \foreach \s in {1,-1}{ \draw[rayon, fleche] (-\l,\b) -- (0,\s*\a/2); \draw[rayon, fleche] (0,\s*\a/2) -- (\D,\x); \draw[rayon trois, dashed] (-\l,-\b) -- (0,\s*\a/2) -- (\D,-\x);}
+  \node[point, fill=dzUn] at (-\l,\b) {}; \node[above] at (-\l,\b) {$S$}; \node[point, fill=dzTrois] at (-\l,-\b) {}; \node[below] at (-\l,-\b) {$S'$};
+  \node[point, fill=dzUn] at (\D,\x) {}; \node[right] at (\D,\x) {$p=0$}; \node[point, fill=dzTrois] at (\D,-\x) {};
+  \draw[cote] (-\l-0.2,0) -- (-\l-0.2,\b) node[midway, left] {$b$}; \draw[cote] (0.0,-\a/2) ++(-0.22,0) -- ++(0,\a) node[pos=0.5, left, fill=white, inner sep=1pt] {$a$};
+  \draw[cote] (-\l,-1.75) -- (0,-1.75) node[midway, below] {$\ell$}; \draw[cote] (0,-1.75) -- (\D,-1.75) node[midway, below] {$D$};
+\end{tikzpicture}

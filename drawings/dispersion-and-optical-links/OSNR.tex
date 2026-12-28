@@ -1,0 +1,19 @@
+% OSNR après une fibre entre deux amplificateurs, en fonction de sa longueur d, pour six puissances d'émission P_tx ; seuil à 26 dB
+% Copyright 2020-2026 ℓouis ; recalculé et refait en TikZ avec Claude (Opus 5.6), 2026-12-28 (figure d'après I. Lyubomirsky, IEEE P802.3cn, 2018)
+% SPDX-License-Identifier: Apache-2.0
+\tikzset{every picture/.style={}}% sans l'agrandissement de 1,2 du chapitre 3
+\begin{tikzpicture}[dessin, declare function={osnr(\p,\d) = -10*log10(10^(-(39+\p)/10)+10^(-(49-0.25*\d)/10));}]
+    % source, p. 6 et 7, cas 1 : OSNR = 58 + puissance d'entrée de l'amplificateur - NF - marges ; NF = 6 dB, marges 1 + 2 dB ; 10 dB de pertes avant l'amplificateur d'émission, 0 dBm par canal dans la fibre
+    % deux bruits qui s'ajoutent : amplificateur d'émission, 58 + P_tx - 10 - 6 - 3 = 39 dB + P_tx ; amplificateur de réception, 58 - 0,25 d - 6 - 3 = 49 dB - 0,25 d
+    \begin{axis}[graphetechnique, width=13cm, height=8.6cm, xmin=0, xmax=100, ymin=22, ymax=42, xtick distance=20, ytick distance=2, minor x tick num=3, minor y tick num=3,
+        xlabel={Distance $d$ [km]}, ylabel={OSNR [dB]}, domain=0:100, samples=51, no marks, legend pos=north east, legend image code/.code={\draw[#1] (0,0) -- (1cm,0);}]
+        \addplot[courbea] {osnr(0,x)}; \addlegendentry{$P_\mathrm{tx}=0$ dBm}
+        \addplot[courbeb] {osnr(-2,x)}; \addlegendentry{$P_\mathrm{tx}=-2$ dBm}
+        \addplot[courbec] {osnr(-4,x)}; \addlegendentry{$P_\mathrm{tx}=-4$ dBm}
+        \addplot[courbed] {osnr(-6,x)}; \addlegendentry{$P_\mathrm{tx}=-6$ dBm}
+        \addplot[draw={rgb,255:red,230;green,159;blue,0}, dash pattern=on 12pt off 3pt, line width=1.2pt] {osnr(-8,x)}; \addlegendentry{$P_\mathrm{tx}=-8$ dBm}
+        \addplot[draw={rgb,255:red,86;green,180;blue,233}, dash pattern=on 6pt off 2pt on 1.5pt off 2pt on 1.5pt off 2pt, line width=1.2pt] {osnr(-10,x)}; \addlegendentry{$P_\mathrm{tx}=-10$ dBm}
+        \draw[black, dash pattern=on 4pt off 2pt, line width=0.9pt] (axis cs:0,26) -- (axis cs:100,26);
+        \node[anchor=south west, fill=white, inner sep=1.5pt] at (axis cs:4,26.2) {OSNR exigé : 26 dB};
+    \end{axis}
+\end{tikzpicture}

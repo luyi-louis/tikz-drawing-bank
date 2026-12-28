@@ -1,0 +1,9 @@
+% Diffusion par un potentiel : onde plane incidente, onde sphérique diffusée, angle theta et transfert d'impulsion q
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \foreach \x in {-2.5,-2.2,...,-0.9} \draw[thin, dzUn] (\x,-0.75) -- (\x,0.75); \draw[vecteur, dzUn] (-2.5,0) -- (-0.55,0) node[pos=0.45, above, text=black, fill=white, inner sep=1pt, yshift=2pt] {$\vv k$}; \fill[dzMatiereDeux] (0,0) circle (0.28); \draw[trait] (0,0) circle (0.28); \foreach \r in {0.6,0.9,1.2} \draw[thin, dzDeux] (-60:\r) arc[start angle=-60, end angle=75, radius=\r];
+  \draw[aide] (0.3,0) -- (2.6,0); \draw[vecteur, dzDeux] (40:0.3) -- (40:2.25) node[right, text=black] {$\vv k\,'$}; \draw[thick, ->] (1.6,0) arc[start angle=0, end angle=40, radius=1.6] node[midway, right] {$\theta$};
+  \begin{scope}[shift={(-1.55,-2.2)}] \draw[vecteur, dzUn] (0,0) -- (1.95,0) node[midway, below, text=black] {$\vv k$}; \draw[vecteur, dzDeux] (0,0) -- (40:1.95) node[midway, above left=-2pt, text=black] {$\vv k\,'$}; \draw[vecteur] (1.95,0) -- (40:1.95) node[midway, right] {$\vv q$}; \draw[thin] (0.6,0) arc[start angle=0, end angle=40, radius=0.6]; \node at (20:0.8) {$\theta$}; \end{scope}
+\end{tikzpicture}

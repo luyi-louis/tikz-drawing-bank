@@ -1,0 +1,33 @@
+% Oscillateur de Wien : tension s2 du filtre pour trois gains A de l'amplificateur, écrêté à +/- 15 V
+% Copyright 2021-2026 ℓouis ; calculé avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+% R3 = R4 = R, C1 = C2 = C, RC = 0.1 ms ; u tension de C1, s tension de C2 : RC u' = e-u-s, RC s' = e-u-2s, e = A s borné à +/- 15 V.
+% Pas de RC/10, un point tracé sur deux : exponentielle de matrice exacte, une pour l'amplificateur linéaire (#3 à #6), une pour l'amplificateur saturé. Départ : u = 0, s = 20 mV.
+\ExplSyntaxOn
+\cs_set:Npn \SortieWien #1#2#3#4#5#6 {% #1 macro remplie, #2 tension s de saturation 15/A
+    \tl_clear:N #1 \fp_zero_new:N \l_wien_u_fp \fp_zero_new:N \l_wien_v_fp \fp_zero_new:N \l_wien_s_fp \fp_set:Nn \l_wien_s_fp {0.02}
+    \int_step_inline:nnn {0} {1500} {
+        \int_if_odd:nF {##1} { \tl_put_right:Nx #1 { (\fp_eval:n {##1/100}, \fp_use:N \l_wien_s_fp) } }
+        \fp_compare:nTF { abs(\l_wien_s_fp) < #2 }
+            { \fp_set:Nn \l_wien_v_fp { #3*\l_wien_u_fp + #4*\l_wien_s_fp } \fp_set:Nn \l_wien_s_fp { #5*\l_wien_u_fp + #6*\l_wien_s_fp } }
+            { \fp_set:Nn \l_wien_v_fp { 0.909218*\l_wien_u_fp - 0.086250*\l_wien_s_fp + 1.361728*sign(\l_wien_s_fp) }
+              \fp_set:Nn \l_wien_s_fp { -0.086250*\l_wien_u_fp + 0.822968*\l_wien_s_fp + 1.293753*sign(\l_wien_s_fp) } }
+        \fp_set_eq:NN \l_wien_u_fp \l_wien_v_fp }}
+\ExplSyntaxOff
+\SortieWien{\WienTrois}{4.6875}{0.894132}{0.221845}{-0.100838}{1.115977}% A = 3.2
+\SortieWien{\WienHuit}{1.875}{0.864527}{0.906703}{-0.129529}{1.771230}% A = 8
+\begin{tikzpicture}[dessin]
+    \pgfplotsset{wien/.style={graphetechnique, width=15.5cm, height=5cm, xmin=0, xmax=15, xtick={0,3,...,15}, minor x tick num=2, enlargelimits=false}}
+    \begin{axis}[wien, name=a, ymin=-20, ymax=30, ytick={-20,-10,...,30}, minor y tick num=1, xticklabels={}, ylabel={Tension $s_2$ [mV]}, trig format plots=rad]
+        \addplot[black, line width=1pt, domain=0:15, samples=400] {20*exp(-2.5*x)*(cos(9.6825*x)+0.7746*sin(9.6825*x))};
+        \node[fill=white, inner sep=2pt] at (axis cs:7.5,15) {gain $A=2.5$};
+    \end{axis}
+    \begin{axis}[wien, name=b, at={(a.south west)}, anchor=north west, yshift=-5.5mm, ymin=-8, ymax=8, ytick={-8,-4,...,8}, minor y tick num=3, xticklabels={}, ylabel={Tension $s_2$ [V]}]
+        \addplot[black, line width=1pt] coordinates \WienTrois;
+        \node[fill=white, inner sep=2pt] at (axis cs:1.5,5) {gain $A=3.2$};
+    \end{axis}
+    \begin{axis}[wien, at={(b.south west)}, anchor=north west, yshift=-5.5mm, ymin=-8, ymax=12, ytick={-8,-4,...,12}, minor y tick num=3, xlabel={Temps $t$ [ms]}, ylabel={Tension $s_2$ [V]}]
+        \addplot[black, line width=1pt] coordinates \WienHuit;
+        \node[fill=white, inner sep=2pt] at (axis cs:1.5,10) {gain $A=8$};
+    \end{axis}
+\end{tikzpicture}

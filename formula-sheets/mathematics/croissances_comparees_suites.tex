@@ -1,0 +1,14 @@
+% Croissances comparées de suites : ln n, n au carré, 2 puissance n, n!, n puissance n, échelle verticale logarithmique
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \begin{semilogyaxis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, scale only axis, width=6.63cm, height=4.10cm, xmin=0, xmax=12, ymin=.5, ymax=1e10, xlabel={Rang $n$ [--]}, ylabel={Terme $u_n$ [--]}, minor x tick num=1, xtick distance=2, ytickten={0,2,...,10}, every axis plot/.append style={mark=*, mark size=1.1pt, mark options={solid}}]
+        \addplot[thick, black, mark=*, samples at={1,...,10}] {x^x}; \node[font=\small, fill=white, inner sep=1.5pt] at (axis cs:6.4,8e7) {$n^n$};
+        \addplot[thick, dzTrois, mark=*, samples at={1,...,12}] coordinates {(1,1)(2,2)(3,6)(4,24)(5,120)(6,720)(7,5040)(8,40320)(9,362880)(10,3628800)(11,39916800)(12,479001600)}; \node[dzTrois, font=\small, fill=white, inner sep=1.5pt] at (axis cs:10.8,9e5) {$n!$};
+        \addplot[thick, dzQuatre, mark=*, samples at={1,...,12}] {2^x}; \node[dzQuatre, font=\small, fill=white, inner sep=1pt] at (axis cs:8.7,4.4e3) {$2^n$};
+        \addplot[thick, dzDeux, mark=*, samples at={1,...,12}] {x^2}; \node[dzDeux, font=\small, fill=white, inner sep=1.5pt] at (axis cs:10.6,16) {$n^2$};
+        \addplot[thick, dzUn, mark=*, samples at={2,...,12}] {ln(x)}; \node[dzUn, font=\small, fill=white, inner sep=1pt] at (axis cs:5.6,6) {$\ln n$};
+    \end{semilogyaxis}
+\end{tikzpicture}

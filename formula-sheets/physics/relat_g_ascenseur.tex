@@ -1,0 +1,10 @@
+% Principe d'équivalence : cabine posée sur le sol, cabine poussée par une fusée loin de tout ; la bille tombe de la même façon
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+
+  \foreach \x in {0,3.3} {\draw[trait] (\x,0) rectangle (\x+1.7,2.1); \fill[dzUn] (\x+0.85,1.65) circle (2.4pt); \draw[aide] (\x+0.85,1.65) -- (\x+0.85,0.1); \draw[vecteur, dzUn] (\x+0.85,1.65) -- (\x+0.85,0.8);}
+  \fill[dzMatiere] (-0.35,0) rectangle (2.05,-0.3); \draw[trait] (-0.35,0) -- (2.05,0); \node[right] at (0.9,1.0) {$\vv g$}; \node[right] at (4.2,1.0) {$-\vv a$};
+  \draw[trait, fill=dzMatiereDeux] (3.75,0) -- (3.6,-0.35) -- (4.7,-0.35) -- (4.55,0) -- cycle; \foreach \x in {3.85,4.15,4.45} \draw[thin] (\x,-0.42) -- (\x,-0.7); \draw[vecteur, dzDeux] (5.3,0.6) -- (5.3,1.5) node[right, text=black] {$\vv a$}; \node[below] at (0.85,-0.75) {astre, $g$}; \node[below] at (4.15,-0.75) {vide, $a=g$};
+\end{tikzpicture}

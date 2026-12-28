@@ -1,0 +1,28 @@
+% Base propre de l'onde incidente : e_par dans le plan d'incidence, e_perp normal à ce plan, tous deux orthogonaux à k_i
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(0cm,1cm)}, y={(-0.62cm,-0.22cm)}, z={(1cm,0cm)}]
+    % repère direct : x vers le haut, y vers l'avant, z vers la droite ; le plan (O,x,z) est celui de la feuille, les angles y sont vrais
+    % n2/n1 = 1,5 ; Snell-Descartes ; longueurs de k proportionnelles aux indices, donc même composante selon z
+    \pgfmathsetmacro\i{50}\pgfmathsetmacro\n{1.5}\pgfmathsetmacro\t{asin(sin(\i)/\n)}\pgfmathsetmacro\k{1.75}\pgfmathsetmacro\L{2.75}\pgfmathsetmacro\e{1.2}
+    \draw[thin] (0,0,0) -- (-3.1,0,0);
+    % sous l'interface, donc vu à travers elle
+    \draw[vecteur, dzTrois] (0,0,0) -- ({-\n*\k*cos(\t)},0,{\n*\k*sin(\t)}) node[pos=0.72, right=2pt] {$\overrightarrow{k_t}$};
+    \draw[thin, dashed, fill=dzMatiere, fill opacity=.6] (0,-2.8,-3) -- (0,-2.8,3) -- (0,2.8,3) -- (0,2.8,-3) -- cycle;
+    \draw[axe] (0,0,0) -- (2.9,0,0) node[above] {$x$};
+    \draw[axe] (0,0,0) -- (0,3.8,0) node[below left=-2pt] {$y$};
+    \draw[axe] (0,0,0) -- (0,0,3.7) node[right] {$z$};
+    % plan d'onde au point P : e_par = (sin i, 0, cos i), e_perp = (0,1,0)
+    \coordinate (P) at ({\L*cos(\i)},0,{-\L*sin(\i)});
+    \fill[dzUn!15] (P) -- ++({\e*sin(\i)},0,{\e*cos(\i)}) -- ++(0,\e*1.35,0) -- ++({-\e*sin(\i)},0,{-\e*cos(\i)}) -- cycle;
+    \draw[thin, dzAide] (P) ++({\e*sin(\i)},0,{\e*cos(\i)}) -- ++(0,\e*1.35,0) -- ++({-\e*sin(\i)},0,{-\e*cos(\i)});
+    \draw[vecteur] (P) -- ++({\e*sin(\i)},0,{\e*cos(\i)}) node[above right=-2pt] {$\overrightarrow{e_\parallel}$};
+    \draw[vecteur] (P) -- ++(0,\e*1.35,0) node[left=1pt] {$\overrightarrow{e_\perp}$};
+    \draw[vecteur, dzUn] (P) -- (0,0,0) node[pos=0.3, below left=-1pt] {$\overrightarrow{k_i}$};
+    \node[point] at (P) {};
+    \draw[vecteur, dzDeux] (0,0,0) -- ({\k*cos(\i)},0,{\k*sin(\i)}) node[right=1pt] {$\overrightarrow{k_r}$};
+    \draw[thin, dzUn] plot[domain=0:\i, samples=20, variable=\a] ({0.85*cos(\a)},0,{-0.85*sin(\a)}); \node[dzUn] at ({1.1*cos(\i/2)},0,{-1.1*sin(\i/2)}) {$i$};
+    \draw[thin, dzDeux] plot[domain=0:\i, samples=20, variable=\a] ({0.85*cos(\a)},0,{0.85*sin(\a)}); \node[dzDeux] at ({1.1*cos(\i/2)},0,{1.1*sin(\i/2)}) {$r$};
+    \draw[thin, dzTrois] plot[domain=0:\t, samples=20, variable=\a] ({-1.35*cos(\a)},0,{1.35*sin(\a)}); \node[dzTrois] at ({-1.6*cos(\t/2)},0,{1.6*sin(\t/2)}) {$t$};
+    \Milieu{(2.9,0,-4.1)}{$n_1$} \Milieu{(-2.1,0,-4.1)}{$n_2$}
+\end{tikzpicture}

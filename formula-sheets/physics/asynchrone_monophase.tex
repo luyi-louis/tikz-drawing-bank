@@ -1,0 +1,11 @@
+% Moteur monophasé : enroulement principal, enroulement auxiliaire à 90 degrés alimenté à travers un condensateur, rotor à cage
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw (0,0) to[sV] (0,3.2) -- (2.9,3.2) (2,3.2) to[L, l_=principal, i>^=$i_p$] (2,0) (2.9,3.2) -- (2.9,2.4) to[L, l=auxiliaire] (4.5,2.4) -- (5.3,2.4) to[C, l=$C$] (5.3,0) -- (0,0);
+  \draw[trait, fill=dzMatiereDeux] (3.7,1.1) circle (0.62); \foreach \a in {0,45,...,315} \fill[dzDeux] ($(3.7,1.1)+(\a:0.47)$) circle (0.055); \draw[thin] (3.7,1.1) circle (0.12); \node[below, font=\footnotesize] at (3.7,0.45) {rotor}; \node[circ] at (2,3.2) {}; \node[circ] at (2,0) {};
+  \draw[fleche courant] (4.65,2.4) -- (5.15,2.4) node[midway, above=1pt] {$i_a$}; \draw[fleche tension] (-0.5,1.2) -- (-0.5,2) node[midway, left] {$v$};
+\end{tikzpicture}

@@ -1,0 +1,9 @@
+% Paroi entre deux thermostats en régime permanent : le flux thermique se conserve, le flux d'entropie augmente
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzTrois!15] (0,0) rectangle (1.2,2.6); \draw[trait, fill=dzUn!12] (3.6,0) rectangle (4.8,2.6); \draw[trait, fill=dzMatiere!60] (1.2,0) rectangle (3.6,2.6); \node at (0.6,2.25) {$T_c$}; \node at (4.2,2.25) {$T_f$};
+  \draw[vecteur, dzTrois] (0.5,1.5) -- (4.3,1.5) node[midway, above, text=black] {$\Phi$}; \fill[dzUn!45] (0.5,0.55) -- (3.9,0.4) -- (3.9,0.28) -- (4.3,0.7) -- (3.9,1.12) -- (3.9,1.0) -- (0.5,0.85) -- cycle; \node at (2.3,0.7) {entropie};
+  \node[below] at (0.6,0) {$\dfrac{\Phi}{T_c}$}; \node[below] at (4.2,0) {$\dfrac{\Phi}{T_f}$}; \node[below] at (2.4,-0.12) {$+\,\sigma_c$};
+\end{tikzpicture}

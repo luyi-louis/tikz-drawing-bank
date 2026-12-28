@@ -1,0 +1,11 @@
+% Aire algébrique : comptée positivement au-dessus de l'axe, négativement au-dessous ; f(x) = 1,6 cos(0,9 (x - 0,6))
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathdeclarefunction*{faire}{1}{\pgfmathparse{1.6*cos(deg(0.9*(#1-0.6)))}}
+  \pgfmathsetmacro{\a}{0.4}\pgfmathsetmacro{\b}{4.2}\pgfmathsetmacro{\c}{0.6+rad(90)/0.9}\pgfmathsetmacro{\fa}{faire(\a)}\pgfmathsetmacro{\fb}{faire(\b)}
+  \fill[dzUn!15] (\a,0) -- plot[domain=\a:\c, samples=40] (\x,{faire(\x)}) -- cycle; \fill[dzDeux!25] (\c,0) -- plot[domain=\c:\b, samples=40] (\x,{faire(\x)}) -- (\b,0) -- cycle;
+  \draw[axe] (-0.3,0) -- (4.8,0) node[below] {$x$}; \draw[axe] (0,-1.9) -- (0,2.2) node[left] {$y$};
+  \draw[aide] (\a,0) -- (\a,\fa) (\b,0) -- (\b,\fb); \draw[rayon] plot[domain=0.05:4.55, samples=60] (\x,{faire(\x)}); \node[right] at (1.15,1.55) {$f$};
+  \node at (1.15,0.65) {$+$}; \node at (3.5,-0.65) {$-$}; \node[below] at (\a,0) {$a$}; \node[above] at (\b,0) {$b$};
+\end{tikzpicture}

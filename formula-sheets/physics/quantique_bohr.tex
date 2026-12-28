@@ -1,0 +1,9 @@
+% Atome de Bohr : orbites de rayons 1, 4 et 9 fois le rayon de Bohr, à l'échelle, et émission d'un photon
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \foreach \n in {1,2,3} \draw[trait, dzAide] (0,0) circle ({0.24*\n*\n}); \fill[dzTrois] (0,0) circle (2.2pt); \node[below right=-2pt] at (0.2,-0.12) {\footnotesize $+e$}; \draw[aide, black, ->] (0,0) -- (200:2.16) node[pos=0.75, above, sloped] {$9\,a_0$};
+  \fill[dzUn] (60:2.16) circle (2.4pt); \node[above right=-1pt] at (60:2.16) {$-e$}; \draw[transition, dzUn] (60:2.08) -- (60:1.01); \draw[onde, dzDeux] (50:1.51) -- ++(10:1.6) node[right, text=black] {$h\nu$}; \draw[vecteur] (120:2.16) -- ++(30:0.75) node[above, pos=0.6] {$\vv{v}$}; \fill[dzUn!60] (120:2.16) circle (2pt);
+  \node[fill=white, inner sep=1pt] at (-90:0.96) {\footnotesize $n=2$}; \node[fill=white, inner sep=1pt] at (-90:2.16) {\footnotesize $n=3$};
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+% Parallèle de latitude 40 degrés, plan méridien, T vers le lecteur : la courbure se partage entre la normale et le plan tangent
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait] (-8:2.6) arc[start angle=-8, end angle=98, radius=2.6]; \draw[axe optique] (0,-0.35) -- (0,3.2); \draw[fin] (0,0) -- (3.0,0); \draw[aide] (0,0) -- (1.992,1.671) (0,1.671) -- (1.992,1.671); \draw[fin] (0.6,0) arc[start angle=0, end angle=40, radius=0.6]; \node at (20.0:0.82) {$\lambda$};
+  \draw[aide] (1.034,0.868) -- (0.360,1.671) -- (1.318,2.475); \draw[vecteur, dzUn] (1.992,1.671) -- (1.034,0.868) node[below right, inner sep=2pt] {$\kappa_n\,\vv n$}; \draw[vecteur, dzDeux] (1.992,1.671) -- (1.318,2.475) node[above right, inner sep=1pt] {$\kappa_g\,(\vv n\wedge\vv T)$}; \draw[vecteur, dzTrois] (1.992,1.671) -- (0.360,1.671) node[left, inner sep=2pt, xshift=-11pt] {$\kappa\,\vv N$};
+  \VersNous{(1.992,1.671)} \node[right, inner sep=6pt] at (1.992,1.671) {$\vv T$}; \node[below left, inner sep=2pt] at (0,0) {$O$};
+\end{tikzpicture}

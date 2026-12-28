@@ -1,0 +1,9 @@
+% Montage Darlington : le courant d'émetteur du premier transistor est le courant de base du second
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw (0,0.75) node[npn] (A) {} (1.3,-0.05) node[npn] (B) {}; \draw (A.E) |- (B.B) (A.C) -- ++(0,0.2) coordinate (h) -- (h -| B.C) (B.C) -- (h -| B.C) -- ++(0,0.4) node[ocirc] {} node[right] {C} (A.B) node[ocirc] {} node[left] {B} (B.E) -- ++(0,-0.2) node[ocirc] {} node[right] {E}; \node[circ] at (h -| B.C) {}; \node[right] at (A.center) {$\beta_1$}; \node[right] at (B.center) {$\beta_2$};
+\end{tikzpicture}

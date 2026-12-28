@@ -1,0 +1,9 @@
+% Michelson et Morley, vus d'un éther supposé fixe : pendant l'aller et retour, l'appareil avance ; vitesse exagérée, 0,3 c
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[aide] (0,-0.5) -- (0,0) (0.629,-0.5) -- (0.629,2.0); \Miroir{(1.079,2.0)}{(0.179,2.0)} \draw[very thick, dzAide] (-0.45,2.0) -- (0.45,2.0);
+  \draw[very thick, dzAide] (-0.35,-0.35) -- (0.35,0.35); \draw[very thick] (0.908,-0.35) -- (1.608,0.35); \draw[rayon, fleche=0.6] (-0.9,0) -- (0,0); \draw[rayon, fleche] (0,0) -- (0.629,1.98); \draw[rayon, fleche] (0.629,1.98) -- (1.258,0); \draw[rayon deux, fleche=0.7] (0,0) -- (3.3,0);
+  \Miroir{(3.3,-0.45)}{(3.3,0.45)} \draw[cote] (0,-0.5) -- (0.629,-0.5) node[midway, below=2.2pt, inner sep=2pt] {$v\,\frac{\Delta t}2$}; \draw[cote] (-1.15,0) -- (-1.15,2.0) node[midway, left] {$L$}; \draw[vecteur, dzTrois] (2.2,1.35) -- (3.0,1.35) node[right, text=black] {$\vv v$}; \node[above] at (2.65,1.45) {Terre};
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+% Premiers niveaux du lithium : sous-couche de l'électron externe, terme (L, S), niveau (J) ; énergies mesurées, NIST ASD ; dans un doublet, J = L - 1/2 au plus bas
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw[axe] (0,-.4) -- (0,8.3) node[left] {énergie};
+    \foreach \y/\c/\t in {0/2\mathrm{s}/S, 2.2/2\mathrm{p}/P, 4.4/3\mathrm{s}/S, 6.4/3\mathrm{d}/D} {\node[left] at (-.15,\y) {$(\c)$}; \draw[niveau] (.9,\y) -- (2.7,\y) node[midway, above] {${}^2\mathrm{\t}$};}
+    \foreach \y/\t in {0/{{}^2\mathrm{S}_{1/2}}, 1.6/{{}^2\mathrm{P}_{1/2}}, 2.8/{{}^2\mathrm{P}_{3/2}}, 4.4/{{}^2\mathrm{S}_{1/2}}, 5.8/{{}^2\mathrm{D}_{3/2}}, 7/{{}^2\mathrm{D}_{5/2}}} \draw[niveau] (3.9,\y) -- (5.7,\y) node[midway, above] {$\t$};
+    \draw[thick, dotted] (2.7,2.2) -- (3.9,1.6) (2.7,2.2) -- (3.9,2.8) (2.7,6.4) -- (3.9,5.8) (2.7,6.4) -- (3.9,7);
+    \foreach \y in {0,4.4} \draw[thin, dotted, dzAide] (2.7,\y) -- (3.9,\y);
+    \foreach \y/\e in {0/0, 2.2/{1{,}85}, 4.4/{3{,}37}, 6.4/{3{,}88}} \node[right] at (5.9,\y) {$\e$};
+    \node[right] at (5.9,8.1) {$E$ [eV]}; \node at (1.8,8.1) {terme}; \node at (4.8,8.1) {niveau};
+    \node[right] at (7.3,2.2) {écart en $J$ : $0{,}042$ meV}; \node[right] at (7.3,6.4) {écart en $J$ : $0{,}005$ meV};
+    \node[right, align=left, font=\small] at (7.3,.35) {énergies mesurées (NIST)\\échelle non respectée};
+\end{tikzpicture}

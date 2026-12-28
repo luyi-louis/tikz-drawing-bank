@@ -1,0 +1,28 @@
+% Modulateur acousto-optique : une cale piézoélectrique crée l'onde acoustique, qui diffracte le rayon incident
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % cristal de longueur L et d'indice n ; angle i dans l'air, r dans le cristal (Snell)
+    \pgfmathsetmacro{\L}{4.6}\pgfmathsetmacro{\n}{1.5}\pgfmathsetmacro{\i}{30}
+    \pgfmathsetmacro{\r}{asin(sin(\i)/\n)}
+    \pgfmathsetmacro{\pas}{0.48}% période acoustique
+    \pgfmathsetmacro{\y}{0.65+2*\pas}% plan où le rayon est diffracté
+    \pgfmathsetmacro{\h}{\L/2*tan(\r)}\pgfmathsetmacro{\d}{2.1}\pgfmathsetmacro{\e}{\d*tan(\i)}
+    \draw[matiere] (0,0) -- (\L,0) -- (\L,3.6) -- (0,4.9) -- cycle;
+    \foreach \m in {0,...,5} \draw[thin, dashed] (0.25,{0.65+\m*\pas}) -- ({\L-0.25},{0.65+\m*\pas});
+    \draw[trait, fill=dzMatiereDeux] ({\L/2-1.45},-0.75) rectangle ({\L/2+1.45},0) node[midway] {piézo};
+    % rayons
+    \draw[rayon, fleche=0.5] (-\d,{\y+\h+\e}) -- (0,{\y+\h});
+    \draw[rayon, fleche=0.6] (0,{\y+\h}) -- ({\L/2},\y);
+    \draw[rayon] ({\L/2},\y) -- (\L,{\y-\h});
+    \draw[rayon, ->] (\L,{\y-\h}) -- ({\L+\d},{\y-\h-\e});
+    \draw[rayon trois] ({\L/2},\y) -- (\L,{\y+\h});
+    \draw[rayon trois, ->] (\L,{\y+\h}) -- ({\L+\d},{\y+\h+\e});
+    \node[above, dzUn] at (-\d+0.2,{\y+\h+\e}) {rayon incident};
+    \node[above, dzTrois] at ({\L+\d},{\y+\h+\e}) {rayon diffracté};
+    \node[below, dzUn] at ({\L+\d},{\y-\h-\e}) {rayon transmis};
+    \node[align=center] (P) at (-1.75,0.89) {plans d'onde\\ acoustiques};
+    \draw[thin] (P.east) -- (0.25,0.65) (P.east) -- (0.25,{0.65+\pas});
+    \draw[cote] (0,-1.05) -- (\L,-1.05) node[midway, below] {$\ell$};
+    \draw[aide] (0,0) -- (0,-1.2) (\L,0) -- (\L,-1.2);
+\end{tikzpicture}

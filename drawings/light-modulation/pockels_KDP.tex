@@ -1,0 +1,20 @@
+% Effet Pockels dans le KDP : champ appliqué selon z, axes propres tournés de pi/4 autour de z, nouveaux indices
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % projection orthogonale : vue d'azimut \az et d'élévation \el ; rayon 3 cm
+    \pgfmathsetmacro\az{20}\pgfmathsetmacro\el{24}\pgfmathsetmacro\U{3}
+    \pgfmathsetmacro\rx{-\U*sin(\az)}\pgfmathsetmacro\ry{\U*cos(\az)}
+    \pgfmathsetmacro\wx{-\U*sin(\el)*cos(\az)}\pgfmathsetmacro\wy{-\U*sin(\el)*sin(\az)}\pgfmathsetmacro\wz{\U*cos(\el)}
+    \begin{scope}[x={(\rx cm,\wx cm)}, y={(\ry cm,\wy cm)}, z={(0cm,\wz cm)}]
+    \draw[matiere] plot[domain=0:360, samples=121, variable=\t] ({cos(\t)},{sin(\t)},0) -- cycle;
+    \draw[vecteur] (0,0,0) -- (1,0,0) node[below left=1pt and -4pt, align=center] {$x$\\ $n_x=n_o$};
+    \draw[vecteur] (0,0,0) -- (0,1,0) node[below right=0pt and 1pt, align=left] {$y$\\ $n_y=n_o$};
+    \draw[vecteur] (0,0,0) -- (0,0,1.05) node[right=2pt, align=left] {$z,\,z'$\\ $n_z=n_e$\\ $n_{z'}=n_e$};
+    \draw[vecteur, dzUn] (0,0,0) -- ({cos(45)},{sin(45)},0) node[below right=1pt and -2pt, align=left] {$x'$\\ $n_{x'}=n_o-\frac{1}{2}\,{n_o}^3r_e\,\mathcal{E}_z$};
+    \draw[vecteur, dzUn] (0,0,0) -- ({cos(135)},{sin(135)},0) node[above right=1pt and -2pt, align=left] {$y'$\\ $n_{y'}=n_o+\frac{1}{2}\,{n_o}^3r_e\,\mathcal{E}_z$};
+    \foreach \d in {0,90} \draw[thin, ->] plot[domain=\d:\d+44, samples=20, variable=\t] ({0.42*cos(\t)},{0.42*sin(\t)},0);
+    \node at ({0.66*cos(22)},{0.66*sin(22)},0) {$\pi/4$}; \node at ({0.6*cos(112)},{0.6*sin(112)},0) {$\pi/4$};
+    \draw[vecteur, dzDeux] (0,-0.62,0) -- (0,-0.62,1) node[pos=0.65, left] {$\vec{\mathcal{E}}=\mathcal{E}_z\,\hat{z}$};
+    \end{scope}
+\end{tikzpicture}

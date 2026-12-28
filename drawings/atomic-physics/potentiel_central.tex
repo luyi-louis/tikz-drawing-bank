@@ -1,0 +1,18 @@
+% Énergie potentielle de l'électron externe du lithium : noyau Z = 3 et deux électrons 1s de charge effective 2,69 ; cas limites -K/r et -ZK/r, K = e^2/(4 pi eps_o) = 14,4 eV.A
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \begin{axis}[graphetechnique, scale only axis, width=8.42cm, height=5.2cm, xmin=0, xmax=0.8, ymin=-600, ymax=0, clip=true,
+        xtick={0,0.2,...,0.8}, ytick={-600,-500,...,0}, minor x tick num=3, minor y tick num=4,
+        xticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1, use comma},
+        xlabel={Distance au noyau $r$ [Å]}, ylabel={Énergie potentielle $V_c$ [eV]}, samples=401]
+        % r en angstroms, r/a_o = r/0,5292 ; à -600 eV la courbe est à 0,014 A de -ZK/r et à 0,034 A de -K/r, au-delà de 0,4 A elle suit -K/r
+        \addplot[courbeb, domain=0.02:0.8] {-14.4/x};
+        \addplot[courbec, domain=0.06:0.8] {-43.2/x};
+        \addplot[courbea, domain=0.05:0.8] {-14.4/x*(1+2*exp(-2*2.6875*x/0.5292)*(1+2.6875*x/0.5292))};
+        \node[oiVermillon, font=\small, inner sep=1pt, fill=white, fill opacity=.85, text opacity=1] at (axis cs:0.15,-27) {$-K/r$};
+        \node[oiBleu, font=\small, inner sep=1pt, fill=white, fill opacity=.85, text opacity=1] at (axis cs:0.285,-103) {$V_c$};
+        \node[oiVert, anchor=north west, font=\small, inner sep=2pt, fill=white, fill opacity=.85, text opacity=1] at (axis cs:0.3,-172) {$-Z\,K/r$};
+        \node[anchor=south east, align=left, font=\small, fill=white, fill opacity=.85, text opacity=1, inner sep=3pt] at (axis cs:0.79,-585) {lithium, $Z=3$\\$K=14{,}4$ eV$\cdot$Å};
+    \end{axis}
+\end{tikzpicture}

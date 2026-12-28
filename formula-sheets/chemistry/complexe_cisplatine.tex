@@ -1,0 +1,74 @@
+% Effet trans : le ligand en trans d'un chlorure part avant celui en trans d'un ammoniac ; deux ordres, deux isomères
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thick, black] (-0.206,0.183) -- (-0.483,0.428);
+  \draw[thick, black] (0.206,0.183) -- (0.483,0.428);
+  \draw[thick, black] (0.206,-0.183) -- (0.483,-0.428);
+  \draw[thick, black] (-0.206,-0.183) -- (-0.483,-0.428);
+  \node[inner sep=0pt, text=black] at (0.000,0.000) {$\mathrm{Pt}$};
+  \node[inner sep=0pt, text=black] at (-0.660,0.550) {$\mathrm{Cl}$};
+  \node[inner sep=0pt, text=black] at (0.660,0.550) {$\mathrm{Cl}$};
+  \node[inner sep=0pt, text=black] at (0.660,-0.550) {$\mathrm{Cl}$};
+  \node[inner sep=0pt, text=black] at (-0.660,-0.550) {$\mathrm{Cl}$};
+  \draw[thick, ->, black] (1.500,0.000) -- (2.750,0.000) node[midway, above, inner sep=2pt, align=center, font=\footnotesize] {$\mathrm{NH_3}$} node[midway, below, inner sep=2pt, align=center, font=\footnotesize] {$-\mathrm{Cl^-}$};
+  \draw[thick, black] (3.894,0.183) -- (3.617,0.428);
+  \draw[thick, black] (4.306,0.183) -- (4.583,0.428);
+  \draw[thick, black] (4.306,-0.183) -- (4.583,-0.428);
+  \draw[thick, black] (3.894,-0.183) -- (3.617,-0.428);
+  \node[inner sep=0pt, text=black] at (4.100,0.000) {$\mathrm{Pt}$};
+  \node[inner sep=0pt, text=black] at (3.440,0.550) {$\mathrm{Cl}$};
+  \node[inner sep=0pt, text=black] at (4.760,0.550) {$\mathrm{Cl}$};
+  \node[inner sep=0pt, text=black] at (4.865,-0.550) {$\mathrm{NH_3}$};
+  \node[inner sep=0pt, text=black] at (3.440,-0.550) {$\mathrm{Cl}$};
+  \draw[thick, ->, black] (5.600,0.000) -- (6.950,0.000) node[midway, above, inner sep=2pt, align=center, font=\footnotesize] {$\mathrm{NH_3}$} node[midway, below, inner sep=2pt, align=center, font=\footnotesize] {$-\mathrm{Cl^-}$};
+  \draw[thick, black] (8.094,0.183) -- (7.817,0.428);
+  \draw[thick, black] (8.506,0.183) -- (8.783,0.428);
+  \draw[thick, black] (8.506,-0.183) -- (8.783,-0.428);
+  \draw[thick, black] (8.094,-0.183) -- (7.817,-0.428);
+  \node[inner sep=0pt, text=black] at (8.300,0.000) {$\mathrm{Pt}$};
+  \node[inner sep=0pt, text=black] at (7.640,0.550) {$\mathrm{Cl}$};
+  \node[inner sep=0pt, text=black] at (8.960,0.550) {$\mathrm{Cl}$};
+  \node[inner sep=0pt, text=black] at (9.065,-0.550) {$\mathrm{NH_3}$};
+  \node[inner sep=0pt, text=black] at (7.535,-0.550) {$\mathrm{H_3N}$};
+  \node[right] at (9.55,0.000) {\textit{cis}};
+  \draw[thick, black] (-0.206,-2.117) -- (-0.483,-1.872);
+  \draw[thick, black] (0.206,-2.117) -- (0.483,-1.872);
+  \draw[thick, black] (0.206,-2.483) -- (0.483,-2.728);
+  \draw[thick, black] (-0.206,-2.483) -- (-0.483,-2.728);
+  \node[inner sep=0pt, text=black] at (0.000,-2.300) {$\mathrm{Pt}$};
+  \node[inner sep=0pt, text=black] at (-0.765,-1.750) {$\mathrm{H_3N}$};
+  \node[inner sep=0pt, text=black] at (0.765,-1.750) {$\mathrm{NH_3}$};
+  \node[inner sep=0pt, text=black] at (0.765,-2.850) {$\mathrm{NH_3}$};
+  \node[inner sep=0pt, text=black] at (-0.765,-2.850) {$\mathrm{H_3N}$};
+  \draw[thick, ->, black] (1.500,-2.300) -- (2.750,-2.300) node[midway, above, inner sep=2pt, align=center, font=\footnotesize] {$\mathrm{Cl^-}$} node[midway, below, inner sep=2pt, align=center, font=\footnotesize] {$-\mathrm{NH_3}$};
+  \draw[thick, black] (3.894,-2.117) -- (3.617,-1.872);
+  \draw[thick, black] (4.306,-2.117) -- (4.583,-1.872);
+  \draw[thick, black] (4.306,-2.483) -- (4.583,-2.728);
+  \draw[thick, black] (3.894,-2.483) -- (3.617,-2.728);
+  \node[inner sep=0pt, text=black] at (4.100,-2.300) {$\mathrm{Pt}$};
+  \node[inner sep=0pt, text=black] at (3.440,-1.750) {$\mathrm{Cl}$};
+  \node[inner sep=0pt, text=black] at (4.865,-1.750) {$\mathrm{NH_3}$};
+  \node[inner sep=0pt, text=black] at (4.865,-2.850) {$\mathrm{NH_3}$};
+  \node[inner sep=0pt, text=black] at (3.335,-2.850) {$\mathrm{H_3N}$};
+  \draw[thick, ->, black] (5.600,-2.300) -- (6.950,-2.300) node[midway, above, inner sep=2pt, align=center, font=\footnotesize] {$\mathrm{Cl^-}$} node[midway, below, inner sep=2pt, align=center, font=\footnotesize] {$-\mathrm{NH_3}$};
+  \draw[thick, black] (8.094,-2.117) -- (7.817,-1.872);
+  \draw[thick, black] (8.506,-2.117) -- (8.783,-1.872);
+  \draw[thick, black] (8.506,-2.483) -- (8.783,-2.728);
+  \draw[thick, black] (8.094,-2.483) -- (7.817,-2.728);
+  \node[inner sep=0pt, text=black] at (8.300,-2.300) {$\mathrm{Pt}$};
+  \node[inner sep=0pt, text=black] at (7.640,-1.750) {$\mathrm{Cl}$};
+  \node[inner sep=0pt, text=black] at (9.065,-1.750) {$\mathrm{NH_3}$};
+  \node[inner sep=0pt, text=black] at (8.960,-2.850) {$\mathrm{Cl}$};
+  \node[inner sep=0pt, text=black] at (7.535,-2.850) {$\mathrm{H_3N}$};
+  \node[right] at (9.55,-2.300) {\textit{trans}};
+  \node[above right, inner sep=0pt] at (1.24,0.75) {\footnotesize $2-$};
+  \node[above right, inner sep=0pt] at (5.34,0.75) {\footnotesize $-$};
+  \node[above right, inner sep=0pt] at (1.24,-1.55) {\footnotesize $2+$};
+  \node[above right, inner sep=0pt] at (5.34,-1.55) {\footnotesize $+$};
+  \draw[thin] (-1.08,0.80) -- (-1.18,0.80) -- (-1.18,-0.80) -- (-1.08,-0.80) (1.08,0.80) -- (1.18,0.80) -- (1.18,-0.80) -- (1.08,-0.80);
+  \draw[thin] (3.02,0.80) -- (2.92,0.80) -- (2.92,-0.80) -- (3.02,-0.80) (5.18,0.80) -- (5.28,0.80) -- (5.28,-0.80) -- (5.18,-0.80);
+  \draw[thin] (-1.08,-1.50) -- (-1.18,-1.50) -- (-1.18,-3.10) -- (-1.08,-3.10) (1.08,-1.50) -- (1.18,-1.50) -- (1.18,-3.10) -- (1.08,-3.10);
+  \draw[thin] (3.02,-1.50) -- (2.92,-1.50) -- (2.92,-3.10) -- (3.02,-3.10) (5.18,-1.50) -- (5.28,-1.50) -- (5.28,-3.10) -- (5.18,-3.10);
+\end{tikzpicture}

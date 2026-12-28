@@ -1,0 +1,11 @@
+% Schéma-blocs d'un moteur à courant continu à flux constant
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \tikzset{b/.style={draw, thick, fill=gray!15, minimum height=8mm, inner sep=3pt}, s/.style={draw, thick, circle, minimum size=5mm, inner sep=0pt}}
+  \node[s] (s1) at (0,0) {}; \node[b] (el) at (1.75,0) {$\dfrac{1}{R+Lp}$}; \node[b] (k1) at (3.6,0) {$K$}; \node[s] (s2) at (5,0) {}; \node[b] (me) at (6.7,0) {$\dfrac{1}{f+Jp}$}; \node[b] (k2) at (3.6,-1.5) {$K$};
+  \draw[thick, ->] (-1.1,0) node[left] {$U$} -- (s1); \draw[thick, ->] (s1) -- (el); \draw[thick, ->] (el) -- (k1) node[midway, above] {$I$}; \draw[thick, ->] (k1) -- (s2) node[midway, above, xshift=-1mm] {$C_{em}$}; \draw[thick, ->] (s2) -- (me); \draw[thick, ->] (me) -- (8.6,0) node[right] {$\Omega$};
+  \draw[thick, ->] (5,1.1) node[above] {$C_r$} -- (s2); \draw[thick, ->] (8.1,0) |- (k2); \draw[thick, ->] (k2) -| (s1) node[pos=0.25, below] {$E$}; \node[point] at (8.1,0) {};
+  \node[font=\footnotesize] at (-0.42,0.22) {$+$}; \node[font=\footnotesize] at (0.2,-0.42) {$-$}; \node[font=\footnotesize] at (4.62,-0.24) {$+$}; \node[font=\footnotesize] at (5.2,0.42) {$-$};
+\end{tikzpicture}

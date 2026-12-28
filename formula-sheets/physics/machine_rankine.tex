@@ -1,0 +1,19 @@
+% Cycle de Rankine à vapeur saturée entre 30 et 270 °C, diagramme (T,s) de l'eau calculé (IAPWS) ; la compression du liquide, 1-2, est trop courte pour se voir
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=6.15cm, height=3.80cm, xmin=0, xmax=10, ymin=200, ymax=700, xtick={0,2,...,10}, ytick={200,300,...,700}, minor x tick num=3, minor y tick num=4, xlabel={$s$ [kJ$\cdot$K$^{-1}$$\cdot$kg$^{-1}$]}, ylabel={$T$ [K]}]
+    \addplot[draw=none, fill=black!12] coordinates {(0.4368,303.1) (0.6667,320.3) (0.8848,337.4) (1.093,354.6) (1.291,371.7) (1.481,388.9) (1.665,406) (1.842,423.1) (2.013,440.3) (2.18,457.4) (2.344,474.6) (2.504,491.7) (2.662,508.9) (2.819,526) (2.976,543.1) (5.93,543.1) (5.93,303.1)} -- cycle;
+    \addplot[aide, black, line width=0.9pt] coordinates {(-7.002e-09,273.2) (0.1424,282.6) (0.2796,292) (0.4123,301.4) (0.5407,310.8) (0.6654,320.2) (0.7864,329.6) (0.9042,339) (1.019,348.4) (1.131,357.8) (1.24,367.2) (1.346,376.6) (1.451,386) (1.553,395.4) (1.652,404.8) (1.751,414.3) (1.847,423.7) (1.942,433.1) (2.035,442.5) (2.127,451.9) (2.217,461.3) (2.307,470.7) (2.396,480.1) (2.484,489.5) (2.571,498.9) (2.657,508.3) (2.744,517.7) (2.83,527.1) (2.916,536.5) (3.002,545.9) (3.088,555.3) (3.176,564.8) (3.264,574.2) (3.354,583.6) (3.447,593) (3.543,602.4) (3.645,611.8) (3.754,621.2) (3.878,630.6) (4.036,640) (4.081,642) (4.1,642.7) (4.12,643.5) (4.142,644.2) (4.168,644.9) (4.2,645.6) (4.243,646.4) (4.376,647.1) (4.447,647.1) (4.614,646.4) (4.675,645.6) (4.72,644.9) (4.756,644.2) (4.788,643.5) (4.816,642.7) (4.841,642) (4.901,640) (5.099,630.6) (5.238,621.2) (5.351,611.8) (5.449,602.4) (5.538,593) (5.62,583.6) (5.697,574.2) (5.771,564.8) (5.841,555.3) (5.91,545.9) (5.977,536.5) (6.044,527.1) (6.11,517.7) (6.176,508.3) (6.243,498.9) (6.31,489.5) (6.379,480.1) (6.448,470.7) (6.52,461.3) (6.594,451.9) (6.671,442.5) (6.75,433.1) (6.833,423.7) (6.919,414.3) (7.01,404.8) (7.106,395.4) (7.207,386) (7.313,376.6) (7.427,367.2) (7.548,357.8) (7.678,348.4) (7.817,339) (7.966,329.6) (8.127,320.2) (8.301,310.8) (8.489,301.4) (8.693,292) (8.914,282.6) (9.154,273.2)};
+    \addplot[dzTrois, line width=1.2pt] coordinates {(0.4368,303.1) (0.6667,320.3) (0.8848,337.4) (1.093,354.6) (1.291,371.7) (1.481,388.9) (1.665,406) (1.842,423.1) (2.013,440.3) (2.18,457.4) (2.344,474.6) (2.504,491.7) (2.662,508.9) (2.819,526) (2.976,543.1)};
+    \addplot[dzTrois, line width=1.2pt] coordinates {(2.976,543.1) (5.93,543.1)};
+    \addplot[black, line width=1.2pt] coordinates {(5.93,543.1) (5.93,303.1)};
+    \addplot[dzUn, line width=1.2pt] coordinates {(5.93,303.1) (0.4368,303.1)};
+    \fill (axis cs:0.437,303.15) circle (1.6pt) node[below right=0pt] {$1{,}\,2$}; \fill (axis cs:2.976,543.15) circle (1.6pt) node[above left=-1pt] {$3$}; \fill (axis cs:5.930,543.15) circle (1.6pt) node[above right=-1pt] {$4$}; \fill (axis cs:5.930,303.15) circle (1.6pt) node[below=0pt] {$5$}; \node[above] at (axis cs:4.4,543.15) {$Q_c$}; \node[above] at (axis cs:3.2,303.15) {$Q_f$};
+  \end{axis}
+\end{tikzpicture}

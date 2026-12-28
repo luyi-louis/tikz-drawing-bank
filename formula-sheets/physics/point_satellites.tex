@@ -1,0 +1,8 @@
+% Terre, orbites GPS et géostationnaire à l'échelle, vues du pôle nord ; zone vue par le satellite géostationnaire
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[thick, dzUn] (0,0) circle (3.012); \draw[thick, dzDeux, dashed] (0,0) circle (1.897); \draw[trait, fill=dzMatiere] (0,0) circle (0.456); \draw[thin, dzTrois] (0,0) circle (0.485);
+  \draw[aide] (3.012,0) -- (81.30:0.456) (3.012,0) -- (-81.30:0.456); \draw[very thick, dzUn] (-81.30:0.456) arc[start angle=-81.30, end angle=81.30, radius=0.456]; \fill[dzUn] (3.012,0) circle (2.4pt); \draw[vecteur, dzUn] (3.012,0) -- ++(0,0.95) node[right, inner sep=2pt] {$3{,}07\ \mathrm{km\cdot s^{-1}}$}; \fill[dzDeux] (130:1.897) circle (2.2pt);
+  \node[dzUn, right, inner sep=4pt] at (-45:3.012) {géostationnaire}; \node[dzDeux, fill=white, inner sep=1.5pt] at (90:1.897) {GPS}; \node[dzTrois] (I) at (-0.75,-1.05) {station}; \draw[thin, dzTrois] (I) -- (215:0.485); \draw[->, fin] (150:0.72) arc[start angle=150, end angle=205, radius=0.72]; \draw[cote] (0,0) -- (115:3.012) node[pos=0.8, fill=white, inner sep=1.5pt] {$42\,164\ \mathrm{km}$};
+\end{tikzpicture}

@@ -1,0 +1,9 @@
+% Corrosion par aération différentielle : goutte d'eau salée sur du fer, cathode au bord aéré, anode au centre
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[matiere] (-2.7,-0.9) rectangle (2.7,0); \draw[trait, fill=dzUn!15] (-1.9,0) .. controls (-1.5,1.35) and (1.5,1.35) .. (1.9,0) -- cycle; \draw[trait, fill=white] (-0.5,0) .. controls (-0.35,-0.35) and (0.35,-0.35) .. (0.5,0);
+  \draw[thick, dzUn, ->] (0.35,-0.45) -- (1.5,-0.45) node[midway, below] {$e^-$}; \draw[thick, dzUn, ->] (-0.35,-0.45) -- (-1.5,-0.45) node[midway, below] {$e^-$}; \draw[thick, dzTrois, ->] (0,-0.1) -- (0,0.42) node[above] {$\mathrm{Fe^{2+}}$}; \draw[thick, ->] (-2.3,0.95) -- (-1.6,0.4); \node[above] at (-2.3,0.9) {$\mathrm{O_2}$}; \draw[thick, ->] (2.3,0.95) -- (1.6,0.4); \node[above] at (2.3,0.9) {$\mathrm{O_2}$};
+  \foreach \x in {-1.25,-1.1,-0.95,0.95,1.1,1.25} \fill[dzDeux!80!black] (\x,0.07) circle (0.09); \draw[fin] (1.15,0.12) -- (1.5,1.4); \node[above] at (1.4,1.35) {rouille}; \node at (-2.25,-0.45) {fer};
+\end{tikzpicture}

@@ -1,0 +1,36 @@
+% Deux roulements à contact oblique : montage en X, centres de poussée rapprochés ; montage en O, centres écartés (angle de contact 35°)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzUn!18] (-2.2,-.62) rectangle (2.2,.62); \draw[thick, pattern=north east lines, pattern color=black!45] (-2.2,-.62) rectangle (2.2,.62);
+  \fill[dzMatiere!60] (-2.2,1.48) rectangle (2.2,1.95); \draw[thick, pattern=north west lines, pattern color=black!45] (-2.2,1.48) rectangle (2.2,1.95);
+  \fill[dzMatiere!60] (-2.2,-1.48) rectangle (2.2,-1.95); \draw[thick, pattern=north west lines, pattern color=black!45] (-2.2,-1.48) rectangle (2.2,-1.95);
+  \filldraw[thick, fill=white] (-1.6800000000000002,0.62) rectangle (-1.02,0.9); \filldraw[thick, fill=white] (-1.6800000000000002,1.2) rectangle (-1.02,1.48); \filldraw[thick, fill=dzMatiereDeux] (-1.35,1.05) circle (.24);
+  \draw[dzDeux, thick] (-1.651,1.480) -- (-0.615,0);
+  \filldraw[thick, fill=white] (-1.6800000000000002,-0.62) rectangle (-1.02,-0.9); \filldraw[thick, fill=white] (-1.6800000000000002,-1.2) rectangle (-1.02,-1.48); \filldraw[thick, fill=dzMatiereDeux] (-1.35,-1.05) circle (.24);
+  \draw[dzDeux, thick] (-1.651,-1.480) -- (-0.615,0);
+  \fill[dzDeux] (-0.615,0) circle (.08);
+  \filldraw[thick, fill=white] (1.02,0.62) rectangle (1.6800000000000002,0.9); \filldraw[thick, fill=white] (1.02,1.2) rectangle (1.6800000000000002,1.48); \filldraw[thick, fill=dzMatiereDeux] (1.35,1.05) circle (.24);
+  \draw[dzDeux, thick] (1.651,1.480) -- (0.615,0);
+  \filldraw[thick, fill=white] (1.02,-0.62) rectangle (1.6800000000000002,-0.9); \filldraw[thick, fill=white] (1.02,-1.2) rectangle (1.6800000000000002,-1.48); \filldraw[thick, fill=dzMatiereDeux] (1.35,-1.05) circle (.24);
+  \draw[dzDeux, thick] (1.651,-1.480) -- (0.615,0);
+  \fill[dzDeux] (0.615,0) circle (.08);
+  \draw[axe optique] (-2.5,0) -- (2.5,0);
+  \fill[dzUn!18] (4.0,-.62) rectangle (8.4,.62); \draw[thick, pattern=north east lines, pattern color=black!45] (4.0,-.62) rectangle (8.4,.62);
+  \fill[dzMatiere!60] (4.0,1.48) rectangle (8.4,1.95); \draw[thick, pattern=north west lines, pattern color=black!45] (4.0,1.48) rectangle (8.4,1.95);
+  \fill[dzMatiere!60] (4.0,-1.48) rectangle (8.4,-1.95); \draw[thick, pattern=north west lines, pattern color=black!45] (4.0,-1.48) rectangle (8.4,-1.95);
+  \filldraw[thick, fill=white] (4.52,0.62) rectangle (5.18,0.9); \filldraw[thick, fill=white] (4.52,1.2) rectangle (5.18,1.48); \filldraw[thick, fill=dzMatiereDeux] (4.85,1.05) circle (.24);
+  \draw[dzDeux, thick] (5.151,1.480) -- (4.115,0);
+  \filldraw[thick, fill=white] (4.52,-0.62) rectangle (5.18,-0.9); \filldraw[thick, fill=white] (4.52,-1.2) rectangle (5.18,-1.48); \filldraw[thick, fill=dzMatiereDeux] (4.85,-1.05) circle (.24);
+  \draw[dzDeux, thick] (5.151,-1.480) -- (4.115,0);
+  \fill[dzDeux] (4.115,0) circle (.08);
+  \filldraw[thick, fill=white] (7.220000000000001,0.62) rectangle (7.880000000000001,0.9); \filldraw[thick, fill=white] (7.220000000000001,1.2) rectangle (7.880000000000001,1.48); \filldraw[thick, fill=dzMatiereDeux] (7.550000000000001,1.05) circle (.24);
+  \draw[dzDeux, thick] (7.249,1.480) -- (8.285,0);
+  \filldraw[thick, fill=white] (7.220000000000001,-0.62) rectangle (7.880000000000001,-0.9); \filldraw[thick, fill=white] (7.220000000000001,-1.2) rectangle (7.880000000000001,-1.48); \filldraw[thick, fill=dzMatiereDeux] (7.550000000000001,-1.05) circle (.24);
+  \draw[dzDeux, thick] (7.249,-1.480) -- (8.285,0);
+  \fill[dzDeux] (8.285,0) circle (.08);
+  \draw[axe optique] (3.7,0) -- (8.7,0);
+  \draw[thin] (-0.615,0) -- (-0.615,-2.35) (0.615,0) -- (0.615,-2.35) (4.115,0) -- (4.115,-2.35) (8.285,0) -- (8.285,-2.35);
+  \draw[cote] (-0.615,-2.25) -- (0.615,-2.25); \draw[cote] (4.115,-2.25) -- (8.285,-2.25); \node[below] at (0,-2.35) {en X : centres rapprochés}; \node[below] at (6.2,-2.35) {en O : centres écartés};
+\end{tikzpicture}

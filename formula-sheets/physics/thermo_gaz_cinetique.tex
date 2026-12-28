@@ -1,0 +1,11 @@
+% Gaz parfait : particules sans interaction, choc élastique sur une paroi, la composante normale de la vitesse s'inverse
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait] (3.4,0) -- (0,0) -- (0,2.8) -- (3.4,2.8); \Hachures{(3.4,0)}{(3.4,2.8)} \draw[very thick] (3.4,0) -- (3.4,2.8);
+  \foreach \x/\y/\a/\l in {0.46/0.77/288/0.40, 0.48/1.24/172/0.29, 1.49/1.61/266/0.49, 1.05/1.76/251/0.32, 1.89/1.16/221/0.30, 1.86/0.68/178/0.28, 1.37/1.11/327/0.35, 1.84/2.41/203/0.44, 0.26/1.79/118/0.28, 0.62/2.11/345/0.38, 3.09/2.50/150/0.37, 1.11/0.49/31/0.45, 0.26/0.34/340/0.45, 1.11/2.30/49/0.25, 2.80/0.24/185/0.28} { \draw[thin, dzAide, ->] (\x,\y) -- ++(\a:\l); \fill[dzAide] (\x,\y) circle (1.3pt); }
+  \draw[rayon, ->] (2.3,0.75) -- (3.36,1.36); \draw[rayon deux, ->] (3.36,1.44) -- (2.3,2.05); \fill[dzUn] (2.3,0.75) circle (1.8pt); \fill[dzDeux] (2.3,2.05) circle (1.8pt);
+  \node[below, text=dzUn] at (2.55,0.78) {$\vv{v}$}; \node[above, text=dzDeux] at (2.55,2.0) {$\vv{v}\,'$};
+  \draw[axe] (3.4,1.4) -- (4.5,1.4) node[below] {$x$}; \node[right] at (3.6,2.2) {$v'_x=-v_x$}; \node[right] at (3.6,0.6) {paroi $S$};
+\end{tikzpicture}

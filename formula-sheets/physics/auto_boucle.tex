@@ -1,0 +1,15 @@
+% Boucle fermée : correcteur C, procédé G, capteur B, perturbation à l'entrée du procédé, bruit de mesure
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \tikzset{b/.style={draw, thick, fill=gray!15, minimum height=7mm, minimum width=9mm, inner sep=3pt}, s/.style={draw, thick, circle, fill=white, minimum size=4.5mm, inner sep=0pt}, f/.style={thick, ->}, q/.style={font=\footnotesize, inner sep=1pt}}
+  \node[s] (s1) at (0,0) {}; \node[q] at ($(s1)+(145:0.40)$) {$+$}; \node[q] at ($(s1)+(-60:0.40)$) {$-$};
+  \node[s] (s2) at (4.2,0) {}; \node[q] at ($(s2)+(145:0.40)$) {$+$}; \node[q] at ($(s2)+(55:0.40)$) {$+$};
+  \node[s] (s3) at (4.2,-1.6) {}; \node[q] at ($(s3)+(35:0.40)$) {$+$}; \node[q] at ($(s3)+(-55:0.40)$) {$+$};
+
+  \node[b] (c) at (2.1,0) {$C(p)$}; \node[b] (g) at (6.0,0) {$G(p)$}; \node[b] (k) at (6.0,-1.6) {$B(p)$};
+  \draw[f] (-1.5,0) -- (s1) node[pos=0.25, above] {$E$}; \draw[f] (s1) -- (c) node[midway, above] {$\varepsilon$}; \draw[f] (c) -- (s2) node[midway, above] {$U$}; \draw[f] (s2) -- (g); \draw[f] (g) -- (8.8,0) node[pos=0.85, above] {$S$};
+  \draw[f, dzTrois] (4.2,1.1) node[above] {$D$, perturbation} -- (s2); \draw[f, dzDeux] (4.2,-2.7) node[below] {$N$, bruit de mesure} -- (s3);
+  \node[point] at (7.8,0) {}; \draw[f] (7.8,0) |- (k); \draw[f] (k) -- (s3); \draw[f] (s3) -| (s1);
+  \node[below, q] at (-1.15,-0.12) {consigne}; \node[below, q] at (8.5,-0.12) {sortie}; \node[below, q] at (2.1,-0.45) {correcteur}; \node[below, q] at (6.0,-0.45) {procédé}; \node[below, q] at (6.0,-2.05) {capteur};
+\end{tikzpicture}

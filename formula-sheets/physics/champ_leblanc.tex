@@ -1,0 +1,15 @@
+% Théorème de Leblanc : un champ pulsant est la somme de deux champs tournant en sens contraires, d'amplitude moitié
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thin, black!45] (0,0) circle (1.25); \draw[thin, dash pattern=on 4pt off 2pt on 1pt off 2pt] (-1.50,0) -- (1.50,0);
+  \draw[vecteur, dzUn, line width=1.2pt] (0,0) -- (1.175,0.428); \draw[vecteur, dzDeux, line width=1.2pt] (0,0) -- (1.175,-0.428); \draw[aide] (1.175,0.428) -- (2.349,0.000) -- (1.175,-0.428);
+  \draw[vecteur, line width=2pt] (0,0) -- (2.349,0.000); \draw[->, thin, dzUn] (1.297,0.578) arc[start angle=24, end angle=50, radius=1.42]; \draw[->, thin, dzDeux] (1.297,-0.578) arc[start angle=-24, end angle=-50, radius=1.42]; \node at (0,-1.85) {$\omega t=20^\circ$};
+  \draw[thin, black!45] (4.3,0) circle (1.25); \draw[thin, dash pattern=on 4pt off 2pt on 1pt off 2pt] (2.80,0) -- (5.80,0);
+  \draw[vecteur, dzUn, line width=1.2pt] (4.3,0) -- (4.925,1.083); \draw[vecteur, dzDeux, line width=1.2pt] (4.3,0) -- (4.925,-1.083); \draw[aide] (4.925,1.083) -- (5.550,0.000) -- (4.925,-1.083);
+  \draw[vecteur, line width=2pt] (4.3,0) -- (5.550,0.000); \draw[->, thin, dzUn] (4.922,1.276) arc[start angle=64, end angle=90, radius=1.42]; \draw[->, thin, dzDeux] (4.922,-1.276) arc[start angle=-64, end angle=-90, radius=1.42]; \node at (4.3,-1.85) {$\omega t=60^\circ$};
+  \draw[thin, black!45] (7.7,0) circle (1.25); \draw[thin, dash pattern=on 4pt off 2pt on 1pt off 2pt] (6.20,0) -- (9.20,0);
+  \draw[vecteur, dzUn, line width=1.2pt] (7.7,0) -- (7.272,1.175); \draw[vecteur, dzDeux, line width=1.2pt] (7.7,0) -- (7.272,-1.175); \draw[aide] (7.272,1.175) -- (6.845,0.000) -- (7.272,-1.175);
+  \draw[vecteur, line width=2pt] (7.7,0) -- (6.845,0.000); \draw[->, thin, dzUn] (7.122,1.297) arc[start angle=114, end angle=140, radius=1.42]; \draw[->, thin, dzDeux] (7.122,-1.297) arc[start angle=-114, end angle=-140, radius=1.42]; \node at (7.7,-1.85) {$\omega t=110^\circ$};
+\end{tikzpicture}

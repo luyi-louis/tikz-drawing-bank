@@ -1,0 +1,10 @@
+% Double réfraction, champ E perpendiculaire à chaque rayon, en incidence normale dans la calcite, axe optique à 45 degrés de la face : l'extraordinaire s'écarte de 6.2 degrés, angle exact
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \filldraw[matiere] (0,-1.2) rectangle (3.6,1.45); \draw[rayon, fleche] (-1.0,0.72) -- (0,0.72); \fill[dzUn] (-0.75,0.720) circle (1.5pt); \draw[dzUn, thick, {Stealth[length=1.2mm, width=1.1mm]}-{Stealth[length=1.2mm, width=1.1mm]}] (-0.35,0.470) -- (-0.35,0.970); 
+  \draw[rayon] (0,0.72) -- (3.6,0.72); \draw[rayon, ->] (3.6,0.72) -- (4.55,0.72) node[above] {$o$}; \fill[dzUn] (0.90,0.720) circle (1.5pt); \fill[dzUn] (1.90,0.720) circle (1.5pt); \fill[dzUn] (2.90,0.720) circle (1.5pt); \fill[dzUn] (4.00,0.720) circle (1.5pt); 
+  \draw[rayon deux] (0,0.72) -- (3.6,0.327); \draw[rayon deux, ->] (3.6,0.327) -- (4.55,0.327) node[below] {$e$}; \draw[dzDeux, thick, {Stealth[length=1.2mm, width=1.1mm]}-{Stealth[length=1.2mm, width=1.1mm]}] (1.673,0.286) -- (1.727,0.783); \draw[dzDeux, thick, {Stealth[length=1.2mm, width=1.1mm]}-{Stealth[length=1.2mm, width=1.1mm]}] (2.573,0.188) -- (2.627,0.685); \draw[dzDeux, thick, {Stealth[length=1.2mm, width=1.1mm]}-{Stealth[length=1.2mm, width=1.1mm]}] (4.00,0.077) -- (4.00,0.577); 
+  \draw[axe optique, <->] (0.35,-0.95) -- (1.45,0.15); \node[right] at (0.95,-0.5) {axe optique};
+  \draw[aide] (3.6,0.72) -- ++(0,0.95); \draw[cote] (0,1.62) -- (3.6,1.62) node[midway, above] {épaisseur}; \node[below] at (3.05,0.30) {$\rho$}; \draw[thin] (2.75,0.72) arc[start angle=0, end angle=-6.22, radius=2.75];
+\end{tikzpicture}

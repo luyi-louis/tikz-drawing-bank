@@ -1,0 +1,7 @@
+% Détection synchrone : multiplication par la référence, puis passe-bas étroit
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \node[draw, thick, circle, minimum size=7mm] (M) at (0,0) {$\times$}; \node[boite] (F) at (2.1,0) {passe-bas\\$f_c$}; \draw[thick, ->] (-1.35,0) node[above right, inner sep=2pt] {$s(t)$} -- (M); \draw[thick, ->] (0,-1.15) node[below] {$\cos(2\pi f_0t)$} -- (M); \draw[thick, ->] (M) -- (F); \draw[thick, ->] (F) -- (4,0) node[right, inner sep=2pt] {$\frac{A}{2}\cos\varphi$};
+\end{tikzpicture}

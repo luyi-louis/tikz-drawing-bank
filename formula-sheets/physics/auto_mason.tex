@@ -1,0 +1,12 @@
+% Deux boucles imbriquées, qui partagent le bloc G2
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \tikzset{b/.style={draw, thick, fill=gray!15, minimum height=7mm, minimum width=9mm, inner sep=3pt}, s/.style={draw, thick, circle, fill=white, minimum size=4.5mm, inner sep=0pt}, f/.style={thick, ->}, q/.style={font=\footnotesize, inner sep=1pt}}
+  \node[s] (s1) at (0,0) {}; \node[q] at ($(s1)+(145:0.40)$) {$+$}; \node[q] at ($(s1)+(-55:0.40)$) {$-$};
+  \node[s] (s2) at (2.3,0) {}; \node[q] at ($(s2)+(145:0.40)$) {$+$}; \node[q] at ($(s2)+(55:0.40)$) {$-$};
+
+  \node[b] (a) at (1.15,0) {$G_1$}; \node[b] (d) at (3.45,0) {$G_2$}; \node[b] (g) at (5.25,0) {$G_3$}; \node[b] (h) at (2.3,-1.15) {$H_1$}; \node[b] (k) at (4.3,1.15) {$H_2$};
+  \draw[f] (-0.95,0) node[left] {$E$} -- (s1); \draw[f] (s1) -- (a); \draw[f] (a) -- (s2); \draw[f] (s2) -- (d); \draw[f] (d) -- (g); \draw[f] (g) -- (6.9,0) node[right] {$S$};
+  \node[point] at (4.35,0) {}; \draw[f] (4.35,0) |- (h); \draw[f] (h) -| (s1); \node[point] at (6.2,0) {}; \draw[f] (6.2,0) |- (k); \draw[f] (k) -| (s2);
+\end{tikzpicture}

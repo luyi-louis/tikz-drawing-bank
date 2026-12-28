@@ -1,0 +1,22 @@
+% Suite récurrente, f décroissante : f(x) = (4-x)/(4+x), u0 = 3, point fixe (racine(41)-5)/2 ; construction en spirale
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfplotsset{graphetechnique/.style={width=5.9cm, height=5.2cm, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    xlabel near ticks, ylabel near ticks, label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67},
+    /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.8, text opacity=1, font=\small}, legend cell align=left}}
+  % points de la construction : (u0,0), (u0,u1), (u1,u1), (u1,u2)...
+  \pgfmathsetmacro{\u}{3}\xdef\chemin{(\u,0)}
+  \foreach \k in {1,...,8} {\pgfmathsetmacro{\v}{(4-\u)/(4+\u)}\xdef\chemin{\chemin(\u,\v)(\v,\v)}\xdef\u{\v}}
+  \pgfmathsetmacro{\l}{(sqrt(41)-5)/2}
+  \begin{axis}[graphetechnique, xmin=0, xmax=4, ymin=0, ymax=1.5, xtick={0,1,2,3,4}, ytick={0,0.5,1,1.5}, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1},
+    minor x tick num=4, minor y tick num=4, xlabel={$x$ [--]}, ylabel={$y$ [--]}, legend pos=north east]
+    \addplot[black, thick, domain=0:4, samples=81] {(4-x)/(4+x)};
+    \addplot[dzUn, thick, dash pattern=on 7pt off 3pt, domain=0:1.5, samples=2] {x};
+    \edef\trace{\noexpand\addplot[dzDeux, thick] coordinates {\chemin}}\trace; % point-virgule hors du \edef : il est actif avec babel
+    \legend{$y=f(x)$,$y=x$}
+    \node[point] at (axis cs:\l,\l) {}; \draw[thin, dashed] (axis cs:\l,0) -- (axis cs:\l,\l); \node[font=\small, fill=white, inner sep=1.2pt, anchor=south west] at (axis cs:\l+0.08,0.2) {$\ell$};
+    \node[font=\small, fill=white, inner sep=1.2pt, anchor=south west] at (axis cs:3.08,0.17) {$u_0$};
+  \end{axis}
+\end{tikzpicture}

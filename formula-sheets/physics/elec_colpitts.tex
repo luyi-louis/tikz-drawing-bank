@@ -1,0 +1,10 @@
+% Schéma équivalent en petits signaux des oscillateurs à trois éléments réactifs : Colpitts et Hartley
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw (0,0) -- (3.6,0) (0,0) to[american controlled current source, invert] (0,1.8) -- (1.9,1.8) to[L, l=$L$] (3.6,1.8) to[C, l=$C_2$] (3.6,0) (1.9,1.8) to[C, l=$C_1$] (1.9,0) (0.95,1.8) to[R, l=$R$] (0.95,0); \node[left] at (-0.3,0.9) {$g_mv$}; \foreach \p in {(0.95,0),(0.95,1.8),(1.9,0),(1.9,1.8)} \node[circ] at \p {}; \draw[fleche tension] (4.35,0.1) -- (4.35,1.7) node[midway, right] {$v$}; \node[below] at (1.8,-0.1) {Colpitts};
+  \begin{scope}[yshift=-3.3cm] \draw (0,0) -- (3.6,0) (0,0) to[american controlled current source, invert] (0,1.8) -- (1.9,1.8) to[C, l=$C$] (3.6,1.8) to[L, l=$L_2$] (3.6,0) (1.9,1.8) to[L, l=$L_1$] (1.9,0) (0.95,1.8) to[R, l=$R$] (0.95,0); \node[left] at (-0.3,0.9) {$g_mv$}; \foreach \p in {(0.95,0),(0.95,1.8),(1.9,0),(1.9,1.8)} \node[circ] at \p {}; \draw[fleche tension] (4.35,0.1) -- (4.35,1.7) node[midway, right] {$v$}; \node[below] at (1.8,-0.1) {Hartley}; \end{scope}
+\end{tikzpicture}

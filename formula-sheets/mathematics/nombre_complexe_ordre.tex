@@ -1,0 +1,8 @@
+% Comparer des modules : z' est dans le disque de rayon |z| ; z'' a le même module que z
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\R}{1.45}
+  \fill[dzUn!10] (0,0) circle (\R); \draw[rayon] (0,0) circle (\R); \draw[axe] (-1.9,0) -- (2.2,0) node[below] {$\operatorname{Re}$}; \draw[axe] (0,-1.75) -- (0,2) node[left] {$\operatorname{Im}$};
+  \draw[vecteur, dzUn] (0,0) -- (38:\R) node[above right, inner sep=2pt] {$z$}; \draw[vecteur, dzUn] (0,0) -- (205:\R) node[below left, inner sep=2pt] {$z''$}; \draw[vecteur, dzDeux] (0,0) -- (118:0.85) node[above left, inner sep=1pt] {$z'$};
+\end{tikzpicture}

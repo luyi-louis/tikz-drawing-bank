@@ -1,0 +1,10 @@
+% Cardioïde rho = a(1 + cos theta), a = 0,95, sa développée trois fois plus petite, et limaçons b/a = 0,5 et 1,6
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe] (-1.3,0) -- (3.0,0) node[below] {$x$}; \draw[axe] (0,-1.9) -- (0,2.1) node[left] {$y$};
+  \draw[aide] plot[domain=0:360, samples=140] (\x:{0.95*(0.5+cos(\x))});
+  \draw[aide] plot[domain=0:360, samples=140] (\x:{0.95*(1.6+cos(\x))});
+  \draw[rayon] plot[domain=0:360, samples=140] (\x:{0.95*(1.0+cos(\x))});
+  \draw[rayon deux] plot[domain=0:360, samples=100] ({0.6333+0.3167*(1-cos(\x))*cos(\x)},{0.3167*(1-cos(\x))*sin(\x)}); \node[point] at (0,0) {}; \node[below right, inner sep=2pt] at (1.9,0) {$2a$}; \node[font=\footnotesize, dzAide] at (2.05,1.75) {$b<a$}; \draw[fin, dzAide] (0.922,-0.773) -- (2.6,-1.45) node[right, font=\footnotesize, inner sep=2pt] {$b>a$}; \node[font=\footnotesize, dzDeux] at (-1.35,1.55) {développée};
+\end{tikzpicture}

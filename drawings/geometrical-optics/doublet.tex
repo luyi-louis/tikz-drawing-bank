@@ -1,0 +1,10 @@
+% Doublet : A' est l'image de A par L1 puis L2, vu comme un seul dioptre entre les indices n et n'
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw[trait, dashed, rounded corners=4mm] (0,-1.1) rectangle (7,1.1);
+    \draw[transition] (-0.5,0) -- (2.1,0) node[midway, above, xshift=2.5mm] {$\mathrm{L_1}$};
+    \draw[transition] (4.9,0) -- (7.5,0) node[midway, above, xshift=-2.5mm] {$\mathrm{L_2}$};
+    \node[left] at (-0.5,0) {A}; \node[right] at (7.5,0) {$\mathrm{A'}$};
+    \Milieu{(-0.7,0.9)}{$n$} \Milieu{(7.7,0.9)}{$n'$}
+\end{tikzpicture}

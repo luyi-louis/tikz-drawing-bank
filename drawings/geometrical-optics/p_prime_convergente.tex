@@ -1,0 +1,14 @@
+% Lentille mince convergente : position de l'image en fonction de celle de l'objet, V = 1
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\begin{axis}[graphetechnique, width=7.70cm, height=5.36cm, xmin=-10, xmax=10, ymin=-10, ymax=10, xtick distance=5, ytick distance=5, minor x tick num=4, minor y tick num=4,
+    xlabel={Distance objet $p$ [u.a.]}, ylabel={Distance image $p'$ [u.a.]}, ylabel shift=-6pt]
+    % p' = p/(1 + pV), V = 1 ; les deux branches s'arrêtent où |p'| = 10
+    \addplot[black, line width=1.2pt, domain=-10:-1.1111, samples=400] {x/(1+x)};
+    \addplot[black, line width=1.2pt, domain=-0.9091:10, samples=400] {x/(1+x)};
+    \draw[dash pattern=on 4pt off 3pt, line width=0.7pt] (axis cs:-1,-10) -- (axis cs:-1,10) (axis cs:-10,1) -- (axis cs:10,1);
+    \node[fill=white, inner sep=2pt, anchor=west] at (axis cs:-0.6,-7.5) {$f=-1.00$};
+    \node[fill=white, inner sep=2pt, anchor=south east] at (axis cs:9.6,1.5) {$f'=1.00$};
+\end{axis}
+\end{tikzpicture}

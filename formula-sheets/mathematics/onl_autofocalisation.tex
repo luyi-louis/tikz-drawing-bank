@@ -1,0 +1,13 @@
+% Rayon d'un faisceau dans un milieu Kerr, w^2 = w0^2 (1 + (1 - P/Pc) z^2/zR^2) : P faible, P = Pc, P = 2 Pc
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe optique] (-0.3,0) -- (4.9,0);
+  \draw[rayon trois, dashed] plot coordinates {(0.000,0.950) (0.452,0.961) (0.905,0.992) (1.379,1.046) (1.899,1.124) (2.442,1.225) (3.053,1.355) (3.731,1.516) (4.500,1.713)};
+  \draw[rayon trois, dashed] plot coordinates {(0.000,-0.950) (0.452,-0.961) (0.905,-0.992) (1.379,-1.046) (1.899,-1.124) (2.442,-1.225) (3.053,-1.355) (3.731,-1.516) (4.500,-1.713)};
+  \draw[black, thick] plot coordinates {(0.000,0.950) (4.500,0.950)};
+  \draw[black, thick] plot coordinates {(0.000,-0.950) (4.500,-0.950)};
+  \draw[rayon] plot coordinates {(0.000,0.950) (0.543,0.934) (0.814,0.914) (1.085,0.886) (1.334,0.851) (1.583,0.807) (1.809,0.758) (2.013,0.705) (2.193,0.648) (2.374,0.581) (2.533,0.509) (2.668,0.434) (2.781,0.356) (2.872,0.275) (2.940,0.190) (2.985,0.095)};
+  \draw[rayon] plot coordinates {(0.000,-0.950) (0.543,-0.934) (0.814,-0.914) (1.085,-0.886) (1.334,-0.851) (1.583,-0.807) (1.809,-0.758) (2.013,-0.705) (2.193,-0.648) (2.374,-0.581) (2.533,-0.509) (2.668,-0.434) (2.781,-0.356) (2.872,-0.275) (2.940,-0.190) (2.985,-0.095)};
+  \draw[rayon] (-0.3,0.95) -- (0,0.95) (-0.3,-0.95) -- (0,-0.95); \node[point, dzUn] at (3.0,0) {}; \node[right, font=\footnotesize, dzUn] at (3.08,0.22) {effondrement}; \node[right, font=\footnotesize] at (4.5,0.95) {$P=P_c$}; \node[right, font=\footnotesize, dzTrois] at (4.5,1.7) {$P\ll P_c$}; \node[font=\footnotesize, dzUn] at (1.45,0.4) {$P=2P_c$}; \draw[aide] (0,-1.6) -- (0,1.5); \draw[cote] (-0.15,0) -- (-0.15,0.95) node[midway, left] {$w_0$}; \draw[aide] (3.0,-0.05) -- (3.0,-1.95); \draw[axe] (0,-1.95) -- (4.9,-1.95) node[below] {$z$}; \draw[thin] (0,-1.89) -- (0,-2.01) node[below] {$0$} (3.0,-1.89) -- (3.0,-2.01) node[below] {$z_R$};
+\end{tikzpicture}

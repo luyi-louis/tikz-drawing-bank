@@ -1,0 +1,19 @@
+% Passe haut actif du premier ordre : C et R1 en série à l'entrée, R2 sur la rétroaction
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw (0,0) node[op amp] (ali) {};
+    \node at ([xshift=2mm]ali.center) {$\infty$};
+    \coordinate (A) at ($(ali.-)+(-0.7,0)$);
+    \coordinate (E) at ($(A)+(-4,0)$);
+    \coordinate (S) at ($(ali.out)+(0.35,0)$);
+    \draw (E) to[C, l=$C$] ++(2,0) to[R, l=$R_1$] (A) -- (ali.-);
+    \draw (A) -- ++(0,1.3) coordinate (H) to[R, l=$R_2$] (H -| S) -- (S);
+    \draw (ali.+) -- (ali.+ -| A) -- ++(0,-0.4) node[ground] {};
+    \draw (ali.out) -- (S) -- ++(0.6,0) coordinate (s);
+    \foreach \p in {A,S} \node[circ] at (\p) {};
+    \node[ocirc] at (E) {}; \node[ocirc] at (s) {};
+    \node[above left] at (A) {$A$};
+    \draw[fleche tension] ($(E)+(0,-1.4)$) -- ($(E)+(0,-0.15)$) node[midway, left] {$e$};
+    \draw[fleche tension] ($(s)+(0,-1.03)$) -- ($(s)+(0,-0.15)$) node[midway, right] {$s$};
+\end{tikzpicture}

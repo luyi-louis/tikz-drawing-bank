@@ -1,0 +1,35 @@
+% Interféromètre de Michelson : séparatrice, compensatrice, miroir M2 incliné d'un angle alpha
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % axes optiques et repère
+    \draw[axe optique] (-3.6,0) -- (5.6,0);
+    \draw[axe optique] (0,-2.7) -- (0,4.1);
+    \draw[axe] (4.2,2.9) -- ++(1,0) node[right] {$x$};
+    \draw[axe] (4.2,2.9) -- ++(0,1) node[above] {$y$};
+    \node[above right] at (-3.6,0) {$S$};
+    % séparatrice et compensatrice, à 45 degrés
+    \Lame{(0,0)}{0.16}{2.5}{-45}
+    \Lame{(0.35,-0.35)}{0.16}{2.5}{-45}
+    \node[above right] at (0.92,0.85) {Sep};
+    \node[right] at (1.25,0.68) {Comp};
+    % miroirs : M2 tourne de alpha autour de l'axe du bras 2
+    \Miroir{(4.4,-1.1)}{(4.4,1.1)}
+    \node[right] at (4.7,0.85) {$M_1$};
+    \Miroir{($(0,2.9)+(8:1.25)$)}{($(0,2.9)+(188:1.25)$)}
+    \node[above right] at ($(0,2.9)+(8:1.1)+(0,0.25)$) {$M_2$};
+    \draw[aide] (-2.6,2.9) -- (1.6,2.9);
+    \draw[aide] ($(0,2.9)+(188:2.6)$) -- (0,2.9);
+    \draw[thin] ($(0,2.9)+(180:2.2)$) arc[start angle=180, end angle=188, radius=2.2];
+    \node[left] at ($(0,2.9)+(184:2.25)$) {$\alpha$};
+    % trajets : aller 1, 2 ; retour 1', 2' ; sortie 3
+    \draw[rayon, ->] (1.5,0.22) -- (3.9,0.22) node[midway, above] {$1$};
+    \draw[rayon, ->] (3.9,-0.22) -- (1.5,-0.22) node[midway, below] {$1'$};
+    \draw[rayon, ->] (0.22,1.2) -- (0.22,2.65) node[pos=0.45, right] {$2$};
+    \draw[rayon, ->] (-0.22,2.55) -- (-0.22,1.2) node[pos=0.55, left] {$2'$};
+    \draw[rayon, ->] (-0.22,-1.2) -- (-0.22,-2.5) node[midway, left] {$3$};
+    % longueurs des bras
+    \draw[cote] (0,-1.55) -- (4.4,-1.55) node[midway, below] {$L_1$};
+    \draw[aide] (4.4,-1.1) -- (4.4,-1.65);
+    \draw[cote] (-1.55,0) -- (-1.55,2.9) node[midway, left] {$L_2$};
+\end{tikzpicture}

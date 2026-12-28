@@ -1,0 +1,12 @@
+% Bloc tiré vers le haut d'une pente : la réaction penche de phi vers l'aval ; triangle des trois forces
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\a}{20}\pgfmathsetmacro{\f}{20}\pgfmathsetmacro{\P}{1.7}\pgfmathsetmacro{\F}{\P*sin(\a+\f)/cos(\f)}\pgfmathsetmacro{\Rr}{\P*cos(\a)/cos(\f)}
+  \draw[trait] (0,0) -- (3.4,0) -- (3.4,{3.4*tan(\a)}) -- cycle; \draw[->, thin] (0.95,0) arc[start angle=0, end angle=\a, radius=0.95]; \node at (\a/2:1.18) {$\alpha$};
+  \begin{scope}[rotate=\a, shift={(2.05,0)}]
+    \draw[trait, fill=dzMatiere] (-0.45,0) rectangle (0.45,0.55); \draw[aide] (0,0) -- (0,1.95); \draw[vecteur, dzDeux] (0,0) -- (90+\f:\Rr) node[above, inner sep=2pt] {$\vv R$}; \draw[->, thin] (0,1.45) arc[start angle=90, end angle=90+\f, radius=1.45]; \node at (90+\f/2:1.08) {$\varphi$};
+    \draw[vecteur, dzUn] (0.45,0.28) -- ++(\F,0) node[above, inner sep=3pt] {$\vv F$}; \draw[vecteur, dzTrois] (0,0.27) -- ++(-90-\a:\P) node[right, inner sep=3pt] {$\vv P$};
+  \end{scope}
+  \begin{scope}[xshift=5.3cm, yshift=1.75cm]\draw[vecteur, dzTrois] (0,0) -- (0,-\P) node[midway, left, inner sep=3pt] {$\vv P$}; \draw[vecteur, dzUn] (0,-\P) -- ++(\a:\F) node[midway, below right, inner sep=2pt] {$\vv F$}; \draw[vecteur, dzDeux] ($(0,-\P)+(\a:\F)$) -- (0,0) node[midway, above right, inner sep=2pt] {$\vv R$};\end{scope}
+\end{tikzpicture}

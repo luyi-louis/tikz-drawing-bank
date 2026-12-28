@@ -1,0 +1,109 @@
+% Diagramme de Grotrian de l'azote : niveaux NIST ASD (barycentre des J), énergie comptée depuis l'ionisation, échelle coupée ; transitions vers les états 2p3 en bleu
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw[line width=.45pt, black!18] (-0.95,0.000) -- (12.739999999999998,0.000); \node[left] at (-0.95,0.000) {$0$};
+    \draw[line width=.45pt, black!18] (-0.95,-2.350) -- (12.739999999999998,-2.350); \node[left] at (-0.95,-2.350) {$-1$};
+    \draw[line width=.45pt, black!18] (-0.95,-4.700) -- (12.739999999999998,-4.700); \node[left] at (-0.95,-4.700) {$-2$};
+    \draw[line width=.45pt, black!18] (-0.95,-7.050) -- (12.739999999999998,-7.050); \node[left] at (-0.95,-7.050) {$-3$};
+    \draw[line width=.45pt, black!18] (-0.95,-9.400) -- (12.739999999999998,-9.400); \node[left] at (-0.95,-9.400) {$-4$};
+    \draw[line width=.45pt, black!18] (-0.95,-11.928) -- (12.739999999999998,-11.928); \node[left] at (-0.95,-11.928) {$-11$};
+    \draw[line width=.45pt, black!18] (-0.95,-12.748) -- (12.739999999999998,-12.748); \node[left] at (-0.95,-12.748) {$-12$};
+    \draw[line width=.45pt, black!18] (-0.95,-13.568) -- (12.739999999999998,-13.568); \node[left] at (-0.95,-13.568) {$-13$};
+    \draw[line width=.45pt, black!18] (-0.95,-14.388) -- (12.739999999999998,-14.388); \node[left] at (-0.95,-14.388) {$-14$};
+    \draw[line width=.45pt, black!18] (-0.95,-15.208) -- (12.739999999999998,-15.208); \node[left] at (-0.95,-15.208) {$-15$};
+    \draw[trait] (-0.95,-15.987) rectangle (12.739999999999998,0); \fill[white] (-1.05,-11.305) rectangle (12.839999999999998,-11.105); \foreach \x in {-0.95,12.739999999999998} \draw[thin] (\x-.15,-11.385) -- (\x+.15,-11.225) (\x-.15,-11.185) -- (\x+.15,-11.025);
+    \draw[thick, dashed, dzAide] (5.90,0) -- (5.90,-15.987); \node[rotate=90, font=\small\bfseries] at (-2.0,-7.99) {Énergie $E$ [eV]};
+    \node at (2.43,-16.94) {doublets, $S=1/2$}; \node at (9.36,-16.94) {quadruplets, $S=3/2$}; \node[left] at (-0.95,-16.34) {$L$}; \node[left] at (-0.95,.4) {$J$};
+    \node at (0.00,-16.34) {0};
+    \node at (1.62,-16.34) {1};
+    \node at (3.24,-16.34) {2};
+    \node at (4.86,-16.34) {3};
+    \node at (6.93,-16.34) {0};
+    \node at (8.55,-16.34) {1};
+    \node at (10.17,-16.34) {2};
+    \node at (11.79,-16.34) {3};
+    \node[font=\footnotesize] at (0.00,.35) {1/2};
+    \node[font=\footnotesize] at (1.62,.35) {1/2, 3/2};
+    \node[font=\footnotesize] at (3.24,.35) {3/2, 5/2};
+    \node[font=\footnotesize] at (4.86,.35) {5/2, 7/2};
+    \node[font=\footnotesize] at (6.93,.35) {3/2};
+    \node[font=\footnotesize] at (8.55,.35) {1/2 à 5/2};
+    \node[font=\footnotesize] at (10.17,.75) {1/2 à 7/2};
+    \node[font=\footnotesize] at (11.79,.35) {3/2 à 9/2};
+    \draw[thick, dotted] (12.739999999999998,-14.065) -- ++(.5,0) node[right] {$n=1$};
+    \draw[thick, dotted] (12.739999999999998,-7.993) -- ++(.5,0) node[right] {$n=2$};
+    \draw[thick, dotted] (12.739999999999998,-3.553) -- ++(.5,0) node[right] {$n=3$};
+    \draw[thick, dotted] (12.739999999999998,-1.998) -- ++(.5,0) node[right] {$n=4$};
+    \node[rotate=90] at (14.19,-5.758) {hydrogène};
+    \draw[niveau] (1.12,-11.894) -- (2.12,-11.894); % 2p 2P : -10.96 eV
+    \draw[niveau] (2.74,-12.871) -- (3.74,-12.871); % 2p 2D : -12.15 eV
+    \draw[niveau] (6.43,-14.826) -- (7.43,-14.826); % 2p 4S : -14.53 eV
+    \draw[niveau] (-0.50,-6.889) -- (0.50,-6.889); % 3p 2S : -2.93 eV
+    \draw[niveau] (-0.50,-3.132) -- (0.50,-3.132); % 4p 2S : -1.33 eV
+    \draw[niveau] (1.12,-9.042) -- (2.12,-9.042); % 3s 2P : -3.85 eV
+    \draw[niveau] (1.12,-5.662) -- (2.12,-5.662); % 3p 2P : -2.41 eV
+    \draw[niveau] (1.12,-3.796) -- (2.12,-3.796); % 4s 2P : -1.62 eV
+    \draw[niveau] (2.74,-5.942) -- (3.74,-5.942); % 3p 2D : -2.53 eV
+    \draw[niveau] (4.36,-3.606) -- (5.36,-3.606); % 3d 2F : -1.53 eV
+    \draw[niveau] (6.43,-5.966) -- (7.43,-5.966); % 3p 4S : -2.54 eV
+    \draw[niveau] (6.43,-2.850) -- (7.43,-2.850); % 4p 4S : -1.21 eV
+    \draw[niveau] (8.05,-9.874) -- (9.05,-9.874); % 3s 4P : -4.20 eV
+    \draw[niveau] (8.05,-6.327) -- (9.05,-6.327); % 3p 4P : -2.69 eV
+    \draw[niveau] (8.05,-3.943) -- (9.05,-3.943); % 4s 4P : -1.68 eV
+    \draw[niveau] (9.67,-6.523) -- (10.67,-6.523); % 3p 4D : -2.78 eV
+    \draw[niveau] (9.67,-3.560) -- (10.67,-3.560); % 3d 4D : -1.51 eV
+    \draw[niveau] (11.29,-3.644) -- (12.29,-3.644); % 3d 4F : -1.55 eV
+    \draw[niveau] (2.74,-5.117) -- (3.74,-5.117); % 3s' 2D : -2.18 eV
+    \draw[niveau] (8.05,-8.477) -- (9.05,-8.477); % 2p4 4P : -3.61 eV
+    \draw[fin, ->] (0.35,-3.132) -- (1.22,-3.796);
+    \draw[fin, ->] (0.00,-3.132) -- (1.27,-9.042);
+    \draw[fin, ->] (1.15,-3.796) -- (0.20,-6.889);
+    \draw[fin, ->] (2.02,-3.796) -- (2.84,-5.942);
+    \draw[fin, ->] (2.84,-5.117) -- (1.92,-5.662);
+    \draw[fin, ->] (0.32,-6.889) -- (1.20,-9.042);
+    \draw[fin, ->] (1.72,-5.662) -- (1.72,-9.042);
+    \draw[fin, ->] (2.84,-5.942) -- (2.02,-9.042);
+    \draw[fin, ->] (4.56,-3.606) -- (3.64,-5.942);
+    \draw[rayon, ->] (1.20,-3.796) -- (1.20,-11.894);
+    \draw[rayon, ->] (1.36,-9.042) -- (1.36,-11.894);
+    \draw[rayon, ->] (2.99,-5.117) -- (1.92,-11.894);
+    \draw[rayon, ->] (3.60,-5.117) -- (3.39,-12.871);
+    \draw[rayon, ->] (5.06,-3.606) -- (3.64,-12.871);
+    \draw[fin, ->] (7.13,-2.850) -- (8.30,-9.874);
+    \draw[fin, ->] (8.20,-3.943) -- (7.28,-5.966);
+    \draw[fin, ->] (8.55,-3.943) -- (8.55,-6.327);
+    \draw[fin, ->] (8.95,-3.943) -- (9.82,-6.523);
+    \draw[fin, ->] (7.25,-5.966) -- (8.13,-9.874);
+    \draw[fin, ->] (9.82,-3.560) -- (8.95,-6.327);
+    \draw[fin, ->] (10.22,-3.560) -- (10.22,-6.523);
+    \draw[fin, ->] (11.49,-3.644) -- (10.57,-6.523);
+    \draw[rayon, ->] (8.10,-3.943) -- (6.68,-14.826);
+    \draw[rayon, ->] (8.15,-8.477) -- (6.98,-14.826);
+    \draw[rayon, ->] (8.19,-9.874) -- (7.28,-14.826);
+    \node[fill=white, inner sep=.8pt] at (1.62,-12.134) {2p};
+    \node[fill=white, inner sep=.8pt] at (3.24,-13.111) {2p};
+    \node[fill=white, inner sep=.8pt] at (6.93,-15.066) {2p};
+    \node[fill=white, inner sep=.8pt] at (0.00,-7.129) {3p};
+    \node[fill=white, inner sep=.8pt] at (0.00,-2.892) {4p};
+    \node[fill=white, inner sep=.8pt] at (1.62,-9.282) {3s};
+    \node[fill=white, inner sep=.8pt] at (1.62,-5.422) {3p};
+    \node[fill=white, inner sep=.8pt] at (1.62,-3.556) {4s};
+    \node[fill=white, inner sep=.8pt] at (3.24,-6.182) {3p};
+    \node[fill=white, inner sep=.8pt] at (4.86,-3.366) {3d};
+    \node[fill=white, inner sep=.8pt] at (6.93,-6.206) {3p};
+    \node[fill=white, inner sep=.8pt] at (6.93,-2.610) {4p};
+    \node[fill=white, inner sep=.8pt] at (8.55,-10.114) {3s};
+    \node[fill=white, inner sep=.8pt] at (8.55,-6.567) {3p};
+    \node[fill=white, inner sep=.8pt] at (8.55,-3.703) {4s};
+    \node[fill=white, inner sep=.8pt] at (10.17,-6.763) {3p};
+    \node[fill=white, inner sep=.8pt] at (10.17,-3.320) {3d};
+    \node[fill=white, inner sep=.8pt] at (11.79,-3.404) {3d};
+    \node[fill=white, inner sep=.8pt] at (3.24,-4.877) {3s};
+    \node[fill=white, inner sep=.8pt] at (8.55,-8.187) {2p$^4$};
+    \node[dzTrois] at (1.62,-12.514) {${}^2\mathrm{P}_{1/2,3/2}$};
+    \node[dzTrois] at (3.24,-13.491) {${}^2\mathrm{D}_{5/2,3/2}$};
+    \node[dzTrois] at (6.93,-15.446) {${}^4\mathrm{S}_{3/2}$};
+    \node[right] at (7.53,-14.826) {fondamental, $-14{,}53$ eV};
+    \node[align=left, draw=black!18, fill=white, inner sep=4pt] at (10.74,-12.91) {\textbf{azote}\\niveaux du NIST};
+\end{tikzpicture}

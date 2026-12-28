@@ -1,0 +1,15 @@
+% Carré de sommets (N+1/2)(±1±i), N = 3 : il entoure les pôles entiers de pi cotan(pi z) et les deux pôles ±ia de 1/(z²+a²)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \newcommand{\Pole}[2][dzTrois]{\draw[#1, very thick] #2 ++(-0.08,-0.08) -- ++(0.16,0.16) #2 ++(-0.08,0.08) -- ++(0.16,-0.16);}
+
+  \begin{scope}[scale=0.47]
+    \draw[axe] (-4.6,0) -- (4.9,0); \draw[axe] (0,-4.1) -- (0,4.6);
+    \draw[rayon, fleche=0.08, fleche=0.35, fleche=0.6, fleche=0.85] (-3.5,-3.5) -- (3.5,-3.5) -- (3.5,3.5) -- (-3.5,3.5) -- cycle;
+    \foreach \n in {-4,...,4} {\Pole[black]{(\n,0)}}
+    \Pole{(0,1.6)} \Pole{(0,-1.6)} \node[anchor=west] at (0.15,1.6) {$\mathrm{i}a$}; \node[anchor=west] at (0.15,-1.6) {$-\mathrm{i}a$};
+    \foreach \n in {1,2,3} \node[below, font=\footnotesize] at (\n,-0.1) {$\n$}; \node[anchor=south west, inner sep=2pt] at (3.5,0.15) {$N+\frac12$};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+% Machine ditherme : travail et transferts thermiques reçus par le fluide, flèches algébriques
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \node[draw, thick, fill=dzMatiere, circle, minimum size=14mm] (M) at (0,0) {fluide}; \node[boite, fill=dzTrois!15] (C) at (3.1,1.15) {source chaude\\$T_c$}; \node[boite, fill=dzUn!12] (F) at (3.1,-1.15) {source froide\\$T_f$};
+  \draw[vecteur, dzTrois] (C.west) -- (M.35) node[pos=0.35, above left=-1pt, text=black] {$Q_c$}; \draw[vecteur, dzUn] (F.west) -- (M.-35) node[pos=0.35, below left=-1pt, text=black] {$Q_f$}; \draw[vecteur, dzDeux] (-1.7,0) -- (M.west) node[pos=0.2, above, text=black] {$W$};
+\end{tikzpicture}

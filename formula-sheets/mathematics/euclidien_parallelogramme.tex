@@ -1,0 +1,12 @@
+% Parallélogramme bâti sur x et y : ses diagonales sont x + y et x - y
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \filldraw[thin, fill=dzMatiere] (0.000,0.000) -- (2.500,0.350) -- (3.450,2.000) -- (0.950,1.650) -- cycle;
+  \draw[vecteur] (0.000,0.000) -- (3.450,2.000) node[above, inner sep=3pt] {$x+y$};
+  \draw[vecteur, dzTrois] (0.950,1.650) -- (2.500,0.350);
+  \node[dzTrois, below left, inner sep=1.5pt] at (2.066,0.714) {$x-y$};
+  \draw[vecteur, dzUn] (0.000,0.000) -- (2.500,0.350) node[below, inner sep=4pt] {$x$};
+  \draw[vecteur, dzDeux] (0.000,0.000) -- (0.950,1.650) node[above left, inner sep=2pt] {$y$};
+  \node[point] at (0.000,0.000) {};
+\end{tikzpicture}

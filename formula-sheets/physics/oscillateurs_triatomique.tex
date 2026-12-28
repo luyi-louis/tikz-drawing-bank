@@ -1,0 +1,38 @@
+% Molécule linéaire de trois masses m, M, m avec M = 3 m / 4, comme CO2, modes d'étirement ; écarts en proportion exacte
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, ressort/.style={thick, decorate, decoration={coil, aspect=0.55, amplitude=1.5mm, segment length=1.7mm, pre length=2mm, post length=2mm}}]
+  \draw[aide] (1,0.45) -- (1,-4.3) (3,0.45) -- (3,-4.3) (5,0.45) -- (5,-4.3);
+  \draw[ressort, dzUn] (1.24,0) -- (2.68,0);
+  \draw[ressort, dzUn] (3.32,0) -- (4.76,0);
+  \draw[trait, fill=dzMatiere] (1.00,0) circle (0.24); \node at (1.00,0) {$m$};
+  \draw[trait, fill=dzMatiereDeux] (3.00,0) circle (0.32); \node at (3.00,0) {$M$};
+  \draw[trait, fill=dzMatiere] (5.00,0) circle (0.24); \node at (5.00,0) {$m$};
+  \node[right] at (5.75,0) {équilibre};
+  \draw[ressort, dzUn] (1.46,-1.3) -- (2.90,-1.3);
+  \draw[ressort, dzUn] (3.54,-1.3) -- (4.98,-1.3);
+  \draw[trait, fill=dzMatiere] (1.22,-1.3) circle (0.24);
+  \draw[vecteur, dzTrois] (1.00,-0.78) -- (1.48,-0.78);
+  \draw[trait, fill=dzMatiereDeux] (3.22,-1.3) circle (0.32);
+  \draw[vecteur, dzTrois] (3.00,-0.78) -- (3.48,-0.78);
+  \draw[trait, fill=dzMatiere] (5.22,-1.3) circle (0.24);
+  \draw[vecteur, dzTrois] (5.00,-0.78) -- (5.48,-0.78);
+  \node[right] at (5.75,-1.3) {$\omega=0$, translation};
+  \draw[ressort, dzUn] (0.99,-2.6) -- (2.68,-2.6);
+  \draw[ressort, dzUn] (3.32,-2.6) -- (5.01,-2.6);
+  \draw[trait, fill=dzMatiere] (0.75,-2.6) circle (0.24);
+  \draw[vecteur, dzTrois] (1.00,-2.08) -- (0.45,-2.08);
+  \draw[trait, fill=dzMatiereDeux] (3.00,-2.6) circle (0.32);
+  \draw[trait, fill=dzMatiere] (5.25,-2.6) circle (0.24);
+  \draw[vecteur, dzTrois] (5.00,-2.08) -- (5.55,-2.08);
+  \node[right] at (5.75,-2.6) {$\omega=\sqrt{\frac km}$, $M$ immobile};
+  \draw[ressort, dzUn] (1.36,-3.9) -- (2.36,-3.9);
+  \draw[ressort, dzUn] (3.00,-3.9) -- (4.88,-3.9);
+  \draw[trait, fill=dzMatiere] (1.12,-3.9) circle (0.24);
+  \draw[vecteur, dzTrois] (1.00,-3.38) -- (1.26,-3.38);
+  \draw[trait, fill=dzMatiereDeux] (2.68,-3.9) circle (0.32);
+  \draw[vecteur, dzTrois] (3.00,-3.38) -- (2.30,-3.38);
+  \draw[trait, fill=dzMatiere] (5.12,-3.9) circle (0.24);
+  \draw[vecteur, dzTrois] (5.00,-3.38) -- (5.26,-3.38);
+  \node[right] at (5.75,-3.9) {$\omega=\sqrt{\frac km\left(1+\frac{2\,m}{M}\right)}$};
+\end{tikzpicture}

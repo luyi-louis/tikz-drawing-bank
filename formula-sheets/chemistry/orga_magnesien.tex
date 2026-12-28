@@ -1,0 +1,25 @@
+% Rétrosynthèse d'un alcool secondaire : couper la liaison C-C voisine du carbone porteur de OH
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thick, black] (0.000,0.000) -- (0.000,0.550);
+  \draw[thick, black] (0.000,0.000) -- (-0.373,-0.215);
+  \draw[thick, black] (0.000,0.000) -- (0.373,-0.215);
+  \node[inner sep=0pt, text=black] at (0.090,0.750) {$\mathrm{OH}$};
+  \node[inner sep=0pt, text=black] at (-0.606,-0.350) {$\mathrm{R^1}$};
+  \node[inner sep=0pt, text=black] at (0.606,-0.350) {$\mathrm{R^2}$};
+  \draw[thick, dzTrois, dash pattern=on 2pt off 2pt] (0.12,-0.45) -- (0.5,0.2);
+  \draw[thick, double, double distance=1.6pt, -{Implies[length=2.6mm]}] (1.15,0) -- (1.85,0);
+  \draw[thick, black] (2.800,0.000) -- (2.800,0.520);
+  \draw[thick, black] (2.900,0.000) -- (2.900,0.520);
+  \draw[thick, black] (2.850,0.000) -- (2.477,-0.215);
+  \draw[thick, black] (2.850,0.000) -- (3.318,-0.270);
+  \node[inner sep=0pt, text=black] at (2.850,0.720) {$\mathrm{O}$};
+  \node[inner sep=0pt, text=black] at (2.244,-0.350) {$\mathrm{R^1}$};
+  \node[inner sep=0pt, text=black] at (3.456,-0.350) {$\mathrm{H}$};
+  \node[inner sep=0pt] at (3.900,0.000) {$+$};
+  \node[inner sep=0pt] at (4.850,0.000) {$\mathrm{R^2MgX}$};
+  \node[inner sep=0pt] at (3.120,0.180) {\scriptsize $\delta+$};
+  \node[inner sep=0pt] at (4.420,0.300) {\scriptsize $\delta-$};
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+% Schéma équivalent d'une cellule photovoltaïque : source de courant, diode, résistances parallèle et série
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw (0,0) to[european current source, invert] (0,2.1) -- (2.9,2.1) (1.4,2.1) to[D, l=$D$] (1.4,0) (2.9,2.1) to[R, l=$R_p$] (2.9,0) (2.9,2.1) to[R, l=$R_s$] (4.8,2.1) -- (5.2,2.1) (0,0) -- (5.2,0); \draw[fleche courant] (0,1.5) -- (0,1.95); \node[left] at (-0.35,1.05) {$I_{ph}$}; \draw[fleche courant] (4.75,2.1) -- (5.12,2.1) node[midway, above=1pt] {$I$}; \draw[fleche tension] (5.35,0.15) -- (5.35,1.95) node[midway, right] {$V$};
+  \foreach \x in {1.4,2.9} \foreach \y in {0,2.1} \node[circ] at (\x,\y) {}; \foreach \y in {0,2.1} \node[ocirc] at (5.2,\y) {};
+\end{tikzpicture}

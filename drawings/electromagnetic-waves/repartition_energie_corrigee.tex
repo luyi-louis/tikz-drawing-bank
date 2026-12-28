@@ -1,0 +1,9 @@
+% Bilan d'énergie du volume Omega, par unité de volume : ce que perd le champ part en rayonnement et en puissance cédée aux charges
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw[trait, fill=dzMatiere!60] (0,0) circle (1.1) node {\Large $\Omega$};
+    \draw[vecteur, dzUn] (-2.9,0) -- (-1.1,0) node[pos=0.45, above=3pt] {$-\partial_t\omega$};
+    \draw[vecteur, dzDeux] (40:1.1) -- (40:2.9) node[right=2pt] {$\mathrm{div}\left(\vec{\pi}\right)$};
+    \draw[vecteur, dzTrois] (-40:1.1) -- (-40:2.9) node[right=2pt] {$\vec{j}\cdot \vec{E}$};
+\end{tikzpicture}

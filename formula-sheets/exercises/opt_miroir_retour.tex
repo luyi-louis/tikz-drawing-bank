@@ -1,0 +1,15 @@
+% Revient sur lui-même
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe optique] (-2.9,0) -- (.35,0);
+  \MiroirSpherique{(-2.4,0)}{2.4}{-27}{27}
+  \draw[thin] (-2.4,-.06) -- (-2.4,.06) node[below=3pt, inner sep=1pt] {$C$};
+  \draw[thin] (-1.2,-.06) -- (-1.2,.06) node[below=3pt, inner sep=1pt] {$F$};
+  \node[below left, inner sep=2pt] at (0,0) {$S$};
+  \begin{scope}\clip (-2.9,-1.15) rectangle (.35,1.15);
+  \draw[rayon, fleche=0.3] (-2.900,0.580) -- (-0.064,0.580);
+  \draw[rayon deux, fleche=0.3] (-0.064,0.520) -- (-2.900,0.520);
+  \end{scope}
+\end{tikzpicture}

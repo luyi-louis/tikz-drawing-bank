@@ -1,0 +1,14 @@
+% Astable : comparateur à hystérésis non inverseur (sortie s) suivi d'un intégrateur (sortie e), rebouclés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85}
+  \draw (0,0) node[op amp, noinv input up] (a) {} (4.2,0) node[op amp, anchor=-] (b) {}; \foreach \p in {a,b} \node at ([xshift=1.5mm]\p.center) {$\infty$};
+  \coordinate (A) at ($(a.+)+(-0.35,0)$); \coordinate (S) at ($(a.out)+(0.25,0)$); \coordinate (B) at ($(b.-)+(-0.4,0)$); \coordinate (E) at ($(b.out)+(0.25,0)$);
+  \draw (a.+) -- (A) -- ++(0,1) coordinate (H) to[R, l=$R_2$] (H -| S) -- (S) (a.out) -- (S) -- ($(B)+(-1.45,0)$) to[R, l=$R$] (B) -- (b.-) (B) -- ++(0,1) coordinate (I) to[C, l=$C$] (I -| E) -- (E) (b.out) -- ++(0.6,0) coordinate (F);
+  \draw (A) to[R, l_=$R_1$] ++(-1.4,0) coordinate (G) -- ++(0,2.1) coordinate (J) -- (J -| F) -- (F);
+  \draw (a.-) -- ++(-0.35,0) -- ++(0,-0.3) node[ground] {} (b.+) -- ++(-0.4,0) -- ++(0,-0.3) node[ground] {};
+  \foreach \p in {A,S,B,E} \node[circ] at (\p) {};
+  \draw[fleche tension] ($(S)+(0.1,-1.25)$) -- ($(S)+(0.1,-0.12)$) node[midway, right] {$s$}; \draw[fleche tension] ($(F)+(0,-1.25)$) -- ($(F)+(0,-0.12)$) node[midway, right] {$e$};
+\end{tikzpicture}

@@ -1,0 +1,9 @@
+% Somme de deux complexes de module 1 : losange, diagonale sur la bissectrice ; a = 75, b = 15 degrés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\R}{2}\pgfmathsetmacro{\a}{75}\pgfmathsetmacro{\b}{15}\pgfmathsetmacro{\m}{(\a+\b)/2}\pgfmathsetmacro{\S}{2*\R*cos((\a-\b)/2)}
+  \draw[axe] (-0.3,0) -- (3.3,0); \draw[axe] (0,-0.3) -- (0,3.1); \draw[aide] (\a:\R) -- (\m:\S) -- (\b:\R);
+  \draw[vecteur, dzUn] (0,0) -- (\a:\R) node[above, xshift=2pt] {$\e^{\ii a}$}; \draw[vecteur, dzDeux] (0,0) -- (\b:\R) node[right] {$\e^{\ii b}$};
+  \draw[vecteur, dzTrois] (0,0) -- (\m:\S) node[right] {$\e^{\ii a}+\e^{\ii b}$}; \draw[fin] (0.9,0) arc (0:\m:0.9); \node at (30:1.55) {$\frac{a+b}{2}$};
+\end{tikzpicture}

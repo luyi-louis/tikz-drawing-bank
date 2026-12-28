@@ -1,0 +1,11 @@
+% Disque de convergence d'une série entière dans le plan complexe : convergence absolue dedans, divergence grossière dehors, cas par cas sur le cercle
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\r}{1.45}
+  \fill[dzUn!12] (0,0) circle (\r); \draw[very thick, dzDeux] (0,0) circle (\r);
+  \draw[axe] (-2.45,0) -- (2.6,0) node[below left, inner sep=2pt] at (2.65,-0.05) {$\operatorname{Re}z$}; \draw[axe] (0,-0.12) -- (0,2.3) node[right] {$\operatorname{Im}z$};
+  \draw[thick, ->] (0,0) -- (35:\r) node[pos=0.6, above left, inner sep=1pt] {$R$}; \node[below left, inner sep=2pt] at (0,0) {$0$};
+  \node[align=center, inner sep=1pt] at (0,-0.75) {converge\\absolument};
+  \node[align=center] at (-1.75,1.8) {diverge\\grossièrement}; \draw[thin, dzDeux] (-48:\r) -- (1.35,-1.55) node[below, black, align=center, inner sep=2pt] {cercle : tout\\est possible};
+\end{tikzpicture}

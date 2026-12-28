@@ -1,0 +1,10 @@
+% Couronne de convergence d'une série de Laurent, r < |z-a| < R : une singularité sur chaque bord ; gamma fait un tour
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \newcommand{\Pole}[2][dzTrois]{\draw[#1, very thick] #2 ++(-0.08,-0.08) -- ++(0.16,0.16) #2 ++(-0.08,0.08) -- ++(0.16,-0.16);}
+
+  \fill[dzUn!12, even odd rule] (0,0) circle (1.75) (0,0) circle (0.7); \draw[thick, dashed] (0,0) circle (1.75) (0,0) circle (0.7); \draw[rayon deux, fleche=0.12, fleche=0.62] (1.2,0) arc[start angle=0, end angle=360, radius=1.2];
+  \fill (0,0) circle (1.5pt) node[below, inner sep=3pt] {$a$}; \Pole{(150:0.7)} \Pole{(40:1.75)} \Pole{(-55:2.3)} \draw[thin, ->] (0,0) -- (75:0.7) node[midway, right, inner sep=2pt] {$r$}; \draw[thin, ->] (0,0) -- (195:1.75) node[pos=0.84, above, inner sep=2.5pt] {$R$}; \node[dzDeux!80!black, anchor=west, inner sep=2pt] at (1.2,-0.15) {$\gamma$};
+\end{tikzpicture}

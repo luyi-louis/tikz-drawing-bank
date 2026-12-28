@@ -1,0 +1,59 @@
+% Niveaux de valence de N2 et de O2 : bleu, liantes ; orange, antiliantes ; O2 garde deux électrons célibataires
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (-0.95,-3.0) -- (-0.95,2.75) node[left] {$E$};
+  \draw[very thick, dzUn] (-0.210,-2.600) -- (0.210,-2.600);
+  \draw[thick, dzTrois, ->] (-0.070,-2.790) -- (-0.070,-2.390);
+  \draw[thick, dzTrois, <-] (0.070,-2.790) -- (0.070,-2.390);
+  \node[right, inner sep=2pt] at (0.55,-2.60) {$\sigma_{2s}$};
+  \draw[very thick, dzDeux] (-0.210,-1.750) -- (0.210,-1.750);
+  \draw[thick, dzTrois, ->] (-0.070,-1.940) -- (-0.070,-1.540);
+  \draw[thick, dzTrois, <-] (0.070,-1.940) -- (0.070,-1.540);
+  \node[right, inner sep=2pt] at (0.55,-1.75) {$\sigma^*_{2s}$};
+  \draw[very thick, dzUn] (-0.480,-0.750) -- (-0.060,-0.750);
+  \draw[very thick, dzUn] (0.060,-0.750) -- (0.480,-0.750);
+  \draw[thick, dzTrois, ->] (-0.340,-0.940) -- (-0.340,-0.540);
+  \draw[thick, dzTrois, <-] (-0.200,-0.940) -- (-0.200,-0.540);
+  \draw[thick, dzTrois, ->] (0.200,-0.940) -- (0.200,-0.540);
+  \draw[thick, dzTrois, <-] (0.340,-0.940) -- (0.340,-0.540);
+  \node[right, inner sep=2pt] at (0.55,-0.75) {$\pi_{2p}$};
+  \draw[very thick, dzUn] (-0.210,-0.050) -- (0.210,-0.050);
+  \draw[thick, dzTrois, ->] (-0.070,-0.240) -- (-0.070,0.160);
+  \draw[thick, dzTrois, <-] (0.070,-0.240) -- (0.070,0.160);
+  \node[right, inner sep=2pt] at (0.55,-0.05) {$\sigma_{2p}$};
+  \draw[very thick, dzDeux] (-0.480,1.100) -- (-0.060,1.100);
+  \draw[very thick, dzDeux] (0.060,1.100) -- (0.480,1.100);
+  \node[right, inner sep=2pt] at (0.55,1.10) {$\pi^*_{2p}$};
+  \draw[very thick, dzDeux] (-0.210,2.200) -- (0.210,2.200);
+  \node[right, inner sep=2pt] at (0.55,2.20) {$\sigma^*_{2p}$};
+  \node at (0.00,-3.4) {$\mathrm{N_2}$, $i_l=3$};
+  \draw[very thick, dzUn] (2.690,-2.600) -- (3.110,-2.600);
+  \draw[thick, dzTrois, ->] (2.830,-2.790) -- (2.830,-2.390);
+  \draw[thick, dzTrois, <-] (2.970,-2.790) -- (2.970,-2.390);
+  \node[right, inner sep=2pt] at (3.45,-2.60) {$\sigma_{2s}$};
+  \draw[very thick, dzDeux] (2.690,-1.750) -- (3.110,-1.750);
+  \draw[thick, dzTrois, ->] (2.830,-1.940) -- (2.830,-1.540);
+  \draw[thick, dzTrois, <-] (2.970,-1.940) -- (2.970,-1.540);
+  \node[right, inner sep=2pt] at (3.45,-1.75) {$\sigma^*_{2s}$};
+  \draw[very thick, dzUn] (2.690,-0.800) -- (3.110,-0.800);
+  \draw[thick, dzTrois, ->] (2.830,-0.990) -- (2.830,-0.590);
+  \draw[thick, dzTrois, <-] (2.970,-0.990) -- (2.970,-0.590);
+  \node[right, inner sep=2pt] at (3.45,-0.80) {$\sigma_{2p}$};
+  \draw[very thick, dzUn] (2.420,-0.050) -- (2.840,-0.050);
+  \draw[very thick, dzUn] (2.960,-0.050) -- (3.380,-0.050);
+  \draw[thick, dzTrois, ->] (2.560,-0.240) -- (2.560,0.160);
+  \draw[thick, dzTrois, <-] (2.700,-0.240) -- (2.700,0.160);
+  \draw[thick, dzTrois, ->] (3.100,-0.240) -- (3.100,0.160);
+  \draw[thick, dzTrois, <-] (3.240,-0.240) -- (3.240,0.160);
+  \node[right, inner sep=2pt] at (3.45,-0.05) {$\pi_{2p}$};
+  \draw[very thick, dzDeux] (2.420,1.100) -- (2.840,1.100);
+  \draw[very thick, dzDeux] (2.960,1.100) -- (3.380,1.100);
+  \draw[thick, dzTrois, ->] (2.630,0.910) -- (2.630,1.310);
+  \draw[thick, dzTrois, ->] (3.170,0.910) -- (3.170,1.310);
+  \node[right, inner sep=2pt] at (3.45,1.10) {$\pi^*_{2p}$};
+  \draw[very thick, dzDeux] (2.690,2.200) -- (3.110,2.200);
+  \node[right, inner sep=2pt] at (3.45,2.20) {$\sigma^*_{2p}$};
+  \node at (2.90,-3.4) {$\mathrm{O_2}$, $i_l=2$};
+\end{tikzpicture}

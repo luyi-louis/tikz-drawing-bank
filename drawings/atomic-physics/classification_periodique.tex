@@ -1,0 +1,114 @@
+% Classification périodique, 103 éléments : sous-couches externes de l'état fondamental (NIST ASD) ; en gris, les 20 exceptions à la règle de Klechkowski
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \newcommand{\Element}[8]{% #1 #2 coin haut gauche, #3 hauteur, #4 fond, #5 symbole, #6 Z, #7 sous-couches externes, #8 largeur
+        \draw[fin, fill=#4] (#1,#2) rectangle ++(#8,-#3); \node[anchor=north west, inner sep=1.3pt, font=\small\bfseries] at (#1,#2-.24) {#5}; \node[anchor=north east, inner sep=1.3pt, font=\scriptsize] at (#1+#8,#2-.02) {#6};
+        \node[anchor=south west, inner sep=1.3pt, align=left, font=\scriptsize] at (#1,#2-#3+.01) {#7};}
+    \Element{0.000}{0.00}{1.4}{white}{H}{1}{$1\mathrm{s}$}{0.885}
+    \Element{15.045}{0.00}{1.4}{white}{He}{2}{$1\mathrm{s}^{2}$}{0.885}
+    \Element{0.000}{-1.40}{1.4}{white}{Li}{3}{$2\mathrm{s}$}{0.885}
+    \Element{0.885}{-1.40}{1.4}{white}{Be}{4}{$2\mathrm{s}^{2}$}{0.885}
+    \Element{10.620}{-1.40}{1.4}{white}{B}{5}{$2\mathrm{s}^{2}$\\$2\mathrm{p}$}{0.885}
+    \Element{11.505}{-1.40}{1.4}{white}{C}{6}{$2\mathrm{s}^{2}$\\$2\mathrm{p}^{2}$}{0.885}
+    \Element{12.390}{-1.40}{1.4}{white}{N}{7}{$2\mathrm{s}^{2}$\\$2\mathrm{p}^{3}$}{0.885}
+    \Element{13.275}{-1.40}{1.4}{white}{O}{8}{$2\mathrm{s}^{2}$\\$2\mathrm{p}^{4}$}{0.885}
+    \Element{14.160}{-1.40}{1.4}{white}{F}{9}{$2\mathrm{s}^{2}$\\$2\mathrm{p}^{5}$}{0.885}
+    \Element{15.045}{-1.40}{1.4}{white}{Ne}{10}{$2\mathrm{s}^{2}$\\$2\mathrm{p}^{6}$}{0.885}
+    \Element{0.000}{-2.80}{1.4}{white}{Na}{11}{$3\mathrm{s}$}{0.885}
+    \Element{0.885}{-2.80}{1.4}{white}{Mg}{12}{$3\mathrm{s}^{2}$}{0.885}
+    \Element{10.620}{-2.80}{1.4}{white}{Al}{13}{$3\mathrm{s}^{2}$\\$3\mathrm{p}$}{0.885}
+    \Element{11.505}{-2.80}{1.4}{white}{Si}{14}{$3\mathrm{s}^{2}$\\$3\mathrm{p}^{2}$}{0.885}
+    \Element{12.390}{-2.80}{1.4}{white}{P}{15}{$3\mathrm{s}^{2}$\\$3\mathrm{p}^{3}$}{0.885}
+    \Element{13.275}{-2.80}{1.4}{white}{S}{16}{$3\mathrm{s}^{2}$\\$3\mathrm{p}^{4}$}{0.885}
+    \Element{14.160}{-2.80}{1.4}{white}{Cl}{17}{$3\mathrm{s}^{2}$\\$3\mathrm{p}^{5}$}{0.885}
+    \Element{15.045}{-2.80}{1.4}{white}{Ar}{18}{$3\mathrm{s}^{2}$\\$3\mathrm{p}^{6}$}{0.885}
+    \Element{0.000}{-4.20}{1.4}{white}{K}{19}{$4\mathrm{s}$}{0.885}
+    \Element{0.885}{-4.20}{1.4}{white}{Ca}{20}{$4\mathrm{s}^{2}$}{0.885}
+    \Element{1.770}{-4.20}{1.4}{white}{Sc}{21}{$3\mathrm{d}$\\$4\mathrm{s}^{2}$}{0.885}
+    \Element{2.655}{-4.20}{1.4}{white}{Ti}{22}{$3\mathrm{d}^{2}$\\$4\mathrm{s}^{2}$}{0.885}
+    \Element{3.540}{-4.20}{1.4}{white}{V}{23}{$3\mathrm{d}^{3}$\\$4\mathrm{s}^{2}$}{0.885}
+    \Element{4.425}{-4.20}{1.4}{black!22}{Cr}{24}{$3\mathrm{d}^{5}$\\$4\mathrm{s}$}{0.885}
+    \Element{5.310}{-4.20}{1.4}{white}{Mn}{25}{$3\mathrm{d}^{5}$\\$4\mathrm{s}^{2}$}{0.885}
+    \Element{6.195}{-4.20}{1.4}{white}{Fe}{26}{$3\mathrm{d}^{6}$\\$4\mathrm{s}^{2}$}{0.885}
+    \Element{7.080}{-4.20}{1.4}{white}{Co}{27}{$3\mathrm{d}^{7}$\\$4\mathrm{s}^{2}$}{0.885}
+    \Element{7.965}{-4.20}{1.4}{white}{Ni}{28}{$3\mathrm{d}^{8}$\\$4\mathrm{s}^{2}$}{0.885}
+    \Element{8.850}{-4.20}{1.4}{black!22}{Cu}{29}{$3\mathrm{d}^{10}$\\$4\mathrm{s}$}{0.885}
+    \Element{9.735}{-4.20}{1.4}{white}{Zn}{30}{$3\mathrm{d}^{10}$\\$4\mathrm{s}^{2}$}{0.885}
+    \Element{10.620}{-4.20}{1.4}{white}{Ga}{31}{$4\mathrm{s}^{2}$\\$4\mathrm{p}$}{0.885}
+    \Element{11.505}{-4.20}{1.4}{white}{Ge}{32}{$4\mathrm{s}^{2}$\\$4\mathrm{p}^{2}$}{0.885}
+    \Element{12.390}{-4.20}{1.4}{white}{As}{33}{$4\mathrm{s}^{2}$\\$4\mathrm{p}^{3}$}{0.885}
+    \Element{13.275}{-4.20}{1.4}{white}{Se}{34}{$4\mathrm{s}^{2}$\\$4\mathrm{p}^{4}$}{0.885}
+    \Element{14.160}{-4.20}{1.4}{white}{Br}{35}{$4\mathrm{s}^{2}$\\$4\mathrm{p}^{5}$}{0.885}
+    \Element{15.045}{-4.20}{1.4}{white}{Kr}{36}{$4\mathrm{s}^{2}$\\$4\mathrm{p}^{6}$}{0.885}
+    \Element{0.000}{-5.60}{1.4}{white}{Rb}{37}{$5\mathrm{s}$}{0.885}
+    \Element{0.885}{-5.60}{1.4}{white}{Sr}{38}{$5\mathrm{s}^{2}$}{0.885}
+    \Element{1.770}{-5.60}{1.4}{white}{Y}{39}{$4\mathrm{d}$\\$5\mathrm{s}^{2}$}{0.885}
+    \Element{2.655}{-5.60}{1.4}{white}{Zr}{40}{$4\mathrm{d}^{2}$\\$5\mathrm{s}^{2}$}{0.885}
+    \Element{3.540}{-5.60}{1.4}{black!22}{Nb}{41}{$4\mathrm{d}^{4}$\\$5\mathrm{s}$}{0.885}
+    \Element{4.425}{-5.60}{1.4}{black!22}{Mo}{42}{$4\mathrm{d}^{5}$\\$5\mathrm{s}$}{0.885}
+    \Element{5.310}{-5.60}{1.4}{white}{Tc}{43}{$4\mathrm{d}^{5}$\\$5\mathrm{s}^{2}$}{0.885}
+    \Element{6.195}{-5.60}{1.4}{black!22}{Ru}{44}{$4\mathrm{d}^{7}$\\$5\mathrm{s}$}{0.885}
+    \Element{7.080}{-5.60}{1.4}{black!22}{Rh}{45}{$4\mathrm{d}^{8}$\\$5\mathrm{s}$}{0.885}
+    \Element{7.965}{-5.60}{1.4}{black!22}{Pd}{46}{$4\mathrm{d}^{10}$}{0.885}
+    \Element{8.850}{-5.60}{1.4}{black!22}{Ag}{47}{$4\mathrm{d}^{10}$\\$5\mathrm{s}$}{0.885}
+    \Element{9.735}{-5.60}{1.4}{white}{Cd}{48}{$4\mathrm{d}^{10}$\\$5\mathrm{s}^{2}$}{0.885}
+    \Element{10.620}{-5.60}{1.4}{white}{In}{49}{$5\mathrm{s}^{2}$\\$5\mathrm{p}$}{0.885}
+    \Element{11.505}{-5.60}{1.4}{white}{Sn}{50}{$5\mathrm{s}^{2}$\\$5\mathrm{p}^{2}$}{0.885}
+    \Element{12.390}{-5.60}{1.4}{white}{Sb}{51}{$5\mathrm{s}^{2}$\\$5\mathrm{p}^{3}$}{0.885}
+    \Element{13.275}{-5.60}{1.4}{white}{Te}{52}{$5\mathrm{s}^{2}$\\$5\mathrm{p}^{4}$}{0.885}
+    \Element{14.160}{-5.60}{1.4}{white}{I}{53}{$5\mathrm{s}^{2}$\\$5\mathrm{p}^{5}$}{0.885}
+    \Element{15.045}{-5.60}{1.4}{white}{Xe}{54}{$5\mathrm{s}^{2}$\\$5\mathrm{p}^{6}$}{0.885}
+    \Element{0.000}{-7.00}{1.76}{white}{Cs}{55}{$6\mathrm{s}$}{0.885}
+    \Element{0.885}{-7.00}{1.76}{white}{Ba}{56}{$6\mathrm{s}^{2}$}{0.885}
+    \Element{1.770}{-7.00}{1.76}{black!22}{La}{57}{$5\mathrm{d}$\\$6\mathrm{s}^{2}$}{0.885}
+    \Element{3.098}{-10.51}{1.76}{black!22}{Ce}{58}{$4\mathrm{f}$\\$5\mathrm{d}$\\$6\mathrm{s}^{2}$}{0.885}
+    \Element{3.982}{-10.51}{1.76}{white}{Pr}{59}{$4\mathrm{f}^{3}$\\$6\mathrm{s}^{2}$}{0.885}
+    \Element{4.867}{-10.51}{1.76}{white}{Nd}{60}{$4\mathrm{f}^{4}$\\$6\mathrm{s}^{2}$}{0.885}
+    \Element{5.753}{-10.51}{1.76}{white}{Pm}{61}{$4\mathrm{f}^{5}$\\$6\mathrm{s}^{2}$}{0.885}
+    \Element{6.638}{-10.51}{1.76}{white}{Sm}{62}{$4\mathrm{f}^{6}$\\$6\mathrm{s}^{2}$}{0.885}
+    \Element{7.522}{-10.51}{1.76}{white}{Eu}{63}{$4\mathrm{f}^{7}$\\$6\mathrm{s}^{2}$}{0.885}
+    \Element{8.408}{-10.51}{1.76}{black!22}{Gd}{64}{$4\mathrm{f}^{7}$\\$5\mathrm{d}$\\$6\mathrm{s}^{2}$}{0.885}
+    \Element{9.293}{-10.51}{1.76}{white}{Tb}{65}{$4\mathrm{f}^{9}$\\$6\mathrm{s}^{2}$}{0.885}
+    \Element{10.178}{-10.51}{1.76}{white}{Dy}{66}{$4\mathrm{f}^{10}$\\$6\mathrm{s}^{2}$}{0.885}
+    \Element{11.062}{-10.51}{1.76}{white}{Ho}{67}{$4\mathrm{f}^{11}$\\$6\mathrm{s}^{2}$}{0.885}
+    \Element{11.947}{-10.51}{1.76}{white}{Er}{68}{$4\mathrm{f}^{12}$\\$6\mathrm{s}^{2}$}{0.885}
+    \Element{12.832}{-10.51}{1.76}{white}{Tm}{69}{$4\mathrm{f}^{13}$\\$6\mathrm{s}^{2}$}{0.885}
+    \Element{13.717}{-10.51}{1.76}{white}{Yb}{70}{$4\mathrm{f}^{14}$\\$6\mathrm{s}^{2}$}{0.885}
+    \Element{14.603}{-10.51}{1.76}{white}{Lu}{71}{$4\mathrm{f}^{14}$\\$5\mathrm{d}$\\$6\mathrm{s}^{2}$}{0.885}
+    \Element{2.655}{-7.00}{1.76}{white}{Hf}{72}{$4\mathrm{f}^{14}$\\$5\mathrm{d}^{2}$\\$6\mathrm{s}^{2}$}{0.885}
+    \Element{3.540}{-7.00}{1.76}{white}{Ta}{73}{$5\mathrm{d}^{3}$\\$6\mathrm{s}^{2}$}{0.885}
+    \Element{4.425}{-7.00}{1.76}{white}{W}{74}{$5\mathrm{d}^{4}$\\$6\mathrm{s}^{2}$}{0.885}
+    \Element{5.310}{-7.00}{1.76}{white}{Re}{75}{$5\mathrm{d}^{5}$\\$6\mathrm{s}^{2}$}{0.885}
+    \Element{6.195}{-7.00}{1.76}{white}{Os}{76}{$5\mathrm{d}^{6}$\\$6\mathrm{s}^{2}$}{0.885}
+    \Element{7.080}{-7.00}{1.76}{white}{Ir}{77}{$5\mathrm{d}^{7}$\\$6\mathrm{s}^{2}$}{0.885}
+    \Element{7.965}{-7.00}{1.76}{black!22}{Pt}{78}{$5\mathrm{d}^{9}$\\$6\mathrm{s}$}{0.885}
+    \Element{8.850}{-7.00}{1.76}{black!22}{Au}{79}{$5\mathrm{d}^{10}$\\$6\mathrm{s}$}{0.885}
+    \Element{9.735}{-7.00}{1.76}{white}{Hg}{80}{$5\mathrm{d}^{10}$\\$6\mathrm{s}^{2}$}{0.885}
+    \Element{10.620}{-7.00}{1.76}{white}{Tl}{81}{$6\mathrm{s}^{2}$\\$6\mathrm{p}$}{0.885}
+    \Element{11.505}{-7.00}{1.76}{white}{Pb}{82}{$6\mathrm{s}^{2}$\\$6\mathrm{p}^{2}$}{0.885}
+    \Element{12.390}{-7.00}{1.76}{white}{Bi}{83}{$6\mathrm{s}^{2}$\\$6\mathrm{p}^{3}$}{0.885}
+    \Element{13.275}{-7.00}{1.76}{white}{Po}{84}{$6\mathrm{s}^{2}$\\$6\mathrm{p}^{4}$}{0.885}
+    \Element{14.160}{-7.00}{1.76}{white}{At}{85}{$6\mathrm{s}^{2}$\\$6\mathrm{p}^{5}$}{0.885}
+    \Element{15.045}{-7.00}{1.76}{white}{Rn}{86}{$6\mathrm{s}^{2}$\\$6\mathrm{p}^{6}$}{0.885}
+    \Element{0.000}{-8.76}{1.4}{white}{Fr}{87}{$7\mathrm{s}$}{0.885}
+    \Element{0.885}{-8.76}{1.4}{white}{Ra}{88}{$7\mathrm{s}^{2}$}{0.885}
+    \Element{1.770}{-8.76}{1.4}{black!22}{Ac}{89}{$6\mathrm{d}$\\$7\mathrm{s}^{2}$}{0.885}
+    \Element{3.098}{-12.27}{1.76}{black!22}{Th}{90}{$6\mathrm{d}^{2}$\\$7\mathrm{s}^{2}$}{0.885}
+    \Element{3.982}{-12.27}{1.76}{black!22}{Pa}{91}{$5\mathrm{f}^{2}$\\$6\mathrm{d}$\\$7\mathrm{s}^{2}$}{0.885}
+    \Element{4.867}{-12.27}{1.76}{black!22}{U}{92}{$5\mathrm{f}^{3}$\\$6\mathrm{d}$\\$7\mathrm{s}^{2}$}{0.885}
+    \Element{5.753}{-12.27}{1.76}{black!22}{Np}{93}{$5\mathrm{f}^{4}$\\$6\mathrm{d}$\\$7\mathrm{s}^{2}$}{0.885}
+    \Element{6.638}{-12.27}{1.76}{white}{Pu}{94}{$5\mathrm{f}^{6}$\\$7\mathrm{s}^{2}$}{0.885}
+    \Element{7.522}{-12.27}{1.76}{white}{Am}{95}{$5\mathrm{f}^{7}$\\$7\mathrm{s}^{2}$}{0.885}
+    \Element{8.408}{-12.27}{1.76}{black!22}{Cm}{96}{$5\mathrm{f}^{7}$\\$6\mathrm{d}$\\$7\mathrm{s}^{2}$}{0.885}
+    \Element{9.293}{-12.27}{1.76}{white}{Bk}{97}{$5\mathrm{f}^{9}$\\$7\mathrm{s}^{2}$}{0.885}
+    \Element{10.178}{-12.27}{1.76}{white}{Cf}{98}{$5\mathrm{f}^{10}$\\$7\mathrm{s}^{2}$}{0.885}
+    \Element{11.062}{-12.27}{1.76}{white}{Es}{99}{$5\mathrm{f}^{11}$\\$7\mathrm{s}^{2}$}{0.885}
+    \Element{11.947}{-12.27}{1.76}{white}{Fm}{100}{$5\mathrm{f}^{12}$\\$7\mathrm{s}^{2}$}{0.885}
+    \Element{12.832}{-12.27}{1.76}{white}{Md}{101}{$5\mathrm{f}^{13}$\\$7\mathrm{s}^{2}$}{0.885}
+    \Element{13.717}{-12.27}{1.76}{white}{No}{102}{$5\mathrm{f}^{14}$\\$7\mathrm{s}^{2}$}{0.885}
+    \Element{14.603}{-12.27}{1.76}{black!22}{Lr}{103}{$5\mathrm{f}^{14}$\\$7\mathrm{s}^{2}$\\$7\mathrm{p}$}{0.885}
+    \draw[fin] (2.655,-8.76) -- (3.098,-10.51) (2.655,-10.16) -- (3.098,-12.27);
+    \draw[fin, fill=black!22] (3.186,-.25) rectangle ++(.45,-.35); \node[right] at (3.686,-.425) {exception à la règle de Klechkowski};
+    \node[right] at (3.066,-1.0) {en haut à droite : $Z$ ; en bas : sous-couches externes};
+\end{tikzpicture}

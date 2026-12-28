@@ -1,0 +1,11 @@
+% Loi des nœuds : cinq fils au nœud A, trois courants entrants, deux sortants
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % angle du fil, numéro, départ et arrivée de la flèche (distances au nœud), place du nom
+    \foreach \a/\k/\de/\vers/\cote in {145/1/1.5/0.6/above right, 62/2/0.6/1.5/above left, 15/3/1.6/0.7/above, -48/4/0.6/1.5/below left, 180/5/1.5/0.6/below} {
+        \draw (0,0) -- (\a:2.3);
+        \draw[fleche courant] (\a:\de) -- (\a:\vers) node[midway, \cote] {$i_\k$};}
+    \node[circ] at (0,0) {};
+    \node at (103:0.42) {$A$};
+\end{tikzpicture}

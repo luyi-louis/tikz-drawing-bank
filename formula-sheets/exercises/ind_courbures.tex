@@ -1,0 +1,19 @@
+% Rayons de courbure d'une lentille
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[matiere] (0,1.130) arc[start angle=145.588, end angle=214.412, radius=2.0] arc[start angle=-34.412, end angle=34.412, radius=2.0] -- cycle;
+  \draw[axe optique] (-2.2,0) -- (2.2,0);
+  \draw[thin] (1.650,-.06) -- (1.650,.06) (1.650,0) node[below=2.5pt, inner sep=1pt] {$C_1$};
+  \draw[thin] (-1.650,-.06) -- (-1.650,.06) (-1.650,0) node[below=2.5pt, inner sep=1pt] {$C_2$};
+  \node[below left, inner sep=2pt] at (-0.350,0.000) {$S_1$};
+  \node[below right, inner sep=2pt] at (0.350,0.000) {$S_2$};
+  \node[inner sep=2pt] at (0.000,0.350) {$n$};
+  \draw[aide] (-0.350,0.000) -- (-0.350,1.450);
+  \draw[aide] (1.650,0.000) -- (1.650,1.450);
+  \draw[thick, dzUn, ->] (-0.350,1.400) -- (1.650,1.400) node[midway, above] {$R_1$};
+  \draw[aide] (0.350,0.000) -- (0.350,-1.450);
+  \draw[aide] (-1.650,0.000) -- (-1.650,-1.450);
+  \draw[thick, dzDeux, ->] (0.350,-1.400) -- (-1.650,-1.400) node[midway, below] {$R_2$};
+\end{tikzpicture}

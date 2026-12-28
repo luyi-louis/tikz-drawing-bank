@@ -1,0 +1,10 @@
+% Diagramme de Raveau : la droite W = 0 et la droite de Clausius partagent le plan (Qf, Qc) ; rapport Tc/Tf = 1,8
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzDeux!25] (0,0) -- (-1.25,2.250) -- (-2.25,2.25) -- cycle; \fill[dzDeux!25] (-1.25,2.250) -- (-2.25,2.25) -- (-2.25,2.25) -- cycle; \fill[dzUn!18] (0,0) -- (0,-2.25) -- (1.25,-2.25) -- cycle;
+  \draw[axe] (-2.4,0) -- (2.4,0) node[below left] {$Q_f$}; \draw[axe] (0,-2.4) -- (0,2.7) node[left] {$Q_c$};
+  \draw[rayon trois] (-1.25,2.250) -- (1.25,-2.250); \draw[rayon] (-2.25,2.25) -- (2.25,-2.25); \node[right] at (0.25,2.0) {$Q_c=-\dfrac{T_c}{T_f}Q_f$}; \draw[fin] (0.3,1.95) -- (-1.0,1.8); \node[right] at (1.05,-0.75) {$W=0$};
+  \draw[fin] (-1.75,2.05) -- (-1.95,2.6); \node[above] at (-2.0,2.55) {moteur}; \node[below] at (0.6,-2.35) {réfrigérateur, pompe à chaleur}; \node[align=center] at (1.35,0.8) {impossible}; \node[align=center] at (-1.35,-1.0) {sans\\intérêt};
+\end{tikzpicture}

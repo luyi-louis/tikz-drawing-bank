@@ -1,0 +1,33 @@
+% Division posée de 2X^4 - 3X^3 + X - 5 par X^2 - X + 1 : quotient 2X^2 - X - 3, reste -X - 2
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \node[anchor=base east, inner sep=1pt] at (0,-0.00) {${}2X^4$};
+  \node[anchor=base east, inner sep=1pt] at (1.15,-0.00) {${}-3X^3$};
+  \node[anchor=base east, inner sep=1pt] at (2.3,-0.00) {${}+0X^2$};
+  \node[anchor=base east, inner sep=1pt] at (3.2,-0.00) {${}+X$};
+  \node[anchor=base east, inner sep=1pt] at (4.05,-0.00) {${}-5$};
+  \node[anchor=base east, inner sep=1pt] at (0,-0.55) {${}2X^4$};
+  \node[anchor=base east, inner sep=1pt] at (1.15,-0.55) {${}-2X^3$};
+  \node[anchor=base east, inner sep=1pt] at (2.3,-0.55) {${}+2X^2$};
+  \node[anchor=base east, inner sep=1pt] at (1.15,-1.10) {${}-X^3$};
+  \node[anchor=base east, inner sep=1pt] at (2.3,-1.10) {${}-2X^2$};
+  \node[anchor=base east, inner sep=1pt] at (3.2,-1.10) {${}+X$};
+  \node[anchor=base east, inner sep=1pt] at (1.15,-1.65) {${}-X^3$};
+  \node[anchor=base east, inner sep=1pt] at (2.3,-1.65) {${}+X^2$};
+  \node[anchor=base east, inner sep=1pt] at (3.2,-1.65) {${}-X$};
+  \node[anchor=base east, inner sep=1pt] at (2.3,-2.20) {${}-3X^2$};
+  \node[anchor=base east, inner sep=1pt] at (3.2,-2.20) {${}+2X$};
+  \node[anchor=base east, inner sep=1pt] at (4.05,-2.20) {${}-5$};
+  \node[anchor=base east, inner sep=1pt] at (2.3,-2.75) {${}-3X^2$};
+  \node[anchor=base east, inner sep=1pt] at (3.2,-2.75) {${}+3X$};
+  \node[anchor=base east, inner sep=1pt] at (4.05,-2.75) {${}-3$};
+  \node[anchor=base east, inner sep=1pt] at (3.2,-3.30) {${}-X$};
+  \node[anchor=base east, inner sep=1pt] at (4.05,-3.30) {${}-2$};
+  \draw[fin] (-1.00,-0.69) -- (2.30,-0.69); \node[anchor=base east, inner sep=1pt, dzTrois] at (-1.12,-0.53) {$-$};
+  \draw[fin] (0.15,-1.79) -- (3.20,-1.79); \node[anchor=base east, inner sep=1pt, dzTrois] at (0.03,-1.63) {$-$};
+  \draw[fin] (1.30,-2.89) -- (4.05,-2.89); \node[anchor=base east, inner sep=1pt, dzTrois] at (1.18,-2.73) {$-$};
+  \draw[trait] (4.25,0.4) -- (4.25,-3.5) (4.25,-0.17) -- (6.6,-0.17); \node[anchor=base west] at (4.35,0) {$X^2-X+1$}; \node[anchor=base west] at (4.35,-0.58) {$2X^2-X-3$};
+  \foreach \y/\s in {-1.12/{$2X^4$ divisé par $X^2$ : $2X^2$}, -1.87/{$-X^3$ divisé par $X^2$ : $-X$}, -2.62/{$-3X^2$ divisé par $X^2$ : $-3$}} {\node[anchor=base west, dzUn, font=\footnotesize] at (4.35,\y) {\s};}
+  \draw[dzDeux, thick] (2.3,-3.48) rectangle (4.13,-3.02); \node[anchor=base west, font=\footnotesize] at (4.35,-3.37) {reste, degré $1<2$ : arrêt};
+\end{tikzpicture}

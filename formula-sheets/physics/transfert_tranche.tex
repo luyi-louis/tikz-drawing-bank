@@ -1,0 +1,8 @@
+% Tranche d'épaisseur dx : flux entrant, flux sortant, énergie stockée
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzMatiere!45] (0,0) rectangle (4.7,1.5); \draw[trait] (0,0) -- (4.7,0) (0,1.5) -- (4.7,1.5); \draw[trait, fill=dzMatiereDeux] (1.6,0) rectangle (2.4,1.5); \draw[vecteur, dzTrois] (0.55,0.75) -- (1.55,0.75) node[pos=0.35, above, text=black] {$j_Q(x)$}; \draw[vecteur, dzTrois] (2.45,0.75) -- (4.1,0.75) node[pos=0.55, above, text=black] {$j_Q(x{+}\mathrm dx)$};
+  \draw[axe] (0,-0.35) -- (4.8,-0.35); \draw (1.6,-0.28) -- (1.6,-0.42) node[below] {$x$} (2.4,-0.28) -- (2.4,-0.42) node[below] {$x+\mathrm dx$}; \node[above] at (2.0,1.5) {$\rho\,c\,S\,\mathrm dx\,\dfrac{\partial T}{\partial t}$};
+\end{tikzpicture}

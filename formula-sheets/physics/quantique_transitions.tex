@@ -1,0 +1,10 @@
+% Absorption, émission spontanée, émission stimulée entre deux niveaux
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{scope}[shift={(0,0)}] \draw[niveau] (0,0) -- (1.35,0); \draw[niveau] (0,1.3) -- (1.35,1.3); \draw[transition, dzUn] (0.68,0.06) -- (0.68,1.24); \node[below, align=center] at (0.68,-0.1) {absorption}; \draw[onde, dzTrois] (-0.15,0.65) -- (0.6,0.65); \end{scope}
+  \begin{scope}[shift={(2.05,0)}] \draw[niveau] (0,0) -- (1.35,0); \draw[niveau] (0,1.3) -- (1.35,1.3); \draw[transition, dzDeux] (0.68,1.24) -- (0.68,0.06); \node[below, align=center] at (0.68,-0.1) {émission\\spontanée}; \draw[onde, dzTrois] (0.76,0.65) -- (1.5,0.65); \end{scope}
+  \begin{scope}[shift={(4.1,0)}] \draw[niveau] (0,0) -- (1.35,0); \draw[niveau] (0,1.3) -- (1.35,1.3); \draw[transition, dzDeux] (0.68,1.24) -- (0.68,0.06); \node[below, align=center] at (0.68,-0.1) {émission\\stimulée}; \draw[onde, dzTrois] (-0.15,0.65) -- (0.6,0.65); \draw[onde, dzTrois] (0.76,0.78) -- (1.5,0.78); \draw[onde, dzTrois] (0.76,0.5) -- (1.5,0.5); \end{scope}
+  \node[left] at (0,0) {$E_1$}; \node[left] at (0,1.3) {$E_2$};
+\end{tikzpicture}

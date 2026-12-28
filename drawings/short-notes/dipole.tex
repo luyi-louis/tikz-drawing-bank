@@ -1,0 +1,19 @@
+% Dipôle élastique au repos, puis étiré par un champ électrique : deux charges opposées, un ressort de raideur k
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % #1 abscisse, #2 demi-distance des centres : même nombre de spires au repos et étiré
+    \def\r{.46}
+    \def\dipole#1#2{%
+        \pgfmathsetmacro{\e}{#2-\r}
+        \draw[thick] (#1,-\e) -- (#1,{-\e+.12}) \foreach \i in {0,...,7} {-- ({#1+.15*(2*mod(\i,2)-1)},{-\e+.12+(\i+.5)*(2*\e-.24)/8})} -- (#1,{\e-.12}) -- (#1,\e);
+        \draw[trait, dzUn, fill=dzUn!15] (#1,#2) circle[radius=\r]; \draw[trait, dzDeux, fill=dzDeux!25] (#1,-#2) circle[radius=\r];
+        \node at (#1,#2) {$+\delta q$}; \node at (#1,-#2) {$-\delta q$};}
+    \dipole{0}{1.0}\dipole{5.6}{1.7}
+    \draw[cote] (-.75,-1.0) -- (-.75,1.0) node[midway, left=2pt] {$l$}; \draw[thin, dzAide] (-.85,1) -- (-.5,1) (-.85,-1) -- (-.5,-1);
+    \draw[cote] (4.85,-1.7) -- (4.85,1.7) node[midway, left=2pt] {$l+x$}; \draw[thin, dzAide] (4.75,1.7) -- (5.1,1.7) (4.75,-1.7) -- (5.1,-1.7);
+    \node[right=2pt] at (.2,0) {$k$}; \node[right=2pt] at (5.8,0) {$k$};
+    \draw[thick, ->] (1.4,0) -- (3.4,0);
+    \draw[vecteur, dzTrois] (7.1,-1.1) -- (7.1,1.1) node[midway, right=4pt] {$\vec{E}_0$};
+    \path (0,-2.4);% écart avec la légende
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+% Courbure normale selon la direction, kappa_1 = 1, kappa_2 = -0,5, nulle en theta_0 ; parallèle de latitude lambda d'une sphère, vu par la tranche
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[x=0.0185cm, y=1.25cm] \draw[axe] (0,0) -- (200,0) node[below] {$\theta$}; \draw[axe] (0,-0.75) -- (0,1.35) node[left] {$\kappa_n$}; \draw[aide] (0,1.0) node[left, black] {$\kappa_1$} -- (180,1.0) (0,-0.5) node[left, black] {$\kappa_2$} -- (180,-0.5) (90,0) -- (90,-0.5) (180,0) -- (180,1.0); \draw[rayon] plot[domain=0:180, samples=80] (\x,{1.0*cos(\x)^2+(-0.5)*sin(\x)^2});
+    \node[above, font=\footnotesize, inner sep=3pt] at (90,0) {$\frac{\pi}{2}$}; \node[below, font=\footnotesize, inner sep=3pt] at (180,0) {$\pi$}; \node[point, dzTrois] at (54.74,0) {}; \node[below left, font=\footnotesize, inner sep=3pt, dzTrois] at (54.74,0) {$\theta_0$}; \node at (95,-1.68) {Euler}; \end{scope}
+  \begin{scope}[shift={(7.0,0.35)}] \draw[trait] (0,0) circle[radius=1.95]; \draw[axe optique] (0,-2.15) -- (0,2.15); \draw[thick, dzTrois] (-1.494,1.253) -- (1.494,1.253); \draw[aide] (40:1.95) -- (0,0) node[pos=0.78, above left, inner sep=1pt, black] {$R$}; \node[above, font=\footnotesize, inner sep=2pt, dzTrois] at (-0.75,1.253) {$R\cos\lambda$};
+    \draw[vecteur] (40:1.95) -- (40:1.0499999999999998) node[below right, inner sep=1pt] {$\vv n$}; \draw[vecteur, dzTrois] (40:1.95) -- ++(-0.95,0) node[above, inner sep=2pt] {$\vv N$}; \draw[fin] (40:1.95) ++(180:0.55) arc[start angle=180, end angle=220, radius=0.55]; \node at ($(40:1.95)+(200.0:0.75)$) {$\psi$}; \draw[fin] (0,0) -- (1.95,0) (0.5,0) arc[start angle=0, end angle=40, radius=0.5]; \node at (20.0:0.72) {$\lambda$};
+    \node[point] at (40:1.95) {}; \node[right, inner sep=4pt] at (40:1.95) {$M$}; \node at (0,-2.45) {Meusnier, $\psi=\lambda$}; \end{scope}
+\end{tikzpicture}

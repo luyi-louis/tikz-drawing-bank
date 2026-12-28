@@ -1,0 +1,14 @@
+% Second coefficient du viriel de l'argon, calculé avec le potentiel de Lennard-Jones
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.82cm, height=3.60cm, xmin=100, xmax=1000, ymin=-160, ymax=40, xtick={200,400,...,1000}, ytick={-160,-120,...,40}, minor x tick num=3, minor y tick num=3, xlabel={$T$ [K]}, ylabel={$B_2$ [$\mathrm{cm^3\cdot mol^{-1}}$]}]
+    \addplot[forget plot, black, line width=1.2pt] coordinates {(110,-146.6) (129.8,-109.8) (149.6,-85.04) (169.3,-67.25) (189.1,-53.87) (208.9,-43.47) (228.7,-35.16) (248.4,-28.38) (268.2,-22.74) (288,-18) (307.8,-13.94) (327.6,-10.45) (347.3,-7.406) (367.1,-4.736) (386.9,-2.377) (406.7,-0.2782) (426.4,1.599) (446.2,3.286) (466,4.81) (485.8,6.192) (505.6,7.45) (525.3,8.6) (545.1,9.653) (564.9,10.62) (584.7,11.51) (604.4,12.34) (624.2,13.1) (644,13.81) (663.8,14.47) (683.6,15.08) (703.3,15.66) (723.1,16.19) (742.9,16.69) (762.7,17.17) (782.4,17.61) (802.2,18.02) (822,18.42) (841.8,18.78) (861.6,19.13) (881.3,19.46) (901.1,19.77) (920.9,20.07) (940.7,20.35) (960.4,20.61) (980.2,20.86) (1000,21.1)};
+    \draw[aide] (axis cs:100,0) -- (axis cs:1000,0);
+  \end{axis}
+\end{tikzpicture}

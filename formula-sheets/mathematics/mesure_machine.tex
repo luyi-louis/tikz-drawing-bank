@@ -1,0 +1,15 @@
+% Machine à écrire : l'indicatrice balaie [0,1] par moitiés, puis par quarts ; la largeur tend vers 0, mais chaque x est atteint une infinité de fois (x = 0,3 : n = 1 et 4)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{scope}[yscale=0.8]
+  \fill[dzUn!45] (0.00,0.00) rectangle (2.20,0.32); \draw[thin] (0,0.00) -- (4.4,0.00); \draw[thick, dzUn] (0,0.00) -- (0.00,0.00) -- (0.00,0.32) -- (2.20,0.32) -- (2.20,0.00) -- (4.4,0.00); \node[anchor=east, inner sep=3pt] at (0,0.14) {$f_1$};
+  \fill[dzUn!18] (2.20,-0.52) rectangle (4.40,-0.20); \draw[thin] (0,-0.52) -- (4.4,-0.52); \draw[thick, dzUn] (0,-0.52) -- (2.20,-0.52) -- (2.20,-0.20) -- (4.40,-0.20) -- (4.40,-0.52) -- (4.4,-0.52); \node[anchor=east, inner sep=3pt] at (0,-0.38) {$f_2$};
+  \fill[dzUn!18] (0.00,-1.04) rectangle (1.10,-0.72); \draw[thin] (0,-1.04) -- (4.4,-1.04); \draw[thick, dzUn] (0,-1.04) -- (0.00,-1.04) -- (0.00,-0.72) -- (1.10,-0.72) -- (1.10,-1.04) -- (4.4,-1.04); \node[anchor=east, inner sep=3pt] at (0,-0.90) {$f_3$};
+  \fill[dzUn!45] (1.10,-1.56) rectangle (2.20,-1.24); \draw[thin] (0,-1.56) -- (4.4,-1.56); \draw[thick, dzUn] (0,-1.56) -- (1.10,-1.56) -- (1.10,-1.24) -- (2.20,-1.24) -- (2.20,-1.56) -- (4.4,-1.56); \node[anchor=east, inner sep=3pt] at (0,-1.42) {$f_4$};
+  \fill[dzUn!18] (2.20,-2.08) rectangle (3.30,-1.76); \draw[thin] (0,-2.08) -- (4.4,-2.08); \draw[thick, dzUn] (0,-2.08) -- (2.20,-2.08) -- (2.20,-1.76) -- (3.30,-1.76) -- (3.30,-2.08) -- (4.4,-2.08); \node[anchor=east, inner sep=3pt] at (0,-1.94) {$f_5$};
+  \fill[dzUn!18] (3.30,-2.60) rectangle (4.40,-2.28); \draw[thin] (0,-2.60) -- (4.4,-2.60); \draw[thick, dzUn] (0,-2.60) -- (3.30,-2.60) -- (3.30,-2.28) -- (4.40,-2.28) -- (4.40,-2.60) -- (4.4,-2.60); \node[anchor=east, inner sep=3pt] at (0,-2.46) {$f_6$};
+  \draw[thick, dashed, dzDeux] (1.32,0.5) -- (1.32,-2.75); \node[anchor=north, inner sep=2pt] at (1.32,-2.75) {$x$}; \node[anchor=north, inner sep=2pt] at (0,-2.65) {$0$}; \node[anchor=north, inner sep=2pt] at (4.4,-2.65) {$1$};
+  \end{scope}
+\end{tikzpicture}

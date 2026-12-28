@@ -1,0 +1,7 @@
+% Tourniquet hydraulique vu de dessus : l'eau arrive par l'axe et sort à la vitesse u par rapport au bras
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\begin{scope}[rotate=20]\draw[trait, fill=dzUn!18] (-1.9,-0.12) -- (-1.9,-0.55) -- (-1.66,-0.55) -- (-1.66,-0.12) -- (1.66,-0.12) -- (1.9,-0.12) -- (1.9,0.55) -- (1.66,0.55) -- (1.66,0.12) -- (-1.9,0.12) -- cycle; \draw[vecteur, dzUn] (1.78,0.6) -- ++(0,0.95) node[right, inner sep=3pt] {$\vv u$}; \draw[vecteur, dzUn] (-1.78,-0.6) -- ++(0,-0.95) node[left, inner sep=3pt] {$\vv u$}; \draw[cote] (0,-0.4) -- (1.78,-0.4) node[midway, below, inner sep=3pt] {$R$}; \draw[aide] (1.78,-0.12) -- (1.78,-0.55);\end{scope}
+  \draw[trait, fill=white] (0,0) circle (0.2); \fill[dzTrois] (0,0) circle (2pt); \draw[->, thick, dzTrois] (150:0.85) arc[start angle=150, end angle=45, radius=0.85]; \node[dzTrois, above, inner sep=2pt] at (100:0.85) {$\omega$};
+\end{tikzpicture}

@@ -1,0 +1,7 @@
+% Cycloïde, une arche, et sa développée, cycloïde égale ; la normale en M passe par le point de contact I, milieu de [MC]
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe] (-0.4,0) -- (4.9,0) node[below] {$x$}; \draw[axe] (0,-1.7) -- (0,1.9) node[left] {$y$}; \draw[aide] (1.496,0.68) circle (0.68); \draw[rayon] plot[domain=0:360, samples=90] ({0.68*(\x*pi/180-sin(\x))},{0.68*(1-cos(\x))}); \draw[rayon deux] plot[domain=0:360, samples=90] ({0.68*(\x*pi/180+sin(\x))},{-0.68*(1-cos(\x))});
+  \draw[thick, dzTrois] (0.946,1.080) -- (2.046,-1.080); \node[point] at (0.946,1.080) {}; \node[above left, inner sep=2pt] at (0.946,1.080) {$M$}; \node[point] at (1.496,0) {}; \node[below left, inner sep=2pt] at (1.496,0) {$I$}; \node[point] at (2.046,-1.080) {}; \node[below left, inner sep=1pt] at (2.046,-1.080) {$C$}; \node[above right, inner sep=4pt] at (4.273,0) {$2\pi R$}; \node[dzDeux, font=\footnotesize] at (3.95,-1.45) {développée};
+\end{tikzpicture}

@@ -1,0 +1,7 @@
+% Potentiel retardé : le point M reçoit à l'instant t ce que P a émis à t - PM/c
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait, fill=dzMatiere] plot[domain=0:360, samples=72, smooth] ({0.85*cos(\x)+0.1*cos(2*\x)},{0.7*sin(\x)+0.08*sin(3*\x)}); \node[above] at (-0.35,0.72) {$\rho$, $\vv{j}$}; \coordinate (P) at (0.3,0.1); \coordinate (M) at (3.1,0.75); \draw[trait, fill=dzMatiereDeux] (P) ++(-0.09,-0.09) rectangle ++(0.18,0.18); \node[below, inner sep=5pt] at (P) {$P$, $\mathrm{d}\tau$};
+  \pgfmathsetmacro{\D}{veclen(2.8,0.65)}\foreach \k in {0.4,0.7} \draw[aide] (P) ++(-28:\k*\D) arc[start angle=-28, end angle=54, radius=\k*\D]; \draw[thick, dzUn] (P) ++(-28:\D) arc[start angle=-28, end angle=44, radius=\D]; \draw[vecteur, dzDeux] (P) -- (M) node[pos=0.55, above, sloped, fill=white, inner sep=1.5pt] {$c\,(t-t_r)$}; \node[point] at (M) {}; \node[right, inner sep=4pt] at (M) {$M$, $t$}; \node[dzUn, font=\small] at (2.3,-1.45) {front émis à $t_r$};
+\end{tikzpicture}

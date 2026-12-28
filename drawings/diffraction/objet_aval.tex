@@ -1,0 +1,13 @@
+% Objet à la distance D en aval d'une lentille de rayon R, écran dans le plan focal : l = f' - D
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, banc, scale=.95]
+    \pgfmathsetmacro{\L}{2.4}\pgfmathsetmacro{\D}{3.9}\pgfmathsetmacro{\l}{5.4}% plan 1 en z = 0, lentille en L, objet en L + D, écran en L + D + l
+    \draw[axe optique, ->] (0,0,-.8) -- (0,0,\L+\D+\l+1.6) node[right] {$z$};
+    \BancPlan{0}{x_1}{y_1}\BancLentille{\L}{1.5}\BancPlan{\L}{x_L}{y_L}\BancObjet{\L+\D}{.95}\BancPlan{\L+\D}{x_D}{y_D}\BancPlan{\L+\D+\l}{x_2}{y_2}
+    \node[anchor=south] at (2.35,0,-.1) {$U_o\cdot  e^{ikL}$};\node[anchor=south] at (2.35,0,\L+.3) {$T_L(x_L,y_L)\cdot  U_o$};
+    \node[anchor=south, dzQuatre] at (2.35,0,\L+\D+.2) {$T_\mathrm{obj}(x_D,y_D)$};\node[anchor=south] at (2.35,0,\L+\D+\l) {$U(x_2,y_2)$};
+    \fill (0,0,\L) circle[radius=2pt] (0,0,\L+\D) circle[radius=2pt] (0,0,\L+\D+\l) circle[radius=2pt];\node[anchor=north west] at (-.05,0,\L+\D+\l) {$F'$};
+    \draw[<-] ({-1.5*cos(35)},{-1.5*sin(35)},\L) -- ++(-.35,0,.5) node[below right=-2pt] {$R$};
+    \BancCote{0}{\L}{L}\BancCote{\L}{\L+\D}{D}\BancCote{\L+\D}{\L+\D+\l}{\ell}\BancCote[-2.95]{\L}{\L+\D+\l}{f'}
+\end{tikzpicture}

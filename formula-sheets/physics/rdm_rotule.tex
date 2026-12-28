@@ -1,0 +1,7 @@
+% Répartition des contraintes dans une section rectangulaire, de l'élasticité à la plastification complète
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe optique] (-0.9,0) -- (5.5,0); \draw[thin] (0,-0.9) -- (0,0.9); \draw[thin, fill=dzTrois!20] (0,0.9) -- (-0.600,0.900) -- (0.600,-0.900) -- (0,-0.9); \node[align=center] at (0,-1.5) {$M_e$\\ élastique};\draw[thin] (2.2,-0.9) -- (2.2,0.9); \draw[thin, fill=dzTrois!20] (2.2,0.9) -- (1.600,0.900) -- (1.600,0.400) -- (2.800,-0.400) -- (2.800,-0.900) -- (2.2,-0.9); \node[align=center] at (2.2,-1.5) {$M_e<M<M_p$};\draw[thin] (4.4,-0.9) -- (4.4,0.9); \draw[thin, fill=dzTrois!20] (4.4,0.9) -- (3.800,0.900) -- (3.800,0.000) -- (5.000,0.000) -- (5.000,-0.900) -- (4.4,-0.9); \node[align=center] at (4.4,-1.5) {$M_p$\\ rotule}; \draw[thin, <->] (-0.6,1.1) -- (0,1.1) node[midway, above=2.2pt, inner sep=2pt] {$R_e$};
+\end{tikzpicture}

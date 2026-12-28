@@ -1,0 +1,25 @@
+% Abaque de Smith, principe : cercles à partie réelle constante et arcs à partie imaginaire constante de l'impédance réduite z
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x=3.7cm, y=3.7cm, nom/.style={inner sep=2pt}]
+    \draw[axe] (-1.35,0) -- (1.45,0) node[below] {$X$};
+    \draw[axe] (0,-1.3) -- (0,1.35) node[right] {$Y$};
+    % Re(z) = a : centre (a/(1+a), 0), rayon 1/(1+a) ; Im(z) = b : centre (1, 1/b), rayon 1/|b|, de r = 0 à l'infini
+    \foreach \a in {0,0.3,1,2} \draw[rayon, dashed] ({\a/(1+\a)},0) circle[radius={1/(1+\a)}];
+    \foreach \b in {0.5,1,2} \foreach \s in {1,-1} {
+        \pgfmathsetmacro\A{270-2*atan(\b)}
+        \draw[rayon deux] ($(1,\s/\b)+(\s*\A:1/\b)$) arc[start angle=\s*\A, end angle=\s*270, radius=1/\b];}
+    \draw[rayon deux] (-1,0) -- (1,0);
+    % noms : flèche vers le point z = \r + i\x du lieu
+    \foreach \r/\x/\px/\py/\pos/\t/\c in {0.1/0.5/-0.62/1.1/above/{0<\mathrm{Im}(z)<1}/dzDeux, 0.35/1/0.33/1.1/above/{\mathrm{Im}(z)=1}/dzDeux, 0.4/2/0.95/1.1/above/{\mathrm{Im}(z)>1}/dzDeux,
+        0/-0.35/-1.02/-0.95/below/{\mathrm{Re}(z)=0}/dzUn, 0.3/-0.62/-0.47/-1.1/below/{0<\mathrm{Re}(z)<1}/dzUn, 1/-1.3/0.33/-1.1/below/{\mathrm{Re}(z)=1}/dzUn, 2/-2.4/0.95/-1.1/below/{\mathrm{Re}(z)>1}/dzUn}
+        \draw[fin, <-] ({(\r*\r+\x*\x-1)/((\r+1)^2+\x*\x)},{2*\x/((\r+1)^2+\x*\x)}) -- (\px,\py) node[nom, \pos, text=\c!85!black] {$\t$};
+    \node[nom, fill=white, text=dzDeux!85!black] at (-0.27,0) {$\mathrm{Im}(z)=0$};
+    % points remarquables : z = 0 (parties réelle et imaginaire nulles), z infini
+    \node[point] (J) at (-1,0) {}; \node[point] (I) at (1,0) {};
+    \draw[fin, <-] (J) -- (-1.28,0.42) node[nom, above, align=center] {$z=0$\\court-circuit};
+    \draw[fin, <-] (I) -- (1.33,0.42) node[nom, above, align=center] {$|z|=\infty$\\circuit ouvert};
+    % moitiés de l'abaque
+    \foreach \ya/\yb/\t in {1/0.03/{\mathrm{Im}(z)>0}, -0.03/-1/{\mathrm{Im}(z)<0}}
+        \draw[thin, decorate, decoration={brace, amplitude=2mm}] (1.8,\ya) -- (1.8,\yb) node[midway, right=2.5mm] {$\t$};
+\end{tikzpicture}

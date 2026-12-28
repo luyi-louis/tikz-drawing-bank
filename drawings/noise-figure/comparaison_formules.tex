@@ -1,0 +1,21 @@
+% Écart entre les deux formules de la figure de bruit, avec et sans l'ASE d'entrée, en fonction de cette ASE ; calculé
+% Copyright 2021-2026 ℓouis ; tracé avec Claude (Opus 5.6), 2026-12-28 ; NF_old - NF_new = 10 log[(Po + h nu dnu)/(Po - G Pi + h nu dnu)], puissances en nW
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro\bruit{3.1073}% h nu dnu en nW : 1565 nm, 0,2 nm
+    \pgfmathsetmacro\gain{10^1.5}% 15 dB
+    % chaque courbe s'arrête à l'ASE minimale de l'amplificateur, 2 (G-1) h nu dnu (n_sp = 1)
+    \pgfplotsset{ecart/.style 2 args={domain=-70:#2, samples=90, smooth}}
+    \tikzset{declare function={ecart(\x,\Po)=10*ln((\Po+\bruit)/(\Po-\gain*10^(\x/10+6)+\bruit))/ln(10);}}
+    \begin{axis}[graphetechnique, scale only axis, width=9.72cm, height=6.0cm, xmin=-70, xmax=-45, ymin=0, ymax=8, xtick distance=5, ytick distance=2, minor x tick num=4, minor y tick num=3,
+        xlabel={ASE en entrée $P_{ASE,in}$ [dBm]}, ylabel={Écart $NF_{old}-NF_{new}$ [dB]},
+        legend pos=north west, legend style={cells={anchor=west}}]
+        \addplot[courbea, ecart={}{-57.155}] {ecart(x,251.19)};\addlegendentry{$P_{ASE,out}=-36$ dBm}
+        \addplot[courbeb, ecart={}{-50.074}] {ecart(x,501.19)};\addlegendentry{$P_{ASE,out}=-33$ dBm}
+        \addplot[courbec, ecart={}{-45.917}] {ecart(x,1000)};\addlegendentry{$P_{ASE,out}=-30$ dBm}
+        \draw[thin, dashed] (axis cs:-70,1) -- (axis cs:-45,1);
+        \node[anchor=south west, font=\small] at (axis cs:-69.7,1.02) {1 dB};
+        \node[anchor=north west, align=left, font=\small, fill=white, inner sep=2pt] at (axis cs:-69.6,4.7) {$\lambda=1565$ nm, $G=15$ dB\\$\delta\nu=24{,}5$ GHz (0,2 nm)};
+        \addplot[only marks, mark=*, mark size=1.8pt, black] coordinates {(-57.155,1.188) (-50.074,4.162) (-45.917,7.149)};\addlegendentry{limite $n_{sp}=1$}
+    \end{axis}
+\end{tikzpicture}

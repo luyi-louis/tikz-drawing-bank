@@ -1,0 +1,22 @@
+% Tirs horizontaux de même vitesse : trajectoires et surfaces W = constante, partout orthogonales, calcul exact
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \clip (-0.6875,-2.525) rectangle (4.625,0.4375);
+  \draw[thick, dzUn, fleche=0.55] plot[domain=0:2.0, samples=40] ({1.25*(-0.9+\x)},{-1.25*\x*\x/2});
+  \draw[thick, dzUn, fleche=0.55] plot[domain=0:2.0, samples=40] ({1.25*(-0.2+\x)},{-1.25*\x*\x/2});
+  \draw[thick, dzUn, fleche=0.55] plot[domain=0:2.0, samples=40] ({1.25*(0.5+\x)},{-1.25*\x*\x/2});
+  \draw[thick, dzUn, fleche=0.55] plot[domain=0:2.0, samples=40] ({1.25*(1.2+\x)},{-1.25*\x*\x/2});
+  \draw[thick, dzUn, fleche=0.55] plot[domain=0:2.0, samples=40] ({1.25*(1.9+\x)},{-1.25*\x*\x/2});
+  \draw[thick, dzUn, fleche=0.55] plot[domain=0:2.0, samples=40] ({1.25*(2.6+\x)},{-1.25*\x*\x/2});
+  \draw[thick, dzUn, fleche=0.55] plot[domain=0:2.0, samples=40] ({1.25*(3.3+\x)},{-1.25*\x*\x/2});
+  \draw[thick, dzDeux, dashed] plot[domain=0:2.0, samples=40] ({1.25*(0.30-(\x*\x*\x)/3)},{-1.25*\x*\x/2});
+  \draw[thick, dzDeux, dashed] plot[domain=0:2.0, samples=40] ({1.25*(1.00-(\x*\x*\x)/3)},{-1.25*\x*\x/2});
+  \draw[thick, dzDeux, dashed] plot[domain=0:2.0, samples=40] ({1.25*(1.70-(\x*\x*\x)/3)},{-1.25*\x*\x/2});
+  \draw[thick, dzDeux, dashed] plot[domain=0:2.0, samples=40] ({1.25*(2.40-(\x*\x*\x)/3)},{-1.25*\x*\x/2});
+  \draw[thick, dzDeux, dashed] plot[domain=0:2.0, samples=40] ({1.25*(3.10-(\x*\x*\x)/3)},{-1.25*\x*\x/2});
+  \draw[thick, dzDeux, dashed] plot[domain=0:2.0, samples=40] ({1.25*(3.80-(\x*\x*\x)/3)},{-1.25*\x*\x/2});
+  \draw[thick, dzDeux, dashed] plot[domain=0:2.0, samples=40] ({1.25*(4.50-(\x*\x*\x)/3)},{-1.25*\x*\x/2});
+  \draw[thick, dzDeux, dashed] plot[domain=0:2.0, samples=40] ({1.25*(5.20-(\x*\x*\x)/3)},{-1.25*\x*\x/2});
+  \draw[thin] (-0.6875,0) -- (4.625,0); \node[dzUn, fill=white, inner sep=1.5pt] at (1.1875,0.22499999999999998) {trajectoires, $\vv p$}; \node[dzDeux, fill=white, inner sep=1.5pt] at (3.4375,0.22499999999999998) {$W=\text{cte}$};
+\end{tikzpicture}

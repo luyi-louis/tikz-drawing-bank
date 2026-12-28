@@ -1,0 +1,31 @@
+% Convertisseur numérique analogique à réseau R-2R inversé, N bits : chaque interrupteur envoie son courant à la masse ou à l'ALI
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw (0,-2.4) node[ground] {} to[european voltage source] (0,0) to[R, l=$R$] (2.2,0) coordinate (A1) to[R, l=$R$] (4.6,0) coordinate (A2) -- ++(0.4,0);
+    \draw[dashed] (5,0) -- (6,0);
+    \draw (6,0) -- (6.2,0) to[R, l=$R$] (8,0) coordinate (A0) to[R, l=$2R$] (10.2,0) -- ++(0,-0.4) node[ground] {};
+    \foreach \p/\n in {A1/N-1, A2/N-2, A0/o} {
+        \draw (\p) to[R, l=$2R$] ++(0,-1.7) -- ++(0,-0.65) coordinate (K);
+        \draw[fleche courant] ($(\p)+(0,-1.5)$) -- ($(\p)+(0,-2.2)$) node[midway, right] {$i_{\n}$};
+        \draw ($(K)+(-0.35,-0.7)$) coordinate (M) -- ++(0,-0.25) node[ground] {} ($(K)+(0.35,-0.7)$) coordinate (L) -- ++(0,-1.2) coordinate (B-\p);
+        \draw[thick] (K) -- (L);
+        \foreach \c in {K,M,L} \node[ocirc] at (\c) {};
+        \node[left] at ($(K)+(-0.1,0)$) {$K_{\n}$};
+        \node[circ] at (\p) {}; \node[above] at (\p) {$A_{\n}$};}
+    % ligne commune, vers l'entrée inverseuse de l'ALI
+    \coordinate (A) at (10.2,0 |- B-A0);
+    \draw (B-A1) -- (B-A2) -- ++(0.4,0) coordinate (g) (B-A0) -- (A);
+    \draw[dashed] (g) -- ($(B-A0)+(-0.9,0)$) coordinate (h); \draw (h) -- (B-A0);
+    \node[circ] at (B-A2) {}; \node[circ] at (B-A0) {};
+    \draw ($(A)+(0.3,0)$) node[op amp, anchor=-] (ali) {};
+    \node at ([xshift=2mm]ali.center) {$\infty$};
+    \coordinate (S) at ($(ali.out)+(0.3,0)$);
+    \draw (A) -- (ali.-) (A) -- ++(0,1.3) coordinate (H) to[R, l=$R'$] (H -| S) -- (S);
+    \draw (ali.+) -- (ali.+ -| A) -- ++(0,-0.4) node[ground] {};
+    \draw (ali.out) -- (S) -- ++(0.6,0) coordinate (s);
+    \node[circ] at (A) {}; \node[circ] at (S) {}; \node[ocirc] at (s) {}; \node[above left] at (A) {$A$};
+    \draw[fleche courant] ($(B-A0)+(0.2,0)$) -- ++(0.75,0) node[midway, below] {$i$};
+    \draw[fleche tension] (-0.75,-1.9) -- (-0.75,-0.5) node[midway, left] {$V_{REF}$};
+    \draw[fleche tension] ($(s)+(0,-1.2)$) -- ($(s)+(0,-0.15)$) node[midway, right] {$s$};
+\end{tikzpicture}

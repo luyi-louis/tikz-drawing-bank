@@ -1,0 +1,15 @@
+% Spectre d'absorption de vibration et de rotation de HCl à 300 K, modèle du rotateur rigide : B = 10,44 cm-1, bande centrée sur 2886 cm-1
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=4.37cm, height=2.70cm, xmin=2650, xmax=3150, ymin=0, ymax=1.3, xtick={2700,2800,...,3100}, ytick={0,0.5,1}, minor x tick num=4, minor y tick num=4, x tick label style={font=\footnotesize}, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={Nombre d'onde [cm$^{-1}$]}, ylabel={Absorption [--]}, /pgf/number format/set thousands separator={}]
+    \addplot[ycomb, dzUn, line width=1.4pt] coordinates {(2865.1,0.40725) (2844.2,0.66667) (2823.4,0.74051) (2802.5,0.66147) (2781.6,0.50115) (2760.7,0.32977) (2739.8,0.19087) (2719,0.097905) (2698.1,0.044725) (2677.2,0.018256)};
+    \addplot[ycomb, dzDeux, line width=1.4pt] coordinates {(2906.9,0.45014) (2927.8,0.81449) (2948.6,1) (2969.5,0.98735) (2990.4,0.82684) (3011.3,0.60139) (3032.2,0.38473) (3053,0.21813) (3073.9,0.11014) (3094.8,0.049695) (3115.7,0.020082)};
+    \draw[thin, dashed] (axis cs:2886.0,0) -- (axis cs:2886.0,1.3); \node[dzUn, fill=white, inner sep=1pt] at (axis cs:2745,1.13) {P}; \node[dzDeux, fill=white, inner sep=1pt] at (axis cs:3030,1.13) {R};
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+% Deux cellules RC identiques : la seconde charge la première
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8}
+  \draw (0,1.5) node[ocirc] {} to[R, l=$R$] (1.6,1.5) to[R, l=$R$] (3.3,1.5) -- (3.9,1.5) node[ocirc] {} (1.6,1.5) to[C, l=$C$] (1.6,0) (3.3,1.5) to[C, l_=$C$] (3.3,0) (0,0) node[ocirc] {} -- (3.9,0) node[ocirc] {};
+  \draw[fleche tension] (0,0.2) -- (0,1.3) node[midway, left] {$u_e$}; \draw[fleche tension] (3.9,0.2) -- (3.9,1.3) node[midway, right] {$u_s$};
+  \foreach \x/\y in {1.6/1.5, 1.6/0, 3.3/1.5, 3.3/0} \node[circ] at (\x,\y) {}; \node[above] at (1.6,1.5) {$v$};
+\end{tikzpicture}

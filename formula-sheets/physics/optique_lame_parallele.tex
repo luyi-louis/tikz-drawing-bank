@@ -1,0 +1,14 @@
+% Lame à faces parallèles : le rayon émergent est parallèle au rayon incident, décalé de d ; i = 50 degrés, n = 1,5
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\i}{50}\pgfmathsetmacro{\r}{asin(sin(\i)/1.5)}\pgfmathsetmacro{\e}{1.7}\pgfmathsetmacro{\d}{\e*sin(\i-\r)/cos(\r)}
+  \fill[dzMatiere] (-1.8,0) rectangle (3.5,-\e); \draw[trait] (-1.8,0) -- (3.5,0) (-1.8,-\e) -- (3.5,-\e);
+  \coordinate (I) at (0,0); \coordinate (J) at ({\e*tan(\r)},-\e);
+  \draw[aide] (0,-1.05) -- (0,1.2); \draw[aide] (I) -- (-90+\i:4.0);
+  \draw[rayon, fleche] (90+\i:1.9) -- (I); \draw[rayon, fleche] (I) -- (J); \draw[rayon, fleche=0.75] (J) -- ++(-90+\i:1.7);
+  \draw[thin] (90:0.65) arc[start angle=90, end angle=90+\i, radius=0.65]; \node at (90+\i/2:0.92) {$i$};
+  \draw[thin] (-90:0.75) arc[start angle=-90, end angle=-90+\r, radius=0.75]; \node at (-90+\r/2:1.0) {$r$};
+  \draw[cote] ($(J)+(-90+\i:0.85)$) -- ++(\i:\d) node[pos=1, right] {$d$};
+  \draw[cote] (-1.5,0) -- (-1.5,-\e) node[midway, right] {$e$}; \Milieu{(3.1,-0.4)}{$n$}
+\end{tikzpicture}

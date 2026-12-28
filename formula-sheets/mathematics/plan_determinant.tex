@@ -1,0 +1,9 @@
+% Déterminant : aire du parallélogramme construit sur u et v, base fois hauteur
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\t}{55}\pgfmathsetmacro{\n}{2.3}\pgfmathsetmacro{\b}{3.1}
+  \fill[dzMatiere] (0,0) -- (\b,0) -- ++(\t:\n) -- (\t:\n) -- cycle; \draw[aide] (\b,0) -- ++(\t:\n) -- (\t:\n); \draw[aide] (\t:\n) -- ({\n*cos(\t)},0);
+  \draw[vecteur, dzUn] (0,0) -- (\b,0) node[midway, below] {$\vv{u}$}; \draw[vecteur, dzDeux] (0,0) -- (\t:\n) node[midway, above left] {$\vv{v}$};
+  \draw[->, fin] (0.55,0) arc (0:\t:0.55); \node at (\t/2:0.8) {$\theta$}; \node[right] at ({\n*cos(\t)},0.85) {$\norme{\vv{v}}\sin\theta$}; \draw[fin] ({\n*cos(\t)+0.18},0) |- ({\n*cos(\t)},0.18);
+\end{tikzpicture}

@@ -1,0 +1,21 @@
+% Diagramme de prédominance des complexes du cuivre et de l'ammoniac, diagramme d'existence du chlorure d'argent
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (0,0) -- (5.6,0) node[below left, xshift=2mm, yshift=-3.5mm] {$\mathrm{pNH_3}$};
+  \draw[thick] (1.550,-.12) -- (1.550,.5) node[below, yshift=-6.5mm] {\footnotesize $2{,}24$};
+  \draw[thick] (2.475,-.12) -- (2.475,.5) node[below, yshift=-6.5mm] {\footnotesize $2{,}98$};
+  \draw[thick] (3.262,-.12) -- (3.262,.5) node[below, yshift=-6.5mm] {\footnotesize $3{,}61$};
+  \draw[thick] (4.062,-.12) -- (4.062,.5) node[below, yshift=-6.5mm] {\footnotesize $4{,}25$};
+  \node at (0.812,.28) {\footnotesize $\mathrm{ML_4}$};
+  \node at (2.012,.28) {\footnotesize $\mathrm{ML_3}$};
+  \node at (2.869,.28) {\footnotesize $\mathrm{ML_2}$};
+  \node at (3.663,.28) {\footnotesize $\mathrm{ML}$};
+  \node at (4.812,.28) {\footnotesize $\mathrm{M}$};
+  \node[right] at (0,.85) {prédominance, $\mathrm{M=Cu^{2+}}$, $\mathrm{L=NH_3}$};
+  \begin{scope}[yshift=-2.3cm]
+  \fill[gray!35] (0,.05) rectangle (3.488,.5); \draw[axe] (0,0) -- (5.6,0) node[below left, xshift=2mm, yshift=-3.5mm] {$\mathrm{pCl}$}; \draw[thick] (3.488,-.12) -- (3.488,.5) node[below, yshift=-6.5mm] {\footnotesize $7{,}75$};
+  \node at (1.755,.28) {\footnotesize $\mathrm{AgCl(s)}$ présent}; \node at (4.545,.28) {\footnotesize absent}; \node[right] at (0,.85) {existence, $c_{\mathrm{Ag}}=0{,}01\ \mathrm{mol\cdot L^{-1}}$};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,25 @@
+% Niveaux de l'hydrogène et de l'électron externe du sodium : l'énergie dépend aussi de l
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (-.35,-4.76) -- (-.35,0.2975) node[above] {$E$ [eV]};
+  \draw[thin] (-.42,-4.250) -- (-.28,-4.250) node[left=2mm] {\footnotesize $-5$};
+  \draw[thin] (-.42,-3.400) -- (-.28,-3.400) node[left=2mm] {\footnotesize $-4$};
+  \draw[thin] (-.42,-2.550) -- (-.28,-2.550) node[left=2mm] {\footnotesize $-3$};
+  \draw[thin] (-.42,-1.700) -- (-.28,-1.700) node[left=2mm] {\footnotesize $-2$};
+  \draw[thin] (-.42,-0.850) -- (-.28,-0.850) node[left=2mm] {\footnotesize $-1$};
+  \draw[thin] (-.42,0.000) -- (-.28,0.000) node[left=2mm] {\footnotesize $0$};
+  \draw[niveau] (.15,-2.890) -- (.85,-2.890) node[midway, above=-.5mm] {\footnotesize $n=2$};
+  \draw[niveau] (.15,-1.283) -- (.85,-1.283) node[midway, above=-.5mm] {\footnotesize $3$};
+  \draw[niveau] (.15,-0.722) -- (.85,-0.722) node[midway, above=-.5mm] {\footnotesize $4$};
+  \draw[niveau, dzUn] (1.45,-4.369) -- (2.15,-4.369) node[midway, above=-.5mm] {\footnotesize $3s$};
+  \draw[aide] (.85,-1.283) -- (1.45,-4.369);
+  \draw[niveau, dzDeux] (1.45,-1.657) -- (2.15,-1.657) node[midway, above=-.5mm] {\footnotesize $4s$};
+  \draw[niveau, dzUn] (2.35,-2.584) -- (3.05,-2.584) node[midway, above=-.5mm] {\footnotesize $3p$};
+  \draw[aide] (.85,-1.283) -- (2.35,-2.584);
+  \draw[niveau, dzDeux] (2.35,-1.181) -- (3.05,-1.181) node[midway, above=-.5mm] {\footnotesize $4p$};
+  \draw[niveau, dzUn] (3.25,-1.292) -- (3.95,-1.292) node[midway, above=-.5mm] {\footnotesize $3d$};
+  \draw[aide] (.85,-1.283) -- (3.25,-1.292);
+  \node[below] at (.5,-4.67) {$\mathrm{H}$}; \node[below] at (2.7,-4.67) {$\mathrm{Na}$};
+\end{tikzpicture}

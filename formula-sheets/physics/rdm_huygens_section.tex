@@ -1,0 +1,9 @@
+% Section en T coupée en deux rectangles : semelle 8 cm x 2 cm, âme 2 cm x 6 cm ; G à 5.29 cm du bas, I = 151 cm4
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiereDeux] (-1.520,2.280) rectangle (1.520,3.040); \draw[trait, fill=dzMatiere] (-0.380,0.000) rectangle (0.380,2.280);
+  \draw[axe optique, dzTrois, thick] (-1.95,2.009) -- (2.0,2.009) node[right, inner sep=2pt] {$G$}; \draw[axe optique, dzUn] (-1.95,2.660) node[left, inner sep=2pt] {$G_1$} -- (2.3,2.660); \draw[axe optique, dzUn] (-1.95,1.140) node[left, inner sep=2pt] {$G_2$} -- (2.3,1.140);
+  \fill (0,2.009) circle (1.6pt) (0,2.660) circle (1.4pt) (0,1.140) circle (1.4pt); \draw[cote] (1.75,2.009) -- (1.75,2.660) node[midway, right, inner sep=2pt] {$d_1$}; \draw[cote] (1.0,1.140) -- (1.0,2.009) node[midway, right, inner sep=2pt] {$d_2$}; \node at (-1.1,2.830) {$S_1$}; \node[left] at (-0.38,0.3) {$S_2$};
+\end{tikzpicture}

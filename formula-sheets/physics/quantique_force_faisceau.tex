@@ -1,0 +1,8 @@
+% Force d'un faisceau : photon absorbé, impulsion p cédée ; photon réfléchi, 2 p
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \foreach \y/\n in {0/absorbé,-1.7/réfléchi} { \draw[rayon deux, ->] (-2.6,\y+0.15) -- (-0.05,\y+0.15) node[pos=0.35, above, text=black] {$\vv p$}; \node[font=\footnotesize, left] at (-2.7,\y) {\n}; }
+  \fill[black!75] (0,-0.55) rectangle (0.25,0.6); \draw[vecteur, dzUn] (0.25,0.05) -- (1.05,0.05) node[right, text=black] {$F=\frac{\mathcal P}{c}$}; \Hachures{(0.1,-2.25)}{(0.1,-1.1)} \draw[very thick] (0.1,-2.25) -- (0.1,-1.1); \draw[rayon deux, ->] (0.05,-1.85) -- (-2.5,-1.85) node[pos=0.62, below, text=black] {$-\vv p$}; \draw[vecteur, dzUn] (0.3,-1.65) -- (1.9,-1.65) node[right, text=black] {$\frac{2\mathcal P}{c}$};
+\end{tikzpicture}

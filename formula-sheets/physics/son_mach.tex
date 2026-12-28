@@ -1,0 +1,6 @@
+% Cône de Mach, source à la vitesse 2 c : les fronts d'onde s'appuient sur un cône de demi-angle 30 degrés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, scale=0.8]
+\foreach \n in {1,2,3,4} {\draw[rayon, thin] ({-2*\n*0.45},0) circle ({\n*0.45}); \fill[dzUn] ({-2*\n*0.45},0) circle (1.1pt);} \draw[rayon trois] (0,0) -- (150:4.6) (0,0) -- (210:4.6); \draw[axe optique] (-5.2,0) -- (0,0); \fill[dzTrois] (0,0) circle (2.4pt); \draw[vecteur, dzTrois] (0,0) -- ++(1.2,0) node[above, inner sep=2pt, xshift=-4pt] {$\vv{v_S}$}; \draw[fin] (180:1.35) arc[start angle=180, end angle=150, radius=1.35]; \node[fill=white, inner sep=1pt] at (165:1.72) {$\alpha$}; \draw[rayon deux, ->] (-3.6,0) -- ($(-3.6,0)+(60:1.8)$) node[midway, left, inner sep=1pt, fill=white, xshift=-2pt] {$c\,t$}; \draw[cote] (-3.6,-2.65) -- (0,-2.65) node[midway, below] {$v_S\,t$}; \draw[aide] (0,0) -- (0,-2.75) (-3.6,0) -- (-3.6,-2.75);
+\end{tikzpicture}

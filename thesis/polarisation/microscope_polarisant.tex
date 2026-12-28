@@ -1,0 +1,19 @@
+% Microscope polarisant : éclairage, polariseur, condenseur, échantillon, objectif, analyseur croisé, oculaire ; rayons calculés
+% Copyright 2026 ℓouis ; écrit de zéro avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x=1.12cm, y=1.12cm]
+    % distances focales : collecteur 1,5 ; condenseur 1,4 ; objectif 0,9 (objet à 1,1, image à 4,95) ; oculaire 1,2
+    \pgfmathsetmacro{\xs}{5.3}\pgfmathsetmacro{\xo}{\xs+1.1}\pgfmathsetmacro{\xi}{\xo+4.95}\pgfmathsetmacro{\xe}{\xi+1.2}
+    \pgfmathsetmacro{\h}{.95}\pgfmathsetmacro{\ho}{\h*1.1/1.4}\pgfmathsetmacro{\he}{\ho*1.2/4.95}
+    \draw[axe optique] (-.4,0) -- (\xe+2.1,0);
+    \foreach \s in {1,-1} \draw[rayon] (0,0) -- (1.5,\s*\h) -- (3.9,\s*\h) -- (\xs,0) -- (\xo,-\s*\ho) -- (\xi,0) -- (\xe,\s*\he) -- (\xe+1.7,\s*\he);
+    \LentilleConvergente{(1.5,0)}{1.35}\LentilleConvergente{(3.9,0)}{1.35}\LentilleConvergente{(\xo,0)}{1.15}\LentilleConvergente{(\xe,0)}{1}
+    \draw[trait, fill=dzMatiere] (\xs-.06,-.8) rectangle (\xs+.06,.8);
+    \foreach \x in {2.7, \xo+2.2} \draw[trait, fill=dzMatiereDeux] (\x-.09,-1.25) rectangle (\x+.09,1.25);
+    \fill[dzDeux] (0,0) circle[radius=2.6pt];
+    \draw[rayon trois, <->] (2.7,1.4) -- (2.7,2);\VersNous[dzTrois]{(\xo+2.2,1.7)}
+    \draw[aide] (\xi,-.9) -- (\xi,.9);
+    \foreach \x/\t in {0/source, 1.5/collecteur, 2.7/polariseur, 3.9/condenseur, \xs/échantillon, \xo/objectif, \xo+2.2/analyseur, \xi/image\\intermédiaire, \xe/oculaire}
+        \node[anchor=east, rotate=45, align=right] at (\x+.1,-1.55) {\t};
+    \draw[trait] (\xe+2.35,.32) -- (\xe+1.75,0) -- (\xe+2.35,-.32) (\xe+2.12,.2) arc[start angle=140, end angle=220, radius=.31];\node[anchor=west] at (\xe+2.4,0) {œil};
+\end{tikzpicture}

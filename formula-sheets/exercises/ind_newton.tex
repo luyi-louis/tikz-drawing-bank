@@ -1,0 +1,25 @@
+% Origines aux foyers
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe optique] (-2.5,0) -- (2.1,0);
+  \LentilleConvergente{(0,0)}{1.1}
+  \draw[vecteur] (-2.100,0.000) -- (-2.100,0.750);
+  \draw[vecteur] (1.575,0.000) -- (1.575,-0.562);
+  \draw[rayon, fleche=0.55] (-2.100,0.750) -- (0.000,0.750);
+  \draw[rayon, fleche=0.55] (0.000,0.750) -- (1.575,-0.562);
+  \draw[rayon deux, fleche=0.55] (-2.100,0.750) -- (0.000,-0.562);
+  \draw[rayon deux, fleche=0.55] (0.000,-0.562) -- (1.575,-0.562);
+  \draw[thin] (-0.900,-.06) -- (-0.900,.06) (-0.900,0) node[above=2.5pt, inner sep=1pt] {$F$};
+  \draw[thin] (0.900,-.06) -- (0.900,.06) (0.900,0) node[above=2.5pt, inner sep=1pt] {$F'$};
+  \node[above left, inner sep=2pt] at (0.000,0.000) {$O$};
+  \node[below left, inner sep=2pt] at (-2.100,0.000) {$A$};
+  \node[above right, inner sep=2pt] at (1.575,0.000) {$A'$};
+  \draw[aide] (-2.100,0.000) -- (-2.100,-1.450);
+  \draw[aide] (-0.900,0.000) -- (-0.900,-1.450);
+  \draw[aide] (0.900,0.000) -- (0.900,-1.450);
+  \draw[aide] (1.575,-0.562) -- (1.575,-1.450);
+  \draw[thin, ->] (-0.900,-1.350) -- (-2.100,-1.350) node[midway, below, inner sep=3pt] {$\overline{FA}$};
+  \draw[thin, ->] (0.900,-1.350) -- (1.575,-1.350) node[midway, below, inner sep=3pt] {$\overline{F'A'}$};
+\end{tikzpicture}

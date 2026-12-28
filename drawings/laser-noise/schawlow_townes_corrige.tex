@@ -1,0 +1,13 @@
+% Champ laser dans le plan complexe : le bruit fait de l'extrémité du vecteur un disque
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \def\champ{4.0}\def\angleChamp{38}\def\bruit{1.0}
+    \coordinate (O) at (0,0);
+    \coordinate (E) at (\angleChamp:\champ);
+    \draw[thick, dashed, dzAide, fill=dzMatiere] (E) circle (\bruit);
+    \node[above=1.2mm] at (E) {noise};
+    \draw[axe, thick] (O) -- (4.6,0) node[right] {$\Re(\vec{E})$};
+    \draw[axe, thick] (O) -- (0,4.4) node[right] {$\Im(\vec{E})$};
+    \draw[vecteur, dzUn] (O) -- (E) node[midway, below right=-0.5mm] {$\vec{E}$};
+\end{tikzpicture}

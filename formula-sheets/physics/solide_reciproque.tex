@@ -1,0 +1,21 @@
+% Réseau oblique à deux dimensions et son réseau réciproque : G = a* + b* est perpendiculaire aux rangées (11)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{scope}
+    \clip (-2.3,-1.65) rectangle (2.3,1.65);
+    \draw[thin, dzDeux] (-5.145,2.240) -- (1.212,-5.479);
+    \draw[thin, dzDeux] (-4.489,2.780) -- (1.868,-4.939);
+    \draw[thin, dzDeux] (-3.834,3.320) -- (2.523,-4.399);
+    \draw[thin, dzDeux] (-3.179,3.860) -- (3.179,-3.860);
+    \draw[thin, dzDeux] (-2.523,4.399) -- (3.834,-3.320);
+    \draw[thin, dzDeux] (-1.868,4.939) -- (4.489,-2.780);
+    \draw[thin, dzDeux] (-1.212,5.479) -- (5.145,-2.240);
+  \end{scope}
+  \fill (-2.200,0.000) circle (1.5pt); \fill (-1.800,0.850) circle (1.5pt); \fill (-1.400,1.700) circle (1.5pt); \fill (-1.900,-1.700) circle (1.5pt); \fill (-1.500,-0.850) circle (1.5pt); \fill (-1.100,0.000) circle (1.5pt); \fill (-0.700,0.850) circle (1.5pt); \fill (-0.300,1.700) circle (1.5pt); \fill (-0.800,-1.700) circle (1.5pt); \fill (-0.400,-0.850) circle (1.5pt); \fill (0.000,0.000) circle (1.5pt); \fill (0.400,0.850) circle (1.5pt); \fill (0.800,1.700) circle (1.5pt); \fill (0.300,-1.700) circle (1.5pt); \fill (0.700,-0.850) circle (1.5pt); \fill (1.100,0.000) circle (1.5pt); \fill (1.500,0.850) circle (1.5pt); \fill (1.900,1.700) circle (1.5pt); \fill (1.400,-1.700) circle (1.5pt); \fill (1.800,-0.850) circle (1.5pt); \fill (2.200,0.000) circle (1.5pt);
+  \draw[vecteur] (0,0) -- (1.1,0.0) node[below, pos=0.6, fill=white, inner sep=1pt] {$\vv a$}; \draw[vecteur] (0,0) -- (0.4,0.85) node[pos=0.75, left=1pt, fill=white, inner sep=1pt] {$\vv b$}; \node[above, text depth=0.5ex] at (0,1.85) {réseau direct};
+  \draw[cote] (-1.184,-1.234) -- (-0.528,-0.694) node[midway, below right, inner sep=0.5pt] {$d$};
+ \fill (4.315,-1.552) circle (1.5pt); \fill (4.315,-0.333) circle (1.5pt); \fill (4.315,0.887) circle (1.5pt); \fill (5.258,-0.776) circle (1.5pt); \fill (5.258,0.444) circle (1.5pt); \fill (5.258,1.663) circle (1.5pt); \fill (6.200,-1.220) circle (1.5pt); \fill (6.200,0.000) circle (1.5pt); \fill (6.200,1.220) circle (1.5pt); \fill (7.142,-1.663) circle (1.5pt); \fill (7.142,-0.444) circle (1.5pt); \fill (7.142,0.776) circle (1.5pt); \fill (8.085,-0.887) circle (1.5pt); \fill (8.085,0.333) circle (1.5pt); \fill (8.085,1.552) circle (1.5pt);
+  \draw[vecteur, dzUn] (6.2,0) -- (7.142,-0.444) node[below left, pos=0.55, inner sep=2pt] {$\vv a^{\,*}$}; \draw[vecteur, dzUn] (6.2,0) -- (6.200,1.220) node[left, pos=0.7] {$\vv b^{\,*}$}; \draw[vecteur, dzDeux] (6.2,0) -- (7.142,0.776) node[right, inner sep=4pt] {$\vv G=\vv a^{\,*}+\vv b^{\,*}$}; \node[above, text depth=0.5ex] at (6.2,1.85) {réseau réciproque};
+\end{tikzpicture}

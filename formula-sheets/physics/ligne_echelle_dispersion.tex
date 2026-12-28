@@ -1,0 +1,15 @@
+% Dispersion de l'échelle LC : sinus, plafond à 2/racine(LC) ; droite : ligne continue
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=1.05},
+    scale only axis, xlabel={$ka$ [rad]}, ylabel={$\omega\sqrt{LC}$ [--]}, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    width=5.82cm, height=3.60cm, xmin=0, xmax=3.5, ymin=0, ymax=3, xtick distance=0.5, ytick distance=0.5, minor x tick num=4, minor y tick num=4, legend pos=north west, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}]
+    \addplot[dzUn, line width=1.2pt] coordinates {(0.0000,0.0000) (0.0524,0.0524) (0.1047,0.1047) (0.1571,0.1569) (0.2094,0.2091) (0.2618,0.2611) (0.3142,0.3129) (0.3665,0.3645) (0.4189,0.4158) (0.4712,0.4669) (0.5236,0.5176) (0.5760,0.5680) (0.6283,0.6180) (0.6807,0.6676) (0.7330,0.7167) (0.7854,0.7654) (0.8378,0.8135) (0.8901,0.8610) (0.9425,0.9080) (0.9948,0.9543) (1.0472,1.0000) (1.0996,1.0450) (1.1519,1.0893) (1.2043,1.1328) (1.2566,1.1756) (1.3090,1.2175) (1.3614,1.2586) (1.4137,1.2989) (1.4661,1.3383) (1.5184,1.3767) (1.5708,1.4142) (1.6232,1.4507) (1.6755,1.4863) (1.7279,1.5208) (1.7802,1.5543) (1.8326,1.5867) (1.8850,1.6180) (1.9373,1.6483) (1.9897,1.6773) (2.0420,1.7053) (2.0944,1.7321) (2.1468,1.7576) (2.1991,1.7820) (2.2515,1.8052) (2.3038,1.8271) (2.3562,1.8478) (2.4086,1.8672) (2.4609,1.8853) (2.5133,1.9021) (2.5656,1.9176) (2.6180,1.9319) (2.6704,1.9447) (2.7227,1.9563) (2.7751,1.9665) (2.8274,1.9754) (2.8798,1.9829) (2.9322,1.9890) (2.9845,1.9938) (3.0369,1.9973) (3.0892,1.9993) (3.1416,2.0000)}; \addlegendentry{échelle}
+    \addplot[dzDeux, line width=1.2pt, dash pattern=on 7pt off 4pt] coordinates {(0.0000,0.0000) (3.0000,3.0000)}; \addlegendentry{continue}
+    \draw[thin, dashed] (axis cs:3.1416,0) -- (axis cs:3.1416,2); \node[fill=white, inner sep=1.2pt] at (axis cs:2.8,0.4) {$ka=\pi$};
+  \end{axis}
+\end{tikzpicture}

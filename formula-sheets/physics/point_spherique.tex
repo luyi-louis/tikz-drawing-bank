@@ -1,0 +1,14 @@
+% Coordonnées sphériques : r = 2,2, colatitude theta = 40 degrés, longitude phi = 60 degrés ; la sphère r = constante et la base locale au point M
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}]
+  \pgfmathsetmacro{\r}{2.2}\pgfmathsetmacro{\t}{40}\pgfmathsetmacro{\f}{60}\pgfmathsetmacro{\mx}{\r*sin(\t)*cos(\f)}\pgfmathsetmacro{\my}{\r*sin(\t)*sin(\f)}\pgfmathsetmacro{\mz}{\r*cos(\t)}
+  \draw[fin, dzAide] (0,0,0) circle[x radius=0cm, y radius=0cm]; \begin{scope}[x={(1cm,0cm)}, y={(0cm,1cm)}]\draw[fin, dzAide] (0,0) circle (\r);\end{scope}
+  \draw[aide] plot[domain=115:295, samples=40] ({\r*cos(\x)},{\r*sin(\x)},0); \draw[fin, dzAide] plot[domain=-65:115, samples=40] ({\r*cos(\x)},{\r*sin(\x)},0); \draw[fin, dzAide] plot[domain=0:90, samples=40] ({\r*sin(\x)*cos(\f)},{\r*sin(\x)*sin(\f)},{\r*cos(\x)});
+  \draw[axe] (0,0,0) -- (4,0,0) node[left] {$x$}; \draw[axe] (0,0,0) -- (0,3.2,0) node[right] {$y$}; \draw[axe] (0,0,0) -- (0,0,3.3) node[left] {$z$}; \node[left, inner sep=4pt] at (0,0,0) {$O$};
+  \draw[aide] (0,0,0) -- ({\r*cos(\f)},{\r*sin(\f)},0) (\mx,\my,0) -- (\mx,\my,\mz); \draw[trait, dzTrois] (0,0,0) -- (\mx,\my,\mz) node[pos=0.5, below right, inner sep=1pt] {$r$};
+  \draw[->, thick, dzTrois] plot[domain=0:\t, samples=20] ({1.0*sin(\x)*cos(\f)},{1.0*sin(\x)*sin(\f)},{1.0*cos(\x)}); \node[dzTrois] at ({1.32*sin(\t/2)*cos(\f)},{1.32*sin(\t/2)*sin(\f)},{1.32*cos(\t/2)}) {$\theta$};
+  \draw[->, thick, dzTrois] plot[domain=0:\f, samples=20] ({0.9*cos(\x)},{0.9*sin(\x)},0); \node[dzTrois] at ({1.4*cos(\f/2)},{1.4*sin(\f/2)},0) {$\varphi$};
+  \draw[vecteur, dzUn] (\mx,\my,\mz) -- ({(\r+1.1)*sin(\t)*cos(\f)},{(\r+1.1)*sin(\t)*sin(\f)},{(\r+1.1)*cos(\t)}) node[above, inner sep=2pt] {$\vv{u_r}$}; \draw[vecteur, dzUn] (\mx,\my,\mz) -- ({\mx+1.1*cos(\t)*cos(\f)},{\my+1.1*cos(\t)*sin(\f)},{\mz-1.1*sin(\t)}) node[below right, inner sep=1pt] {$\vv{u_\theta}$}; \draw[vecteur, dzUn] (\mx,\my,\mz) -- ({\mx-1.1*sin(\f)},{\my+1.1*cos(\f)},\mz) node[above right, inner sep=1pt] {$\vv{u_\varphi}$};
+  \node[point] at (\mx,\my,\mz) {}; \node[above left, inner sep=2pt] at (\mx,\my,\mz) {$M$};
+\end{tikzpicture}

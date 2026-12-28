@@ -1,0 +1,14 @@
+% Noyau dans l'espace de départ, envoyé sur 0_F ; image dans l'espace d'arrivée
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait] (0,0) ellipse (1.05 and 1.75); \draw[trait] (3.4,0) ellipse (1.05 and 1.75); \node at (0,2) {$E$}; \node at (3.4,2) {$F$};
+  \fill[dzDeux!25] (3.4,0) ellipse (0.72 and 1.15); \draw[rayon deux] (3.4,0) ellipse (0.72 and 1.15); \node at (3.45,0.68) {$\operatorname{Im}f$};
+  \fill[dzUn!14] (0,-0.55) ellipse (0.66 and 0.75); \draw[rayon] (0,-0.55) ellipse (0.66 and 0.75); \node at (-0.05,-0.12) {$\operatorname{Ker}f$};
+  \draw[thin, dzUn, dashed] (0.12,0.188) -- (3.32,-0.52) (0.12,-1.288) -- (3.32,-0.58);
+  \draw[thin, ->] (0.1,1.05) -- (3.2,0.24); \node[point] at (0.02,1.07) {}; \node[left, inner sep=3pt] at (0.02,1.07) {$x$};
+  \node[point] at (3.28,0.22) {}; \node[right, inner sep=2pt] at (3.3,0.2) {$f(x)$};
+  \draw[thin, ->] (0.08,-0.75) -- (3.29,-0.56); \node[point] at (0,-0.755) {}; \node[below, inner sep=3pt] at (0,-0.75) {$0_E$};
+  \node[point] at (3.4,-0.55) {}; \node[below, inner sep=3pt] at (3.42,-0.55) {$0_F$};
+  \draw[thin, ->] (1.15,1.75) to[bend left=12] node[above] {$f$} (2.25,1.75);
+\end{tikzpicture}

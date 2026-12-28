@@ -1,0 +1,14 @@
+% Prédicteur de Smith : le modèle sans retard donne la mesure à l'avance, l'écart au modèle retardé corrige
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \tikzset{b/.style={draw, thick, fill=gray!15, minimum height=7mm, minimum width=9mm, inner sep=3pt}, s/.style={draw, thick, circle, fill=white, minimum size=4.5mm, inner sep=0pt}, f/.style={thick, ->}, q/.style={font=\footnotesize, inner sep=1pt}}
+  \node[s] (s1) at (0,0) {}; \node[q] at ($(s1)+(145:0.40)$) {$+$}; \node[q] at ($(s1)+(-55:0.40)$) {$-$};
+  \node[s] (s2) at (6.2,-1.3) {}; \node[q] at ($(s2)+(55:0.40)$) {$+$}; \node[q] at ($(s2)+(215:0.40)$) {$-$};
+  \node[s] (s3) at (3.0,-2.6) {}; \node[q] at ($(s3)+(-35:0.40)$) {$+$}; \node[q] at ($(s3)+(55:0.40)$) {$+$};
+
+  \node[b] (c) at (1.4,0) {$C$}; \node[b] (g) at (4.4,0) {$G\,\e^{-Tp}$}; \node[b, draw=dzUn] (m) at (3.0,-1.3) {$G$}; \node[b, draw=dzUn] (r) at (4.7,-1.3) {$\e^{-Tp}$};
+  \draw[f] (-1.0,0) node[left] {$E$} -- (s1); \draw[f] (s1) -- (c); \draw[f] (c) -- (g) node[pos=0.7, above] {$U$}; \draw[f] (g) -- (7.4,0) node[right] {$S$}; \node[point] at (6.2,0) {}; \draw[f] (6.2,0) -- (s2);
+  \node[point] at (2.2,0) {}; \draw[f, dzUn] (2.2,0) |- (m); \draw[f, dzUn] (m) -- (r); \draw[f, dzUn] (r) -- (s2); \node[point, fill=dzUn] at (3.8,-1.3) {}; \draw[f, dzUn] (3.8,-1.3) -- (3.8,-1.95) -| (s3); \draw[f] (s2) |- (s3); \draw[f] (s3) -| (s1);
+  \node[q, dzUn, anchor=west] at (4.05,-1.95) {modèle};
+\end{tikzpicture}

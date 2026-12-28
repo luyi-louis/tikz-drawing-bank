@@ -1,0 +1,29 @@
+% Construction d'une image : lentille convergente (f' = 1,5, OA = -3,4) puis divergente (f' = -1,8, OA = -3,2), images calculées
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}
+    \pgfmathsetmacro{\f}{1.5}\pgfmathsetmacro{\A}{-3.4}\pgfmathsetmacro{\Ap}{1/(1/\f+1/\A)}\pgfmathsetmacro{\h}{1.1}\pgfmathsetmacro{\hp}{\Ap/(\A)*\h}
+    \draw[axe optique] (-3.7,0) -- (3.1,0); \LentilleConvergente{(0,0)}{1.6}
+    \draw[rayon, fleche] (\A,\h) -- (0,\h); \draw[rayon, fleche=0.35] (0,\h) -- (\Ap,\hp);
+    \draw[rayon deux, fleche=0.3] (\A,\h) -- (\Ap,\hp);
+    \draw[rayon trois, fleche=0.35] (\A,\h) -- (0,\hp); \draw[rayon trois, fleche] (0,\hp) -- (\Ap,\hp);
+    \draw[vecteur] (\A,0) -- (\A,\h); \draw[vecteur] (\Ap,0) -- (\Ap,\hp); \fill (-\f,0) circle (1.3pt) (\f,0) circle (1.3pt);
+    \node[above] at (-\f+0.1,0) {$F$}; \node[above] at (\f+0.08,0) {$F'$}; \node[above right=0pt and -1pt] at (0,0) {$O$};
+    \node[below] at (\A,0) {$A$}; \node[above] at (\A,\h) {$B$}; \node[above right=0pt and -2pt] at (\Ap,0) {$A'$}; \node[below] at (\Ap,\hp) {$B'$};
+    \node at (-1.7,1.32) {1}; \node[fill=white, inner sep=1pt] at (-2.2,0.71) {2}; \node at (-2.25,0.18) {3};
+    \node[below] at (0,-1.7) {convergente, $f'>0$};
+  \end{scope}
+  \begin{scope}[xshift=7.2cm]
+    \pgfmathsetmacro{\f}{-1.8}\pgfmathsetmacro{\A}{-3.2}\pgfmathsetmacro{\Ap}{1/(1/\f+1/\A)}\pgfmathsetmacro{\h}{1.2}\pgfmathsetmacro{\hp}{\Ap/(\A)*\h}
+    \draw[axe optique] (-3.5,0) -- (2.7,0); \LentilleDivergente{(0,0)}{1.6}
+    \draw[rayon, fleche] (\A,\h) -- (0,\h); \draw[rayon, fleche] (0,\h) -- ($(0,\h)!-0.95!(\f,0)$); \draw[aide, dzUn] (0,\h) -- (\f,0);
+    \draw[rayon deux, fleche=0.3] (\A,\h) -- (1.7,{-1.7*\h/3.2});
+    \draw[rayon trois, fleche=0.35] (\A,\h) -- (0,\hp); \draw[rayon trois, fleche] (0,\hp) -- (2.2,\hp); \draw[aide, dzTrois] (\Ap,\hp) -- (0,\hp) -- (-\f,0);
+    \draw[vecteur] (\A,0) -- (\A,\h); \draw[vecteur] (\Ap,0) -- (\Ap,\hp); \fill (-\f,0) circle (1.3pt) (\f,0) circle (1.3pt);
+    \node[below] at (-\f,-0.02) {$F$}; \node[below] at (\f,0) {$F'$}; \node[below left=0pt and -1pt] at (0,0) {$O$};
+    \node[below] at (\A,0) {$A$}; \node[above] at (\A,\h) {$B$}; \node[below] at (\Ap,0) {$A'$}; \node[anchor=east, inner sep=1pt] at (\Ap-0.12,\hp-0.02) {$B'$};
+    \node at (-1.7,1.42) {1}; \node at (1.55,-0.85) {2}; \node at (1.7,0.68) {3};
+    \node[below] at (0,-1.7) {divergente, $f'<0$};
+  \end{scope}
+\end{tikzpicture}

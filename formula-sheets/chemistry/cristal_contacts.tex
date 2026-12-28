@@ -1,0 +1,10 @@
+% Contacts entre atomes : diagonale de la face dans le CFC, diagonale du cube dans le CC (coupe par le plan diagonal)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{scope} \clip (0,0) rectangle (2.0,2.0); \foreach \x/\y in {0/0,2.0/0,0/2.0,2.0/2.0} \draw[thin, fill=gray!30] (\x,\y) circle (0.7071); \draw[thin, fill=dzUn!30] (1.0,1.0) circle (0.7071); \end{scope}
+  \draw[trait] (0,0) rectangle (2.0,2.0); \draw[thick, dzTrois] (0,0) -- (2.0,2.0); \draw[cote] (0,-0.25) -- (2.0,-0.25) node[midway, below] {$a$}; \node[below] at (1.0,-0.75) {CFC, face}; \node[above, text=dzTrois] at (1.0,2.0) {$a\sqrt2=4r$};
+  \begin{scope}[xshift=2.65cm] \begin{scope} \clip (0,0) rectangle (2.8284,2.0); \foreach \x/\y in {0/0,2.8284/0,0/2.0,2.8284/2.0} \draw[thin, fill=gray!30] (\x,\y) circle (0.8660); \draw[thin, fill=dzUn!30] (1.4142,1.0) circle (0.8660); \end{scope}
+  \draw[trait] (0,0) rectangle (2.8284,2.0); \draw[thick, dzTrois] (0,0) -- (2.8284,2.0); \draw[cote] (0,-0.25) -- (2.8284,-0.25) node[midway, below] {$a\sqrt2$}; \node[below] at (1.4142,-0.75) {CC, plan diagonal}; \node[above, text=dzTrois] at (1.4142,2.0) {$a\sqrt3=4r$}; \end{scope}
+\end{tikzpicture}

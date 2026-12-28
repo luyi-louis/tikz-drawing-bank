@@ -1,0 +1,28 @@
+% Générateur de signal triangle : trigger de Schmitt R1, R2 et intégrateur R, C
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % trigger de Schmitt
+    \draw (0,0) node[op amp, noinv input up] (ali) {};
+    \node at ([xshift=2mm]ali.center) {$\infty$};
+    \coordinate (A) at ($(ali.+)+(-0.5,0)$);
+    \coordinate (W) at ($(A)+(-2,0)$);
+    \coordinate (S) at ($(ali.out)+(0.3,0)$);
+    \draw (W) to[R, l=$R_1$] (A) -- (ali.+);
+    \draw (A) -- ++(0,1.2) coordinate (H) to[R, l=$R_2$] (H -| S) -- (S);
+    \draw (ali.-) -- (ali.- -| A) -- ++(0,-0.4) node[ground] {};
+    % intégrateur
+    \coordinate (P) at ($(S)+(2,0)$);
+    \draw (ali.out) -- (S) to[R, l=$R$] (P) -- ++(0.5,0) node[op amp, anchor=-] (int) {};
+    \node at ([xshift=2mm]int.center) {$\infty$};
+    \coordinate (Q) at ($(int.out)+(0.35,0)$);
+    \draw (P) -- ++(0,1.2) coordinate (L) to[C, l=$C$] (L -| Q) coordinate (V);
+    \draw (int.+) -- (int.+ -| P) -- ++(0,-0.4) node[ground] {};
+    % retour de s2 vers R1
+    \draw (Q) -- (V) -- (V |- 0,2.6) -| (W);
+    \draw (int.out) -- (Q) -- ++(0.6,0) coordinate (s) node[ocirc] {};
+    \foreach \p in {A,S,P,Q,V} \node[circ] at (\p) {};
+    \node[above left] at (A) {$A_1$}; \node[above left] at (P) {$A_2$};
+    \draw[fleche tension] ($(S)+(0,-1.35)$) -- ($(S)+(0,-0.15)$) node[midway, right] {$s_1$};
+    \draw[fleche tension] ($(s)+(0,-1)$) -- ($(s)+(0,-0.15)$) node[midway, right] {$s_2$};
+\end{tikzpicture}

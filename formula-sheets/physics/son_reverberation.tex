@@ -1,0 +1,14 @@
+% Niveau après l'arrêt de la source dans une classe nue et dans la même au plafond absorbant : la durée de réverbération se lit à - 60 dB
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma, /pgf/number format/1000 sep={\,},
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.9},
+    trig format plots=rad, scale only axis, xlabel style={yshift=1mm}, ylabel style={yshift=-1mm}, width=6.31cm, height=3.90cm, xmin=0, xmax=5, ymin=-80, ymax=0, xtick distance=1, ytick distance=20, minor x tick num=4, minor y tick num=3, xlabel={temps après l'arrêt [s]}, ylabel={$L-L(0)$ [dB]}, legend style={at={(1.03,1)}, anchor=north west}]
+    \addplot[dzUn, line width=1.3pt] coordinates {(0,0) (5,-69.881)}; \addlegendentry{classe nue}
+    \addplot[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt] coordinates {(0,0) (0.6213,-80)}; \addlegendentry{plafond absorbant}
+    \addplot[black, dashed, thin, forget plot] coordinates {(0,-60) (5,-60)}; \addplot[only marks, mark=*, mark size=1.8pt, black, forget plot] coordinates {(0.466,-60) (4.293,-60)}; \node[above right, font=\small, inner sep=3pt] at (axis cs:0.466,-60) {$T_r=0{,}5\ \mathrm{s}$}; \node[below left, font=\small, inner sep=3pt] at (axis cs:4.293,-60) {$T_r=4{,}3\ \mathrm{s}$};
+  \end{axis}
+\end{tikzpicture}

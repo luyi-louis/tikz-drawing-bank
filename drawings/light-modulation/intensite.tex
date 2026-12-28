@@ -1,0 +1,29 @@
+% Modulation d'intensité : cristal entre deux polariseurs croisés, i et j, à pi/4 des axes propres
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(0.5cm,-0.3cm)}, y={(1cm,0cm)}, z={(0cm,1cm)}]
+    % x, y, z du cours : x vers le lecteur, y le long de la lumière, z vers le haut ; perspective cavalière
+    \def\Repere#1#2#3{% #1 position sur y, #2 et #3 noms des axes x et z
+        \draw[axe] (0,#1,0) -- (1.5,#1,0) node[below right=-3pt] {$#2$}; \draw[axe] (0,#1,0) -- (0,#1,1.35) node[above] {$#3$};}
+    \def\Champ#1#2#3#4#5{% #1 position, #2 et #3 composantes selon x et z, #4 couleur, #5 nom : vecteur et ses projections
+        \draw[aide] (#2,#1,0) -- (#2,#1,#3) -- (0,#1,#3); \draw[vecteur, #4] (0,#1,0) -- (#2,#1,#3) node[right=1pt] {#5};}
+    \def\Polariseur#1#2#3{% #1 position, #2 angle de l'axe passant avec x, #3 nom ; disque de rayon 1,2 dans le plan xz
+        \draw[trait, fill=white] plot[domain=0:360, samples=73, variable=\t] ({1.2*cos(\t)},#1+0.1,{1.2*sin(\t)}) -- cycle;
+        \draw[matiere, fill=dzMatiereDeux] plot[domain=0:360, samples=73, variable=\t] ({1.2*cos(\t)},#1,{1.2*sin(\t)}) -- cycle;
+        \draw[very thick, <->] ({-0.95*cos(#2)},#1,{-0.95*sin(#2)}) -- ({0.95*cos(#2)},#1,{0.95*sin(#2)});
+        \node[below, align=center] at (0,#1,-1.45) {polariseur\\ $\parallel$ #3};}
+    \def\Pave#1#2#3#4#5{% de y = #1 à #2, de z = #3 à #4, demi-largeur 0,9 selon x, #5 teinte : entrée, dessus, face avant
+        \draw[trait, fill=#5!60] (-0.9,#1,#3) -- (0.9,#1,#3) -- (0.9,#1,#4) -- (-0.9,#1,#4) -- cycle;
+        \draw[trait, fill=#5!30] (-0.9,#1,#4) -- (0.9,#1,#4) -- (0.9,#2,#4) -- (-0.9,#2,#4) -- cycle;
+        \draw[trait, fill=#5!45] (0.9,#1,#3) -- (0.9,#2,#3) -- (0.9,#2,#4) -- (0.9,#1,#4) -- cycle;}
+    \def\Cristal#1#2{% de y = #1 à #2 : électrodes dessous et dessus, axe de la lumière au centre
+        \Pave{#1}{#2}{-0.82}{-0.7}{black} \Pave{#1}{#2}{-0.7}{0.7}{lightgray} \Pave{#1}{#2}{0.7}{0.82}{black}
+        \draw[aide] (-0.9,#1,0) -- (0.9,#1,0) (0,#1,-0.7) -- (0,#1,0.7); \draw[thin, dashed] (0,#1,0) -- (0,#2+0.45,0);
+        \draw[cote] (0.9,#1,-1.1) -- (0.9,#2,-1.1) node[midway, below] {$\ell$};}
+    \draw[axe] (0,0,0) -- (0,14.1,0) node[right] {$y$};
+    \Repere{0}{x}{z} \Champ{0}{0.95}{0.95}{dzUn}{$\vec{i}$} \Polariseur{1.7}{45}{$\vec{i}$}
+    \Repere{2.9}{x}{z} \Champ{2.9}{0.95}{0.95}{dzUn}{$\vec{i}$}
+    \Cristal{4.75}{8.7} \Repere{9.4}{x}{z}
+    \Champ{9.4}{0.95}{0.95}{dzUn}{$\vec{i}$} \Champ{9.4}{0.95}{-0.95}{dzDeux}{$\vec{j}$}
+    \Polariseur{11.3}{-45}{$\vec{j}$} \Repere{12.6}{x}{z} \Champ{12.6}{0.95}{-0.95}{dzDeux}{$\vec{j}$}
+\end{tikzpicture}

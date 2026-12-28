@@ -1,0 +1,9 @@
+% Rosette à 45° : trois jauges, a selon x, b à 45°, c selon y
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (-0.6,0) -- (3.0,0) node[below, inner sep=3pt] {$x$}; \draw[axe] (0,-0.6) -- (0,3.0) node[left, inner sep=3pt] {$y$};
+  \foreach \a in {0,45,90} { \begin{scope}[rotate=\a] \draw[trait, fill=dzDeux!25] (1.0,-0.24) rectangle (2.4,0.24); \draw[thick, dzUn, rounded corners=0.6pt] (1.0,-0.16) -- (2.25,-0.16) -- (2.25,-0.055) -- (1.15,-0.055) -- (1.15,0.055) -- (2.25,0.055) -- (2.25,0.16) -- (1.0,0.16); \end{scope} }
+  \node[below] at (1.7,-0.24) {$a$}; \node[right] at (1.45,0.98) {$b$}; \node[right] at (0.24,2.2) {$c$}; \draw[thin] (0.42,0) arc[start angle=0, end angle=45, radius=0.42]; \node[font=\footnotesize, inner sep=0pt] at (0.80,0.40) {$45^\circ$};
+\end{tikzpicture}

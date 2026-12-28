@@ -1,0 +1,13 @@
+% Une trame et ses paquets
+% Copyright 2025 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}
+    \draw [dashed] (-1,0.5) --++ (1,0);
+    \draw [dashed] (-1,-1) --++ (1,0);
+    \draw (0,0) rectangle (5,0.5) node[midway]{$frame~\Blue{\bm{k}}\quad \theta_{\Blue{\bm{k}}}\quad \NSbF$};
+    \draw (0,0) rectangle (2,-1) node[midway]{$\substack{batch~1\\ \phi_{\Blue{\bm{k}},1}}$};
+    \draw (2,0) rectangle (3,-1) node[midway]{$\substack{\cdots\\ \NSbB}$};
+    \draw (3,0) rectangle (5,-1) node[midway]{$\substack{batch~\NBpF\\ \phi_{\Blue{\bm{k}},\NBpF}}$};
+    \draw [dashed] (5,0.5) --++ (1,0);
+    \draw [dashed] (5,-1) --++ (1,0);
+\end{tikzpicture}

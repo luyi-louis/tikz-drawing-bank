@@ -1,0 +1,17 @@
+% Courbe de traction conventionnelle d'un acier doux (S235, allure) et d'un matériau fragile : limite élastique, résistance, allongement à la rupture
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma, /pgf/number format/1000 sep={\,},
+    legend style={font=\footnotesize, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.8},
+    trig format plots=rad, scale only axis, xlabel style={yshift=1mm}, ylabel style={yshift=-1mm},
+    width=6.31cm, height=3.90cm, xmin=0, xmax=40, ymin=0, ymax=600, xtick={0,10,...,40}, ytick={0,100,...,600}, minor x tick num=4, minor y tick num=1, xlabel={Allongement $\varepsilon$ [\%]}, ylabel={Contrainte $\sigma$ [MPa]}, legend pos=north east]
+    \addplot[dzUn, line width=1.3pt] coordinates {(0,0) (0.11,235) (2,235) (2.769,253.9) (3.538,270.4) (4.308,284.7) (5.077,297.1) (5.846,307.9) (6.615,317.3) (7.385,325.5) (8.154,332.6) (8.923,338.8) (9.692,344.2) (10.46,348.9) (11.23,352.9) (12,356.5) (12.77,359.5) (13.54,362.2) (14.31,364.5) (15.08,366.5) (15.85,368.3) (16.62,369.8) (17.38,371.2) (18.15,372.3) (18.92,373.3) (19.69,374.2) (20.46,374.9) (21.23,375.6) (22,376.2) (22.77,375.7) (23.54,374.4) (24.31,372.2) (25.08,369.1) (25.85,365.1) (26.62,360.2) (27.38,354.4) (28.15,347.8) (28.92,340.2) (29.69,331.8) (30.46,322.5) (31.23,312.3) (32,301.2)}; \addlegendentry{ductile}
+    \addplot[dzTrois, line width=1.3pt] coordinates {(0,0) (0.4,280)}; \addlegendentry{fragile}
+    \addplot[only marks, mark=x, mark size=3pt, thick, forget plot] coordinates {(32,301) (0.4,280)};
+    \draw[thin, dashed] (axis cs:2,235) -- (axis cs:9.5,235) node[pos=0.85, below, inner sep=4pt] {$R_e$}; \draw[thin, dashed] (axis cs:3,376) -- (axis cs:22,376) node[pos=0.3, above, inner sep=4pt] {$R_m$}; \draw[thin, dashed] (axis cs:32,301) -- (axis cs:31.9,0) node[pos=0.72, right, inner sep=2pt] {$A\,\%$};
+  \end{axis}
+\end{tikzpicture}

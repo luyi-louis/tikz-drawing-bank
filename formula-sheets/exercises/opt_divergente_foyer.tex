@@ -1,0 +1,18 @@
+% Semble venir du foyer image
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe optique] (-1.85,0) -- (1.85,0);
+  \LentilleDivergente{(0,0)}{1.15}
+  \draw[thin] (1.000,-.06) -- (1.000,.06) (1.000,0) node[below=2.5pt, inner sep=1pt] {$F$};
+  \draw[thin] (-1.000,-.06) -- (-1.000,.06) (-1.000,0) node[below=2.5pt, inner sep=1pt] {$F'$};
+  \node[below left, inner sep=2pt] at (0,0) {$O$};
+  \useasboundingbox (-1.9,-1.35) rectangle (1.9,1.35);
+  \clip (-1.9,-1.35) rectangle (1.9,1.35);
+  \begin{scope}\clip (-1.9,-1.3) rectangle (1.9,1.3);
+  \draw[rayon, fleche=0.55] (-1.850,0.800) -- (0.000,0.800);
+  \draw[rayon, fleche=0.55] (0.000,0.800) -- (1.850,2.280);
+  \draw[aide, dzUn] (0,0.8) -- (-1,0);
+  \end{scope}
+\end{tikzpicture}

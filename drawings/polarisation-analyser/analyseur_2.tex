@@ -1,0 +1,30 @@
+% Analyseur de polarisation, version 2 : cinq lames séparatrices, même puissance sur les six voies ; polariseurs hachurés, lames quart d'onde
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, voie/.style={thick, #1, rounded corners=9pt}]
+    % lame séparatrice à 45° et lame d'onde : gris ; polariseur : blanc, hachuré
+    \newcommand{\Separatrice}[2]{\Lame{#1}{0.09}{1.25}{#2}}% #1 centre, #2 angle : -45 pour /, 45 pour \
+    \newcommand{\Polariseur}[2]{\draw[trait, fill=white, rotate around={#2:#1}] ($#1-(0.09,0.5)$) rectangle ($#1+(0.09,0.5)$);
+        \draw[thin, pattern=north east lines, rotate around={#2:#1}] ($#1-(0.09,0.5)$) rectangle ($#1+(0.09,0.5)$);}
+    \newcommand{\Detecteur}[4]{\draw[very thick, line cap=butt, line join=miter, shift={#2}, rotate=#3] (0.55,0.55) -- (-0.55,0.55) -- (-0.55,-0.55) -- (0.55,-0.55);
+        \node[minimum size=1.1cm, inner sep=0pt] (#1) at #2 {#4};}% #3 direction du faisceau reçu
+    % une voie par paramètre
+    \draw[voie=dzQuatre] (-3.55,1.45) -- (2.3,1.45) -- (2.3,5.65) -- (-0.85,5.65) -- (-0.85,3.35) -- (-3.55,3.35) -- cycle;
+    \draw[voie=dzDeux] (-1.05,-1.5) -- (5.05,-1.5) -- (5.05,-5.75) -- (1.85,-5.75) -- (1.85,-3.35) -- (-1.05,-3.35) -- cycle;
+    \draw[voie=dzTrois] (4.55,-1.25) -- (11.4,-1.25) -- (11.4,0.95) -- (8.65,0.95) -- (8.65,4.35) -- (4.55,4.35) -- cycle;
+    \node[dzQuatre] at (-1.7,4.1) {$\mathcal{S}_1$}; \node[dzDeux] at (1,-4.1) {$\mathcal{S}_2$}; \node[dzTrois] at (9.55,1.75) {$\mathcal{S}_3$};
+    % faisceaux
+    \draw[thick, ->] (-2.6,0) -- (0,0); \draw[thick, ->] (0,0) -- (0,2.4); \draw[thick, ->] (0,2.4) -- (0,3.91); \draw[thick, ->] (0,2.4) -- (-1.71,2.4);
+    \draw[thick, ->] (0,0) -- (2.8,0); \draw[thick, ->] (2.8,0) -- (2.8,-2.4); \draw[thick, ->] (2.8,-2.4) -- (1.09,-2.4); \draw[thick, ->] (2.8,-2.4) -- (2.8,-4.01);
+    \draw[thick, ->] (2.8,0) -- (6.55,0); \draw[thick, ->] (6.55,0) -- (6.55,1.71); \draw[thick, ->] (6.55,0) -- (8.86,0);
+    % lames séparatrices et partage de la puissance : réfléchie / transmise
+    \Separatrice{(0,0)}{-45} \Separatrice{(0,2.4)}{45} \Separatrice{(2.8,0)}{45} \Separatrice{(2.8,-2.4)}{-45} \Separatrice{(6.55,0)}{-45}
+    \node[below] at (0,-0.5) {33,3/66,7\,\%}; \node[right] at (0.5,2.4) {5o/5o\,\%}; \node[above] at (2.8,0.5) {5o/5o\,\%}; \node[right] at (3.3,-2.4) {5o/5o\,\%}; \node at (5.55,0.6) {5o/5o\,\%};
+    % polariseurs, lames quart d'onde, détecteurs
+    \Polariseur{(0,4)}{90} \Polariseur{(-1.8,2.4)}{0} \Polariseur{(1,-2.4)}{0} \Polariseur{(2.8,-4.1)}{90} \Polariseur{(6.55,1.8)}{90} \Polariseur{(8.95,0)}{0}
+    \Lame{(6.55,2.5)}{0.24}{1}{90} \Lame{(9.6,0)}{0.24}{1}{0} \node[right] at (7.05,2.5) {$\lambda/4$}; \node[below] at (9.6,-0.5) {$\lambda/4$};
+    \Detecteur{y}{(0,4.85)}{90}{$y$} \Detecteur{x}{(-2.65,2.4)}{180}{$x$} \Detecteur{q}{(-0.15,-2.4)}{180}{$\pi/4$} \Detecteur{t}{(2.8,-4.95)}{-90}{$3\pi/4$}
+    \Detecteur{d}{(6.55,3.5)}{90}{$d$} \Detecteur{g}{(10.6,0)}{0}{$g$}
+    % angle de la polarisation sortie du polariseur, compté depuis un axe de la lame
+    \node[right, align=left] at (6.63,1.05) {$\pi/4$\\axe lent}; \node[below, align=left] at (7.9,-0.05) {$\pi/4$\\axe rapide};
+\end{tikzpicture}

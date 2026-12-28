@@ -1,0 +1,21 @@
+% Construction du rayon réfracté sans calcul : cercles de rayons n1 et n2, parallèle à la normale
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % incidence 35 degrés ; rayons des cercles dans le rapport des indices, 1,5 et 2,2
+    \foreach \dx/\ra/\rb/\titre/\ca/\cb in {0/1.5/2.2/{n_1<n_2}/205/222, 7.4/2.2/1.5/{n_1>n_2}/222/205}{
+    \begin{scope}[shift={(\dx,0)}]
+        \pgfmathsetmacro\i{35}\pgfmathsetmacro\X{\ra*sin(\i)}\pgfmathsetmacro\Ya{-\ra*cos(\i)}\pgfmathsetmacro\Yb{-sqrt(\rb*\rb-\X*\X)}
+        \draw[thin, dotted] (0,0) circle[radius=\ra] (0,0) circle[radius=\rb];
+        \draw[aide] (0,-2.6) -- (0,2.6);
+        \draw[very thick] (-2.7,0) -- (2.7,0);
+        \draw[rayon, fleche] (90+\i:2.6) -- (0,0);
+        \draw[rayon trois] (0,0) -- (\X,\Ya);
+        \draw[rayon deux] (\X,\Ya) -- (\X,\Yb);
+        \draw[rayon, ->] (0,0) -- ($(\X,\Yb)!-0.75cm!(0,0)$);
+        \node[point] at (\X,\Ya) {}; \node[point] at (\X,\Yb) {};
+        \node at (0,2.95) {$\titre$};
+        \node[above] at (2.9,0) {$n_1$}; \node[below] at (2.9,0) {$n_2$};
+        \draw[thin] (\ca:\ra) -- (-2.45,{\ra*sin(\ca)-0.12}) node[left=-1pt] {cercle $n_1$}; \draw[thin] (\cb:\rb) -- (-2.45,{\rb*sin(\cb)-0.12}) node[left=-1pt] {cercle $n_2$};
+    \end{scope}}
+\end{tikzpicture}

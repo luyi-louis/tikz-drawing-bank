@@ -1,0 +1,15 @@
+% Extremums d'une fonction sur [a, b] : deux locaux à l'intérieur, le maximum global au bord ; f(x) = 0,33 x^3 - 2,2 x^2 + 4 x + 0,3
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathdeclarefunction*{fext}{1}{\pgfmathparse{0.33*#1*#1*#1-2.2*#1*#1+4*#1+0.3}}
+  \pgfmathsetmacro{\r}{sqrt(2.2*2.2-3*0.33*4)}\pgfmathsetmacro{\cu}{(2.2-\r)/0.99}\pgfmathsetmacro{\cd}{(2.2+\r)/0.99}
+  \pgfmathsetmacro{\a}{0.35}\pgfmathsetmacro{\b}{4.35}\pgfmathsetmacro{\fa}{fext(\a)}\pgfmathsetmacro{\fu}{fext(\cu)}\pgfmathsetmacro{\fd}{fext(\cd)}\pgfmathsetmacro{\fb}{fext(\b)}
+  \draw[axe] (-0.3,0) -- (4.9,0) node[below] {$x$}; \draw[axe] (0,-0.3) -- (0,3.7) node[left] {$y$};
+  \draw[aide] (\a,0) -- (\a,\fa) (\b,0) -- (\b,\fb) (\cu,0) -- (\cu,\fu) (\cd,0) -- (\cd,\fd);
+  \draw[rayon] plot[domain=\a:\b, samples=70] (\x,{fext(\x)});
+  \draw[rayon trois] (\cu-0.5,\fu) -- (\cu+0.5,\fu) (\cd-0.5,\fd) -- (\cd+0.5,\fd);
+  \foreach \p in {(\a,\fa),(\b,\fb),(\cu,\fu),(\cd,\fd)} {\node[point] at \p {};}
+  \node[above] at (\cu,\fu) {max. local}; \node[below, fill=white, inner sep=1.5pt, yshift=-1.5mm] at (\cd,\fd) {min. local}; \node[left] at (\b,\fb) {max. global};
+  \node[below] at (\a,0) {$a$}; \node[below] at (\b,0) {$b$}; \node[below] at (\cu,0) {$c_1$}; \node[below] at (\cd,0) {$c_2$};
+\end{tikzpicture}

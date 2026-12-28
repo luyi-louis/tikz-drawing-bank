@@ -1,0 +1,14 @@
+% Rapport des tensions en fonction du rapport cyclique, conduction continue, interrupteurs idéaux
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=6.15cm, height=3.80cm, xmin=0, xmax=1, ymin=0, ymax=6, xtick={0,0.2,...,1}, ytick={0,...,6}, minor x tick num=3, minor y tick num=4, xticklabel style={/pgf/number format/fixed, /pgf/number format/precision=1, /pgf/number format/zerofill}, xlabel={$\alpha$ [--]}, ylabel={$\vert U_c\vert/e$ [--]}, legend pos=north west]
+    \addplot[dzUn, line width=1.2pt, domain=0:1] {x}; \addlegendentry{série}
+    \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt, domain=0:0.834, samples=101] {1/(1-x)}; \addlegendentry{parallèle}
+    \addplot[dzTrois, dash pattern=on 2pt off 2pt, line width=1.2pt, domain=0:0.858, samples=101] {x/(1-x)}; \addlegendentry{inductif}
+  \end{axis}
+\end{tikzpicture}

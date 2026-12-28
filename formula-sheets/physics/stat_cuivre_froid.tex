@@ -1,0 +1,15 @@
+% Capacité thermique du cuivre divisée par T, en fonction de T au carré : ordonnée à l'origine électronique, pente du réseau
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.50cm, height=3.40cm, xmin=0, xmax=20, ymin=0, ymax=2, xtick={0,5,...,20}, ytick={0,0.5,...,2}, minor tick num=4, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={$T^2$ [$\mathrm{K^2}$]}, ylabel={$C/T$ [$\mathrm{mJ\cdot K^{-2}\cdot mol^{-1}}$]}, legend pos=north west]
+    \addplot[dzUn, line width=1.2pt] coordinates {(0,0.695) (1,0.7432) (2,0.7913) (3,0.8395) (4,0.8877) (5,0.9358) (6,0.984) (7,1.032) (8,1.08) (9,1.129) (10,1.177) (11,1.225) (12,1.273) (13,1.321) (14,1.369) (15,1.418) (16,1.466) (17,1.514) (18,1.562) (19,1.61) (20,1.658)}; \addlegendentry{total}
+    \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt] coordinates {(0,0.695) (20,0.695)}; \addlegendentry{électrons}
+    \node[left, font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:3.2,0.5) {$\gamma$}; \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:16.8,1.25) {pente $A$};
+  \end{axis}
+\end{tikzpicture}

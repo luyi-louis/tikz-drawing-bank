@@ -1,0 +1,7 @@
+% Force généralisée associée à un angle : le moment de la force par rapport à l'axe
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\t}{32}
+  \draw[aide] (0,0) -- (2.9,0); \draw[trait] (0,0) -- (\t:2.6) coordinate (M); \draw[aide] (0,0) -- (\t+13:2.6); \draw[->, thick] (1.0,0) arc[start angle=0, end angle=\t, radius=1.0]; \node at (\t/2:1.28) {$\theta$}; \draw[vecteur, dzUn] (M) -- ++(\t+90:1.25) node[above, inner sep=3pt] {$\dfrac{\partial\vv r}{\partial\theta}$}; \draw[vecteur, dzTrois] (M) -- ++(82:1.7) node[right, inner sep=3pt] {$\vv F$}; \fill (M) circle (2.6pt); \fill (0,0) circle (2.2pt) node[below left, inner sep=2pt] {$O$}; \draw[->, thick, dzDeux] (\t:1.75) arc[start angle=\t, end angle=\t+13, radius=1.75]; \node[dzDeux] at (\t+22:1.75) {$\delta\theta$};
+\end{tikzpicture}

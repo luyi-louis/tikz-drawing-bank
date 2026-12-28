@@ -1,0 +1,7 @@
+% Tôle en coupe dans un champ parallèle variable : boucles de courants de Foucault ; feuilletage
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \foreach \x/\w in {0/1.5} {\draw[trait, fill=dzMatiere] (\x,0) rectangle (\x+\w,2.6);} \foreach \d in {0.18,0.42} \draw[thick, dzDeux, rounded corners=5pt, postaction={decorate, decoration={markings, mark=at position 0.3 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}, mark=at position 0.8 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (\d,\d) rectangle (1.5-\d,2.6-\d); \VersNous[dzUn]{(0.75,1.3)} \node[dzUn, below, inner sep=5pt] at (0.75,1.3) {$\vv{B}$}; \draw[cote] (0,-0.3) -- (1.5,-0.3) node[midway, below] {$a$}; \node[dzDeux, font=\small] at (0.75,2.85) {$\vv{j}$};
+  \foreach \k in {0,...,4} {\draw[trait, fill=dzMatiere] (2.7+0.42*\k,0) rectangle ++(0.34,2.6); \draw[thick, dzDeux, rounded corners=1.5pt] (2.78+0.42*\k,0.12) rectangle ++(0.18,2.36);} \node[font=\small, align=center] at (3.7,-0.5) {feuilleté};
+\end{tikzpicture}

@@ -1,0 +1,17 @@
+% Plan F et droite G supplémentaires dans R^3 : x = x1 + x2, décomposition unique
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \coordinate (O) at (0,0); \coordinate (a) at (1.25,-0.15); \coordinate (b) at (0.5,0.7); \coordinate (g) at (0.35,1.2);
+  \coordinate (xa) at ($1.35*(a)+0.3*(b)$); \coordinate (xb) at ($1.45*(g)$);
+  \fill[dzMatiere] ($-1.1*(a)-0.7*(b)$) -- ($2.1*(a)-0.7*(b)$) -- ($2.1*(a)+1.15*(b)$) -- ($-1.1*(a)+1.15*(b)$) -- cycle;
+  \draw[thin] ($-1.1*(a)-0.7*(b)$) -- ($2.1*(a)-0.7*(b)$) -- ($2.1*(a)+1.15*(b)$) -- ($-1.1*(a)+1.15*(b)$) -- cycle;
+  \draw[thin, dzDeux, dashed] (O) -- ($-0.43*(g)$); \draw[thin, dzDeux] ($-0.43*(g)$) -- ($-1.0*(g)$);
+  \draw[thin, dzDeux] (O) -- ($1.95*(g)$) node[left, inner sep=3pt] {$G$};
+  \draw[aide] (xa) -- ($(xa)+(xb)$) -- (xb);
+  \draw[vecteur, dzUn] (O) -- (xa) node[below, inner sep=3pt] {$x_1$};
+  \draw[vecteur, dzDeux] (O) -- (xb) node[left, inner sep=3pt] {$x_2$};
+  \draw[vecteur] (O) -- ($(xa)+(xb)$) node[above, inner sep=3pt] {$x$};
+  \node[point] at (O) {}; \node[left, inner sep=4pt] at (O) {$0_E$};
+  \node[anchor=south east, inner sep=3pt] at ($2.1*(a)-0.7*(b)$) {$F$};
+\end{tikzpicture}

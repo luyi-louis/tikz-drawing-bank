@@ -1,0 +1,9 @@
+% Formule de Green-Riemann : domaine D et son bord parcouru en laissant D à gauche
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe] (-0.3,0) -- (4.2,0) node[below] {$x$}; \draw[axe] (0,-0.3) -- (0,2.9) node[left] {$y$};
+  \draw[rayon, fill=dzMatiere, postaction={decorate, decoration={markings, mark=at position 0.08 with {\arrow{Stealth[length=2.6mm, width=2mm]}}, mark=at position 0.4 with {\arrow{Stealth[length=2.6mm, width=2mm]}}, mark=at position 0.75 with {\arrow{Stealth[length=2.6mm, width=2mm]}}}}]
+    plot[domain=0:357, samples=120] ({2.15+1.4*cos(\x)+0.15*cos(2*\x)},{1.4+0.85*sin(\x)+0.15*cos(2*\x)}) -- cycle;
+  \node at (2,1.35) {$\mathcal{D}$}; \node[dzUn] at (3.55,2.3) {$\partial\mathcal{D}$};
+\end{tikzpicture}

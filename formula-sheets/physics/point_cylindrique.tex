@@ -1,0 +1,14 @@
+% Coordonnées cylindriques : r = 2, theta = 55 degrés, z = 2,1 ; le cylindre r = constante et la base locale au point M
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}]
+  \pgfmathsetmacro{\r}{2}\pgfmathsetmacro{\t}{55}\pgfmathsetmacro{\h}{2.1}\pgfmathsetmacro{\mx}{\r*cos(\t)}\pgfmathsetmacro{\my}{\r*sin(\t)}
+  \draw[aide] plot[domain=115:295, samples=40] ({\r*cos(\x)},{\r*sin(\x)},0); \draw[fin, dzAide] plot[domain=-65:115, samples=40] ({\r*cos(\x)},{\r*sin(\x)},0) plot[domain=0:360, samples=70] ({\r*cos(\x)},{\r*sin(\x)},\h);
+  \foreach \q in {115,295} {\draw[fin, dzAide] ({\r*cos(\q)},{\r*sin(\q)},0) -- ({\r*cos(\q)},{\r*sin(\q)},\h);}
+  \draw[axe] (0,0,0) -- (3.6,0,0) node[left] {$x$}; \draw[axe] (0,0,0) -- (0,3.2,0) node[right] {$y$}; \draw[axe] (0,0,0) -- (0,0,3.3) node[left] {$z$}; \node[above left, inner sep=2pt] at (0,0,0) {$O$};
+  \draw[aide] (0,0,0) -- (\mx,\my,\h) -- (\mx,\my,0) (0,0,\h) -- (\mx,\my,\h);
+  \draw[trait, dzTrois] (0,0,0) -- (\mx,\my,0) node[pos=0.72, above, inner sep=2pt] {$r$}; \draw[trait, dzTrois] (0,0,0) -- (0,0,\h) node[pos=0.6, left] {$z$};
+  \draw[->, thick, dzTrois] plot[domain=0:\t, samples=20] ({0.9*cos(\x)},{0.9*sin(\x)},0); \node[dzTrois] at ({1.28*cos(\t/2)},{1.28*sin(\t/2)},0) {$\theta$};
+  \draw[vecteur, dzUn] (\mx,\my,\h) -- ({(\r+1.1)*cos(\t)},{(\r+1.1)*sin(\t)},\h) node[right, inner sep=2pt] {$\vv{u_r}$}; \draw[vecteur, dzUn] (\mx,\my,\h) -- ({\mx-1.1*sin(\t)},{\my+1.1*cos(\t)},\h) node[right, inner sep=2pt] {$\vv{u_\theta}$}; \draw[vecteur, dzUn] (\mx,\my,\h) -- (\mx,\my,\h+1) node[right, inner sep=2pt] {$\vv{u_z}$};
+  \node[point] at (\mx,\my,\h) {}; \node[below left, inner sep=3pt] at (\mx,\my,\h) {$M$};
+\end{tikzpicture}

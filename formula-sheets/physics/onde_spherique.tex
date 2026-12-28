@@ -1,0 +1,9 @@
+% Onde sphérique : la même puissance traverse S à la distance r et 4 S à la distance 2 r ; amplitude en 1/r
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\a}{17} \foreach \r in {0.5,1.0,...,4.0} \draw[fin, dzUn] (-\a-12:\r) arc[start angle=-\a-12, end angle=\a+12, radius=\r];
+  \draw[thick] (0,0) -- (\a:4.45) (0,0) -- (-\a:4.45); \draw[line width=2pt, dzDeux] (-\a:2) arc[start angle=-\a, end angle=\a, radius=2]; \draw[line width=2pt, dzTrois] (-\a:4) arc[start angle=-\a, end angle=\a, radius=4];
+  \node[circle, fill, inner sep=1.8pt] at (0,0) {}; \node[left] at (-0.05,0) {$\mathcal{P}$}; \node[dzDeux, fill=white, inner sep=1.5pt] at (1.72,0) {$S$}; \node[dzTrois, right] at (4.05,0) {$4S$};
+  \draw[cote] (0,-2.15) -- (2,-2.15) node[midway, below] {$r$}; \draw[cote] (0,-2.8) -- (4,-2.8) node[midway, below] {$2r$}; \draw[aide] (2,0) -- (2,-2.15) (4,0) -- (4,-2.8) (0,-0.1) -- (0,-2.8);
+\end{tikzpicture}

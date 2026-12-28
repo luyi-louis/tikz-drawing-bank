@@ -1,0 +1,9 @@
+% Le trièdre tourne autour du vecteur de Darboux Omega = tau T + kappa B ; ici kappa = 1,3, tau = 0,8
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-0.7170cm,-0.3836cm)}, y={(1.0239cm,-0.2686cm)}, z={(0cm,1.1590cm)}]
+  \fill[dzMatiere, opacity=0.7] (0,0,0) -- (1.9,0,0) -- (1.9,0,1.9) -- (0,0,1.9) -- cycle; \draw[aide] (0.8,0,0) -- (0.8,0,1.3) -- (0,0,1.3);
+  \draw[vecteur, dzUn] (0,0,0) -- (1.6,0,0) node[left, inner sep=2pt] {$\vv T$}; \draw[vecteur, dzDeux] (0,0,0) -- (0,1.6,0) node[right, inner sep=2pt] {$\vv N$}; \draw[vecteur, dzTrois] (0,0,0) -- (0,0,1.6) node[right, inner sep=2pt] {$\vv B$};
+  \draw[vecteur] (0,0,0) -- (0.8,0,1.3) node[above left, inner sep=2pt] {$\vv\Omega$}; \node[below, inner sep=3pt] at (0.8,0,0) {$\tau$}; \node[right, inner sep=3pt] at (0,0,1.25) {$\kappa$};
+  \draw[thick, dzUn, ->] (1.6,0,0) -- (1.6,0.85,0) node[below, inner sep=3pt] {$\frac{\mathrm{d}\vv T}{\mathrm{d}s}=\kappa\,\vv N$}; \draw[thick, dzTrois, ->] (0,0,1.6) -- (0,-0.55,1.6) node[above left, inner sep=1pt] {$\frac{\mathrm{d}\vv B}{\mathrm{d}s}=-\tau\,\vv N$}; \node[point] at (0,0,0) {};
+\end{tikzpicture}

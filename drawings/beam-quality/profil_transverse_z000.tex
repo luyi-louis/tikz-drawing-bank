@@ -1,0 +1,15 @@
+% Éclairement d'un faisceau gaussien dans le plan z = 0.00 m, rapporté à son maximum ; W(z)/W_o = sqrt(1+(z/z_R)²), z_R = 1 m
+% Copyright 2020-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\W}{sqrt(1+(0.00/1)^2)}% rayon à 1/e², en W_o ; mêmes échelles en x et en y
+    \begin{axis}[view={0}{90}, scale only axis, width=3.5cm, height=3.5cm, xmin=-2, xmax=2, ymin=-2, ymax=2, axis on top, clip=false,
+        axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=outside, tick pos=left, tickwidth=1mm, major tick style={black!67}, minor tick length=0.6mm, minor tick style={black!50},
+        xtick={-2,...,2}, ytick={-2,...,2}, minor tick num=4, label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67},
+        xlabel={$x/W_o$ [--]}, ylabel={$y/W_o$ [--]}, ylabel shift=-4pt,
+        colormap={intensite}{gray(0cm)=(0); gray(1cm)=(1)}, point meta min=0, point meta max=1]
+        \addplot3[surf, shader=interp, domain=-2:2, y domain=-2:2, samples=41, samples y=41] {exp(-2*(x^2+y^2)/\W^2)};
+        \addplot[dzDeux, thick, dashed, domain=0:360, samples=91] ({\W*cos(x)},{\W*sin(x)});% rayon à 1/e²
+        \node[dzDeux, anchor=south, inner sep=3pt] at (axis cs:0,2) {$W=\pgfmathprintnumber[fixed, fixed zerofill, precision=2, use comma]{\W}\,W_o$};
+    \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,41 @@
+% Passe bande à commande numérique : passe bas actif, convertisseur numérique analogique, intégrateur de Miller
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % passe bas : R1 et R2 en entrée, R3 et C1 en rétroaction
+    \draw (0,0) node[op amp] (ali) {};
+    \node at ([xshift=2mm]ali.center) {$\infty$};
+    \coordinate (A) at ($(ali.-)+(-0.35,0)$);
+    \coordinate (N) at ($(A)+(-0.7,0)$);
+    \coordinate (S) at ($(ali.out)+(0.25,0)$);
+    \draw (N) -- (A) -- (ali.-);
+    \draw (N) -- ++(0,0.7) to[R, l_=$R_1$] ++(-1.7,0) coordinate (W);
+    \draw (N) -- ++(0,-0.7) to[R, l_=$R_2$] ++(-1.7,0) coordinate (E);
+    \draw (A) -- ++(0,1.15) coordinate (H) to[R, l=$R_3$] (H -| S) coordinate (K) -- (S);
+    \draw (H) -- ++(0,1.25) coordinate (G) to[C, l=$C_1$] (G -| S) -- (K);
+    \draw (ali.+) -- (ali.+ -| A) -- ++(0,-0.4) node[ground] {};
+    % convertisseur
+    \node[boite, minimum width=16mm, minimum height=11mm, anchor=west] (cna) at ($(S)+(0.5,0)$) {CNA};
+    \draw (ali.out) -- (S) -- (cna.west);
+    \foreach \x in {-0.36,-0.12,0.12,0.36} \draw ($(cna.north)+(\x,0)$) -- ++(0,0.4);
+    \node[above] at ($(cna.north)+(0,0.4)$) {commande $B$};
+    % intégrateur de Miller
+    \coordinate (P) at ($(cna.east)+(0.45,0)$);
+    \coordinate (B) at ($(P)+(1.8,0)$);
+    \draw (cna.east) -- (P) to[R, l=$R_4$] (B);
+    \draw (B) -- ++(0.35,0) node[op amp, anchor=-] (int) {};
+    \node at ([xshift=2mm]int.center) {$\infty$};
+    \coordinate (Q) at ($(int.out)+(0.25,0)$);
+    \draw (B) -- ++(0,1.25) coordinate (L) to[C, l=$C_2$] (L -| Q) -- (Q);
+    \draw (int.+) -- (int.+ -| B) -- ++(0,-0.4) node[ground] {};
+    % retour de w vers R1
+    \coordinate (T) at ($(G)+(0,0.85)$);
+    \draw (int.out) -- (Q) -- ++(0.55,0) coordinate (w) -- (w |- T) -- (W |- T) -- (W);
+    \foreach \p in {N,A,S,H,K,P,B,Q} \node[circ] at (\p) {};
+    \node[ocirc] at (E) {};
+    \node[above left, inner sep=2pt] at (A) {$A$}; \node[above left, inner sep=2pt] at (B) {$B$};
+    \draw[fleche tension] ($(E)+(0,-1.2)$) -- ($(E)+(0,-0.15)$) node[midway, left] {$e$};
+    \draw[fleche tension] ($(S)+(0,-1.2)$) -- ($(S)+(0,-0.15)$) node[midway, right] {$s$};
+    \draw[fleche tension] ($(P)+(0,-1.2)$) -- ($(P)+(0,-0.15)$) node[midway, right] {$-k\cdot s$};
+    \draw[fleche tension] ($(Q)+(0,-1.2)$) -- ($(Q)+(0,-0.15)$) node[midway, right] {$w$};
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+% Tuyère convergente puis divergente, calorifugée : la vitesse augmente, l'enthalpie diminue
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \fill[dzMatiere] (0,.85) -- (1.15,.85) -- (2.3,.36) -- (3.2,.36) -- (4.35,.85) -- (5.5,.85) -- (5.5,-.85) -- (4.35,-.85) -- (3.2,-.36) -- (2.3,-.36) -- (1.15,-.85) -- (0,-.85) -- cycle;
+    \foreach \s in {1,-1} \draw[trait] (0,.85*\s) -- (1.15,.85*\s) -- (2.3,.36*\s) -- (3.2,.36*\s) -- (4.35,.85*\s) -- (5.5,.85*\s);
+    \draw[vecteur, dzUn] (.35,-.2) -- (1.0,-.2) node[midway, above=2pt, text=black] {$v_e$}; \draw[vecteur, dzUn] (3.75,-.2) -- (5.25,-.2) node[midway, above=2pt, text=black] {$v_s>v_e$};
+\end{tikzpicture}

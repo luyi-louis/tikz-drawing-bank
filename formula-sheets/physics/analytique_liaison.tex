@@ -1,0 +1,7 @@
+% Liaison sans frottement : la force de liaison est portée par le gradient de la contrainte f = 0, le déplacement virtuel est tangent
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait, fill=dzMatiere!50] plot[domain=0:5, samples=60] (\x,{1.3*sin(36*\x)}) -- (5,-0.75) -- (0,-0.75) -- cycle; \node at (1.35,0.15) {$f(\vv r)=0$};
+  \pgfmathsetmacro{\xx}{3.55}\pgfmathsetmacro{\yy}{1.3*sin(36*\xx)}\pgfmathsetmacro{\p}{atan(1.3*0.628319*cos(36*\xx))}\coordinate (M) at (\xx,\yy); \draw[vecteur, dzTrois] (M) -- ++(90+\p:1.35) node[above, inner sep=2pt] {$\lambda\,\grad f$}; \draw[vecteur, dzUn] (M) -- ++(0,-1.0) node[left, inner sep=3pt] {$m\,\vv g$}; \draw[vecteur, dzDeux] (M) -- ++(\p:1.2) node[right, inner sep=3pt] {$\delta\vv r$}; \fill (M) circle (3pt); \draw[fin] ($(M)+(\p:0.25)$) -- ++(90+\p:0.25) -- ++(180+\p:0.25);
+\end{tikzpicture}

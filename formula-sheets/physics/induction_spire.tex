@@ -1,0 +1,7 @@
+% Alternateur : spire vue le long de son axe de rotation, normale n tournant dans un champ uniforme
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\t}{35} \draw[trait, fill=dzMatiere] (-2.3,-1.25) rectangle (-1.6,1.25); \draw[trait, fill=dzMatiere] (1.6,-1.25) rectangle (2.3,1.25); \node at (-1.95,0) {N}; \node at (1.95,0) {S}; \foreach \y in {-1.1,1.1} \draw[vecteur, dzUn, thick] (-1.5,\y) -- (1.5,\y); \node[dzUn, above, inner sep=2pt] at (-0.95,1.1) {$\vv{B}$};
+  \draw[line width=2pt, black!65] ({-1.1*sin(\t)},{1.1*cos(\t)}) -- ({1.1*sin(\t)},{-1.1*cos(\t)}); \draw[aide] (0,0) -- (1.45,0); \draw[vecteur, dzTrois] (0,0) -- (\t:1.2) node[right, inner sep=2pt] {$\vv{n}$}; \draw[->, fin] (0.75,0) arc[start angle=0, end angle=\t, radius=0.75]; \node[font=\small] at (0.45*\t:1.08) {$\omega t$}; \node[point] at (0,0) {}; \draw[->, thick] (138:0.95) arc[start angle=138, end angle=185, radius=0.95]; \node at (162:1.2) {$\omega$};
+\end{tikzpicture}

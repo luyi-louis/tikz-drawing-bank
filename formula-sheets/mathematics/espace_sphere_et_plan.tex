@@ -1,0 +1,10 @@
+% Sphère et plan horizontal : sans point commun, tangent, sécant selon un cercle de rayon r
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}]
+  \pgfmathsetmacro{\R}{1.2}
+  \foreach \s/\d/\t/\q in {0/1.65/{$d>R$}/0.35, 4.5/1.2/{$d=R$}/0.72, 9/0.6/{$d<R$}/0.64} { \begin{scope}[xshift=\s cm] \draw[trait, fill=dzMatiere] (0,0,0) circle[x radius=\R cm, y radius=\R cm, x={(1cm,0cm)}, y={(0cm,1cm)}];
+    \draw[trait, fill=dzUn!25, fill opacity=0.45] (1.7,-1.6,\d) -- (1.7,1.6,\d) -- (-1.7,1.6,\d) -- (-1.7,-1.6,\d) -- cycle; \draw[rayon deux] (0,0,0) -- (0,0,\d) node[pos=\q, right, inner sep=2pt] {$d$}; \node[point] at (0,0,0) {}; \node[below] at (0,0,0) {$\Omega$}; \node[point] at (0,0,\d) {}; \node[dzUn] at (1.25,-1.15,\d) {$P$}; \node at (0,0,-2) {\t}; \end{scope}}
+  \node[above] at (0,0,1.65) {$H$}; \begin{scope}[xshift=4.5cm] \node[above] at (0,0,1.2) {$H$}; \end{scope}
+  \begin{scope}[xshift=9cm] \pgfmathsetmacro{\d}{0.6}\pgfmathsetmacro{\r}{sqrt(\R*\R-\d*\d)}\pgfmathsetmacro{\lim}{acos(-\d*tan(20)/\r)} \draw[rayon trois] plot[domain=25-\lim:25+\lim, samples=60] ({\r*cos(\x)},{\r*sin(\x)},\d); \draw[rayon trois, thin, dashed] plot[domain=25+\lim:385-\lim, samples=40] ({\r*cos(\x)},{\r*sin(\x)},\d); \draw[rayon trois, thin] (0,0,\d) -- ({\r*cos(80)},{\r*sin(80)},\d) node[pos=0.6, above, inner sep=1pt] {$r$}; \node[above] at (0,0,\d) {$H$}; \end{scope}
+\end{tikzpicture}

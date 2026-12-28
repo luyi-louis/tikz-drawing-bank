@@ -1,0 +1,15 @@
+% Module de l'impédance d'une résistance de 1 kilohm, d'un condensateur de 100 nF et d'une bobine de 100 mH
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{axis}[scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad,
+    width=4.85cm, height=3.00cm, xmode=log, ymode=log, xmin=10, xmax=1e7, ymin=10, ymax=1e5, minor x tick num=8, minor y tick num=8, xtick={10,1e2,1e3,1e4,1e5,1e6,1e7}, xticklabel style={font=\footnotesize}, ytick={10,1e2,1e3,1e4,1e5}, xlabel={$f$ [Hz]}, ylabel={$\abs{Z}$ [$\mathrm{\Omega}$]}, legend pos=south east]
+    \addplot[dzUn, line width=1.3pt] coordinates {(10,1000) (1e+07,1000)}; \addlegendentry{$R$}
+    \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt] coordinates {(15.92,1e+05) (1.592e+05,10)}; \addlegendentry{$C$}
+    \addplot[dzTrois, dash pattern=on 2pt off 2pt, line width=1.3pt] coordinates {(15.92,10) (1.592e+05,1e+05)}; \addlegendentry{$L$}
+  \end{axis}
+\end{tikzpicture}

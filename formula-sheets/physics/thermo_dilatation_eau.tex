@@ -1,0 +1,15 @@
+% Volume massique de l'eau sous 1 atm selon la température, et formule linéaire autour de 20 °C
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.50cm, height=3.40cm, xmin=0, xmax=100, ymin=0.995, ymax=1.045, xtick={0,20,...,100}, ytick={1,1.01,...,1.041}, minor x tick num=3, minor y tick num=4, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=2}, xlabel={$\theta$ [$^\circ$C]}, ylabel={$V/V(4\ ^\circ\mathrm{C})$ [--]}, legend pos=north west]
+    \addplot[dzUn, line width=1.2pt] coordinates {(0,1.00013) (2,1.00003) (4,1) (6,1.00003) (8,1.00012) (10,1.00027) (12,1.00047) (14,1.00073) (16,1.00103) (18,1.00138) (20,1.00177) (22,1.00221) (24,1.00268) (26,1.0032) (28,1.00375) (30,1.00434) (32,1.00497) (34,1.00563) (36,1.00633) (38,1.00706) (40,1.00782) (42,1.00861) (44,1.00943) (46,1.01029) (48,1.01117) (50,1.01208) (52,1.01302) (54,1.01399) (56,1.01499) (58,1.01601) (60,1.01706) (62,1.01814) (64,1.01924) (66,1.02037) (68,1.02153) (70,1.02271) (72,1.02391) (74,1.02515) (76,1.0264) (78,1.02768) (80,1.02899) (82,1.03032) (84,1.03168) (86,1.03306) (88,1.03447) (90,1.0359) (92,1.03735) (94,1.03883) (96,1.04033) (98,1.04186) (100,1.04342)}; \addlegendentry{eau}
+    \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt] coordinates {(0,0.997624) (2,0.998038) (4,0.998453) (6,0.998868) (8,0.999283) (10,0.999697) (12,1.00011) (14,1.00053) (16,1.00094) (18,1.00136) (20,1.00177) (22,1.00219) (24,1.0026) (26,1.00302) (28,1.00343) (30,1.00384) (32,1.00426) (34,1.00467) (36,1.00509) (38,1.0055) (40,1.00592) (42,1.00633) (44,1.00675) (46,1.00716) (48,1.00758) (50,1.00799) (52,1.00841) (54,1.00882) (56,1.00924) (58,1.00965) (60,1.01007) (62,1.01048) (64,1.0109) (66,1.01131) (68,1.01172) (70,1.01214) (72,1.01255) (74,1.01297) (76,1.01338) (78,1.0138) (80,1.01421) (82,1.01463) (84,1.01504) (86,1.01546) (88,1.01587) (90,1.01629) (92,1.0167) (94,1.01712) (96,1.01753) (98,1.01795) (100,1.01836)}; \addlegendentry{linéaire}
+    \fill (axis cs:20,1.00177) circle (1.6pt);
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,18 @@
+% Demi-goutte : pression sur la coupe, tension sur le bord
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzUn!25] (0,1) arc[start angle=90, end angle=270, radius=1] -- cycle;
+  \draw[thick, dzUn] (0,1) arc[start angle=90, end angle=270, radius=1];
+  \draw[aide] (0,1) -- (0,-1);
+  \draw[thick, dzTrois, ->] (.95,-0.6) -- (.05,-0.6);
+  \draw[thick, dzTrois, ->] (.95,-0.2) -- (.05,-0.2);
+  \draw[thick, dzTrois, ->] (.95,0.2) -- (.05,0.2);
+  \draw[thick, dzTrois, ->] (.95,0.6) -- (.05,0.6);
+  \draw[thick, dzDeux, ->] (0,1) -- (.95,1) node[right] {$\gamma$};
+  \draw[thick, dzDeux, ->] (0,-1) -- (.95,-1) node[right] {$\gamma$};
+  \node[right, inner sep=2pt] at (1.000,0.000) {$p_{int}$};
+  \node[inner sep=2pt] at (-1.350,0.850) {$p_{ext}$};
+  \draw[thin, ->] (0,0) -- (150:1) node[midway, below left, inner sep=1pt] {$R$};
+\end{tikzpicture}

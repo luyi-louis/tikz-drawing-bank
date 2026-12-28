@@ -1,0 +1,16 @@
+% Énergies d'un système à deux niveaux couplés selon leur écart ; sans couplage, deux droites qui se croisent ; avec, un écart minimal 2W
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.82cm, height=3.60cm, xmin=-6, xmax=6, ymin=-3.5, ymax=3.5, xtick={-6,-3,...,6}, ytick={-3,-2,...,3}, minor x tick num=2, minor y tick num=4, xlabel={$(E_1-E_2)/W$ [--]}, ylabel={$(E-E_m)/W$ [--]}]
+    \addplot[aide, black!65] coordinates {(-6,-3) (6,3)}; \addplot[aide, black!65] coordinates {(-6,3) (6,-3)};
+    \addplot[dzUn, line width=1.2pt] coordinates {(-6,3.162) (-5.8,3.068) (-5.6,2.973) (-5.4,2.879) (-5.2,2.786) (-5,2.693) (-4.8,2.6) (-4.6,2.508) (-4.4,2.417) (-4.2,2.326) (-4,2.236) (-3.8,2.147) (-3.6,2.059) (-3.4,1.972) (-3.2,1.887) (-3,1.803) (-2.8,1.72) (-2.6,1.64) (-2.4,1.562) (-2.2,1.487) (-2,1.414) (-1.8,1.345) (-1.6,1.281) (-1.4,1.221) (-1.2,1.166) (-1,1.118) (-0.8,1.077) (-0.6,1.044) (-0.4,1.02) (-0.2,1.005) (0,1) (0.2,1.005) (0.4,1.02) (0.6,1.044) (0.8,1.077) (1,1.118) (1.2,1.166) (1.4,1.221) (1.6,1.281) (1.8,1.345) (2,1.414) (2.2,1.487) (2.4,1.562) (2.6,1.64) (2.8,1.72) (3,1.803) (3.2,1.887) (3.4,1.972) (3.6,2.059) (3.8,2.147) (4,2.236) (4.2,2.326) (4.4,2.417) (4.6,2.508) (4.8,2.6) (5,2.693) (5.2,2.786) (5.4,2.879) (5.6,2.973) (5.8,3.068) (6,3.162)};
+    \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt] coordinates {(-6,-3.162) (-5.8,-3.068) (-5.6,-2.973) (-5.4,-2.879) (-5.2,-2.786) (-5,-2.693) (-4.8,-2.6) (-4.6,-2.508) (-4.4,-2.417) (-4.2,-2.326) (-4,-2.236) (-3.8,-2.147) (-3.6,-2.059) (-3.4,-1.972) (-3.2,-1.887) (-3,-1.803) (-2.8,-1.72) (-2.6,-1.64) (-2.4,-1.562) (-2.2,-1.487) (-2,-1.414) (-1.8,-1.345) (-1.6,-1.281) (-1.4,-1.221) (-1.2,-1.166) (-1,-1.118) (-0.8,-1.077) (-0.6,-1.044) (-0.4,-1.02) (-0.2,-1.005) (0,-1) (0.2,-1.005) (0.4,-1.02) (0.6,-1.044) (0.8,-1.077) (1,-1.118) (1.2,-1.166) (1.4,-1.221) (1.6,-1.281) (1.8,-1.345) (2,-1.414) (2.2,-1.487) (2.4,-1.562) (2.6,-1.64) (2.8,-1.72) (3,-1.803) (3.2,-1.887) (3.4,-1.972) (3.6,-2.059) (3.8,-2.147) (4,-2.236) (4.2,-2.326) (4.4,-2.417) (4.6,-2.508) (4.8,-2.6) (5,-2.693) (5.2,-2.786) (5.4,-2.879) (5.6,-2.973) (5.8,-3.068) (6,-3.162)};
+    \draw[cote] (axis cs:0,-1) -- (axis cs:0,1) node[pos=0.5, right=3pt, fill=white, inner sep=1pt] {$2W$}; \node[fill=white, inner sep=1pt] at (axis cs:0,2.3) {$E_+$}; \node[fill=white, inner sep=1pt] at (axis cs:0,-2.3) {$E_-$};
+  \end{axis}
+\end{tikzpicture}

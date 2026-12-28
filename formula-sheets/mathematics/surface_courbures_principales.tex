@@ -1,0 +1,14 @@
+% Selle : sections principales et leurs cercles osculateurs ; kappa_1 > 0 du côté de n, kappa_2 < 0 de l'autre, donc K < 0
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[x={(-0.7679cm,-0.2683cm)}, y={(0.7161cm,-0.2877cm)}, z={(0cm,0.9735cm)}] \draw[thick, dzDeux, dashed] plot[domain=0:360, samples=80] (0,{1.4*sin(\x)},{-1.4+1.4*cos(\x)}); \end{scope}
+  \begin{scope}[shift={(0cm,0cm)}, x={(-0.7679cm,-0.2683cm)}, y={(0.7161cm,-0.2877cm)}, z={(0cm,0.9735cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(-0.7679cm,-0.2683cm)}, y={(0.7161cm,-0.2877cm)}, z={(0cm,0.9735cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!45, line width=0.25pt, domain=-0.95:0.95, y domain=-1.15:1.15, samples=11, samples y=13] ({x},{y},{0.5*x*x/1.2-0.5*y*y/1.4});
+    \end{axis}
+    \draw[rayon, very thick] plot[domain=-0.95:0.95, samples=40] (\x,0,{0.5*\x*\x/1.2}); \draw[rayon deux, very thick] plot[domain=-1.15:1.15, samples=40] (0,\x,{-0.5*\x*\x/1.4}); \draw[thick, dzUn, dashed] plot[domain=0:360, samples=80] ({1.2*sin(\x)},0,{1.2-1.2*cos(\x)});
+    \draw[thick, dzUn] (0,0,1.2) -- (0.983,0,1.888) node[pos=0.5, above right, inner sep=1pt] {$\frac{1}{\kappa_1}$}; \node[point, dzUn] at (0,0,1.2) {}; \draw[thick, dzDeux] (0,0,-1.4) -- (0,0.900,-2.472) node[pos=0.5, above right, inner sep=1pt] {$\frac{1}{\abs{\kappa_2}}$}; \node[point, dzDeux] at (0,0,-1.4) {};
+    \draw[vecteur] (0,0,0) -- (0,0,0.8) node[left, inner sep=2pt] {$\vv n$}; \node[point] at (0,0,0) {};
+  \end{scope}
+\end{tikzpicture}

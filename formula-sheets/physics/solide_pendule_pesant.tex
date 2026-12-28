@@ -1,0 +1,7 @@
+% Pendule pesant : solide mobile autour d'un axe horizontal passant par O, centre d'inertie G à la distance d
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\t}{28}\coordinate (O) at (0,0); \begin{scope}[rotate=\t]\draw[trait, fill=dzMatiere] plot[smooth cycle, tension=0.7] coordinates {(0,0.45) (0.45,-0.2) (0.85,-1.7) (0.35,-2.9) (-0.6,-2.6) (-0.6,-1.3) (-0.4,0)}; \coordinate (G) at (0,-1.75);\end{scope}
+  \draw[aide] (O) -- (0,-3.2); \draw[trait] (O) -- (G) node[midway, right, inner sep=4pt] {$d$}; \draw[->, fin] (0,-1.05) arc[start angle=-90, end angle=-90+\t, radius=1.05]; \node at (-90+\t/2:1.28) {$\theta$}; \draw[vecteur, dzTrois] (G) -- ++(0,-1.3) node[right, inner sep=3pt] {$m\,\vv g$}; \draw[vecteur, dzUn] (O) -- ++(108:1.25) node[left, inner sep=3pt] {$\vv R$}; \draw[trait, fill=white] (O) circle (2.6pt); \node[left, inner sep=11pt] at (O) {$O$}; \fill (G) circle (1.8pt); \node[right, inner sep=4pt] at (G) {$G$};
+\end{tikzpicture}

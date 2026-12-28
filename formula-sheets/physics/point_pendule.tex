@@ -1,0 +1,8 @@
+% Pendule simple : poids, tension du fil et base polaire
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\t}{32}\pgfmathsetmacro{\L}{2.9}\coordinate (O) at (0,0); \coordinate (M) at (-90+\t:\L);
+  \draw[trait] (-0.8,0) -- (0.8,0); \Hachures{(0.8,0)}{(-0.8,0)} \draw[aide] (O) -- (0,-3.3); \draw[aide] (-105:\L) arc[start angle=-105, end angle=-40, radius=\L]; \draw[trait] (O) -- (M) node[pos=0.25, above right, inner sep=2pt] {$\ell$}; \draw[->, fin] (0,-1.1) arc[start angle=-90, end angle=-90+\t, radius=1.1]; \node at (-90+\t/2:1.35) {$\theta$};
+  \draw[vecteur, dzUn] (M) -- ++(90+\t:1.15) node[right, inner sep=5pt] {$\vv T$}; \draw[vecteur, dzTrois] (M) -- ++(0,-1.25) node[left, inner sep=3pt] {$m\,\vv g$}; \draw[vecteur, dzDeux] (M) -- ++(-90+\t:0.85) node[right, inner sep=3pt] {$\vv{u_r}$}; \draw[vecteur, dzDeux] (M) -- ++(\t:0.85) node[right, inner sep=2pt] {$\vv{u_\theta}$}; \fill (M) circle (2.6pt); \node[below left, inner sep=3pt] at (O) {$O$};
+\end{tikzpicture}

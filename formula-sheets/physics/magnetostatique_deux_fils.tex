@@ -1,0 +1,7 @@
+% Deux fils parallèles, courants de même sens : le champ de l'un attire l'autre
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \foreach \x/\n in {0/1,2.4/2} {\draw[very thick, postaction={decorate, decoration={markings, mark=at position 0.88 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (\x,-1.4) -- (\x,1.5) node[above] {$I_\n$};} \draw[vecteur, dzTrois] (2.4,0.1) -- ++(-0.95,0) node[above, inner sep=3pt] {$\vv{F}_{1\to2}$}; \draw[vecteur, dzTrois] (0,0.1) -- ++(0.95,0) node[below, inner sep=3pt] {$\vv{F}_{2\to1}$};
+  \VersFond[dzUn]{(2.4,-0.65)} \node[dzUn, right, inner sep=5pt] at (2.4,-0.65) {$\vv{B_1}$}; \VersNous[dzUn]{(0,-0.65)} \node[dzUn, left, inner sep=5pt] at (0,-0.65) {$\vv{B_2}$}; \Cote[below]{(0,-1.7)}{(2.4,-1.7)}{$d$}
+\end{tikzpicture}

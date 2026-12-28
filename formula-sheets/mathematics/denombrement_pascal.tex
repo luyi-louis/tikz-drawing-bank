@@ -1,0 +1,15 @@
+% Triangle de Pascal, lignes n de 0 à 6 ; en couleur, 4 + 6 = 10
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \fill[dzUn!22] (0.4,-2.23) rectangle (1.76,-1.77); \fill[dzDeux!45] (1.12,-2.73) rectangle (1.76,-2.27);
+  \draw[thin] (-0.42,0.72) -- (-0.42,-3.25) (-1.1,0.25) -- (4.75,0.25); \node at (-0.6,0.56) {$p$}; \node at (-0.95,0.4) {$n$};
+  \node[black!60] at (0.00,0.5) {$0$}; \node[black!60] at (-0.75,-0.00) {$0$}; \node (c00) at (0.00,-0.00) {$1$};
+  \node[black!60] at (0.72,0.5) {$1$}; \node[black!60] at (-0.75,-0.50) {$1$}; \node (c10) at (0.00,-0.50) {$1$}; \node (c11) at (0.72,-0.50) {$1$};
+  \node[black!60] at (1.44,0.5) {$2$}; \node[black!60] at (-0.75,-1.00) {$2$}; \node (c20) at (0.00,-1.00) {$1$}; \node (c21) at (0.72,-1.00) {$2$}; \node (c22) at (1.44,-1.00) {$1$};
+  \node[black!60] at (2.16,0.5) {$3$}; \node[black!60] at (-0.75,-1.50) {$3$}; \node (c30) at (0.00,-1.50) {$1$}; \node (c31) at (0.72,-1.50) {$3$}; \node (c32) at (1.44,-1.50) {$3$}; \node (c33) at (2.16,-1.50) {$1$};
+  \node[black!60] at (2.88,0.5) {$4$}; \node[black!60] at (-0.75,-2.00) {$4$}; \node (c40) at (0.00,-2.00) {$1$}; \node (c41) at (0.72,-2.00) {$4$}; \node (c42) at (1.44,-2.00) {$6$}; \node (c43) at (2.16,-2.00) {$4$}; \node (c44) at (2.88,-2.00) {$1$};
+  \node[black!60] at (3.60,0.5) {$5$}; \node[black!60] at (-0.75,-2.50) {$5$}; \node (c50) at (0.00,-2.50) {$1$}; \node (c51) at (0.72,-2.50) {$5$}; \node (c52) at (1.44,-2.50) {$10$}; \node (c53) at (2.16,-2.50) {$10$}; \node (c54) at (2.88,-2.50) {$5$}; \node (c55) at (3.60,-2.50) {$1$};
+  \node[black!60] at (4.32,0.5) {$6$}; \node[black!60] at (-0.75,-3.00) {$6$}; \node (c60) at (0.00,-3.00) {$1$}; \node (c61) at (0.72,-3.00) {$6$}; \node (c62) at (1.44,-3.00) {$15$}; \node (c63) at (2.16,-3.00) {$20$}; \node (c64) at (2.88,-3.00) {$15$}; \node (c65) at (3.60,-3.00) {$6$}; \node (c66) at (4.32,-3.00) {$1$};
+  \node[anchor=west, font=\small] at (2.35,-0.75) {$4+6=10$};
+\end{tikzpicture}

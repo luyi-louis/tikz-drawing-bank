@@ -1,0 +1,12 @@
+% Objet dans le plan focal objet d'une lentille : chaque direction diffractée donne un point du plan focal image
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe optique] (-2.6,0) -- (2.7,0);
+  \draw[rayon, fleche] (-2.05,-0.55) -- (0,-0.001); \draw[rayon, fleche] (0,-0.001) -- (2.05,0.549);
+  \draw[rayon, fleche=0.82] (-2.05,0) -- (0,0.549); \draw[rayon, fleche] (0,0.549) -- (2.05,0.549);
+  \draw[rayon, fleche] (-2.05,0.55) -- (0,1.099); \draw[rayon, fleche] (0,1.099) -- (2.05,0.549);
+  \draw[very thick] (-2.05,0.75) -- (-2.05,1.5) (-2.05,-0.75) -- (-2.05,-1.5); \LentilleConvergente{(0,0)}{1.7} \draw[very thick] (2.05,-1.5) -- (2.05,1.5); \node[point] at (2.05,0.549) {}; \node[right] at (2.05,0.549) {$x$}; \node[below right] at (2.05,0) {$F'$};
+  \draw[thin] (-1.2499999999999998,0) arc[start angle=0, end angle=15, radius=0.8]; \node[inner sep=0pt, font=\footnotesize] at (-1.07,0.125) {$\theta$}; \node[above] at (-2.05,1.5) {objet $\underline{t}$}; \node[above] at (2.05,1.5) {$\underline{s}$};
+  \draw[cote] (-2.05,-1.95) -- (0,-1.95) node[midway, below] {$f'$}; \draw[cote] (0,-1.95) -- (2.05,-1.95) node[midway, below] {$f'$};
+\end{tikzpicture}

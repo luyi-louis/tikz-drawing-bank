@@ -1,0 +1,12 @@
+% Incidence de Brewster, n2 / n1 = 1,5 : 56,3 degrés, rayons réfléchi et réfracté perpendiculaires, réfléchi polarisé perpendiculairement au plan d'incidence
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\i}{atan(1.5)}\pgfmathsetmacro{\r}{90-\i}
+  \fill[dzMatiere] (-2.5,0) rectangle (2.5,-1.9); \draw[trait] (-2.5,0) -- (2.5,0); \draw[aide] (0,-1.9) -- (0,1.7);
+  \draw[rayon, fleche=0.3] (90+\i:2.5) -- (0,0); \draw[rayon deux, fleche=0.85] (0,0) -- (90-\i:2.5); \draw[rayon trois, fleche=0.85] (0,0) -- (-90+\r:2.1);
+  \foreach \d in {1.05,1.35}{ \VersNous{(90+\i:\d)} } \draw[thick, <->] ($(90+\i:1.95)+(\i:0.32)$) -- ($(90+\i:1.95)+(180+\i:0.32)$); \foreach \d in {1.1,1.55} \VersNous{(90-\i:\d)}
+  \draw[thick, <->] ($(-90+\r:1.25)+(\r:0.32)$) -- ($(-90+\r:1.25)+(180+\r:0.32)$);
+  \draw[thin] (90-\i:0.35) -- ++(-90+\r:0.35) -- ++(90-\i+180:0.35);
+  \draw[thin] (90:0.6) arc[start angle=90, end angle=90+\i, radius=0.6]; \node at (90+\i/2:0.85) {$i_B$}; \Milieu{(-2.15,0.3)}{$n_1$} \Milieu{(-2.15,-0.4)}{$n_2$}
+\end{tikzpicture}

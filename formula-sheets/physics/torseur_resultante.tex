@@ -1,0 +1,7 @@
+% Forces parallèles sur un levier : la résultante passe par le barycentre des abscisses
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait, fill=dzMatiere] (0,-0.09) rectangle (4.4,0.09); \foreach \x/\f/\n in {0.4/0.6/1,1.9/0.9/2,3.9/1.3/3} {\draw[vecteur, dzUn] (\x,0.1+\f) -- (\x,0.11); \node[dzUn, above, inner sep=2pt] at (\x,0.1+\f) {$F_\n$};}
+  \pgfmathsetmacro{\g}{(0.4*0.6+1.9*0.9+3.9*1.3)/2.8} \draw[vecteur, dzTrois] (\g,-0.1) -- (\g,-1.5) node[right, inner sep=3pt] {$\sum_iF_i$}; \draw[cote] (0,-0.75) -- (\g,-0.75) node[midway, above, inner sep=2pt] {$x$}; \draw[thin] (0,-0.09) -- (0,-0.95); \node[left, inner sep=3pt] at (0,0) {$O$};
+\end{tikzpicture}

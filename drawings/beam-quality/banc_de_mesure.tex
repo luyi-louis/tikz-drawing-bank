@@ -1,0 +1,15 @@
+% Banc de mesure du facteur M² : source, filtre(s), lentille, deux miroirs de renvoi à 45°, caméra ; la cote de mesure change avec le chariot
+% Copyright 2020-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \def\h{4.6}\def\l{5}% hauteur des miroirs, écart des deux branches
+    \draw[dashed, dzAide] (-1.35,1.35) rectangle (\l+1.35,6.1);\node[above, dzAide] at (\l/2,6.1) {Profileur de faisceau};
+    \draw[rayon, very thick, fleche=.76] (0,-1.2) -- (0,\h);\draw[rayon, very thick, fleche=.25] (0,\h) -- (\l,\h);\draw[rayon, very thick, fleche=.6] (\l,\h) -- (\l,2.7);
+    \node[boite, fill=white, minimum height=1.5cm, minimum width=.8cm] at (0,-1.95) {\rotatebox{90}{source}};
+    \node[boite, fill=white, minimum height=.6cm, minimum width=1.7cm] at (0,.45) {filtre(s)};
+    \draw[very thick, <->] (-1,2.1) -- (1,2.1);
+    \Miroir{(.5,\h+.5)}{(-.5,\h-.5)}\Miroir{(\l+.5,\h-.5)}{(\l-.5,\h+.5)}
+    \node[boite, fill=white, minimum height=.9cm, minimum width=1.7cm] at (\l,2.25) {caméra};
+    \draw[thin, dashed, ->] (\l/2,2) -- (\l/2,5.35) node[above] {$z$};\node[fill=white, inner sep=1.5pt] at (\l/2,3.1) {\rotatebox{90}{chariot}};
+    \path (0,-3);% marge avant la légende
+\end{tikzpicture}

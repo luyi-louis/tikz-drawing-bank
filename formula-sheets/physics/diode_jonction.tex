@@ -1,0 +1,29 @@
+% Jonction PN au silicium à l'équilibre, 300 K, Na = 1e16 et Nd = 2e16 par cm3 : charge, champ et potentiel ; Vb = 0.73 V
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{axis}[scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad,
+    width=4.6cm, height=1.75cm, xmin=-0.4, xmax=0.4, xtick={-0.4,-0.2,0,0.2,0.4}, minor x tick num=3, name=a, xticklabels={}, ymin=-3, ymax=5, ytick={-2,0,2,4}, minor y tick num=1, ylabel={$\rho$ [$\mathrm{mC\cdot cm^{-3}}$]}, ylabel style={font=\footnotesize}]
+    \addplot[dzUn, line width=1.3pt, forget plot] coordinates {(-0.4,0) (-0.2513,0) (-0.2513,-1.602) (0,-1.602) (0,3.204) (0.1256,3.204) (0.1256,0) (0.4,0)};
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:-0.3,2.6) {P};
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:0.3,2.6) {N};
+  \end{axis}
+  \begin{axis}[scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad,
+    width=4.6cm, height=1.75cm, xmin=-0.4, xmax=0.4, xtick={-0.4,-0.2,0,0.2,0.4}, minor x tick num=3, at={(a.below south west)}, anchor=north west, yshift=-1.5mm, name=b, xticklabels={}, ymin=-6, ymax=2, ytick={-6,-4,...,2}, minor y tick num=1, ylabel={$E$ [V$\cdot$\textmu m$^{-1}$]}, ylabel style={font=\footnotesize}]
+    \addplot[dzDeux, line width=1.2pt, forget plot] coordinates {(-0.4,0) (-0.2513,0) (0,-3.885) (0.1256,0) (0.4,0)};
+  \end{axis}
+  \begin{axis}[scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad,
+    width=4.6cm, height=1.75cm, xmin=-0.4, xmax=0.4, xtick={-0.4,-0.2,0,0.2,0.4}, minor x tick num=3, at={(b.below south west)}, anchor=north west, yshift=-1.5mm, ymin=0, ymax=1, ytick={0,0.5,1}, minor y tick num=4, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={$x$ [\textmu m]}, ylabel={$V$ [V]}]
+    \addplot[dzTrois, line width=1.3pt, forget plot] coordinates {(-0.4,0) (-0.39,0) (-0.38,0) (-0.37,0) (-0.36,0) (-0.35,0) (-0.34,0) (-0.33,0) (-0.32,0) (-0.31,0) (-0.3,0) (-0.29,0) (-0.28,0) (-0.27,0) (-0.26,0) (-0.25,1.212e-05) (-0.24,0.000979) (-0.23,0.003492) (-0.22,0.007552) (-0.21,0.01316) (-0.2,0.02031) (-0.19,0.02901) (-0.18,0.03926) (-0.17,0.05105) (-0.16,0.06439) (-0.15,0.07927) (-0.14,0.0957) (-0.13,0.1137) (-0.12,0.1332) (-0.11,0.1543) (-0.1,0.1769) (-0.09,0.2011) (-0.08,0.2268) (-0.07,0.254) (-0.06,0.2828) (-0.05,0.3132) (-0.04,0.3451) (-0.03,0.3785) (-0.02,0.4135) (-0.01,0.45) (0,0.4881) (0.01,0.5254) (0.02,0.5596) (0.03,0.5908) (0.04,0.6188) (0.05,0.6437) (0.06,0.6656) (0.07,0.6843) (0.08,0.7) (0.09,0.7126) (0.1,0.722) (0.11,0.7284) (0.12,0.7317) (0.13,0.7322) (0.14,0.7322) (0.15,0.7322) (0.16,0.7322) (0.17,0.7322) (0.18,0.7322) (0.19,0.7322) (0.2,0.7322) (0.21,0.7322) (0.22,0.7322) (0.23,0.7322) (0.24,0.7322) (0.25,0.7322) (0.26,0.7322) (0.27,0.7322) (0.28,0.7322) (0.29,0.7322) (0.3,0.7322) (0.31,0.7322) (0.32,0.7322) (0.33,0.7322) (0.34,0.7322) (0.35,0.7322) (0.36,0.7322) (0.37,0.7322) (0.38,0.7322) (0.39,0.7322) (0.4,0.7322)};
+  \end{axis}
+\end{tikzpicture}

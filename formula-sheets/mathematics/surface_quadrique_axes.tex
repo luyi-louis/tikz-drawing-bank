@@ -1,0 +1,17 @@
+% Hyperboloïde à deux nappes x y + y z + z x = 1 : X = +-ch u, distance à l'axe racine(2) sh u, de révolution autour de (1 ; 1 ; 1)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[shift={(0cm,0cm)}, x={(0.3817cm,-0.1347cm)}, y={(0.4886cm,0.1052cm)}, z={(0cm,0.5960cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(0.3817cm,-0.1347cm)}, y={(0.4886cm,0.1052cm)}, z={(0cm,0.5960cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!70, line width=0.25pt, domain=0:1.35, y domain=0:2*pi, samples=9, samples y=29] ({-0.5774*cosh(x)+1.0000*sinh(x)*cos(y)+0.5774*sinh(x)*sin(y)},{-0.5774*cosh(x)+-1.0000*sinh(x)*cos(y)+0.5774*sinh(x)*sin(y)},{-0.5774*cosh(x)+0.0000*sinh(x)*cos(y)+-1.1547*sinh(x)*sin(y)});
+    \end{axis}
+    \draw[axe] (0,0,0) -- (0,5.0,0) node[right] {$y$}; \draw[axe optique] (-1.963,-1.963,-1.963) -- (-0.577,-0.577,-0.577);
+  \end{scope}
+  \begin{scope}[shift={(0cm,0cm)}, x={(0.3817cm,-0.1347cm)}, y={(0.4886cm,0.1052cm)}, z={(0cm,0.5960cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(0.3817cm,-0.1347cm)}, y={(0.4886cm,0.1052cm)}, z={(0cm,0.5960cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!70, line width=0.25pt, domain=0:1.35, y domain=0:2*pi, samples=9, samples y=29] ({0.5774*cosh(x)+1.0000*sinh(x)*cos(y)+0.5774*sinh(x)*sin(y)},{0.5774*cosh(x)+-1.0000*sinh(x)*cos(y)+0.5774*sinh(x)*sin(y)},{0.5774*cosh(x)+0.0000*sinh(x)*cos(y)+-1.1547*sinh(x)*sin(y)});
+    \end{axis}
+    \draw[axe optique, dzTrois] (-0.577,-0.577,-0.577) -- (0.577,0.577,0.577); \draw[axe] (0,0,0) -- (3.6,0,0) node[below] {$x$}; \draw[axe] (0,0,0) -- (0,0,3.6) node[above] {$z$}; \draw[vecteur, dzTrois] (1.230,1.230,1.230) -- (2.252,2.252,2.252) node[right, inner sep=3pt] {$X$}; \node[point] at (0,0,0) {}; \node[above left, inner sep=2pt] at (0,0,0) {$O$};
+  \end{scope}
+\end{tikzpicture}

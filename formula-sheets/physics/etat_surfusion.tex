@@ -1,0 +1,17 @@
+% Surfusion de l'eau refroidie dans un milieu à -20 °C : la solidification part à -10 °C, la température remonte à 0 °C
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.50cm, height=3.40cm, xmin=0, xmax=7, ymin=-20, ymax=20, xtick={0,1,...,7}, ytick={-20,-10,...,20}, minor tick num=4, xlabel={$t/\tau$ [--]}, ylabel={$\theta$ [$^\circ$C]}]
+    \addplot[dzUn, line width=1.2pt] coordinates {(0,20) (0.07296,17.19) (0.1459,14.57) (0.2189,12.14) (0.2919,9.875) (0.3648,7.773) (0.4378,5.819) (0.5107,4.002) (0.5837,2.313) (0.6567,0.7431) (0.7296,-0.7165) (0.8026,-2.073) (0.8756,-3.335) (0.9485,-4.507) (1.021,-5.598) (1.094,-6.611) (1.167,-7.553) (1.24,-8.429) (1.313,-9.243) (1.386,-10)};
+    \addplot[dzDeux, line width=1.2pt] coordinates {(1.386,-10) (1.426,0)};
+    \addplot[dzTrois, line width=1.2pt] coordinates {(1.426,0) (4.844,0)};
+    \addplot[dzUn, line width=1.2pt] coordinates {(4.844,0) (4.928,-3.1) (5.012,-5.72) (5.096,-7.933) (5.18,-9.803) (5.265,-11.38) (5.349,-12.72) (5.433,-13.85) (5.517,-14.8) (5.602,-15.61) (5.686,-16.29) (5.77,-16.86) (5.854,-17.35) (5.938,-17.76) (6.023,-18.11) (6.107,-18.4) (6.191,-18.65) (6.275,-18.86) (6.359,-19.04) (6.444,-19.18)};
+    \node[above right] at (axis cs:0.55,8) {liquide}; \node[above] at (axis cs:3.11,0.5) {liquide + glace}; \node[right] at (axis cs:1.5,-10) {début du gel}; \fill (axis cs:1.386,-10) circle (1.6pt); \node[right] at (axis cs:5.35,-9) {glace};
+  \end{axis}
+\end{tikzpicture}

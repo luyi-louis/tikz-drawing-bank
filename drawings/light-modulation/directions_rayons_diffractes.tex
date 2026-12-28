@@ -1,0 +1,19 @@
+% Régime de Raman-Nath : l'ordre j part selon k + jK, k porté par x, K par z
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\k}{2.9}\pgfmathsetmacro{\K}{1.05}\pgfmathsetmacro{\R}{5.4}
+    \draw[axe] (-1,0) -- (6.9,0) node[right] {$x$};
+    \draw[axe] (0,-2) -- (0,3.3) node[above] {$z$};
+    % construction k + jK
+    \draw[aide] (\k,-\K) -- (\k,2*\K);
+    \foreach \j in {-1,1,2} \draw[aide] (0,\j*\K) -- (\k,\j*\K);
+    % ordres
+    \foreach \j/\s in {-1/right, 0/above, 1/right, 2/right}
+        \draw[rayon trois, ->] (0,0) -- ({atan2(\j*\K,\k)}:\R) node[\s] {$j=\j$};
+    % vecteurs d'onde
+    \draw[vecteur, dzUn] (0,0) -- (\k,0) node[pos=0.72, below] {$\vec{k}$};
+    \draw[vecteur, dzDeux] (0,0) -- (0,\K) node[midway, left] {$\vec{K}$};
+    \draw[vecteur, dzDeux] (0,\K) -- (0,2*\K) node[midway, left] {$\vec{K}$};
+    \draw[vecteur, dzDeux] (0,0) -- (0,-\K) node[midway, left] {$-\vec{K}$};
+\end{tikzpicture}

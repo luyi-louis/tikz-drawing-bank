@@ -1,0 +1,12 @@
+% Cavité concentrique : deux miroirs concaves de rayon R à la distance 2R, centres de courbure confondus ; milieu d'indice n
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \def\L{3.8}\def\h{1.35}\pgfmathsetmacro{\R}{\L/2}\pgfmathsetmacro{\a}{asin(\h/\R)}\pgfmathsetmacro{\s}{\R-sqrt(\R^2-.4^2)}% longueur, demi-hauteur, rayon, demi-ouverture, flèche à la hauteur .4
+    \fill[dzMatiere] ($(\R,0)+(180-\a:\R)$) arc[start angle=180-\a, end angle=180+\a, radius=\R] -- ($(\L-\R,0)+(-\a:\R)$) arc[start angle=-\a, end angle=\a, radius=\R] -- cycle;
+    \MiroirSpherique{(\R,0)}{\R}{180-\a}{180+\a}\MiroirSpherique{(\L-\R,0)}{\R}{-\a}{\a}
+    \node at (.9,\h-.35) {$n$};
+    \Cote{(0,0)}{(\L,0)}{$2R$}
+    \draw[->] (-.6,.95) node[above=-1pt] {$R$} to[out=-90, in=180] (\s-.05,.4);
+    \draw[->] (\L+.6,.95) node[above=-1pt] {$R$} to[out=-90, in=0] (\L-\s+.05,.4);
+\end{tikzpicture}

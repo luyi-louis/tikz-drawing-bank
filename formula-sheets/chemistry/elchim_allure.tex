@@ -1,0 +1,9 @@
+% Courbe courant-potentiel d'un couple rapide : oxydation au-dessus de l'axe, réduction en dessous, courant nul au potentiel d'équilibre
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (-2.3,0) -- (2.6,0) node[below left] {$V$}; \draw[axe] (-1.9,-1.75) -- (-1.9,1.9) node[left] {$i$};
+  \draw[rayon] plot[smooth] coordinates {(-1.2,-1.41) (-1.12,-1.237) (-1.04,-1.083) (-0.96,-0.9455) (-0.88,-0.8226) (-0.8,-0.7124) (-0.72,-0.6131) (-0.64,-0.5233) (-0.56,-0.4415) (-0.48,-0.3666) (-0.4,-0.2972) (-0.32,-0.2325) (-0.24,-0.1713) (-0.16,-0.1127) (-0.08,-0.05594) (0,0) (0.08,0.05594) (0.16,0.1127) (0.24,0.1713) (0.32,0.2325) (0.4,0.2972) (0.48,0.3666) (0.56,0.4415) (0.64,0.5233) (0.72,0.6131) (0.8,0.7124) (0.88,0.8226) (0.96,0.9455) (1.04,1.083) (1.12,1.237) (1.2,1.41)};
+  \fill (0,0) circle (1.6pt); \node[below right, inner sep=2pt] at (0.05,0) {$E_{\mathrm{eq}}$}; \node[left] at (0.85,1.1) {$\mathrm{Red\to Ox}$}; \node[right] at (-0.85,-1.1) {$\mathrm{Red\leftarrow Ox}$}; \node[text=dzDeux, right] at (-1.85,1.65) {\footnotesize $i>0$, anode}; \node[text=dzDeux, right] at (0.75,-1.1) {\footnotesize $i<0$, cathode};
+\end{tikzpicture}

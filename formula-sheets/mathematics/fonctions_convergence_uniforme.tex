@@ -1,0 +1,16 @@
+% Convergence uniforme : f(x) = 1,5 + sin(x), f_n(x) = f(x) + 0,25 sin(6x), bande de demi-largeur epsilon = 0,4
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfplotsset{graphetechnique/.style={width=5.9cm, height=5.2cm, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    xlabel near ticks, ylabel near ticks, label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67},
+    /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.8, text opacity=1, font=\small}, legend cell align=left}}
+  \pgfmathsetmacro{\eps}{0.4}
+  \begin{axis}[graphetechnique, xmin=0, xmax=6, ymin=0, ymax=3.6, xtick={0,1,2,3,4,5,6}, ytick={0,1,2,3}, minor x tick num=4, minor y tick num=4, xlabel={$x$ [--]}, ylabel={$y$ [--]}, legend pos=north east]
+    \addplot[draw=none, fill=dzUn!12, domain=0:6, samples=61, forget plot] {1.5+sin(deg(x))+\eps} -- plot[domain=6:0, samples=61] ({\x}, {1.5+sin(deg(\x))-\eps}) -- cycle;
+    \addplot[black, thick, domain=0:6, samples=81] {1.5+sin(deg(x))}; \addplot[dzDeux, thick, dash pattern=on 2pt off 2pt, domain=0:6, samples=161] {1.5+sin(deg(x))+0.25*sin(deg(6*x))};
+    \addplot[thin, dashed, dzUn, domain=0:6, samples=61] {1.5+sin(deg(x))+\eps}; \addplot[thin, dashed, dzUn, domain=0:6, samples=61] {1.5+sin(deg(x))-\eps};
+    \legend{$f$,$f_n$,$f\pm\varepsilon$}
+  \end{axis}
+\end{tikzpicture}

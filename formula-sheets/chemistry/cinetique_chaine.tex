@@ -1,0 +1,9 @@
+% Synthèse de HBr : initiation, deux maillons de propagation qui régénèrent les radicaux, rupture
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thick, dzUn, ->] (70:1.15) arc[start angle=70, end angle=-70, radius=1.15]; \draw[thick, dzUn, ->] (-110:1.15) arc[start angle=-110, end angle=-250, radius=1.15];
+  \node at (0,1.15) {$\mathrm{Br^\bullet}$}; \node at (0,-1.15) {$\mathrm{H^\bullet}$}; \draw[thin, ->] (2.05,.75) node[right, inner sep=1pt] {$\mathrm{H_2}$} .. controls (1.2,.3) and (1.2,-.3) .. (2.05,-.75) node[right, inner sep=1pt] {$\mathrm{HBr}$}; \draw[thin, ->] (-2.05,-.75) node[left, inner sep=1pt] {$\mathrm{Br_2}$} .. controls (-1.2,-.3) and (-1.2,.3) .. (-2.05,.75) node[left, inner sep=1pt] {$\mathrm{HBr}$};
+  \draw[thick, dzDeux, ->] (-1.9,1.75) node[left, black, inner sep=1pt] {$\mathrm{Br_2}$} -- (-.35,1.3) node[midway, above=1mm, black] {\footnotesize initiation}; \draw[thick, dzTrois, ->] (.35,1.3) -- (1.9,1.75) node[right, black, inner sep=1pt] {$\mathrm{Br_2}$} node[midway, above=1mm, black] {\footnotesize rupture}; \node at (0,0) {\footnotesize propagation};
+\end{tikzpicture}

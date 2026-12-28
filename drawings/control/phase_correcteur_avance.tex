@@ -1,0 +1,12 @@
+% Phase du correcteur à avance (1 + T_d.p)/(1 + rho.T_d.p) : 11 degrés à 60 rad/s, rho = 0.680, T_d = 20.2 ms, rho.T_d = 13.7 ms
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \tikzset{repere/.style={black!70, dash pattern=on 4pt off 2pt, line width=0.7pt}, valeur/.style={font=\small, fill=white, inner sep=1.5pt}}
+    \begin{semilogxaxis}[graphetechnique, width=12.00cm, height=8.02cm, xmin=0.1, xmax=1000,
+        ymin=0, ymax=14, ytick={0,2,...,14}, minor y tick num=3, xlabel={Pulsation $\omega$ [rad/s]}, ylabel={Phase $\varphi$ [\textdegree]}]
+    \draw[repere] (axis cs:0.1,11) -- (axis cs:60,11) -- (axis cs:60,0);
+    \addplot[black, line width=1.2pt, domain=0.1:1000, samples=300] {atan(0.0202183*x)-atan(0.0137389*x)};
+    \node[valeur, anchor=south] at (axis cs:60,11.6) {$(\omega_m, \varphi) = (60$ rad/s, $+11$\textdegree$)$};
+    \end{semilogxaxis}
+\end{tikzpicture}

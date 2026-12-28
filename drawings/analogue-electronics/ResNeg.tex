@@ -1,0 +1,21 @@
+% Résistance négative : e = R_N i, avec R_N = -R1 R3/R2
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw (0,0) node[op amp, noinv input up] (ali) {};
+    \node at ([xshift=2mm]ali.center) {$\infty$};
+    \coordinate (A) at ($(ali.+)+(-0.7,0)$);
+    \coordinate (N) at ($(ali.-)+(-0.7,0)$);
+    \coordinate (E) at ($(N)+(-1.3,0)$);
+    \coordinate (S) at ($(ali.out)+(0.35,0)$);
+    \draw (A) -- (ali.+) (A) to[R, l_=$R_1$] ++(-2.2,0) -- ++(0,-0.4) node[ground] {};
+    \draw (A) -- ++(0,1.3) coordinate (H) to[R, l=$R_2$] (H -| S) -- (S);
+    \draw (E) -- (N) -- (ali.-) (N) -- ++(0,-1.3) coordinate (K) to[R, l_=$R_3$] (K -| S) -- (S);
+    \draw (ali.out) -- (S) -- ++(0.7,0) coordinate (s);
+    \foreach \p in {A,N,S} \node[circ] at (\p) {};
+    \node[ocirc] at (E) {}; \node[ocirc] at (s) {};
+    \node[above left] at (A) {$A$};
+    \draw[fleche courant] ($(E)+(0.25,0)$) -- ($(E)+(0.95,0)$) node[midway, below] {$i$};
+    \draw[fleche tension] ($(E)+(0,-1.2)$) -- ($(E)+(0,-0.15)$) node[midway, left] {$e$};
+    \draw[fleche tension] (s |- 0,-1.57) -- ($(s)+(0,-0.15)$) node[midway, right] {$s$};
+\end{tikzpicture}

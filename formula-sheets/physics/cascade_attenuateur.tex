@@ -1,0 +1,9 @@
+% Atténuateur en T adapté des deux côtés à la même résistance
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw (0,1.6) node[ocirc] {} to[R, l=$R_1$] (1.7,1.6) to[R, l=$R_1$] (3.4,1.6) -- (4,1.6) to[R, l=$R_0$] (4,0) -- (0,0) node[ocirc] {} (1.7,1.6) to[R, l=$R_2$] (1.7,0); \node[circ] at (1.7,1.6) {}; \node[circ] at (1.7,0) {}; \draw[thick, ->, dzTrois] (-0.45,0.8) -- (0.15,0.8); \node[dzTrois, left, inner sep=2pt] at (-0.45,0.8) {$R_0$}; \draw[aide] (0.25,-0.25) rectangle (3.4,2.25);
+\end{tikzpicture}

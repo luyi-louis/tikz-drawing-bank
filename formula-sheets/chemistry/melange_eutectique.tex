@@ -1,0 +1,15 @@
+% Diagramme solide-liquide naphtalène-biphényle, solides non miscibles, liquidus de Schröder-van Laar : eutectique E
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=7.12cm, height=4.40cm, xmin=0, xmax=1, xtick={0,0.2,...,1.01}, minor x tick num=3, ymin=20, ymax=90, ytick={20,30,...,90}, minor y tick num=4, xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={Fraction molaire en naphtalène [--]}, ylabel={Température [$^\circ$C]}]
+    \addplot[dzUn, line width=1.2pt] coordinates {(0.4427,40.83) (0.4613,42.61) (0.4799,44.33) (0.4985,46.01) (0.517,47.64) (0.5356,49.24) (0.5542,50.79) (0.5728,52.3) (0.5913,53.78) (0.6099,55.23) (0.6285,56.65) (0.6471,58.04) (0.6656,59.39) (0.6842,60.73) (0.7028,62.03) (0.7214,63.32) (0.7399,64.58) (0.7585,65.81) (0.7771,67.03) (0.7957,68.23) (0.8142,69.4) (0.8328,70.56) (0.8514,71.7) (0.87,72.82) (0.8885,73.93) (0.9071,75.02) (0.9257,76.1) (0.9443,77.16) (0.9628,78.2) (0.9814,79.23) (1,80.25)};
+    \addplot[dzUn, line width=1.2pt] coordinates {(0,68.95) (0.01476,68.17) (0.02951,67.39) (0.04427,66.59) (0.05903,65.79) (0.07379,64.98) (0.08854,64.16) (0.1033,63.33) (0.1181,62.49) (0.1328,61.64) (0.1476,60.78) (0.1623,59.91) (0.1771,59.03) (0.1918,58.14) (0.2066,57.24) (0.2214,56.32) (0.2361,55.4) (0.2509,54.46) (0.2656,53.5) (0.2804,52.54) (0.2951,51.55) (0.3099,50.56) (0.3247,49.55) (0.3394,48.52) (0.3542,47.48) (0.3689,46.42) (0.3837,45.34) (0.3985,44.24) (0.4132,43.13) (0.428,41.99) (0.4427,40.83)};
+    \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt] coordinates {(0,40.83) (1,40.83)}; \fill (axis cs:0.443,40.83) circle (1.6pt) node[below=2pt, fill=white, inner sep=1pt] {$E$}; \node[fill=white, inner sep=1pt] at (axis cs:0.45,76) {liquide}; \node[fill=white, inner sep=1pt] at (axis cs:0.13,47) {\footnotesize L+B}; \node[fill=white, inner sep=1pt] at (axis cs:0.84,52) {\footnotesize L+N}; \node[fill=white, inner sep=1pt] at (axis cs:0.75,27) {\footnotesize B+N solides};
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,7 @@
+% Transformation de Joukowski : le cercle qui passe par b devient un profil d'aile, bord de fuite en 2b
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\begin{scope}\draw[axe] (-1.7,0) -- (1.8,0) node[right] {$x$}; \draw[axe] (0,-1.5) -- (0,1.7) node[left] {$y$}; \draw[rayon] (-0.09,0.09) circle (1.0937); \fill (-0.09,0.09) circle (1.4pt); \fill[dzTrois] (1,0) circle (2.2pt) node[below right, inner sep=3pt] {$b$}; \node at (0,-1.95) {plan $z$};\end{scope} \draw[vecteur, dzDeux] (2.6,0.6) -- ++(1.7,0) node[midway, above, inner sep=4pt] {$Z=z+\frac{b^2}{z}$};
+  \begin{scope}[xshift=7.4cm]\draw[axe] (-2.5,0) -- (2.8,0) node[right] {$X$}; \draw[axe] (0,-1.5) -- (0,1.7) node[left] {$Y$}; \draw[rayon, fill=dzMatiere] plot coordinates {(2.000,0.000) (1.129,0.174) (0.585,0.265) (0.294,0.303) (0.000,0.333) (-0.292,0.351) (-0.507,0.357) (-0.714,0.356) (-0.977,0.344) (-1.220,0.320) (-1.438,0.285) (-1.626,0.241) (-1.815,0.177) (-1.926,0.122) (-1.966,0.095) (-2.008,0.054) (-2.027,0.015) (-2.021,-0.021) (-1.991,-0.053) (-1.958,-0.071) (-1.887,-0.093) (-1.792,-0.109) (-1.580,-0.120) (-1.423,-0.117) (-1.180,-0.104) (0.069,0.006) (0.412,0.030) (0.747,0.046) (1.061,0.053) (1.409,0.049) (1.733,0.030) (2.000,0.000)} -- cycle; \draw[axe] (-2.5,0) -- (2.8,0); \fill[dzTrois] (2,0) circle (2.2pt) node[below, inner sep=4pt] {$2\,b$}; \node at (0,-1.95) {plan $Z$};\end{scope}
+\end{tikzpicture}

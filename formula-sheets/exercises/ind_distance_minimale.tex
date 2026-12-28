@@ -1,0 +1,19 @@
+% Objet réel, lentille convergente, écran
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe optique] (-0.3,0) -- (3.9,0);
+  \LentilleConvergente{(1.2000000000000002,0)}{1.1}
+  \draw[very thick] (3.6,-1.15) -- (3.6,.9) node[above] {écran};
+  \draw[vecteur] (0.000,0.000) -- (0.000,0.420);
+  \draw[rayon, fleche=0.55] (0.000,0.420) -- (1.200,0.420);
+  \draw[rayon, fleche=0.55] (1.200,0.420) -- (3.600,-0.840);
+  \draw[rayon deux, fleche=0.3] (0.000,0.420) -- (3.600,-0.840);
+  \draw[thin] (0.400,-.06) -- (0.400,.06) (0.400,0) node[below=2.5pt, inner sep=1pt] {$F$};
+  \draw[thin] (2.000,-.06) -- (2.000,.06) (2.000,0) node[above=2.5pt, inner sep=1pt] {$F'$};
+  \node[below left, inner sep=2pt] at (0.000,0.000) {$A$};
+  \draw[cote] (0.000,-1.350) -- (1.200,-1.350) node[midway, below, inner sep=2pt] {$x$};
+  \draw[cote] (1.200,-1.350) -- (3.600,-1.350) node[midway, below, inner sep=2pt] {$D-x$};
+  \draw[cote] (0.000,-1.950) -- (3.600,-1.950) node[midway, below, inner sep=2pt] {$D$};
+\end{tikzpicture}

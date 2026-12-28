@@ -1,0 +1,12 @@
+% Diagrammes de Fresnel d'une phase, résistance négligée : alternateur sur charge inductive, moteur surexcité ; 230 V, 5 ohms, 20 A
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[vecteur, dzUn] (0.000,0.000) -- (3.710,0.000) node[pos=0.62, below, inner sep=2pt] {$\underline{V}$}; \draw[vecteur, dzTrois] (0.000,0.000) -- (4.677,1.290) node[pos=0.6, above, inner sep=3pt] {$\underline{E}$}; \draw[vecteur, line width=1.2pt] (3.710,0.000) -- (4.677,1.290) node[midway, below right, inner sep=2pt] {$\mathrm{j} X\underline{I}$};
+  \draw[vecteur, dzDeux] (0.000,0.000) -- (1.360,-1.020) node[below, inner sep=2pt] {$\underline{I}$}; \draw[fin, ->] (1.900,0.000) arc[start angle=0, end angle=15.42, radius=1.9]; \node[font=\footnotesize] at (2.101,0.284) {$\delta$}; \draw[fin, ->] (0.720,-0.540) arc[start angle=-36.87, end angle=0, radius=0.9]; \node[font=\footnotesize] at (1.063,-0.354) {$\varphi$};
+  \node at (2.2,-2) {alternateur};
+  \draw[vecteur, dzUn] (6.600,0.000) -- (10.310,0.000) node[pos=0.62, above, inner sep=2pt] {$\underline{V}$}; \draw[vecteur, dzTrois] (6.600,0.000) -- (11.277,-1.290) node[pos=0.6, below, inner sep=3pt] {$\underline{E}$}; \draw[vecteur, line width=1.2pt] (11.277,-1.290) -- (10.310,0.000) node[midway, above right, inner sep=2pt] {$\mathrm{j} X\underline{I}$};
+  \draw[vecteur, dzDeux] (6.600,0.000) -- (7.960,1.020) node[above, inner sep=2pt] {$\underline{I}$}; \draw[fin, ->] (8.500,0.000) arc[start angle=0, end angle=-15.42, radius=1.9]; \node[font=\footnotesize] at (8.701,-0.284) {$\delta$}; \draw[fin, ->] (7.320,0.540) arc[start angle=36.87, end angle=0, radius=0.9]; \node[font=\footnotesize] at (7.663,0.354) {$\varphi$};
+  \node at (8.8,-2) {moteur};
+\end{tikzpicture}

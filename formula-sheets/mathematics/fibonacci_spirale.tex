@@ -1,0 +1,13 @@
+% Carrés de côtés 1, 1, 2, 3, 5, 8 et quarts de cercle : la spirale de Fibonacci
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+% le centre de l'arc n+1 est sur le rayon où finit l'arc n : C' = C + (F_n - F_(n+1)) u(90 n)
+\begin{tikzpicture}[dessin, scale=.42]
+    \xdef\u{0}\xdef\v{0}
+    \foreach \c [count=\n from 0, remember=\c as \p (initially 1)] in {1,1,2,3,5,8} {
+        \pgfmathsetmacro{\a}{90*\n}\pgfmathparse{\u+(\p-\c)*cos(\a)}\xdef\u{\pgfmathresult}\pgfmathparse{\v+(\p-\c)*sin(\a)}\xdef\v{\pgfmathresult}
+        \pgfmathsetmacro{\s}{\c*(cos(\a)-sin(\a))}\pgfmathsetmacro{\t}{\c*(sin(\a)+cos(\a))}
+        \draw[fin, fill=dzMatiere!30] (\u,\v) rectangle ++(\s,\t);
+        \node[dzAide, font=\ifnum\c<2 \tiny\else\small\fi] at (\u+\s/2,\v+\t/2) {\c};
+        \draw[rayon, very thick] ({\u+\c*cos(\a)},{\v+\c*sin(\a)}) arc[start angle=\a, end angle=\a+90, radius=\c];}
+\end{tikzpicture}

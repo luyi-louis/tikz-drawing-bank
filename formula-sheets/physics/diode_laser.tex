@@ -1,0 +1,14 @@
+% Puissance optique en fonction du courant : diode laser à 1550 nm, seuil 10 mA, pente 0,24 W/A, et diode électroluminescente
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{axis}[scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad,
+    width=5.50cm, height=3.40cm, xmin=0, xmax=50, ymin=0, ymax=12, xtick={0,10,...,50}, ytick={0,2,...,12}, minor x tick num=4, minor y tick num=3, xlabel={$I$ [mA]}, ylabel={$P$ [mW]}, legend pos=north west]
+    \addplot[dzUn, line width=1.3pt] coordinates {(0,0) (10,0.08) (50,9.68)}; \addlegendentry{laser}
+    \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt] coordinates {(0,0) (1,0.01992) (2,0.03968) (3,0.05928) (4,0.07872) (5,0.098) (6,0.1171) (7,0.1361) (8,0.1549) (9,0.1735) (10,0.192) (11,0.2103) (12,0.2285) (13,0.2465) (14,0.2643) (15,0.282) (16,0.2995) (17,0.3169) (18,0.3341) (19,0.3511) (20,0.368) (21,0.3847) (22,0.4013) (23,0.4177) (24,0.4339) (25,0.45) (26,0.4659) (27,0.4817) (28,0.4973) (29,0.5127) (30,0.528) (31,0.5431) (32,0.5581) (33,0.5729) (34,0.5875) (35,0.602) (36,0.6163) (37,0.6305) (38,0.6445) (39,0.6583) (40,0.672) (41,0.6855) (42,0.6989) (43,0.7121) (44,0.7251) (45,0.738) (46,0.7507) (47,0.7633) (48,0.7757) (49,0.7879) (50,0.8)}; \addlegendentry{DEL}
+  \end{axis}
+\end{tikzpicture}

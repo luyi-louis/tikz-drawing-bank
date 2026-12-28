@@ -1,0 +1,31 @@
+% Exposant de 3 dans 27! : un carré par multiple de 3 (9), un de plus par multiple de 9 (3), un de plus par multiple de 27 (1), total 13
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \fill[dzUn!55, draw=black, thin] (0.39,0.00) rectangle +(0.42,0.4);
+  \node[below, font=\small] at (0.60,-0.02) {$3$};
+  \fill[dzUn!55, draw=black, thin] (0.99,0.00) rectangle +(0.42,0.4);
+  \node[below, font=\small] at (1.20,-0.02) {$6$};
+  \fill[dzUn!55, draw=black, thin] (1.59,0.00) rectangle +(0.42,0.4);
+  \fill[dzDeux!55, draw=black, thin] (1.59,0.40) rectangle +(0.42,0.4);
+  \node[below, font=\small] at (1.80,-0.02) {$9$};
+  \fill[dzUn!55, draw=black, thin] (2.19,0.00) rectangle +(0.42,0.4);
+  \node[below, font=\small] at (2.40,-0.02) {$12$};
+  \fill[dzUn!55, draw=black, thin] (2.79,0.00) rectangle +(0.42,0.4);
+  \node[below, font=\small] at (3.00,-0.02) {$15$};
+  \fill[dzUn!55, draw=black, thin] (3.39,0.00) rectangle +(0.42,0.4);
+  \fill[dzDeux!55, draw=black, thin] (3.39,0.40) rectangle +(0.42,0.4);
+  \node[below, font=\small] at (3.60,-0.02) {$18$};
+  \fill[dzUn!55, draw=black, thin] (3.99,0.00) rectangle +(0.42,0.4);
+  \node[below, font=\small] at (4.20,-0.02) {$21$};
+  \fill[dzUn!55, draw=black, thin] (4.59,0.00) rectangle +(0.42,0.4);
+  \node[below, font=\small] at (4.80,-0.02) {$24$};
+  \fill[dzUn!55, draw=black, thin] (5.19,0.00) rectangle +(0.42,0.4);
+  \fill[dzDeux!55, draw=black, thin] (5.19,0.40) rectangle +(0.42,0.4);
+  \fill[dzTrois!55, draw=black, thin] (5.19,0.80) rectangle +(0.42,0.4);
+  \node[below, font=\small] at (5.40,-0.02) {$27$};
+  \fill[dzUn!55, draw=black, thin] (0.39,1.35) rectangle +(0.3,0.3); \node[anchor=west] at (0.75,1.50) {$9$ multiples de $3$};
+  \fill[dzDeux!55, draw=black, thin] (0.39,1.80) rectangle +(0.3,0.3); \node[anchor=west] at (0.75,1.95) {$3$ multiples de $9$};
+  \fill[dzTrois!55, draw=black, thin] (0.39,2.25) rectangle +(0.3,0.3); \node[anchor=west] at (0.75,2.40) {$1$ multiple de $27$};
+  \draw[trait] (0.2,0) -- (5.8,0);
+\end{tikzpicture}

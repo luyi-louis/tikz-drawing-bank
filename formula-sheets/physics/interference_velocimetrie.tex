@@ -1,0 +1,15 @@
+% Vélocimétrie laser : deux faisceaux croisés à 30 degrés, franges parallèles à la bissectrice, particule qui les traverse
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \fill[dzUn, opacity=0.18] (-2.620,-0.267) -- (2.403,1.079) -- (2.620,0.267) -- (-2.403,-1.079) -- cycle; \draw[dzUn, thick] (-2.620,-0.267) -- (2.403,1.079) (-2.403,-1.079) -- (2.620,0.267);
+  \fill[dzDeux, opacity=0.18] (-2.403,1.079) -- (2.620,-0.267) -- (2.403,-1.079) -- (-2.620,0.267) -- cycle; \draw[dzDeux, thick] (-2.403,1.079) -- (2.620,-0.267) (-2.620,0.267) -- (2.403,-1.079);
+  \draw[line width=1.1pt] (-0.270,-0.362) -- (0.270,-0.362);
+  \draw[line width=1.1pt] (-0.721,-0.242) -- (0.721,-0.242);
+  \draw[line width=1.1pt] (-1.172,-0.121) -- (1.172,-0.121);
+  \draw[line width=1.1pt] (-1.623,0.000) -- (1.623,0.000);
+  \draw[line width=1.1pt] (-1.172,0.121) -- (1.172,0.121);
+  \draw[line width=1.1pt] (-0.721,0.242) -- (0.721,0.242);
+  \draw[line width=1.1pt] (-0.270,0.362) -- (0.270,0.362);
+  \draw[vecteur, dzTrois] (0,-1.25) -- (0,1.25) node[right] {$\vv{v}$}; \fill[dzTrois] (0,-0.75) circle (2.2pt); \draw[thin] (-2.270,0.608) arc[start angle=165, end angle=195, radius=2.35]; \node[left] at (-2.4,0) {$\theta$}; \draw[aide] (1.67,0) -- (2.3,0) (1.22,0.121) -- (2.3,0.121); \node[right] at (2.3,0.060) {$i$};
+\end{tikzpicture}

@@ -1,0 +1,15 @@
+% Verre trempé : contrainte résiduelle dans l'épaisseur, parabole de moyenne nulle, faces comprimées, coeur tendu
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma, /pgf/number format/1000 sep={\,},
+    legend style={font=\footnotesize, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.8},
+    trig format plots=rad, scale only axis, xlabel style={yshift=1mm}, ylabel style={yshift=-1mm},
+    width=4.85cm, height=3.00cm, xmin=-1, xmax=1, ymin=-100, ymax=60, xtick={-1,-0.5,0,0.5,1}, ytick={-100,-80,...,60}, minor x tick num=4, minor y tick num=3, xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={Position dans l'épaisseur [--]}, ylabel={$\sigma$ [MPa]}]
+    \addplot[black, line width=1.2pt, forget plot] coordinates {(-1,-90) (-0.95,-76.84) (-0.9,-64.35) (-0.85,-52.54) (-0.8,-41.4) (-0.75,-30.94) (-0.7,-21.15) (-0.65,-12.04) (-0.6,-3.6) (-0.55,4.162) (-0.5,11.25) (-0.45,17.66) (-0.4,23.4) (-0.35,28.46) (-0.3,32.85) (-0.25,36.56) (-0.2,39.6) (-0.15,41.96) (-0.1,43.65) (-0.05,44.66) (0,45) (0.05,44.66) (0.1,43.65) (0.15,41.96) (0.2,39.6) (0.25,36.56) (0.3,32.85) (0.35,28.46) (0.4,23.4) (0.45,17.66) (0.5,11.25) (0.55,4.162) (0.6,-3.6) (0.65,-12.04) (0.7,-21.15) (0.75,-30.94) (0.8,-41.4) (0.85,-52.54) (0.9,-64.35) (0.95,-76.84) (1,-90)};
+    \addplot[thin, black, forget plot] coordinates {(-1,0) (1,0)}; \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:0,20) {tendu}; \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:0,-55) {faces comprimées};
+  \end{axis}
+\end{tikzpicture}

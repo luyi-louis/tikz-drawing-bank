@@ -1,0 +1,11 @@
+% Tube de champ d'un champ à flux conservatif : A1 S1 = A2 S2, sections de rayons 1,1 et 0,55
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\R}{1.1}\pgfmathsetmacro{\r}{0.55}\pgfmathsetmacro{\L}{3}
+  \fill[dzMatiere] (0,\R) .. controls (1.2,\R) and (1.8,\r) .. (\L,\r) arc[start angle=90, end angle=-90, x radius=0.16, y radius=\r] .. controls (1.8,-\r) and (1.2,-\R) .. (0,-\R) arc[start angle=-90, end angle=-270, x radius=0.3, y radius=\R];
+  \draw[trait] (0,\R) .. controls (1.2,\R) and (1.8,\r) .. (\L,\r) (0,-\R) .. controls (1.2,-\R) and (1.8,-\r) .. (\L,-\r);
+  \draw[trait, fill=white] (0,0) ellipse[x radius=0.3, y radius=\R]; \draw[trait, fill=dzMatiereDeux] (\L,0) ellipse[x radius=0.16, y radius=\r];
+  \draw[vecteur, dzUn] (0,0) -- (0.42,0); \draw[vecteur, dzUn] (\L,0) -- ++(1.68,0) node[above, inner sep=3pt] {$\vv{A_2}$}; \node[dzUn, above right, inner sep=2pt] at (0.36,0) {$\vv{A_1}$};
+  \node at (0,-\R-0.3) {$S_1$}; \node at (\L,-\r-0.3) {$S_2$};
+\end{tikzpicture}

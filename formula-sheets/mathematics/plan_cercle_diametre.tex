@@ -1,0 +1,9 @@
+% Cercle de diamètre [AB] : angle droit en M
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\R}{1.9}\pgfmathsetmacro{\m}{62}
+  \draw[trait] (0,0) circle (\R); \draw[trait] (180:\R) -- (0:\R); \draw[rayon] (180:\R) -- (\m:\R); \draw[rayon deux] (0:\R) -- (\m:\R);
+  \draw[fin, shift={(\m:\R)}, rotate={180+\m/2}] (0.24,0) -- (0.24,0.24) -- (0,0.24);
+  \node[left] at (180:\R) {$A$}; \node[right] at (0:\R) {$B$}; \node[above right] at (\m:\R) {$M$}; \foreach \p in {180,0,\m} {\node[point] at (\p:\R) {};} \node[point, label=below:$O$] at (0,0) {};
+\end{tikzpicture}

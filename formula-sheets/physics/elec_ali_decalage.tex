@@ -1,0 +1,10 @@
+% Défauts continus d'un ALI : tension de décalage et courants de polarisation ; la résistance R3 compense les courants
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+  \draw (0,0) node[op amp] (ali) {}; \node at ([xshift=1.5mm]ali.center) {$\infty$};
+  \coordinate (S) at ($(ali.out)+(0.25,0)$); \draw (ali.out) -- (S) -- ++(0.35,0) node[ocirc] (s) {}; \node[right] at (s) {$V_s$}; \coordinate (A) at ($(ali.-)+(-0.45,0)$); \draw (ali.-) -- (A) -- ++(0,0.75) coordinate (a) to[R, l=$R_2$] (a -| S) -- (S) (A) to[R, l_=$R_1$] ++(-1.5,0) -- ++(0,-0.3) node[ground] {} (ali.+) -- ++(-0.45,0) coordinate (B) -- ++(0,-0.35) to[battery1, l_=$V_d$] ++(0,-0.8) to[R, l_=$R_3$] ++(0,-1.1) node[ground] {}; \foreach \p in {A,S} \node[circ] at (\p) {};
+  \draw[fleche courant] ($(A)+(0.05,0)$) -- ++(0.32,0) node[midway, above=1pt] {$i_-$}; \draw[fleche courant] ($(B)+(0.05,0)$) -- ++(0.32,0) node[midway, below=1pt] {$i_+$};
+\end{tikzpicture}

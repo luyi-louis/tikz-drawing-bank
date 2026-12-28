@@ -1,0 +1,10 @@
+% Profil énergétique d'une réaction : énergie d'activation, enthalpie de réaction ; en orange, avec catalyseur, par un intermédiaire
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (0,0) -- (4.9,0) node[below left] {coordonnée de réaction}; \draw[axe] (0,0) -- (0,3.7) node[left] {$E_p$};
+  \draw[rayon] (0.2,1.4) -- (0.8,1.4) .. controls (1.4,1.4) and (1.7,3.3) .. (2.2,3.3) .. controls (2.8,3.3) and (3.0,0.6) .. (3.7,0.6) -- (4.4,0.6);
+  \draw[rayon deux, dash pattern=on 7pt off 3pt] (0.8,1.4) .. controls (1.15,1.4) and (1.2,2.25) .. (1.5,2.25) .. controls (1.75,2.25) and (1.8,1.7) .. (2.1,1.7) .. controls (2.4,1.7) and (2.4,2.1) .. (2.65,2.1) .. controls (3.0,2.1) and (3.15,0.6) .. (3.7,0.6);
+  \draw[aide] (2.2,3.3) -- (0.4,3.3) (0.8,1.4) -- (4.4,1.4); \draw[cote] (0.5,1.4) -- (0.5,3.3) node[midway, right, inner sep=2pt] {$E_a$}; \draw[thin, ->] (4.2,1.4) -- (4.2,0.6) node[midway, right] {$\Delta_{\mathrm r}H$}; \node[below] at (0.5,1.35) {$\mathrm{A+B}$}; \node[above] at (2.2,3.3) {état de transition}; \node[below] at (3.95,0.6) {$\mathrm{C}$}; \node[text=dzDeux] at (1.85,0.85) {\footnotesize avec catalyseur};
+\end{tikzpicture}

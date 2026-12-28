@@ -1,0 +1,26 @@
+% Chaise du cyclohexane : liaisons axiales, alternées vers le haut et le bas, et équatoriales
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thick] (1.446,0.259) -- (0.679,0.084);
+  \draw[thick] (0.679,0.084) -- (-0.767,0.564);
+  \draw[thick] (-0.767,0.564) -- (-1.446,-0.259);
+  \draw[very thick] (-1.446,-0.259) -- (-0.679,-0.084);
+  \draw[very thick] (-0.679,-0.084) -- (0.767,-0.564);
+  \draw[very thick] (0.767,-0.564) -- (1.446,0.259);
+  \draw[thick, dzTrois] (1.446,0.259) -- (1.446,0.879);
+  \draw[thick, dzUn] (1.446,0.259) -- (2.034,0.062);
+  \draw[thick, dzTrois] (0.679,0.084) -- (0.679,-0.536);
+  \draw[thick, dzUn] (0.679,0.084) -- (1.072,0.564);
+  \draw[thick, dzTrois] (-0.767,0.564) -- (-0.767,1.184);
+  \draw[thick, dzUn] (-0.767,0.564) -- (-1.370,0.422);
+  \draw[thick, dzTrois] (-1.446,-0.259) -- (-1.446,-0.879);
+  \draw[thick, dzUn] (-1.446,-0.259) -- (-2.034,-0.062);
+  \draw[thick, dzTrois] (-0.679,-0.084) -- (-0.679,0.536);
+  \draw[thick, dzUn] (-0.679,-0.084) -- (-1.072,-0.564);
+  \draw[thick, dzTrois] (0.767,-0.564) -- (0.767,-1.184);
+  \draw[thick, dzUn] (0.767,-0.564) -- (1.370,-0.422);
+  \node[inner sep=0pt] at (0.000,1.500) {\footnotesize\color{dzTrois}axiales, 6};
+  \node[inner sep=0pt] at (0.000,-1.550) {\footnotesize\color{dzUn}équatoriales, 6};
+\end{tikzpicture}

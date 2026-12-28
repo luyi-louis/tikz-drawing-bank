@@ -1,0 +1,32 @@
+% Longueur critique : rayon diffracté à l'entrée ou à la sortie du cristal, retard l(1 - cos alpha)
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % angles comptés dans le milieu : la réfraction à la face de sortie n'est pas tracée
+    \pgfmathsetmacro{\L}{4.8}\pgfmathsetmacro{\a}{30}
+    \pgfmathsetmacro{\H}{\L*cos(\a)}% du point d'entrée au plan d'onde passant par la sortie
+    \pgfmathsetmacro{\d}{1.9}% distance entre les deux plans d'onde
+    \coordinate (E) at (0,0); \coordinate (S) at (\L,0);
+    \draw[matiere] (0,-1.7) rectangle (\L,3.7);
+    % plans d'onde, normaux aux rayons diffractés
+    \foreach \u in {0,\d} \draw[thick, dashed] ($(S)+(\a:\u)+({\a-90}:{0.9+0.35*\u})$) -- ($(S)+(\a:\u)+({\a+90}:{\L*sin(\a)+0.6})$);
+    \draw[thin] ($(E)+(\a:{\H-0.2})$) -- ++({\a-90}:0.2) -- ++(\a:0.2);
+    \draw[thin] ($(E)+(\a:{\H+\d-0.2})$) -- ++({\a-90}:0.2) -- ++(\a:0.2);
+    \draw[thin] ($(S)+(\a:{\d-0.2})$) -- ++({\a+90}:0.2) -- ++(\a:0.2);
+    % cercle centré sur l'entrée, tangent au plan d'onde de la sortie
+    \draw[thin, densely dotted] (-22:\H) arc[start angle=-22, end angle=56, radius=\H];
+    % rayons
+    \draw[rayon, ->] (-1.6,0) -- (E);
+    \draw[rayon, dashed] (E) -- (S);
+    \draw[thin, densely dotted, ->] (S) -- ++(2.6,0);
+    \draw[rayon trois, ->] (E) -- (\a:{\H+\d+0.7});
+    \draw[rayon trois, dashed, ->] (S) -- ++(\a:{\d+0.7});
+    \draw[thin] (1.1,0) arc[start angle=0, end angle=\a, radius=1.1] node[midway, right=1pt] {$\alpha$};
+    \draw[thin] ($(S)+(1,0)$) arc[start angle=0, end angle=\a, radius=1] node[midway, right=1pt] {$\alpha$};
+    % retard
+    \draw[aide] (\H,0) -- (\H,-0.45);
+    \draw[cote, dzDeux, thick] (\H,-0.35) -- (\L,-0.35) node[midway, below] {$\delta\varphi$};
+    \node[right] at ($(S)+(\a:\d)+({\a-90}:1.45)+(0.05,0)$) {plans d'onde};
+    \draw[cote] (0,-2.05) -- (\L,-2.05) node[midway, below] {$\ell$};
+    \draw[aide] (0,-1.7) -- (0,-2.2) (\L,-1.7) -- (\L,-2.2);
+\end{tikzpicture}

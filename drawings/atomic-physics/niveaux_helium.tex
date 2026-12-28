@@ -1,0 +1,17 @@
+% Premiers niveaux de l'hélium : configuration, terme (L, S), niveau (J) ; énergies mesurées, NIST ASD ; multiplet 3P inversé, J = 2 au plus bas
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw[axe] (0,-.4) -- (0,8.9) node[left] {énergie};
+    % y / configuration ; y / terme / énergie ; y / niveau
+    \foreach \y/\c in {0/{(1\mathrm{s})^2}, 1.75/{(1\mathrm{s})(2\mathrm{s})}, 5.7/{(1\mathrm{s})(2\mathrm{p})}} \node[left] at (-.15,\y) {$\c$};
+    \foreach \y/\t in {0/{{}^1\mathrm{S}}, 1.1/{{}^3\mathrm{S}}, 2.4/{{}^1\mathrm{S}}, 4.6/{{}^3\mathrm{P}}, 6.8/{{}^1\mathrm{P}}} \draw[niveau] (.9,\y) -- (2.7,\y) node[midway, above] {$\t$};
+    \foreach \y/\t in {0/{{}^1\mathrm{S}_0}, 1.1/{{}^3\mathrm{S}_1}, 2.4/{{}^1\mathrm{S}_0}, 3.6/{{}^3\mathrm{P}_2}, 4.6/{{}^3\mathrm{P}_1}, 5.6/{{}^3\mathrm{P}_0}, 6.8/{{}^1\mathrm{P}_1}} \draw[niveau] (3.9,\y) -- (5.7,\y) node[midway, above] {$\t$};
+    \draw[thick, dotted] (0,1.75) -- (.9,1.1) (0,1.75) -- (.9,2.4) (0,5.7) -- (.9,4.6) (0,5.7) -- (.9,6.8) (2.7,4.6) -- (3.9,3.6) (2.7,4.6) -- (3.9,4.6) (2.7,4.6) -- (3.9,5.6);
+    \foreach \y in {0,1.1,2.4,6.8} \draw[thin, dotted, dzAide] (2.7,\y) -- (3.9,\y);
+    % énergies au-dessus du fondamental
+    \foreach \y/\e in {0/0, 1.1/{19{,}82}, 2.4/{20{,}62}, 4.6/{20{,}96}, 6.8/{21{,}22}} \node[right] at (5.9,\y) {$\e$};
+    \node[right] at (5.9,8.3) {$E$ [eV]}; \node at (1.8,8.3) {terme}; \node at (4.8,8.3) {niveau};
+    \node[right, align=left, font=\small] at (7.3,4.6) {écarts en $J$ :\\$J=1$ : $0{,}009$ meV\\$J=0$ : $0{,}132$ meV\\au-dessus de $J=2$};
+    \node[right, align=left, font=\small] at (7.3,.35) {énergies mesurées (NIST)\\échelle non respectée};
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+% Biot et Savart : élément I dl au point P, champ élémentaire en M perpendiculaire au plan (dl, PM)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[thick, postaction={decorate, decoration={markings, mark=at position 0.3 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}, mark=at position 0.62 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (0,0) ellipse[x radius=1.15, y radius=1.35]; \coordinate (P) at ({1.15*cos(20)},{1.35*sin(20)}); \coordinate (M) at (3.5,1.1);
+  \draw[vecteur, dzDeux] (P) -- ++({-1.15*sin(20)*0.8},{1.35*cos(20)*0.8}) node[right, inner sep=3pt] {$I\,\vv{\mathrm{d}\ell}$}; \draw[vecteur] (P) -- (M) node[midway, below, inner sep=4pt] {$\vv{PM}$}; \node[point] at (P) {}; \node[left, inner sep=4pt] at (P) {$P$};
+  \VersFond[dzUn]{(M)} \node[dzUn, above, inner sep=5pt] at (M) {$\mathrm{d}\vv{B}$}; \node[right, inner sep=5pt] at (M) {$M$}; \node at (-0.35,-0.9) {$\mathcal{C}$}; \node at (-1.4,0.35) {$I$};
+\end{tikzpicture}

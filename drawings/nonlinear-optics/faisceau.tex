@@ -1,0 +1,17 @@
+% Coupe transversale d'un faisceau gaussien : intensité P(r) = P_0 exp(-2 (2r/d)^2), calculée ; blanc : P_0, noir : zéro ; d à 1/e^2 de l'intensité au centre
+% Copyright 2022-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\d}{2.1}\pgfmathsetmacro{\H}{1.8}% diamètre, demi-côté du champ
+    \begin{scope}
+        \clip (-\H,-\H) rectangle (\H,\H);
+        \fill[black] (-\H,-\H) rectangle (\H,\H);
+        \foreach \n in {120,119,...,1} {\pgfmathsetmacro{\r}{\n*.015}\pgfmathsetmacro{\I}{min(100,100*exp(-2*(2*(\r-.0075)/\d)^2))}\fill[white!\I!black] (0,0) circle[radius=\r];}% un disque tous les 0,015
+    \end{scope}
+    \draw[trait] (-\H,-\H) rectangle (\H,\H);
+    \draw[thick, dashed, dzDeux] (0,0) circle[radius=\d/2];
+    \fill[dzDeux] (0,0) circle[radius=1.6pt];
+    \draw[thick, dzDeux, ->] (0,0) -- (40:1.6) node[pos=.93, above left=-1pt] {$r$};
+    \draw[thin, dzAide] (-\d/2,-\H-.08) -- (-\d/2,-\H-.6) (\d/2,-\H-.08) -- (\d/2,-\H-.6);\draw[thin, dashed, dzDeux] (-\d/2,0) -- (-\d/2,-\H) (\d/2,0) -- (\d/2,-\H);
+    \draw[cote] (-\d/2,-\H-.48) -- (\d/2,-\H-.48) node[midway, below] {$d$, à $\wp_0/e^2$};
+\end{tikzpicture}

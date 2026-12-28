@@ -1,0 +1,6 @@
+% Patin de masse m tiré par un ressort dont le bout avance à la vitesse V
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait] (-1.0,0) -- (4.3,0); \Hachures{(-1.0,0)}{(4.3,0)} \draw[trait, fill=dzMatiere] (-0.6,0) rectangle (0.6,0.8); \node at (0,0.4) {$m$}; \draw[thick, decorate, decoration={coil, aspect=0.45, segment length=2mm, amplitude=1.8mm, pre length=2mm, post length=2mm}] (0.6,0.4) -- (3.0,0.4) node[midway, above, inner sep=7pt] {$k$}; \draw[trait] (3.0,0.15) -- (3.0,0.65); \draw[vecteur, dzUn] (3.0,0.4) -- (4.1,0.4) node[above, inner sep=3pt] {$V$}; \draw[vecteur, dzDeux] (-0.6,0.12) -- (-1.35,0.12) node[above, inner sep=3pt] {$\vv T$};
+\end{tikzpicture}

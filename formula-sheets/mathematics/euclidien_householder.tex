@@ -1,0 +1,15 @@
+% Deux vecteurs de même norme : une réflexion ou une rotation envoie U sur V ; W = U - V
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[aide] (-0.256,-0.239) -- (2.011,1.875);
+  \node[above right, inner sep=1pt] at (2.011,1.875) {$W^{\perp}$};
+  \draw[vecteur, dzTrois] (2.135,0.532) -- (0.680,2.092);
+  \node[dzTrois, above right, inner sep=2pt] at (1.102,1.640) {$W$};
+  \draw[thin] (1.283,1.196) -- (1.167,1.321) -- (1.291,1.437);
+  \draw[vecteur, dzUn] (0.000,0.000) -- (0.680,2.092) node[above left, inner sep=2pt] {$U$};
+  \draw[vecteur, dzDeux] (0.000,0.000) -- (2.135,0.532) node[right, inner sep=3pt] {$V$};
+  \draw[thin, ->] (0.232,0.713) arc[start angle=72, end angle=14, radius=.75];
+  \node[inner sep=0pt] at (0.866,0.500) {$\theta$};
+  \node[point] at (0.000,0.000) {};
+\end{tikzpicture}

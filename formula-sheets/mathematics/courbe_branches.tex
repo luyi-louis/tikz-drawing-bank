@@ -1,0 +1,12 @@
+% Branches infinies de x = t/(t^2-1), y = t^2/(t-1) : asymptotes x = 0, y = -1/2 et y = 2x + 3/2
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[x=0.42cm, y=0.42cm] \draw[axe] (-6,0) -- (6.3,0) node[above] {$x$}; \draw[axe] (0,-5.4) -- (0,8.6) node[left] {$y$}; \clip (-6,-5.4) rectangle (6.2,8.3);
+    \draw[thick, dzDeux, dashed] (-6,-10.5) -- (6,13.5) (-6,-0.5) -- (6.2,-0.5); \draw[thick, dzDeux, dashed] (0,-5.4) -- (0,8.3);
+    \draw[rayon] plot[domain=-6:-1.08, samples=140, variable=\t] ({\t/(\t*\t-1)},{\t*\t/(\t-1)});
+    \draw[rayon] plot[domain=-0.925:0.9, samples=140, variable=\t] ({\t/(\t*\t-1)},{\t*\t/(\t-1)});
+    \draw[rayon] plot[domain=1.075:9, samples=140, variable=\t] ({\t/(\t*\t-1)},{\t*\t/(\t-1)});
+    \node[point] at (0,0) {}; \end{scope}
+  \node[dzDeux, font=\footnotesize, anchor=west] at (1.26,2.52) {$y=2x+\frac32$}; \node[dzDeux, font=\footnotesize, anchor=north] at (1.764,-0.294) {$y=-\frac12$}; \node[dzDeux, font=\footnotesize, anchor=east] at (-0.084,2.352) {$x=0$};
+\end{tikzpicture}

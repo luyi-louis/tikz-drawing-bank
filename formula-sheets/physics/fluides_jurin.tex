@@ -1,0 +1,8 @@
+% Ascension capillaire dans un tube de rayon r : ménisque sphérique, angle de contact theta = 30 degrés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\r}{0.55}\pgfmathsetmacro{\t}{30}\pgfmathsetmacro{\h}{2.1}\pgfmathsetmacro{\C}{\r/cos(\t)}\pgfmathsetmacro{\e}{\C*(1-sin(\t))}
+  \fill[dzUn!14] (-2,-1) rectangle (2,0); \fill[dzUn!14] (-\r,-0.05) -- (-\r,{\h+\e}) arc[start angle=180+\t, end angle=360-\t, radius=\C] -- (\r,-0.05) -- cycle; \draw[trait, dzUn] (-2,0) -- (-\r-0.12,0) (\r+0.12,0) -- (2,0); \draw[rayon] (-\r,{\h+\e}) arc[start angle=180+\t, end angle=360-\t, radius=\C]; \foreach \s in {-1,1} {\draw[trait, fill=dzMatiereDeux] (\s*\r,-0.65) rectangle (\s*\r+\s*0.12,3.3);}
+  \draw[aide] (0,\h) -- (-1.55,\h); \Cote[left]{(-1.45,0)}{(-1.45,\h)}{$h$} \draw[cote] (-\r,-0.4) -- (\r,-0.4) node[midway, above, inner sep=2pt] {$2\,r$}; \draw[aide] (\r,{\h+\e}) -- ++(270-\t:0.8); \draw[->, thick, dzDeux] ($(\r,{\h+\e})+(270:0.62)$) arc[start angle=270, end angle=270-\t, radius=0.62]; \draw[fin] ($(\r,{\h+\e})+(270-\t/2:0.62)$) -- (1.1,1.75) node[right, inner sep=2pt, dzDeux] {$\theta$};
+\end{tikzpicture}

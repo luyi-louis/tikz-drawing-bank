@@ -1,0 +1,10 @@
+% Accumulateur au lithium en décharge : les ions traversent l'électrolyte, les électrons passent par le circuit
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[gray!30] (0,0) rectangle (1.5,2.2); \fill[dzUn!18] (1.5,0) rectangle (3.7,2.2); \fill[dzDeux!28] (3.7,0) rectangle (5.2,2.2); \draw[trait] (0,0) rectangle (5.2,2.2) (1.5,0) -- (1.5,2.2) (3.7,0) -- (3.7,2.2); \draw[thick, dashed] (2.6,0) -- (2.6,2.2);
+  \foreach \y in {0.45,0.95,1.45} \draw[fin] (0.12,\y) -- (1.38,\y); \foreach \y in {0.35,0.85,1.35} \draw[fin] (3.85,\y) -- (5.05,\y) (3.85,\y+0.12) -- (5.05,\y+0.12); \foreach \p in {(0.4,0.7),(1,0.7),(0.7,1.2),(4.2,0.65),(4.7,1.15)} \draw[fin, fill=dzTrois] \p circle (0.08);
+  \draw[vecteur, dzTrois] (1.75,0.95) -- (3.45,0.95) node[pos=0.24, above, inner sep=2pt] {$\mathrm{Li^+}$}; \node[font=\footnotesize] at (0.75,1.85) {graphite}; \node[font=\footnotesize] at (4.45,1.85) {oxyde}; \node[font=\footnotesize] at (2.6,-0.62) {électrolyte, séparateur poreux};
+  \node[font=\footnotesize] at (0.45,-0.25) {$-$, anode}; \node[font=\footnotesize] at (4.6,-0.25) {$+$, cathode}; \draw[trait] (0.75,2.2) -- (0.75,3.1) -- (2.1,3.1) (3.1,3.1) -- (4.45,3.1) -- (4.45,2.2); \draw[trait, fill=white] (2.1,2.9) rectangle (3.1,3.3); \draw[vecteur, dzUn] (1,3.3) -- (1.8,3.3) node[midway, above, inner sep=2pt] {$\mathrm{e^-}$}; \draw[fleche courant] (4.2,3.3) -- (3.4,3.3) node[midway, above=1pt] {$I$};
+\end{tikzpicture}

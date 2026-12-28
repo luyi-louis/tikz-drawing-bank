@@ -1,0 +1,7 @@
+% Bloc poussé à la hauteur h, à la limite du basculement : la réaction du sol passe par l'arête
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\draw[trait] (-1.9,0) -- (2.4,0); \Hachures{(-1.9,0)}{(2.4,0)} \draw[trait, fill=dzMatiere] (-0.7,0) rectangle (0.7,2.1); \fill (0,1.05) circle (1.6pt); \node[left, inner sep=3pt] at (0,1.05) {$G$};
+  \draw[vecteur, dzUn] (-1.75,1.65) -- (-0.7,1.65) node[pos=0.35, above, inner sep=3pt] {$\vv F$}; \draw[vecteur, dzTrois] (0,1.05) -- (0,-0.45) node[below, inner sep=2pt] {$m\,\vv g$}; \draw[vecteur, dzDeux] (0.7,0) -- (0.7,1.5) node[right, inner sep=3pt] {$\vv N$}; \draw[vecteur, dzDeux] (0.7,0) -- (-0.35,0); \node[dzDeux, above, inner sep=3pt] at (-0.38,0) {$\vv T$}; \Cote[left]{(-1.35,0)}{(-1.35,1.65)}{$h$} \Cote[above]{(-0.7,2.3)}{(0.7,2.3)}{$b$} \fill (0.7,0) circle (1.8pt);
+\end{tikzpicture}

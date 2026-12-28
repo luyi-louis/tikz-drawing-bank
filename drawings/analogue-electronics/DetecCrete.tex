@@ -1,0 +1,18 @@
+% Détecteur de crête : ALI suiveur, diode dans la boucle, condensateur C déchargé par R
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw (0,0) node[op amp] (ali) {};
+    \node at ([xshift=2mm]ali.center) {$\infty$};
+    \coordinate (A) at ($(ali.out)+(1.7,0)$);
+    \coordinate (E) at ($(ali.+)+(-0.7,0)$);
+    \draw (ali.out) to[D] (A) -- ++(0,1.7) coordinate (H) -- (H -| E) -- (E |- ali.-) -- (ali.-);
+    \draw (E) -- (ali.+);
+    \draw (A) to[C, l_=$C$] ++(0,-2.1) node[ground] {};
+    \draw (A) -- ++(1.2,0) coordinate (K) to[R, l=$R$] ++(0,-2.1) node[ground] {};
+    \draw (K) -- ++(1.2,0) coordinate (s);
+    \node[circ] at (A) {}; \node[circ] at (K) {}; \node[ocirc] at (E) {}; \node[ocirc] at (s) {};
+    \node[above right] at (A) {$A$};
+    \draw[fleche tension] ($(E)+(0,-1.4)$) -- ($(E)+(0,-0.15)$) node[midway, left] {$e$};
+    \draw[fleche tension] ($(s)+(0,-2.1)$) -- ($(s)+(0,-0.15)$) node[midway, right] {$s$};
+\end{tikzpicture}

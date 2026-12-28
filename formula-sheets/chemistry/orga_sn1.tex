@@ -1,0 +1,68 @@
+% Mécanisme SN1 : départ lent du groupe partant, carbocation plan, attaque des deux faces
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thick, black] (0.000,0.000) -- (0.610,0.000);
+  \draw[thick, black] (0.000,0.000) -- (-0.176,0.512);
+  \fill[black] (0.000,0.000) -- (-0.406,-0.342) -- (-0.486,-0.215) -- cycle;
+  \draw[thick, black] (0.010,-0.095) -- (-0.036,-0.089);
+  \draw[thick, black] (0.009,-0.189) -- (-0.061,-0.179);
+  \draw[thick, black] (0.008,-0.283) -- (-0.085,-0.270);
+  \draw[thick, black] (0.006,-0.377) -- (-0.110,-0.361);
+  \draw[thick, black] (0.005,-0.471) -- (-0.134,-0.451);
+  \draw[thick, black] (0.003,-0.565) -- (-0.159,-0.542);
+  \node[inner sep=0pt, text=black] at (0.850,0.000) {$\mathrm{Br}$};
+  \node[inner sep=0pt, text=black] at (-0.244,0.709) {$\mathrm{R^1}$};
+  \node[inner sep=0pt, text=black] at (-0.678,-0.424) {$\mathrm{R^2}$};
+  \node[inner sep=0pt, text=black] at (-0.106,-0.753) {$\mathrm{R^3}$};
+  \draw[thick, dzTrois, ->] (0.450,0.080) .. controls (0.515,0.271) and (0.795,0.349) .. (0.950,0.220);
+  \draw[thick, ->, black] (1.600,0.000) -- (2.750,0.000) node[midway, above, inner sep=2pt, align=center, font=\footnotesize] {lente} node[midway, below, inner sep=2pt, align=center, font=\footnotesize] {$-\mathrm{Br^-}$};
+  \draw[thick, fill=white, rotate around={0:(4.4,0)}] (4.4,0) .. controls (4.720,0.240) and (5.000,0.176) .. (5.000,0) .. controls (5.000,-0.176) and (4.720,-0.240) .. (4.4,0);
+  \draw[thick, fill=white, rotate around={180:(4.4,0)}] (4.4,0) .. controls (4.720,0.240) and (5.000,0.176) .. (5.000,0) .. controls (5.000,-0.176) and (4.720,-0.240) .. (4.4,0);
+  \draw[thick, black] (4.400,0.000) -- (4.400,0.620);
+  \fill[black] (4.400,0.000) -- (4.234,-0.574) -- (4.096,-0.514) -- cycle;
+  \draw[thick, black] (4.464,-0.051) -- (4.425,-0.078);
+  \draw[thick, black] (4.518,-0.110) -- (4.460,-0.150);
+  \draw[thick, black] (4.573,-0.168) -- (4.495,-0.221);
+  \draw[thick, black] (4.627,-0.226) -- (4.530,-0.293);
+  \draw[thick, black] (4.681,-0.284) -- (4.566,-0.364);
+  \draw[thick, black] (4.736,-0.342) -- (4.601,-0.435);
+  \node[inner sep=0pt, text=black] at (4.400,0.820) {$\mathrm{R^1}$};
+  \node[inner sep=0pt, text=black] at (4.080,-0.740) {$\mathrm{R^2}$};
+  \node[inner sep=0pt, text=black] at (4.800,-0.580) {$\mathrm{R^3}$};
+  \node[font=\tiny, draw, circle, thin, inner sep=0.2pt, text=black, draw=black] at (4.620,0.200) {$+$};
+  \node[inner sep=0pt] at (3.550,0.950) {\footnotesize $\mathrm{Nu^-}$};
+  \node[inner sep=0pt] at (5.250,0.950) {\footnotesize $\mathrm{Nu^-}$};
+  \draw[thick, dzTrois, ->] (3.6,0.75) -- (3.95,0.25); \draw[thick, dzTrois, ->] (5.2,0.75) -- (4.88,0.25);
+  \draw[thick, ->, black] (5.750,0.000) -- (6.750,0.000) node[midway, above=2.2pt, inner sep=2pt, align=center, font=\footnotesize] {rapide};
+  \draw[thick, black] (8.300,0.000) -- (7.650,0.000);
+  \draw[thick, black] (8.300,0.000) -- (8.476,0.512);
+  \fill[black] (8.300,0.000) -- (8.590,-0.517) -- (8.451,-0.573) -- cycle;
+  \draw[thick, black] (8.394,-0.009) -- (8.378,-0.053);
+  \draw[thick, black] (8.484,-0.029) -- (8.460,-0.096);
+  \draw[thick, black] (8.573,-0.050) -- (8.541,-0.138);
+  \draw[thick, black] (8.663,-0.070) -- (8.623,-0.180);
+  \draw[thick, black] (8.753,-0.090) -- (8.705,-0.222);
+  \draw[thick, black] (8.843,-0.110) -- (8.787,-0.264);
+  \node[inner sep=0pt, text=black] at (7.410,0.000) {$\mathrm{Nu}$};
+  \node[inner sep=0pt, text=black] at (8.544,0.709) {$\mathrm{R^1}$};
+  \node[inner sep=0pt, text=black] at (8.600,-0.742) {$\mathrm{R^2}$};
+  \node[inner sep=0pt, text=black] at (9.052,-0.274) {$\mathrm{R^3}$};
+  \node[inner sep=0pt] at (9.650,0.000) {$+$};
+  \draw[thick, black] (11.000,0.000) -- (11.650,0.000);
+  \draw[thick, black] (11.000,0.000) -- (10.824,0.512);
+  \fill[black] (11.000,0.000) -- (10.849,-0.573) -- (10.710,-0.517) -- cycle;
+  \draw[thick, black] (10.922,-0.053) -- (10.906,-0.009);
+  \draw[thick, black] (10.840,-0.096) -- (10.816,-0.029);
+  \draw[thick, black] (10.759,-0.138) -- (10.727,-0.050);
+  \draw[thick, black] (10.677,-0.180) -- (10.637,-0.070);
+  \draw[thick, black] (10.595,-0.222) -- (10.547,-0.090);
+  \draw[thick, black] (10.513,-0.264) -- (10.457,-0.110);
+  \node[inner sep=0pt, text=black] at (11.890,0.000) {$\mathrm{Nu}$};
+  \node[inner sep=0pt, text=black] at (10.756,0.709) {$\mathrm{R^1}$};
+  \node[inner sep=0pt, text=black] at (10.700,-0.742) {$\mathrm{R^2}$};
+  \node[inner sep=0pt, text=black] at (10.248,-0.274) {$\mathrm{R^3}$};
+  \node[inner sep=0pt] at (4.400,-1.400) {\footnotesize carbocation plan};
+  \node[inner sep=0pt] at (9.650,-1.400) {\footnotesize deux énantiomères, une moitié chacun};
+\end{tikzpicture}

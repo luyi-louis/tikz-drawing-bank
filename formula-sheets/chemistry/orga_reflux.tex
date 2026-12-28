@@ -1,0 +1,9 @@
+% Chauffage à reflux : ballon, réfrigérant à eau ouvert à l'air, agitation
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzUn!18] (-0.7,-0.12) arc[start angle=190, end angle=350, radius=.711] -- cycle; \draw[thick] (-0.17,1.25) -- (-0.17,0.69) arc[start angle=104, end angle=436, radius=.71] -- (0.17,1.25); \draw[thin] (-0.7,-0.12) -- (0.7,-0.12);
+  \draw[thick] (-0.17,1.25) -- (-0.17,4.0) (0.17,1.25) -- (0.17,4.0); \draw[thick, fill=dzUn!12] (-0.42,1.7) rectangle (0.42,3.6); \draw[thick, fill=white] (-0.17,1.7) rectangle (0.17,3.6); \draw[thick, ->] (0.95,1.95) -- (0.42,1.95) node[pos=0, right] {\footnotesize eau froide}; \draw[thick, ->] (-0.42,3.35) -- (-0.95,3.35) node[left] {\footnotesize sortie};
+  \draw[thick, fill=gray!15] (-1.75,-1.25) rectangle (1.75,-0.72); \node at (0,-0.985) {\footnotesize chauffage, agitation}; \node[right] at (0.75,0.05) {\footnotesize ballon}; \draw[thick, ->] (0,0.9) -- (0,2.3); \node[right] at (0.45,2.75) {\footnotesize réfrigérant}; \node[right] at (0.2,3.95) {\footnotesize ouvert à l'air};
+\end{tikzpicture}

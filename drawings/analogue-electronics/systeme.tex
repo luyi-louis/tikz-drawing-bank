@@ -1,0 +1,8 @@
+% Système en bloc : entrée E, fonction de transfert H, sortie S
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \node[boite, minimum width=2.6cm, minimum height=1.3cm] (H) at (0,0) {$H$};
+    \draw[transition] (-4,0) -- (H.west) node[midway, above] {entrée : $E$};
+    \draw[transition] (H.east) -- (4,0) node[midway, above] {sortie : $S$};
+\end{tikzpicture}

@@ -1,0 +1,22 @@
+% Plan 110
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[aide] (0.000,0.000) -- (0.000,2.280);
+  \draw[aide] (0.000,0.000) -- (2.147,-0.231);
+  \draw[aide] (0.000,0.000) -- (-0.956,-0.519);
+  \draw[thin] (0.000,2.280) -- (2.147,2.049);
+  \draw[thin] (2.147,-0.231) -- (2.147,2.049);
+  \draw[thin] (0.000,2.280) -- (-0.956,1.761);
+  \draw[thin] (2.147,-0.231) -- (1.191,-0.751);
+  \draw[thin] (-0.956,-0.519) -- (-0.956,1.761);
+  \draw[thin] (2.147,2.049) -- (1.191,1.530);
+  \draw[thin] (-0.956,-0.519) -- (1.191,-0.751);
+  \draw[thin] (-0.956,1.761) -- (1.191,1.530);
+  \draw[thin] (1.191,-0.751) -- (1.191,1.530);
+  \path[draw=dzUn, thick, fill=dzUn!45, fill opacity=.75] (-0.956,-0.519) -- (2.147,-0.231) -- (2.147,2.049) -- (-0.956,1.761) -- cycle;
+  \draw[axe] (0.000,0.000) -- (-1.290,-0.701) node[below, inner sep=2pt] {$\vec a$};
+  \draw[axe] (0.000,0.000) -- (2.684,-0.289) node[right, inner sep=2pt] {$\vec b$};
+  \draw[axe] (0.000,0.000) -- (0.000,2.850) node[above, inner sep=2pt] {$\vec c$};
+\end{tikzpicture}

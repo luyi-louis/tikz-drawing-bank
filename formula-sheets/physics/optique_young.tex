@@ -1,0 +1,14 @@
+% Trous d'Young : source S sur l'axe, trous S1 et S2 distants de a, point M à la hauteur x, différence de marche S2H
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\a}{1.2}\pgfmathsetmacro{\D}{3.1}\pgfmathsetmacro{\x}{1.05}
+  \coordinate (S) at (-1.6,0); \coordinate (P) at (0,\a/2); \coordinate (Q) at (0,-\a/2); \coordinate (M) at (\D,\x); \coordinate (H) at ($(Q)!(P)!(M)$);
+  \draw[axe optique] (-1.9,0) -- (\D+0.3,0);
+  \draw[very thick] (0,-1.35) -- (0,-\a/2-0.05) (0,-\a/2+0.05) -- (0,\a/2-0.05) (0,\a/2+0.05) -- (0,1.5);
+  \draw[very thick, ->] (\D,-1.35) -- (\D,1.75) node[right] {$x$}; \node[below right] at (\D,0) {$O$};
+  \draw[rayon, fleche] (S) -- (P); \draw[rayon, fleche] (P) -- (M); \draw[rayon deux, fleche] (S) -- (Q); \draw[rayon deux, fleche] (Q) -- (M);
+  \draw[aide] (P) -- (H); \fill (H) circle (1.2pt); \node[below right=-1pt and -2pt] at (H) {$H$};
+  \node[point] at (S) {}; \node[above] at (S) {$S$}; \node[point] at (M) {}; \node[right] at (M) {$M$}; \node[above left=0pt and -1pt] at (P) {$S_1$}; \node[below left=0pt and -1pt] at (Q) {$S_2$};
+  \draw[cote] (-0.34,-\a/2) -- (-0.34,\a/2) node[pos=0.62, left=-1pt, inner sep=1.5pt, fill=white] {$a$}; \draw[cote] (0,-1.6) -- (\D,-1.6) node[midway, below] {$D$};
+\end{tikzpicture}

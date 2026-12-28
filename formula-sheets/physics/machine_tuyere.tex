@@ -1,0 +1,8 @@
+% Tuyère calorifugée : la vitesse augmente, l'enthalpie diminue
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiere!60] (0,0.9) .. controls (1.2,0.85) and (1.5,0.35) .. (2.1,0.35) .. controls (2.7,0.35) and (3.0,0.6) .. (4.2,0.75) -- (4.2,-0.75) .. controls (3.0,-0.6) and (2.7,-0.35) .. (2.1,-0.35) .. controls (1.5,-0.35) and (1.2,-0.85) .. (0,-0.9) -- cycle;
+  \draw[vecteur, dzUn] (0.15,0) -- (0.75,0); \node[above, text=black] at (0.45,0.05) {$c_e$}; \draw[vecteur, dzUn] (2.6,0) -- (4.1,0); \node[above, text=black] at (3.4,0.05) {$c_s>c_e$}; \node[below] at (0.3,-0.95) {$h_e,\,P_e$}; \node[below] at (3.9,-0.8) {$h_s,\,P_s<P_e$}; \node[above] at (2.1,0.4) {col};
+\end{tikzpicture}

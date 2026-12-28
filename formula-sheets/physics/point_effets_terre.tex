@@ -1,0 +1,10 @@
+% Pesanteur : somme du champ de gravitation et du terme centrifuge, très exagéré ; coupe par un plan méridien
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\R}{2}\pgfmathsetmacro{\l}{42}\coordinate (O) at (0,0); \coordinate (M) at (\l:\R); \coordinate (H) at (0,{\R*sin(\l)});
+  \draw[trait, fill=dzMatiere] (O) circle (\R); \draw[axe optique] (0,-2.4) -- (0,2.6); \draw[fin] (-\R,0) -- (\R,0) node[right] {équateur}; \draw[vecteur, dzTrois] (0,2.05) -- (0,3) node[right, inner sep=3pt] {$\vv{\omega_T}$};
+  \draw[aide] (O) -- (M); \draw[fin] (H) -- (M) node[pos=0.45, above, inner sep=2pt] {$HM$}; \node[left, inner sep=3pt] at (H) {$H$}; \node[below left, inner sep=2pt] at (O) {$O$}; \draw[->, fin] (0.75,0) arc[start angle=0, end angle=\l, radius=0.75]; \node at (\l/2:1.02) {$\lambda$};
+  \coordinate (G) at ($(M)+(\l+180:0.95)$); \coordinate (C) at ($(M)+(0.55,0)$); \coordinate (T) at ($(G)+(0.55,0)$); \draw[aide] (G) -- (T) -- (C);
+  \draw[vecteur, dzUn] (M) -- (G) node[left, inner sep=4pt, yshift=1mm] {$\vv{\mathcal G}$}; \draw[vecteur, dzDeux] (M) -- (C) node[right, inner sep=2pt] {$\omega_T^2\,\vv{HM}$}; \draw[vecteur, dzTrois] (M) -- (T) node[right, inner sep=3pt] {$\vv g$}; \node[point] at (M) {}; \node[above, inner sep=4pt] at (M) {$M$};
+\end{tikzpicture}

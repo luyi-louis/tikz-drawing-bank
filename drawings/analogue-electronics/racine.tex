@@ -1,0 +1,20 @@
+% Racine carrée : un multiplieur rend k s^2 à l'entrée inverseuse, s = racine de e/k
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw (0,0) node[op amp] (ali) {};
+    \node at ([xshift=2mm]ali.center) {$\infty$};
+    \coordinate (N) at ($(ali.-)+(-0.7,0)$);
+    \coordinate (E) at ($(ali.+)+(-0.7,0)$);
+    \coordinate (S) at ($(ali.out)+(0.35,0)$);
+    \coordinate (H) at ($(N)+(0,1.4)$);
+    \node[draw, thick, circle, minimum size=7mm] (X) at ($(H)!0.5!(H -| S)$) {};
+    \draw[thick] (X.45) -- (X.225) (X.135) -- (X.315);
+    \draw (ali.-) -- (N) -- (H) -- (X) node[midway, above] {$k\cdot s^2$};
+    \draw[->] (S) -- (H -| S) -- (X);
+    \draw (E) -- (ali.+);
+    \draw (ali.out) -- (S) -- ++(0.6,0) coordinate (s);
+    \node[circ] at (S) {}; \node[ocirc] at (E) {}; \node[ocirc] at (s) {};
+    \draw[fleche tension] ($(E)+(0,-1.2)$) -- ($(E)+(0,-0.15)$) node[midway, left] {$e$};
+    \draw[fleche tension] (s |- 0,-1.57) -- ($(s)+(0,-0.15)$) node[midway, right] {$s$};
+\end{tikzpicture}

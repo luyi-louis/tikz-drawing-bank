@@ -1,0 +1,34 @@
+% Spectre d'un signal limité à nu_max, puis du même échantillonné à 2,6 nu_max (copies disjointes) et à 1,5 nu_max (copies qui se recouvrent, somme en magenta pointillé) ; traits mixtes : plus et moins la moitié de la fréquence d'échantillonnage
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    title style={font=\small, yshift=-1.8mm}, /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\small, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, at={(0cm,0cm)}, width=4.3cm, height=1.5cm, xmin=-4, xmax=4, ymin=0, ymax=1.6, title={signal}, xtick={-4,-2,0,2,4}, ytick={0,1}, minor x tick num=3, minor y tick num=4, ylabel={Spectre [--]}, xticklabels={}, ]
+    \addplot[dzUn, thick, domain=-4:4, samples=161] {max(0,cos(0.5*pi*(x-0)))*(abs(x-0)<1)};
+  \end{axis}
+  \begin{axis}[graphetechnique, at={(0cm,-2.25cm)}, width=4.3cm, height=1.5cm, xmin=-4, xmax=4, ymin=0, ymax=1.6, title={$\nu_e=2{,}6\,\nu_{\max}$}, xtick={-4,-2,0,2,4}, ytick={0,1}, minor x tick num=3, minor y tick num=4, ylabel={Spectre [--]}, xticklabels={}, ]
+    \addplot[black, dash pattern=on 4pt off 2pt, domain=-3.6:-1.6, samples=61] {max(0,cos(0.5*pi*(x--2.6)))*(abs(x--2.6)<1)};
+    \addplot[dzUn, thick, domain=-1.0:1.0, samples=61] {max(0,cos(0.5*pi*(x-0.0)))*(abs(x-0.0)<1)};
+    \addplot[black, dash pattern=on 4pt off 2pt, domain=1.6:3.6, samples=61] {max(0,cos(0.5*pi*(x-2.6)))*(abs(x-2.6)<1)};
+    \draw[thin, dash pattern=on 7pt off 2pt on 1pt off 2pt] (axis cs:-1.3,0) -- (axis cs:-1.3,1.6);
+    \draw[thin, dash pattern=on 7pt off 2pt on 1pt off 2pt] (axis cs:1.3,0) -- (axis cs:1.3,1.6);
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:0,1.36) {$\pm\nu_e/2$};
+    \draw[thin, ->] (axis cs:0.9,1.36) -- (axis cs:1.3,1.36);
+    \draw[thin, ->] (axis cs:-0.9,1.36) -- (axis cs:-1.3,1.36);
+  \end{axis}
+  \begin{axis}[graphetechnique, at={(0cm,-4.5cm)}, width=4.3cm, height=1.5cm, xmin=-4, xmax=4, ymin=0, ymax=1.6, title={$\nu_e=1{,}5\,\nu_{\max}$ : repliement}, xtick={-4,-2,0,2,4}, ytick={0,1}, minor x tick num=3, minor y tick num=4, ylabel={Spectre [--]}, xlabel={Fréquence $\nu/\nu_{\max}$ [--]}, ]
+    \addplot[black, dash pattern=on 4pt off 2pt, domain=-4:-3.5, samples=61] {max(0,cos(0.5*pi*(x--4.5)))*(abs(x--4.5)<1)};
+    \addplot[black, dash pattern=on 4pt off 2pt, domain=-4:-2.0, samples=61] {max(0,cos(0.5*pi*(x--3.0)))*(abs(x--3.0)<1)};
+    \addplot[black, dash pattern=on 4pt off 2pt, domain=-2.5:-0.5, samples=61] {max(0,cos(0.5*pi*(x--1.5)))*(abs(x--1.5)<1)};
+    \addplot[dzUn, thick, domain=-1.0:1.0, samples=61] {max(0,cos(0.5*pi*(x-0.0)))*(abs(x-0.0)<1)};
+    \addplot[black, dash pattern=on 4pt off 2pt, domain=0.5:2.5, samples=61] {max(0,cos(0.5*pi*(x-1.5)))*(abs(x-1.5)<1)};
+    \addplot[black, dash pattern=on 4pt off 2pt, domain=2.0:4, samples=61] {max(0,cos(0.5*pi*(x-3.0)))*(abs(x-3.0)<1)};
+    \addplot[black, dash pattern=on 4pt off 2pt, domain=3.5:4, samples=61] {max(0,cos(0.5*pi*(x-4.5)))*(abs(x-4.5)<1)};
+    \addplot[dzTrois, very thick, dash pattern=on 1pt off 2pt, domain=-4:4, samples=321] {(max(0,cos(0.5*pi*(x--4.5)))*(abs(x--4.5)<1))+(max(0,cos(0.5*pi*(x--3.0)))*(abs(x--3.0)<1))+(max(0,cos(0.5*pi*(x--1.5)))*(abs(x--1.5)<1))+(max(0,cos(0.5*pi*(x-0.0)))*(abs(x-0.0)<1))+(max(0,cos(0.5*pi*(x-1.5)))*(abs(x-1.5)<1))+(max(0,cos(0.5*pi*(x-3.0)))*(abs(x-3.0)<1))+(max(0,cos(0.5*pi*(x-4.5)))*(abs(x-4.5)<1))};
+    \draw[thin, dash pattern=on 7pt off 2pt on 1pt off 2pt] (axis cs:-0.75,0) -- (axis cs:-0.75,1.6);
+    \draw[thin, dash pattern=on 7pt off 2pt on 1pt off 2pt] (axis cs:0.75,0) -- (axis cs:0.75,1.6);
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,17 @@
+% Température d'ébullition des hydrures des groupes 14 à 17 : H2O, HF et NH3 s'écartent de la suite, liaison hydrogène
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=7.44cm, height=4.60cm, xmin=1.5, xmax=5.5, ymin=-200, ymax=200, xtick={2,...,5}, ytick={-200,-100,...,200}, minor x tick num=0, minor y tick num=4, xlabel={Période [--]}, ylabel={Température d'ébullition [$^\circ$C]}, ylabel style={yshift=-1mm}, legend columns=2, legend style={at={(0.98,0.98)}, anchor=north east, font=\scriptsize}]
+    \addplot[dzTrois, dash pattern=on 2pt off 2pt, line width=1pt, mark=*, mark size=1.5pt, mark options={solid}] coordinates {(2,100) (3,-60.3) (4,-41.3) (5,-2.2)}; \addlegendentry{groupe 16}
+    \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1pt, mark=square*, mark size=1.5pt, mark options={solid}] coordinates {(2,19.5) (3,-85.1) (4,-66.4) (5,-35.4)}; \addlegendentry{groupe 17}
+    \addplot[dzUn, line width=1pt, mark=triangle*, mark size=1.5pt, mark options={solid}] coordinates {(2,-33.3) (3,-87.8) (4,-62.5) (5,-17)}; \addlegendentry{groupe 15}
+    \addplot[black, dash pattern=on 7pt off 2pt on 2pt off 2pt, line width=1pt, mark=diamond*, mark size=1.5pt, mark options={solid}] coordinates {(2,-161.5) (3,-111.9) (4,-88.1) (5,-51.8)}; \addlegendentry{groupe 14}
+    \node[right, inner sep=1pt, font=\footnotesize, fill=white] at (axis cs:2.17,103) {$\mathrm{H_2O}$};
+  \end{axis}
+\end{tikzpicture}

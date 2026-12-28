@@ -1,0 +1,19 @@
+% Gain de K.KG(p), KG(p) = 4(1 + p/2)/((1 + p/8 + p^2/64)(1 + p/32)), pour K = 1 et 0.55 : zones I à IV, séparées par les pulsations 1/(a.tau), omega_n, 1/(c.tau)
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, declare function={gain(\w)=20*log10(4)+10*log10(1+\w^2/4)-10*log10(1+\w^2/1024)-10*log10((1-\w^2/64)^2+\w^2/64);}]
+    \tikzset{repere/.style={black!70, dash pattern=on 4pt off 2pt, line width=0.7pt}, valeur/.style={font=\small, fill=white, inner sep=1.5pt},
+        zone/.style={font=\normalsize\bfseries, fill=white, inner sep=2pt}}
+    \begin{semilogxaxis}[graphetechnique, width=12.00cm, height=8.02cm, xmin=0.1, xmax=1000,
+        ymin=-60, ymax=40, ytick={-60,-40,...,40}, minor y tick num=3, xlabel={Pulsation $\omega$ [rad/s]}, ylabel={Gain $G_{dB}$ [dB]}, legend pos=south west]
+    \draw[repere] (axis cs:0.1,0) -- (axis cs:1000,0);
+    \addplot[black, line width=1.2pt, domain=0.1:1000, samples=300] {gain(x)}; \addlegendentry{$K = 1$}
+    \addplot[courbeb, domain=0.1:1000, samples=300] {gain(x)+20*log10(0.55)}; \addlegendentry{$K = 0.55$}
+    \pgfplotsinvokeforeach{2,8,32}{\draw[repere] (axis cs:#1,-60) -- (axis cs:#1,40);}
+    \node[valeur, anchor=west] at (axis cs:2.15,-52) {2.0 rad/s};
+    \node[valeur, anchor=west] at (axis cs:8.6,-52) {8.0 rad/s};
+    \node[valeur, anchor=west] at (axis cs:34.4,-52) {32 rad/s};
+    \node[zone] at (axis cs:0.45,-24) {I}; \node[zone] at (axis cs:4,-24) {II};
+    \node[zone] at (axis cs:16,-24) {III}; \node[zone] at (axis cs:80,-24) {IV};
+    \end{semilogxaxis}
+\end{tikzpicture}

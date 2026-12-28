@@ -1,0 +1,15 @@
+% Modulation de largeur d'impulsion sinus-triangle, r = 0,8, fd = 9 f : comparaison puis tension de sortie
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, at={(0cm,0cm)}, width=4.4cm, height=2.1cm, xmin=0, xmax=1, ymin=-1.2, ymax=1.2, xtick={0,0.2,...,1}, ytick={-1,0,1}, minor x tick num=3, minor y tick num=4, xticklabels={}, ylabel={Commande [--]}]
+    \addplot[black!70, line width=0.7pt] coordinates {(0,0) (0.02778,1) (0.08333,-1) (0.13889,1) (0.19444,-1) (0.25000,1) (0.30556,-1) (0.36111,1) (0.41667,-1) (0.47222,1) (0.52778,-1) (0.58333,1) (0.63889,-1) (0.69444,1) (0.75000,-1) (0.80556,1) (0.86111,-1) (0.91667,1) (0.97222,-1) (1,0)}; \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt, domain=0:1, samples=81] {0.8*sin(2*pi*x)};
+  \end{axis}
+  \begin{axis}[graphetechnique, at={(0cm,-2.4cm)}, width=4.4cm, height=2.1cm, xmin=0, xmax=1, ymin=-1.2, ymax=1.2, xtick={0,0.2,...,1}, ytick={-1,0,1}, minor x tick num=3, minor y tick num=4, xticklabel style={/pgf/number format/fixed, /pgf/number format/precision=1, /pgf/number format/zerofill}, xlabel={$t/T$ [--]}, ylabel={$u/E$ [--]}]
+    \addplot[dzUn, line width=0.9pt] coordinates {(0.0000,-1) (0.0488,-1) (0.0488,1) (0.1270,1) (0.1270,-1) (0.1488,-1) (0.1488,1) (0.2445,1) (0.2445,-1) (0.2556,-1) (0.2556,1) (0.3512,1) (0.3512,-1) (0.3730,-1) (0.3730,1) (0.4512,1) (0.4512,-1) (0.5000,-1) (0.5000,1) (0.5488,1) (0.5488,-1) (0.6270,-1) (0.6270,1) (0.6488,1) (0.6488,-1) (0.7444,-1) (0.7444,1) (0.7556,1) (0.7556,-1) (0.8512,-1) (0.8512,1) (0.8730,1) (0.8730,-1) (0.9512,-1) (0.9512,1) (1.0000,1)}; \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt, domain=0:1, samples=81] {0.8*sin(2*pi*x)};
+  \end{axis}
+\end{tikzpicture}

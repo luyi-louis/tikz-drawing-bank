@@ -1,0 +1,8 @@
+% Circuit d'une centrale à vapeur : pompe, chaudière, turbine, condenseur
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \node[boite] (H) at (2.3,2.5) {chaudière}; \node[boite] (B) at (2.3,0) {condenseur}; \node[boite] (G) at (0.55,1.25) {pompe}; \node[boite] (R) at (4.05,1.25) {turbine};
+  \draw[trait, fleche=0.27] (H) -| (R); \draw[trait, fleche=0.27] (G) |- (H); \draw[trait, fleche=0.27] (B) -| (G); \draw[trait, fleche=0.27] (R) |- (B); \draw[vecteur, dzTrois] ($(H.north)+(0,0.65)$) -- (H.north) node[midway, right, text=black] {de $T_c$}; \draw[vecteur, dzUn] (B.south) -- ++(0,-0.65) node[midway, right, text=black] {vers $T_f$};  \draw[vecteur, dzDeux] (R.east) -- ++(0.6,0) node[midway, above, text=black] {$w$}; \node[above left] at (0.55,0.3) {$1$}; \node[below left] at (0.55,2.35) {$2$}; \node[below right] at (4.05,2.35) {$4$}; \node[above right] at (4.05,0.3) {$5$};
+\end{tikzpicture}

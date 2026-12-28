@@ -1,0 +1,8 @@
+% Tube de Pitot : point d'arrêt A, prise statique latérale B, différence de pression lue sur un manomètre
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\foreach \y in {1.15,1.55} {\draw[fin, dzUn, fleche=0.2] (-2.2,\y) .. controls (-0.4,\y) and (-0.3,\y+0.12) .. (0.6,\y+0.12) -- (4.2,\y+0.12);} \foreach \y in {-1.15,-1.55} {\draw[fin, dzUn, fleche=0.2] (-2.2,\y) .. controls (-0.4,\y) and (-0.3,\y-0.12) .. (0.6,\y-0.12) -- (1.9,\y-0.12);} \draw[rayon, thin, fleche=0.5] (-2.2,0) -- (0,0);
+  \draw[trait, fill=dzMatiere] (0.55,0.62) arc[start angle=90, end angle=270, x radius=0.55, y radius=0.62] -- (2.4,-0.62) -- (2.4,-2.2) -- (3.64,-2.2) -- (3.64,0.62) -- cycle; \draw[line width=3.2pt, white] (0,0) -- (3.02,0) -- (3.02,-2.2); \draw[line width=3.2pt, white] (1.6,0.62) -- (1.6,0.32) -- (3.38,0.32) -- (3.38,-2.2);
+  \fill[dzTrois] (0,0) circle (2.4pt); \node[dzTrois, below left, inner sep=4pt] at (0,0) {$A$, $v=0$}; \fill[dzDeux] (1.6,0.62) circle (2.4pt); \node[dzDeux, above, inner sep=4pt] at (1.6,0.62) {$B$}; \node[below, inner sep=3pt] at (2.95,-2.2) {$p_A$}; \node[below, inner sep=3pt] at (3.5,-2.2) {$p_B$}; \draw[vecteur, dzUn] (-3.2,0) -- ++(0.85,0) node[midway, above] {$\vv v$};
+\end{tikzpicture}

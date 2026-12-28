@@ -1,0 +1,41 @@
+% Lentille mince convergente, tracé de l'image de AB : objet avant F, en F, entre F et la lentille, puis objet virtuel
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, virtuel/.style={dashed, thin}]
+    % distance focale image f' ; bleu : par le centre ; orange : parallèle à l'axe ; rouge : par F'. Tirets : objet, image et rayons virtuels
+    \def\f{1.6}
+    \def\base#1{\draw[axe optique, ->] (-5.6,0) -- (5.8,0); \LentilleConvergente{(0,0)}{1.6}
+        \coordinate (O) at (0,0); \coordinate (F) at (-\f,0); \coordinate (Fp) at (\f,0); \node[point] at (F) {}; \node[point] at (Fp) {};
+        \node[#1] at (F) {$\mathrm{F}$}; \node[above right] at (Fp) {$\mathrm{F'}$};}
+    \def\objet#1#2{\coordinate (A) at (#1,0); \coordinate (B) at (#1,#2); \coordinate (I) at (0,#2);}% p = OA et AB ; I sur la lentille
+    \def\image#1#2{\pgfmathsetmacro\pp{#1*\f/(#1+\f)}\pgfmathsetmacro\hp{#2*\pp/#1}\coordinate (Ap) at (\pp,0); \coordinate (Bp) at (\pp,\hp);}% 1/p' - 1/p = 1/f'
+    % objet réel avant F : image réelle renversée
+    \begin{scope}
+        \base{below} \objet{-3.5}{1.15} \image{-3.5}{1.15}
+        \draw[rayon, ->] (B) -- ($(B)!1.12!(Bp)$); \draw[rayon deux, fleche] (B) -- (I); \draw[rayon trois, ->] (I) -- ($(I)!1.22!(Bp)$);
+        \draw[vecteur] (A) -- (B); \draw[vecteur] (Ap) -- (Bp);
+        \node[below] at (A) {A}; \node[above] at (B) {B}; \node[above] at (Ap) {$\mathrm{A'}$}; \node[below left] at (Bp) {$\mathrm{B'}$};
+    \end{scope}
+    % objet dans le plan focal objet : rayons sortants parallèles, image à l'infini
+    \begin{scope}[yshift=-3.9cm]
+        \base{below right} \objet{-\f}{1.15}
+        \draw[rayon, ->] (B) -- ($(B)!2.2!(O)$); \draw[rayon deux, fleche] (B) -- (I); \draw[rayon trois, ->] (I) -- ($(I)!2.2!(Fp)$);
+        \draw[vecteur] (A) -- (B); \node[below left] at (A) {A}; \node[above] at (B) {B};
+    \end{scope}
+    % objet entre F et la lentille : image virtuelle droite
+    \begin{scope}[yshift=-8.4cm]
+        \base{below} \objet{-1}{0.8} \image{-1}{0.8}
+        \draw[rayon, ->] (B) -- ($(B)!2.6!(O)$); \draw[rayon, virtuel] (B) -- ($(B)!1.13!(Bp)$); \draw[rayon deux, fleche=0.6] (B) -- (I);
+        \draw[rayon trois, ->] (I) -- ($(I)!2.2!(Fp)$); \draw[rayon trois, virtuel] (I) -- ($(I)!1.08!(Bp)$);
+        \draw[vecteur] (A) -- (B); \draw[vecteur, dashed] (Ap) -- (Bp);
+        \node[below] at (A) {A}; \node[below left=1pt and 1pt] at (B) {B}; \node[below] at (Ap) {$\mathrm{A'}$}; \node[below left=1pt and 2pt] at (Bp) {$\mathrm{B'}$};
+    \end{scope}
+    % objet virtuel : image réelle droite
+    \begin{scope}[yshift=-12.3cm]
+        \base{below} \objet{3.1}{1.2} \image{3.1}{1.2}
+        \draw[rayon, ->] ($(B)!1.8!(O)$) -- ($(O)!1.25!(B)$); \draw[rayon deux, fleche] (-4.4,1.2) -- (I); \draw[rayon deux, virtuel] (I) -- (B);
+        \draw[rayon trois, ->] (I) -- ($(I)!2.2!(Fp)$);
+        \draw[vecteur, dashed] (A) -- (B); \draw[vecteur] (Ap) -- (Bp);
+        \node[below] at (A) {A}; \node[above left] at (B) {B}; \node[below] at (Ap) {$\mathrm{A'}$}; \node[above=1pt] at (Bp) {$\mathrm{B'}$};
+    \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,13 @@
+% Pôles de 1/(1+z⁴) : quatre points du cercle unité ; le demi-cercle supérieur en entoure deux
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \newcommand{\Pole}[2][dzTrois]{\draw[#1, very thick] #2 ++(-0.08,-0.08) -- ++(0.16,0.16) #2 ++(-0.08,0.08) -- ++(0.16,-0.16);}
+
+  \draw[axe] (-2.3,0) -- (2.5,0); \draw[axe] (0,-1.15) -- (0,2.3);
+  \draw[thin, dashed] (0,0) circle (1);
+  \draw[rayon, fleche=0.3, fleche=0.8] (-1.8,0) -- (1.8,0); \draw[rayon, fleche=0.25, fleche=0.75] (1.8,0) arc[start angle=0, end angle=180, radius=1.8];
+  \Pole{(45:1)} \Pole{(135:1)} \Pole[black]{(225:1)} \Pole[black]{(315:1)}
+  \node[anchor=west, inner sep=4pt] at (45:1) {$\mathrm{e}^{\mathrm{i}\pi/4}$}; \node[anchor=east, inner sep=3pt] at (133:1.02) {$\mathrm{e}^{3\mathrm{i}\pi/4}$}; \node[anchor=north] at (-1.8,0) {$-R$}; \node[anchor=north] at (1.62,0) {$R$};
+\end{tikzpicture}

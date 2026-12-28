@@ -1,0 +1,9 @@
+% Diagramme (P,T) d'un corps courant : la courbe de fusion monte vers la droite ; T point triple, C point critique
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (0,0) -- (4.6,0) node[below left] {$T$}; \draw[axe] (0,0) -- (0,3.3) node[left] {$P$};
+  \draw[rayon trois] (0.4,0.35) .. controls (1.0,0.55) and (1.35,0.85) .. (1.6,1.2); \draw[rayon] (1.6,1.2) .. controls (2.4,1.4) and (3.1,1.8) .. (3.6,2.35); \draw[rayon deux] (1.6,1.2) .. controls (1.75,1.8) and (1.85,2.4) .. (1.95,3.1);
+  \fill (1.6,1.2) circle (1.6pt) node[left=1pt] {$T$}; \fill (3.6,2.35) circle (1.6pt) node[right] {$C$}; \node at (0.85,2.1) {solide}; \node at (2.65,2.4) {liquide}; \node at (3.0,0.8) {gaz}; \node[align=center] at (4.0,3.0) {fluide\\supercritique};
+\end{tikzpicture}

@@ -1,0 +1,83 @@
+% Abaque de Smith complet, calculé : grille en impédance réduite z = r + ix, quatre échelles angulaires, onze échelles radiales
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x=5.2cm, y=5.2cm, chiffre/.style={font=\scriptsize, inner sep=0.5pt}, nom/.style={font=\footnotesize, inner sep=1pt},
+    maille r/.style={dzUn!45, line width=0.2pt}, maille x/.style={dzDeux!75, line width=0.2pt}, forte r/.style={dzUn, line width=0.6pt}, forte x/.style={dzDeux, line width=0.6pt}]
+    % ----- composant : arcs de Gamma = (z-1)/(z+1). #1 style, #2 valeur constante, #3 et #4 bornes de l'autre coordonnée -----
+    % r constant : centre (r/(1+r), 0), rayon 1/(1+r), angle au centre 180 - 2 atan(x/(1+r))
+    \def\SmithR#1#2#3#4{\pgfmathsetmacro\sr{1/(1+#2)}\pgfmathsetmacro\sa{180-2*atan((#3)*\sr)}\pgfmathsetmacro\sb{180-2*atan((#4)*\sr)}
+        \draw[#1, shift={(1-\sr,0)}] (\sa:\sr) arc[start angle=\sa, end angle=\sb, radius=\sr];}
+    % x constant : centre (1, 1/x), rayon 1/|x|, angle au centre -90 - 2 atan(x/(1+r)), signe de x en facteur ; tracé pour x et pour -x
+    \def\SmithX#1#2#3#4{\pgfmathsetmacro\sr{1/#2}\pgfmathsetmacro\sa{270-2*atan(#2/(1+#3))}\pgfmathsetmacro\sb{270-2*atan(#2/(1+#4))}
+        \foreach \s in {1,-1} \draw[#1, shift={(1,\s*\sr)}] (\s*\sa:\sr) arc[start angle=\s*\sa, end angle=\s*\sb, radius=\sr];}
+    % x proche de 0 : le rayon dépasse ce que TeX sait compter ; Gamma = 1 - 2v/(1+x²v²) + i 2xv²/(1+x²v²), v = 1/(1+r)
+    \def\SmithAxe#1#2#3#4{\foreach \s in {1,-1} \draw[#1] plot[smooth, samples=4, variable=\v, domain=1/(1+#3):1/(1+#4)] ({1-2*\v/(1+(#2*\v)^2)},{\s*2*#2*\v*\v/(1+(#2*\v)^2)});}
+    \def\MailleX#1#2#3{\ifdim#1pt<0.1pt \SmithAxe{maille x}{#1}{#2}{#3}\else\SmithX{maille x}{#1}{#2}{#3}\fi}
+    % ----- grille : carrés emboîtés r, |x| < M, pas s constant entre m et M ; \n pas de m à M, \k pas de 0 à m -----
+    \foreach \m/\s/\n/\k in {0/0.01/20/0, 0.2/0.02/15/10, 0.5/0.05/10/10, 1/0.1/10/10, 2/0.2/15/10, 5/1/5/5, 10/2/5/5} {
+        \pgfmathsetmacro\M{\m+\n*\s}
+        \foreach \i in {1,...,\n} {\pgfmathsetmacro\c{\m+\i*\s} \SmithR{maille r}{\c}{-\M}{\M} \MailleX{\c}{0}{\M}}
+        \ifnum\k>0 \foreach \i in {1,...,\k} {\pgfmathsetmacro\c{\i*\s} \SmithR{maille r}{\c}{\m}{\M} \SmithR{maille r}{\c}{-\M}{-\m} \MailleX{\c}{\m}{\M}}\fi}
+    \foreach \c in {0.2,0.5,1,2,5} {\SmithR{forte r}{\c}{-1000}{1000} \SmithX{forte x}{\c}{0}{1000}}
+    \draw[trait] (-1,0) -- (1,0) (0,0) circle[radius=1];
+    % valeurs de r sur l'axe, de |x| au bord, puis les deux rappelées sur les cercles |x| = 1 et r = 1
+    \foreach \r/\t in {0.1/{0,1},0.2/{0,2},0.3/{0,3},0.4/{0,4},0.5/{0,5},0.6/{0,6},0.7/{0,7},0.8/{0,8},0.9/{0,9},1/1,1.2/{1,2},1.4/{1,4},1.6/{1,6},1.8/{1,8},2/2,3/3,4/4,5/5,10/10,20/20} {
+        \node[chiffre, rotate=90, anchor=west, fill=white, text=dzUn!80!black] at ({(\r-1)/(\r+1)},0.012) {\t};
+        \pgfmathsetmacro\A{180-2*atan(\r)}
+        \foreach \s in {1,-1} {\ifdim\r pt>1pt \node[chiffre, rotate=\s*\A, anchor=east, fill=white, text=dzDeux!65!black] at (\s*\A:0.985) {\t};
+            \else \node[chiffre, rotate=\s*(\A-180), anchor=west, fill=white, text=dzDeux!65!black] at (\s*\A:0.985) {\t};\fi}}
+    \foreach \c/\t in {0.2/{0,2},0.4/{0,4},0.6/{0,6},0.8/{0,8}} \foreach \s in {1,-1} {
+        \node[chiffre, fill=white, text=dzUn!80!black] at ({\c*\c/((\c+1)^2+1)},{2*\s/((\c+1)^2+1)}) {\t};
+        \node[chiffre, fill=white, text=dzDeux!65!black] at ({\c*\c/(4+\c*\c)},{2*\s*\c/(4+\c*\c)}) {\t};}
+    % ----- échelles angulaires ; #1 rayon intérieur, #2 angle, #3 texte, toujours lisible de bas en haut de la page -----
+    \foreach \p in {1.072,1.144,1.216,1.288} \draw[line width=0.5pt] (0,0) circle[radius=\p];
+    \def\Gradue#1#2#3{\draw[line width=0.5pt] (#2:#1) -- (#2:#1+0.016);\pgfmathsetmacro\A{sin(#2)<-0.001 ? #2+90 : #2-90}\node[chiffre, rotate=\A] at (#2:#1+0.043) {#3};}
+    % graduations fines : cercle tireté, un tiret de 0,2 pt par division ; 1 degré de transmission, 2 degrés de réflexion, 0,002 longueur d'onde
+    \foreach \p/\n in {1/180, 1.072/180, 1.144/250, 1.216/250} {\pgfmathsetmacro\u{(\p+0.005)*2*pi*5.2*28.45276/\n-0.2}
+        \draw[line width=0.052cm, line cap=butt, dash pattern=on 0.2pt off \u pt] (0,0) circle[radius=\p+0.005];}
+    \foreach \i in {-17,...,17} {\pgfmathtruncatemacro\t{5*\i}\Gradue{1}{10*\i}{$\t$}}                               % au bord, arg(1+Gamma) = theta/2
+    \foreach \i in {-17,...,18} {\pgfmathtruncatemacro\t{10*\i}\Gradue{1.072}{10*\i}{\ifnum\i=18 $\pm180$\else$\t$\fi}}
+    \foreach \i in {0,...,49} {\edef\t{0,\ifnum\i<10 0\fi\i}\ifnum\i=0 \def\t{0}\fi                                   % un tour = lambda/2, depuis Gamma = -1
+        \pgfmathsetmacro\a{180-7.2*\i}\Gradue{1.216}{\a}{\t}\pgfmathsetmacro\a{7.2*\i-180}\Gradue{1.144}{\a}{\t}}
+    % noms des échelles angulaires ; les traits de rappel passent entre deux chiffres
+    \node[nom, align=left, anchor=north west] at (-1.42,1.36) {longueurs d'onde $x/\lambda$\\vers la source};
+    \draw[fin] (-1.02,1.19) -- (133.2:1.25); \draw[trait, ->] (158:1.33) arc[start angle=158, end angle=141, radius=1.33];
+    \node[nom, align=left, anchor=south west] at (-1.42,-1.36) {longueurs d'onde $x/\lambda$\\vers la charge};
+    \draw[fin] (-1.02,-1.19) -- (-133.2:1.31) -- (-133.2:1.18); \draw[trait, ->] (-158:1.33) arc[start angle=-158, end angle=-141, radius=1.33];
+    \node[nom, align=right, anchor=north east] at (1.42,1.36) {angle du coefficient\\de réflexion [°]};
+    \draw[fin] (1.02,1.19) -- (46.8:1.31) -- (46.8:1.11);
+    \node[nom, align=right, anchor=south east] at (1.42,-1.36) {angle du coefficient\\de transmission [°]};
+    \draw[fin] (1.02,-1.19) -- (-46.8:1.31) -- (-46.8:1.04);
+    % noms des coordonnées
+    \node[nom, rotate=90, text=dzUn!80!black] at (-1.41,0) {résistance $R/Z_o$ ou conductance $G/Y_o$}; \draw[fin, ->] (-1.37,0) -- (-1.295,0);
+    \foreach \ya/\yb/\u/\w/\g in {0.9/0.03/inductive/capacitive/+, -0.03/-0.9/capacitive/inductive/-} {
+        \draw[thin, decorate, decoration={brace, amplitude=1.5mm}] (1.32,\ya) -- (1.32,\yb);
+        \node[nom, rotate=90, align=center, text=dzDeux!65!black, anchor=north] at (1.365,{(\ya+\yb)*0.54}) {réactance \u, $\g iX/Z_o$\\susceptance \w, $\g iB/Y_o$};}
+    \node[font=\normalsize] at (0,1.5) {Abaque de Smith}; \node[font=\small] at (0,1.4) {coordonnées en impédance ou admittance normalisées};
+    % ----- échelles radiales, |Gamma| = distance au centre ; #1 ordonnée, #2 côté (1 dessus, -1 dessous), #3 abscisse en fonction de \v, #4 valeurs chiffrées, #5 traits seuls -----
+    \def\Echelle#1#2#3#4#5{\foreach \v in {#5} \draw[line width=0.2pt] ({#3},#1) -- ++(0,#2*0.012);
+        \foreach \v/\t in {#4} {\draw[line width=0.5pt] ({#3},#1) -- ++(0,#2*0.02); \node[chiffre, fill=white] at ({#3},#1+#2*0.05) {\t};}}
+    \draw[fin] (0,-1.3) -- (0,-2);
+    \foreach \y in {-1.6,-1.8,-2} \draw[line width=0.5pt] (-1,\y) -- (1,\y);
+    % moitié gauche : TOS = (1+|Gamma|)/(1-|Gamma|) et ses décibels, |Gamma| en décibels, |Gamma| au carré, |Gamma|
+    \Echelle{-1.6}{1}{-(\v-1)/(\v+1)}{1.3/{1,3},1.6/{1,6},2/2,3/3,4/4,5/5,10/10,20/20,1000/$\infty$}{1.1,1.2,1.4,1.5,1.7,1.8,1.9,2.5,3.5,6,7,8,9,40,100}
+    \Echelle{-1.6}{-1}{-(pow(10,\v/20)-1)/(pow(10,\v/20)+1)}{2/2,3/3,4/4,5/5,6/6,8/8,10/10,15/15,20/20,60/$\infty$}{1,7,9,11,12,13,14,25,30,40}
+    \Echelle{-1.8}{1}{-pow(10,-\v/20)}{0/0,1/1,2/2,3/3,4/4,5/5,6/6,8/8,10/10,14/14}{7,9,11,12,13,15,16,17,18,19,20,25,30}
+    \Echelle{-1.8}{-1}{-sqrt(\v)}{1/1,0.8/{0,8},0.6/{0,6},0.4/{0,4},0.2/{0,2},0.1/{0,1},0.02/{0,02}}{0.9,0.7,0.5,0.3,0.05,0.01}
+    \Echelle{-2}{1}{-\v}{1/1,0.9/{0,9},0.8/{0,8},0.7/{0,7},0.6/{0,6},0.5/{0,5},0.4/{0,4},0.3/{0,3},0.2/{0,2},0.1/{0,1}}{0.05,0.15,0.25,0.35,0.45,0.55,0.65,0.75,0.85,0.95}
+    % moitié droite : atténuation -10 log|Gamma|, TOS dû aux pertes (1+|Gamma|²)/(1-|Gamma|²), désadaptation -10 log(1-|Gamma|²), tension crête racine(TOS), 1-|Gamma|²
+    \Echelle{-1.6}{1}{pow(10,-\v/10)}{0/0,1/1,2/2,3/3,4/4,5/5,7/7}{0.5,1.5,2.5,6,8,9,10,12,15}
+    \Echelle{-1.6}{-1}{sqrt((\v-1)/(\v+1))}{1.1/{1,1},1.3/{1,3},1.6/{1,6},2/2,3/3,4/4,5/5,10/10,10000/$\infty$}{1.02,1.05,1.2,1.4,1.5,1.8,2.5,6,8,20}
+    \Echelle{-1.8}{1}{sqrt(1-pow(10,-\v/10))}{0.1/{0,1},0.3/{0,3},0.6/{0,6},1/1,2/2,3/3,4/4,5/5,8/8,50/$\infty$}{0.05,0.2,0.4,0.5,0.8,1.5,6,7,9,10,15}
+    \Echelle{-1.8}{-1}{(\v*\v-1)/(\v*\v+1)}{1.2/{1,2},1.4/{1,4},1.6/{1,6},1.8/{1,8},2/2,2.5/{2,5},3/3,4/4,100/$\infty$}{1.1,1.3,1.5,1.7,1.9,5,10}
+    \Echelle{-2}{1}{sqrt(1-\v)}{0.98/{0,98},0.9/{0,9},0.8/{0,8},0.6/{0,6},0.4/{0,4},0.2/{0,2},0/0}{0.99,0.95,0.7,0.5,0.3,0.1}
+    % toute la largeur : |1+Gamma|, distance à l'origine Gamma = -1
+    \Echelle{-2}{-1}{\v-1}{0/0,0.1/{0,1},0.2/{0,2},0.3/{0,3},0.4/{0,4},0.5/{0,5},0.6/{0,6},0.7/{0,7},0.8/{0,8},0.9/{0,9},1/1,1.1/{1,1},1.2/{1,2},1.3/{1,3},1.4/{1,4},1.5/{1,5},1.6/{1,6},1.7/{1,7},1.8/{1,8},1.9/{1,9},2/2}{0.05,1.95}
+    % valeurs au centre, de part et d'autre du trait vertical
+    \foreach \y/\l/\r in {-1.55/1/$\infty$, -1.65/0/1, -1.75/$\infty$/0, -1.85/0/1, -1.95/0/1} {\node[chiffre, anchor=east] at (-0.006,\y) {\l}; \node[chiffre, anchor=west] at (0.006,\y) {\r};}
+    % noms des échelles radiales
+    \foreach \y/\l/\r in {-1.55/TOS/{atténuation [dB]}, -1.65/{TOS [dB]}/{TOS (pertes)}, -1.75/{$|\Gamma|$ [dB]}/{désadaptation [dB]}, -1.85/{$|\Gamma|^2$}/{tension crête}, -1.95/{$|\Gamma|$}/{$1-|\Gamma|^2$}, -2.05/{$|1+\Gamma|$}/{}} {
+        \node[nom, anchor=east] at (-1.05,\y) {\l}; \node[nom, anchor=west] at (1.05,\y) {\r};}
+    \node[nom] at (-0.5,-1.46) {échelles radiales}; \node[chiffre] at (0.25,-1.46) {vers la charge $\rightarrow$}; \node[chiffre] at (0.75,-1.46) {$\leftarrow$ vers la source};
+    \node[nom] at (0,-2.13) {centre}; \node[nom] at (-1,-2.13) {origine};
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+% Détendeur, symbole : pression P_1 à l'entrée, P_2 < P_1 à la sortie
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw[trait, fill=dzMatiere] (0,.95) -- (0,-.95) -- (1.9,.95) -- (1.9,-.95) -- cycle;
+    \draw[trait, fleche=.6] (-1.5,0) -- (0,0); \node[above] at (-.8,.05) {entrée}; \node[below] at (-.8,-.05) {$P_1$};
+    \draw[trait, fleche=.6] (1.9,0) -- (3.4,0); \node[above] at (2.7,.05) {sortie}; \node[below] at (2.7,-.05) {$P_2<P_1$};
+\end{tikzpicture}

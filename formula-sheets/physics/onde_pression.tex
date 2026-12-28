@@ -1,0 +1,9 @@
+% Pression de radiation : l'absorbant prend la quantité de mouvement de l'onde, le miroir deux fois cette quantité
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \foreach \x/\n/\l in {0/absorbant/0.65,3.6/miroir/1.3} { \draw[rayon, fleche=0.6] (\x-1.7,0.35) -- (\x,0.35); \draw[vecteur, dzTrois] (\x+0.25,0) -- ++(\l,0); \node[below] at (\x-0.4,-0.95) {\n}; }
+  \draw[trait, fill=black!75] (0,-0.9) rectangle (0.25,0.9); \draw[trait, fill=dzMatiere] (3.6,-0.9) rectangle (3.85,0.9); \draw[very thick] (3.6,-0.9) -- (3.6,0.9);
+  \draw[rayon deux, fleche=0.6] (3.6,-0.35) -- (1.9,-0.35); \node[dzUn, above] at (-1.05,0.38) {$I$}; \node[dzUn, above] at (2.55,0.38) {$I$}; \node[dzDeux, below] at (2.55,-0.38) {$I$};
+  \node[dzTrois, right] at (0.3,0.4) {$p=\frac{I}{c}$}; \node[dzTrois, right] at (3.95,0.4) {$p=\frac{2I}{c}$};
+\end{tikzpicture}

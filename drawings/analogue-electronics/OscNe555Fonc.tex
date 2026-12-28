@@ -1,0 +1,15 @@
+% Fonctionnement du NE555 selon la tension du condensateur : états de la bascule et du transistor
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw[thick, ->] (0,0) -- (12.6,0) node[right] {$V_C$};
+    \foreach \x/\n in {4.1/1, 8.2/2} {\draw[thick] (\x,-0.2) -- (\x,0.2); \draw[aide] (\x,0.2) -- (\x,2.7); \node[below] at (\x,-0.25) {$\dfrac{\n}{3}\cdot V_{CC}$};}
+    \begin{scope}[every node/.style={align=center}]
+        \node at (2.05,2) {$\left.\begin{array}{@{}l@{}} R=0\\ S=1\end{array}\right]\to Q=1$};
+        \node at (2.05,0.8) {$\to T$ bloqué\\ charge};
+        \node at (6.15,1.75) {$R=S=0$};
+        \node at (6.15,1.15) {$\to Q_k=Q_{k-1}$};
+        \node at (10.3,2) {$\left.\begin{array}{@{}l@{}} R=1\\ S=0\end{array}\right]\to Q=0$};
+        \node at (10.3,0.8) {$\to T$ passant\\ décharge};
+    \end{scope}
+\end{tikzpicture}

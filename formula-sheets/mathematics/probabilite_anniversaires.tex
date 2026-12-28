@@ -1,0 +1,15 @@
+% Probabilité que deux personnes au moins parmi n aient le même anniversaire, 365 jours équiprobables
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.8, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.6},
+    trig format plots=rad, scale only axis, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    width=7.60cm, height=4.70cm, xmin=0, xmax=70, ymin=0, ymax=1, xtick distance=10, ytick distance=0.2, minor x tick num=4, minor y tick num=3, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={Nombre de personnes $n$ [--]}, ylabel={Probabilité [--]}]
+    \addplot[only marks, mark=*, mark size=1pt, black] coordinates {(1,0) (2,0.00274) (3,0.008204) (4,0.01636) (5,0.02714) (6,0.04046) (7,0.05624) (8,0.07434) (9,0.09462) (10,0.1169) (11,0.1411) (12,0.167) (13,0.1944) (14,0.2231) (15,0.2529) (16,0.2836) (17,0.315) (18,0.3469) (19,0.3791) (20,0.4114) (21,0.4437) (22,0.4757) (23,0.5073) (24,0.5383) (25,0.5687) (26,0.5982) (27,0.6269) (28,0.6545) (29,0.681) (30,0.7063) (31,0.7305) (32,0.7533) (33,0.775) (34,0.7953) (35,0.8144) (36,0.8322) (37,0.8487) (38,0.8641) (39,0.8782) (40,0.8912) (41,0.9032) (42,0.914) (43,0.9239) (44,0.9329) (45,0.941) (46,0.9483) (47,0.9548) (48,0.9606) (49,0.9658) (50,0.9704) (51,0.9744) (52,0.978) (53,0.9811) (54,0.9839) (55,0.9863) (56,0.9883) (57,0.9901) (58,0.9917) (59,0.993) (60,0.9941) (61,0.9951) (62,0.9959) (63,0.9966) (64,0.9972) (65,0.9977) (66,0.9981) (67,0.9984) (68,0.9987) (69,0.999) (70,0.9992)};
+    \draw[thin, dashed, dzTrois] (axis cs:23,0) -- (axis cs:23,0.5073) -- (axis cs:0,0.5073); \node[point, dzTrois] at (axis cs:23,0.5073) {};
+    \node[anchor=north west, font=\small, fill=white, inner sep=1.5pt] at (axis cs:25,0.48) {$n=23$ : $0{,}507$};
+  \end{axis}
+\end{tikzpicture}

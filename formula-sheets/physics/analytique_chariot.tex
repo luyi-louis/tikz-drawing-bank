@@ -1,0 +1,7 @@
+% Pendule accroché à un chariot libre de rouler
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\a}{32}
+  \draw[thin] (-0.4,-0.45) -- (4.4,-0.45); \Hachures[1.6mm]{(-0.4,-0.45)}{(4.4,-0.45)} \draw[trait, fill=dzMatiere] (1.1,-0.17) rectangle (2.9,0.5); \foreach \x in {1.45,2.55} \draw[trait, fill=white] (\x,-0.31) circle (0.14); \node at (1.42,0.17) {$M$}; \coordinate (A) at (2.0,0.17); \fill[white] (2.0,-1.0) circle (0.01); \draw[aide] (A) -- ++(0,-2.2); \draw[trait] (A) -- ++(-90+\a:2.1) coordinate (B) node[pos=0.72, right, inner sep=4pt] {$\ell$}; \fill (A) circle (1.8pt); \fill[dzUn] (B) circle (4pt); \node[right, inner sep=6pt] at (B) {$m$}; \draw[->, thick, dzUn] ($(A)+(0,-1.45)$) arc[start angle=-90, end angle=-90+\a, radius=1.45]; \node[dzUn] at ($(A)+(-90+\a/2:1.75)$) {$\theta$}; \draw[axe] (0,0.95) -- (2.0,0.95) node[midway, above, inner sep=2pt] {$x$}; \draw[thin] (0,0.8) -- (0,1.1); \draw[aide] (A) -- (2.0,1.05);
+\end{tikzpicture}

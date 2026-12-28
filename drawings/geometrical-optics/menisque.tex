@@ -1,0 +1,10 @@
+% Ménisque : deux dioptres sphériques de concavités de même sens, ici plus épais au centre qu'au bord
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % rayons de courbure, demi-hauteur, épaisseur au centre
+    \def\Ra{1.7} \def\Rb{2.5} \def\h{1.4} \def\e{0.8}
+    \pgfmathsetmacro{\ta}{asin(\h/\Ra)} \pgfmathsetmacro{\tb}{asin(\h/\Rb)}
+    \draw[matiere] ($(\Ra,0)+(180-\ta:\Ra)$) arc[start angle=180-\ta, end angle=180+\ta, radius=\Ra]
+        -- ($(\e+\Rb,0)+(180+\tb:\Rb)$) arc[start angle=180+\tb, end angle=180-\tb, radius=\Rb] -- cycle;
+\end{tikzpicture}

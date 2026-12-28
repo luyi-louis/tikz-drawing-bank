@@ -1,0 +1,11 @@
+% Effet Hall dans un ruban : courant selon x, champ selon l'épaisseur b ; électrons déviés vers la face avant
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[x={(1cm,0cm)}, y={(0.5cm,0.62cm)}, z={(0cm,1cm)}]
+    \draw[trait, fill=dzMatiere] (0,0,0) -- (3.6,0,0) -- (3.6,0,0.5) -- (0,0,0.5) -- cycle; \draw[trait, fill=dzMatiereDeux] (3.6,0,0) -- (3.6,2,0) -- (3.6,2,0.5) -- (3.6,0,0.5) -- cycle; \draw[trait, fill=white] (0,0,0.5) -- (3.6,0,0.5) -- (3.6,2,0.5) -- (0,2,0.5) -- cycle;
+    \foreach \x in {0.4,1.0,...,3.5} {\node[font=\footnotesize] at (\x,0,0.25) {$-$}; \node[font=\footnotesize] at (\x,1.72,0.5) {$+$};} \coordinate (E) at (2.4,1.05,0.5); \draw[vecteur, dzUn] (0.35,1,0.5) -- ++(0,0,1.6) node[left, inner sep=2pt] {$\vv{B}$}; \draw[vecteur, dzDeux] (3.75,1,0.25) -- ++(0.95,0,0) node[above, inner sep=3pt] {$\vv{j}$};
+    \draw[vecteur, dzTrois] (E) -- ++(-1.0,0,0) node[left, inner sep=2pt] {$\vv{v}$}; \draw[vecteur] (E) -- ++(0,-0.85,0) node[pos=0.75, right, inner sep=5pt] {$\vv{F}$}; \draw[cote] (-0.2,0,0) -- (-0.2,0,0.5) node[midway, left] {$b$};
+  \end{scope}
+  \draw[trait, fill=dzMatiere] (E) circle (0.15); \node[font=\footnotesize] at (E) {$-$};
+\end{tikzpicture}

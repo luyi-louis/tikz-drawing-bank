@@ -1,0 +1,8 @@
+% Roue qui roule sans glisser : vitesse de cinq points, calculée depuis le contact I
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\R}{1.35}\pgfmathsetmacro{\v}{0.95}\draw[trait] (-1.9,0) -- (3.1,0); \Hachures{(-1.9,0)}{(3.1,0)} \draw[trait, fill=dzMatiere] (0,\R) circle (\R);
+  \foreach \t in {180,45,0} {\draw[vecteur, dzUn] ({\R*cos(\t)},{\R+\R*sin(\t)}) -- ++({\v*(1+sin(\t))},{-\v*cos(\t)}); \fill ({\R*cos(\t)},{\R+\R*sin(\t)}) circle (1.3pt); \draw[aide] (0,0) -- ({\R*cos(\t)},{\R+\R*sin(\t)});}
+  \draw[aide] (0,0) -- (0,2*\R); \draw[vecteur, dzDeux] (0,\R) -- ++(\v,0) node[below, inner sep=3pt, pos=0.75] {$\vv{v_G}$}; \draw[vecteur, dzUn] (0,2*\R) -- ++(2*\v,0) node[above, inner sep=2pt] {$2\,\vv{v_G}$}; \fill (0,2*\R) circle (1.3pt) (0,\R) circle (1.6pt); \node[left, inner sep=3pt] at (0,\R) {$G$}; \fill[dzTrois] (0,0) circle (2.2pt); \node[dzTrois, below, inner sep=7pt] at (0,0) {$I$, vitesse nulle}; \draw[->, thick] (125:0.42) ++(0,\R) arc[start angle=125, end angle=55, radius=0.42]; \node[above, inner sep=2pt] at (-0.3,\R+0.32) {$\omega$};
+\end{tikzpicture}

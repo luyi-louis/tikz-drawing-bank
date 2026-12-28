@@ -1,0 +1,14 @@
+% Relation de van 't Hoff dans l'approximation d'Ellingham : synthèse de l'ammoniac, exothermique ; dissociation du calcaire, endothermique
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=6.80cm, height=4.20cm, xmin=0.8, xmax=3.6, xtick={0.8,1.2,...,3.61}, minor x tick num=3, ymin=-60, ymax=60, ytick={-60,-40,...,60}, minor y tick num=3, xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={$10^3/T$ [$\mathrm{K^{-1}}$]}, ylabel={$\ln K^\circ$ [--]}, legend columns=1, legend pos=north west]
+    \addplot[dzUn, line width=1.2pt] coordinates {(0.8,-14.99) (2.2,0.4643) (3.6,15.92)}; \addlegendentry{$\Delta_{\mathrm r}H^\circ<0$}
+    \addplot[dzTrois, dash pattern=on 2pt off 2pt, line width=1.2pt] coordinates {(0.8,1.948) (2.2,-28.11) (3.6,-58.16)}; \addlegendentry{$\Delta_{\mathrm r}H^\circ>0$}
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,9 @@
+% Solutions de (z+1)^5 = (z-1)^5 : quatre points de l'axe imaginaire, à égale distance de -1 et de 1
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\u}{1.35}
+  \draw[axe] (-2.2,0) -- (2.4,0) node[below] {$\operatorname{Re}$}; \draw[axe] (0,-2.3) -- (0,2.4) node[left] {$\operatorname{Im}$}; \pgfmathsetmacro{\h}{\u*cot(36)}
+  \draw[thick, dzDeux] (-\u,0) -- (0,\h) -- (\u,0); \foreach \k in {1,2,3,4} {\node[point, dzUn, inner sep=1.7pt] at (0,{-\u*cot(36*\k)}) {};} \node[point] at (-\u,0) {}; \node[point] at (\u,0) {}; \node[below] at (-\u,0) {$-1$}; \node[below] at (\u,0) {$1$};
+  \node[right, dzUn] at (0.05,\h+0.05) {$z_4$}; \node[right, dzUn] at (0.05,{\u*cot(72)+0.06}) {$z_3$}; \node[right, dzUn] at (0.05,{-\u*cot(72)-0.12}) {$z_2$}; \node[right, dzUn] at (0.05,-\h) {$z_1$}; \node[dzDeux, above left, inner sep=1pt] at (-0.5*\u,0.5*\h) {$\abs{z+1}$}; \node[dzDeux, above right, inner sep=1pt] at (0.5*\u,0.5*\h) {$\abs{z-1}$};
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+% Puissances de z pour trois modules, 0,88, 1 et 1,07, argument 30 degrés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\u}{1.35}
+  \draw[axe] (-2.5,0) -- (2.7,0) node[below] {$\operatorname{Re}$}; \draw[axe] (0,-2.7) -- (0,2.2) node[left] {$\operatorname{Im}$};
+  \draw[thin, dzAide] (0,0) circle (\u);
+  \draw[thin, dzUn] plot[domain=0:24, samples=25, mark=*, mark size=1pt] ({\u*0.88^\x*cos(30*\x)},{\u*0.88^\x*sin(30*\x)});
+  \draw[only marks, dzDeux] plot[domain=0:11, samples=12, mark=*, mark size=1.4pt] ({\u*cos(30*\x)},{\u*sin(30*\x)});
+  \draw[thin, dzTrois] plot[domain=0:9, samples=10, mark=*, mark size=1pt] ({\u*1.07^\x*cos(30*\x)},{\u*1.07^\x*sin(30*\x)});
+  \node[dzTrois] at (150:2.62) {$\abs{z}>1$}; \node[dzDeux] at (-38:\u+0.7) {$\abs{z}=1$}; \node[dzUn, inner sep=1pt] at (0.56,-0.78) {$\abs{z}<1$}; \node[below right, inner sep=2pt] at (\u,0) {$1$};
+\end{tikzpicture}

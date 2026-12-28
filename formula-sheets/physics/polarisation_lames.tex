@@ -1,0 +1,15 @@
+% Effet d'une lame demi-onde et d'une lame quart d'onde sur une rectiligne à 33 degrés de l'axe rapide ; entrée en tirets, sortie en trait plein
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[xshift=0cm]
+    \draw[axe] (-1.45,0) -- (1.6,0) node[below, inner sep=2pt] {rapide}; \draw[axe] (0,-1.2) -- (0,1.35) node[right, inner sep=2pt] {lent};
+    \draw[very thick, dashed, dzUn, <->] (-1.048,-0.681) -- (1.048,0.681); \draw[very thick, dzDeux, <->] (-1.048,0.681) -- (1.048,-0.681); \draw[thin] (0.6,0) arc[start angle=0, end angle=33, radius=0.6]; \node at (0.78,0.24) {$\theta$}; \draw[thin] (0.6,0) arc[start angle=0, end angle=-33, radius=0.6]; \node at (0.78,-0.24) {$\theta$};
+    \node at (0,-1.6) {demi-onde};
+  \end{scope}
+  \begin{scope}[xshift=3.75cm]
+    \draw[axe] (-1.45,0) -- (1.6,0) node[below, inner sep=2pt] {rapide}; \draw[axe] (0,-1.2) -- (0,1.35) node[right, inner sep=2pt] {lent};
+    \draw[aide] (-1.048,-0.681) rectangle (1.048,0.681); \draw[very thick, dashed, dzUn, <->] (-1.048,-0.681) -- (1.048,0.681); \draw[rayon deux] plot[smooth cycle] coordinates {(1.048,0.000) (1.043,0.071) (1.025,0.142) (0.997,0.210) (0.958,0.277) (0.908,0.340) (0.848,0.400) (0.779,0.456) (0.701,0.506) (0.616,0.551) (0.524,0.590) (0.426,0.622) (0.324,0.647) (0.218,0.666) (0.110,0.677) (0.000,0.681) (-0.110,0.677) (-0.218,0.666) (-0.324,0.647) (-0.426,0.622) (-0.524,0.590) (-0.616,0.551) (-0.701,0.506) (-0.779,0.456) (-0.848,0.400) (-0.908,0.340) (-0.958,0.277) (-0.997,0.210) (-1.025,0.142) (-1.043,0.071) (-1.048,0.000) (-1.043,-0.071) (-1.025,-0.142) (-0.997,-0.210) (-0.958,-0.277) (-0.908,-0.340) (-0.848,-0.400) (-0.779,-0.456) (-0.701,-0.506) (-0.616,-0.551) (-0.524,-0.590) (-0.426,-0.622) (-0.324,-0.647) (-0.218,-0.666) (-0.110,-0.677) (-0.000,-0.681) (0.110,-0.677) (0.218,-0.666) (0.324,-0.647) (0.426,-0.622) (0.524,-0.590) (0.616,-0.551) (0.701,-0.506) (0.779,-0.456) (0.848,-0.400) (0.908,-0.340) (0.958,-0.277) (0.997,-0.210) (1.025,-0.142) (1.043,-0.071)}; \draw[rayon deux, -{Stealth[length=2.4mm, width=1.8mm]}] (0.616,0.551) -- (0.524,0.590);
+    \node at (0,-1.6) {quart d'onde};
+  \end{scope}
+\end{tikzpicture}

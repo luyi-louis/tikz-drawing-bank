@@ -1,0 +1,9 @@
+% Flexion : les sections restent planes ; contrainte proportionnelle à la distance à la fibre neutre, comprimée en haut, tendue en bas pour un moment positif
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiere] (0,0.95) arc[start angle=248, end angle=292, radius=2.45] -- ++(292:1.35) arc[start angle=292, end angle=248, radius=3.8] -- cycle;
+  \draw[axe optique, thick, dzUn] ($(0,0.95)+(248:0.675)$) arc[start angle=248, end angle=292, radius=3.125]; \draw[vecteur, dzTrois] (2.35,-0.45) arc[start angle=-55, end angle=40, radius=0.62] node[above, inner sep=3pt] {$M_f$}; \draw[vecteur, dzTrois] (-0.6,-0.45) arc[start angle=235, end angle=140, radius=0.62]; \node[dzUn, above, inner sep=2pt] at (0.92,0.12) {$L$}; \node[above, inner sep=3pt] at (0.92,0.78) {comprimé}; \node[below, inner sep=3pt] at (0.92,-0.65) {tendu};
+  \begin{scope}[xshift=1.1cm, yshift=-2.85cm] \draw[trait] (0,-0.9) -- (0,0.9); \draw[axe optique, dzUn] (-1.6,0) -- (1.75,0); \draw[thick, dzTrois] (-1.1,0.9) -- (1.1,-0.9); \draw[thin, dzTrois, -{Stealth[length=1.4mm, width=1.1mm]}] (0,-0.9) -- (1.100,-0.9); \draw[thin, dzTrois, -{Stealth[length=1.4mm, width=1.1mm]}] (0,-0.6) -- (0.733,-0.6); \draw[thin, dzTrois, -{Stealth[length=1.4mm, width=1.1mm]}] (0,-0.3) -- (0.367,-0.3); \draw[thin, dzTrois, -{Stealth[length=1.4mm, width=1.1mm]}] (0,0.3) -- (-0.367,0.3); \draw[thin, dzTrois, -{Stealth[length=1.4mm, width=1.1mm]}] (0,0.6) -- (-0.733,0.6); \draw[thin, dzTrois, -{Stealth[length=1.4mm, width=1.1mm]}] (0,0.9) -- (-1.100,0.9); \draw[axe] (0,0.9) -- (0,1.25) node[right, inner sep=2pt] {$y$}; \node[right] at (1.1,-0.75) {$\sigma=-\frac{M_f}{I}\,y$}; \draw[cote] (-1.45,0) -- (-1.45,0.9) node[midway, left] {$v$}; \end{scope}
+\end{tikzpicture}

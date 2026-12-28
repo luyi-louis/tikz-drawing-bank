@@ -1,0 +1,6 @@
+% Bulle de gaz qui se gonfle et se dégonfle dans l'eau, et le son qu'elle émet
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \fill[dzUn!15] (-2.6,-1.9) rectangle (2.6,1.9); \foreach \r in {1.55,1.95,2.35} {\draw[thin, dzUn] (-38:\r) arc[start angle=-38, end angle=38, radius=\r]; \draw[thin, dzUn] (142:\r) arc[start angle=142, end angle=218, radius=\r];} \draw[trait, fill=white] (0,0) circle (0.9); \draw[aide] (0,0) circle (1.18); \draw[cote] (0,0) -- (-125:0.9) node[midway, right, inner sep=3pt] {$a$}; \foreach \a in {55,90,125,270} \draw[thick, dzDeux, <->] (\a:0.75) -- (\a:1.32); \node[dzDeux, right, inner sep=3pt] at (60:1.35) {$\xi$}; \node at (0,0.32) {gaz, $\gamma$}; \node at (-1.75,-1.6) {eau, $\rho$, $P_0$};
+\end{tikzpicture}

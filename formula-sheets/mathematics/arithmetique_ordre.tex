@@ -1,0 +1,36 @@
+% Puissances successives modulo 7 : 2 revient à 1 en 3 pas, 3 en 6 pas et passe par tous les restes non nuls
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[shift={(0,0)}]
+    \draw[fin, black!45] (0,0) circle (1.15);
+    \node[circle, fill=white, inner sep=1.3pt] (n1) at (0.8991,0.7170) {$1$};
+    \node[circle, fill=white, inner sep=1.3pt] (n2) at (1.1212,-0.2559) {$2$};
+    \node[circle, fill=white, inner sep=1.3pt] (n3) at (0.4990,-1.0361) {$3$};
+    \node[circle, fill=white, inner sep=1.3pt] (n4) at (-0.4990,-1.0361) {$4$};
+    \node[circle, fill=white, inner sep=1.3pt] (n5) at (-1.1212,-0.2559) {$5$};
+    \node[circle, fill=white, inner sep=1.3pt] (n6) at (-0.8991,0.7170) {$6$};
+    \node[circle, fill=white, inner sep=1.3pt, text=black!45] at (0.0000,1.1500) {$0$};
+    \draw[thick, dzUn, ->] (n1) -- (n2);
+    \draw[thick, dzUn, ->] (n2) -- (n4);
+    \draw[thick, dzUn, ->] (n4) -- (n1);
+    \node at (0,-1.75) {$\times2$ : ordre $3$};
+  \end{scope}
+  \begin{scope}[shift={(3.3,0)}]
+    \draw[fin, black!45] (0,0) circle (1.15);
+    \node[circle, fill=white, inner sep=1.3pt] (n1) at (0.8991,0.7170) {$1$};
+    \node[circle, fill=white, inner sep=1.3pt] (n2) at (1.1212,-0.2559) {$2$};
+    \node[circle, fill=white, inner sep=1.3pt] (n3) at (0.4990,-1.0361) {$3$};
+    \node[circle, fill=white, inner sep=1.3pt] (n4) at (-0.4990,-1.0361) {$4$};
+    \node[circle, fill=white, inner sep=1.3pt] (n5) at (-1.1212,-0.2559) {$5$};
+    \node[circle, fill=white, inner sep=1.3pt] (n6) at (-0.8991,0.7170) {$6$};
+    \node[circle, fill=white, inner sep=1.3pt, text=black!45] at (0.0000,1.1500) {$0$};
+    \draw[thick, dzUn, ->] (n1) -- (n3);
+    \draw[thick, dzUn, ->] (n3) -- (n2);
+    \draw[thick, dzUn, ->] (n2) -- (n6);
+    \draw[thick, dzUn, ->] (n6) -- (n4);
+    \draw[thick, dzUn, ->] (n4) -- (n5);
+    \draw[thick, dzUn, ->] (n5) -- (n1);
+    \node at (0,-1.75) {$\times3$ : ordre $6$};
+  \end{scope}
+\end{tikzpicture}

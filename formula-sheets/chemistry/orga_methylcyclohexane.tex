@@ -1,0 +1,30 @@
+% Méthylcyclohexane : les deux chaises en équilibre, groupe axial ou équatorial, à 25 degrés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thick] (1.446,0.259) -- (0.679,0.084);
+  \draw[thick] (0.679,0.084) -- (-0.767,0.564);
+  \draw[thick] (-0.767,0.564) -- (-1.446,-0.259);
+  \draw[very thick] (-1.446,-0.259) -- (-0.679,-0.084);
+  \draw[very thick] (-0.679,-0.084) -- (0.767,-0.564);
+  \draw[very thick] (0.767,-0.564) -- (1.446,0.259);
+  \draw[thick] (8.146,-0.233) -- (7.379,0.577);
+  \draw[thick] (7.379,0.577) -- (5.933,0.071);
+  \draw[thick] (5.933,0.071) -- (5.254,0.233);
+  \draw[very thick] (5.254,0.233) -- (6.021,-0.577);
+  \draw[very thick] (6.021,-0.577) -- (7.467,-0.071);
+  \draw[very thick] (7.467,-0.071) -- (8.146,-0.233);
+  \draw[thick] (1.446,0.259) -- (1.446,0.879);
+  \node[inner sep=0pt] at (1.546,1.059) {$\mathrm{CH_3}$};
+  \draw[thick] (1.446,0.259) -- (1.967,0.085);
+  \node[inner sep=0pt] at (2.110,0.037) {$\mathrm{H}$};
+  \draw[thick] (8.146,-0.233) -- (8.730,-0.027);
+  \node[inner sep=0pt] at (9.030,-0.007) {$\mathrm{CH_3}$};
+  \draw[thick] (8.146,-0.233) -- (8.146,-0.783);
+  \node[inner sep=0pt] at (8.146,-0.933) {$\mathrm{H}$};
+  \draw[thick, -{Stealth[harpoon]}] (2.450,0.045) -- (4.350,0.045) node[midway, above, inner sep=2pt] {\footnotesize $K=17{,}5$};
+  \draw[thick, -{Stealth[harpoon]}] (4.350,-0.045) -- (2.450,-0.045) node[midway, below, inner sep=2pt] {\footnotesize $-7{,}1\ \mathrm{kJ\cdot mol^{-1}}$};
+  \node[inner sep=0pt] at (0.000,-1.500) {\footnotesize $\mathrm{CH_3}$ axial, $5$ \%};
+  \node[inner sep=0pt] at (6.700,-1.500) {\footnotesize $\mathrm{CH_3}$ équatorial, $95$ \%};
+\end{tikzpicture}

@@ -1,0 +1,9 @@
+% Évolutions dans la classification : électronégativité et énergie d'ionisation vers le haut et la droite, rayon vers le bas et la gauche
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiere] (0,0) -- (0,2.7) -- (0.25,2.7) -- (0.25,2.3) -- (0.5,2.3) -- (0.5,1.5) -- (2.5,1.5) -- (2.5,2.3) -- (3.75,2.3) -- (3.75,2.7) -- (4.0,2.7) -- (4.0,0) -- cycle;
+  \draw[vecteur, dzUn] (0.3,0.85) -- (3.7,0.85) node[midway, above, text=dzUn] {$\chi,\ E_i,\ Z^*$}; \draw[vecteur, dzTrois] (3.7,0.2) -- (0.3,0.2) node[midway, above, text=dzTrois] {rayon $r$};
+  \draw[vecteur, dzUn] (4.25,0.1) -- (4.25,2.6) node[midway, right, text=dzUn] {$\chi,E_i$}; \draw[vecteur, dzTrois] (-0.25,2.6) -- (-0.25,0.1) node[midway, left, text=dzTrois] {$r$};
+\end{tikzpicture}

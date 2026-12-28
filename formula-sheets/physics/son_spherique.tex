@@ -1,0 +1,6 @@
+% Onde sphérique : la même puissance traverse une aire quatre fois plus grande à distance double, moins 6 dB
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\foreach \r in {0.35,0.7,1.05,1.4,1.75,2.1,2.45,2.8} \draw[thin, dzUn] (-42:\r) arc[start angle=-42, end angle=42, radius=\r]; \fill (0,0) circle (2.2pt); \draw[aide] (0,0) -- (16:3.7) (0,0) -- (-16:3.7); \draw[line width=2pt, dzDeux] (-16:1.4) arc[start angle=-16, end angle=16, radius=1.4]; \draw[line width=2pt, dzDeux] (-16:2.8) arc[start angle=-16, end angle=16, radius=2.8]; \node[dzDeux, right, inner sep=4pt] at (0:1.4) {$S$}; \node[dzDeux, right, inner sep=4pt] at (0:2.8) {$4\,S$}; \draw[cote] (0,-2.15) -- (1.4,-2.15) node[midway, below] {$r$}; \draw[cote] (0,-2.75) -- (2.8,-2.75) node[midway, below] {$2\,r$}; \draw[aide] (0,-0.1) -- (0,-2.8) (1.4,-0.5) -- (1.4,-2.2) (2.8,-0.8) -- (2.8,-2.8); \node[left, inner sep=5pt] at (0,0) {$\mathcal P$};
+\end{tikzpicture}

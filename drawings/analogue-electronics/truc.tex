@@ -1,0 +1,14 @@
+% Commande en tension : pont R1 avec R2 et D1 pour U4 > 0, avec R3 et D2 pour U4 < 0
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \coordinate (N) at (0,0);
+    \draw (0,2.2) coordinate (T) to[R, l=$R_1$] (N);
+    \draw (N) to[R, l_=$R_2$] (-2.4,0) to[D, l=$D_1$] (-2.4,-2) node[ground] {};
+    \draw (N) to[R, l=$R_3$] (2.4,0) -- (2.4,-0.2) (2.4,-2) node[ground] {} to[D, l=$D_2$] (2.4,-0.2);
+    \node[circ] at (T) {}; \node[circ] at (N) {};
+    \draw[fleche tension] (-4.6,-2) -- (-4.6,2.2) node[midway, left] {$U_4$};
+    \draw[fleche tension] (0,-2) -- (0,-0.15) node[midway, right] {$U_3$};
+    \draw[fleche tension] (-3.2,-1.6) -- (-3.2,-0.4) node[midway, left] {$U_1$};
+    \draw[fleche tension] (3.2,-0.4) -- (3.2,-1.6) node[midway, right] {$U_2$};
+\end{tikzpicture}

@@ -1,0 +1,7 @@
+% Diagramme d'espace-temps : bips émis à la période T par une source qui approche, reçus à la période T' plus courte
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe] (-0.4,0) -- (5.6,0) node[below] {$x$}; \draw[axe] (-0.4,0) -- (-0.4,5.2) node[left] {$t$}; \draw[rayon] (0,0) -- (2.304,3.6) node[above, inner sep=2pt] {source}; \draw[line width=1.6pt] (4.6,0) -- (4.6,5) node[above, inner sep=2pt] {observateur};
+  \draw[thick, dzDeux, fleche=0.55] (0.000,0.000) -- (4.6,2.875); \fill[dzUn] (0.000,0.000) circle (2pt); \fill[dzDeux] (4.6,2.875) circle (2pt); \draw[thick, dzDeux, fleche=0.55] (0.832,1.300) -- (4.6,3.655); \fill[dzUn] (0.832,1.300) circle (2pt); \fill[dzDeux] (4.6,3.655) circle (2pt); \draw[thick, dzDeux, fleche=0.55] (1.664,2.600) -- (4.6,4.435); \fill[dzUn] (1.664,2.600) circle (2pt); \fill[dzDeux] (4.6,4.435) circle (2pt); \draw[aide] (-0.4,1.300) -- (0.832,1.300) (-0.4,2.600) -- (1.664,2.600); \draw[cote] (-0.2,0.000) -- (-0.2,1.300); \node[left, inner sep=3pt] at (-0.4,0.650) {$T$}; \draw[cote] (4.6+0.3,2.875) -- (4.6+0.3,3.655) node[midway, right, inner sep=3pt] {$T'$}; \draw[aide] (4.6,2.875) -- ++(0.4,0) (4.6,3.655) -- ++(0.4,0); \draw[cote] (0,-0.55) -- (4.6,-0.55) node[midway, below, inner sep=2.5pt] {$d$}; \draw[aide] (0,0) -- (0,-0.65) (4.6,0) -- (4.6,-0.65); \node[dzDeux, inner sep=1pt] at (2.5,0.95) {son};
+\end{tikzpicture}

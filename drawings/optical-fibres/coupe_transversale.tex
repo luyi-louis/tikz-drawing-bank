@@ -1,0 +1,26 @@
+% Fibre à saut d'indice : coeur et gaine, diamètres d et D, base cylindrique directe
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % perspective cavalière : la face avant est vue en vraie grandeur, z s'enfonce dans la direction \f
+    \def\f{33}\def\L{5.6}\def\Rg{1.95}\def\Rc{0.42}
+    \coordinate (O) at (0,0); \coordinate (P) at (\f:\L);
+    % gaine : flanc entre les deux génératrices tangentes, puis face avant ; coeur vu à travers, en tirets
+    \draw[trait, fill=gray!12] (\f+90:\Rg) -- ++(\f:\L) arc[start angle=\f+90, end angle=\f-90, radius=\Rg] -- (\f-90:\Rg);
+    \draw[matiere] (O) circle[radius=\Rg];
+    \draw[aide, black!70] ($(O)+(\f+90:\Rc)$) -- ++(\f:\L) ($(O)+(\f-90:\Rc)$) -- ++(\f:\L) (P) circle[radius=\Rc];
+    \draw[axe optique] (O) -- (P);
+    \draw[trait, fill=dzMatiereDeux] (O) circle[radius=\Rc];
+    % indices
+    \node at (-90:1.15) {$n_g<n_c$};
+    \draw[thin] ($(O)+(200:0.2)$) -- (-0.95,-0.4) node[left, inner sep=2pt] {$n_c$};
+    % diamètres
+    \foreach \a in {118,-62} \draw[thin, ->] (\a:\Rg+0.95) -- (\a:\Rg);
+    \node[right] at (-62:\Rg+0.8) {$D$};
+    \foreach \a in {140,-40} \draw[thin, ->] (\a:\Rc+0.42) -- (\a:\Rc);
+    \node[left, inner sep=2pt] at (140:\Rc+0.42) {$d$};
+    % base directe : z s'éloigne du lecteur, donc theta tourne dans le sens des aiguilles d'une montre
+    \draw[vecteur, dzUn] (180:\Rg) -- ++(180:1.05) node[left] {$\hat{r}$};
+    \draw[vecteur, dzUn] (180:\Rg) -- ++(90:1.05) node[left] {$\hat{\theta}$};
+    \draw[vecteur, dzUn] ($(\f:\L)+(\f:0.1)$) ++(\f:-0.1) -- ++(\f:1.05) node[right] {$\hat{z}$};
+\end{tikzpicture}

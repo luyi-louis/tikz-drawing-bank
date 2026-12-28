@@ -1,0 +1,8 @@
+% Essai Vickers : pyramide de diamant enfoncée sous la force F, diagonale d de l'empreinte
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiere] (-1.7,-0.9) -- (-1.7,0) -- (-0.75,0) -- (0,-0.3) -- (0.75,0) -- (1.7,0) -- (1.7,-0.9) -- cycle; \draw[trait, fill=dzMatiereDeux!60] (0,-0.3) -- (1.25,0.2) -- (1.25,0.75) -- (-1.25,0.75) -- (-1.25,0.2) -- cycle; \draw[vecteur, dzTrois] (0,1.5) -- (0,0.75) node[pos=0.1, right, inner sep=3pt] {$F$}; \node at (0,0.35) {$136^\circ$};
+  \begin{scope}[xshift=3.2cm] \draw[trait, fill=dzMatiere] (-0.95,-0.9) rectangle (0.95,0.95); \draw[trait, fill=dzMatiereDeux] (-0.65,0) -- (0,0.65) -- (0.65,0) -- (0,-0.65) -- cycle; \draw[thin] (0,0.65) -- (0,-0.65); \draw[thin, <->, dzUn] (-0.65,0) -- (0.65,0) node[pos=0.3, above, inner sep=2pt] {$d$}; \end{scope}
+\end{tikzpicture}

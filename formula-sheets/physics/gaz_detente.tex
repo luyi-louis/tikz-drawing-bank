@@ -1,0 +1,7 @@
+% Détente de Prandtl-Meyer autour d'un angle de 20 degrés, de Mach 1,5 à Mach 2,21 : éventail et lignes de courant calculés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \fill[dzMatiere] (-1.6,-0.45) -- (-1.6,0) -- (0,0) -- (3.6,-1.310) -- (3.6,-1.75) -- (-1.6,-1.75) -- cycle; \draw[trait] (-1.6,0) -- (0,0) -- (3.6,-1.310); \draw[thin, dzTrois] (0,0) -- (2.460,2.200); \draw[thin, dzTrois] (0,0) -- (2.709,1.885); \draw[thin, dzTrois] (0,0) -- (2.917,1.542); \draw[thin, dzTrois] (0,0) -- (3.083,1.177); \draw[thin, dzTrois] (0,0) -- (3.203,0.794); \draw[thin, dzTrois] (0,0) -- (3.276,0.399); \draw[thick, dzUn, ->] plot coordinates {(-1.600,0.450) (0.545,0.450) (0.752,0.437) (0.969,0.406) (1.258,0.342) (1.563,0.250) (3.600,-0.489)}; \draw[thick, dzUn, ->] plot coordinates {(-1.600,0.950) (1.106,0.950) (1.335,0.942) (1.587,0.922) (1.807,0.895) (2.045,0.857) (2.511,0.759) (2.808,0.681) (3.047,0.610) (3.600,0.423)}; \draw[thick, dzUn, ->] plot coordinates {(-1.600,1.500) (1.677,1.500) (2.032,1.492) (2.422,1.464) (2.853,1.413) (3.229,1.353) (3.637,1.273)}; \draw[thick, dzUn, ->] plot coordinates {(-1.600,2.100) (2.541,2.098) (3.057,2.076) (3.625,2.026)};
+  \draw[aide] (0,0) -- (1.9,0); \draw[fin] (1.5,0) arc[start angle=0, end angle=-20, radius=1.5] node[midway, right, inner sep=3pt] {$\theta$}; \node[above, inner sep=3pt] at (-1.0,2.1) {$Ma_1$, $p_1$}; \node[right, inner sep=3pt] at (3.6,-0.35) {$Ma_2$, $p_2$}; \node[dzTrois, right, inner sep=3pt] at (2.917,1.542) {éventail};
+\end{tikzpicture}

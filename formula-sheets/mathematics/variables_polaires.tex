@@ -1,0 +1,11 @@
+% Élément de surface en coordonnées polaires : r dr d theta
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\r}{2.3}\pgfmathsetmacro{\d}{0.75}\pgfmathsetmacro{\t}{32}\pgfmathsetmacro{\u}{18}
+  \draw[axe] (-0.3,0) -- (3.6,0) node[below] {$x$}; \draw[axe] (0,-0.3) -- (0,3.1) node[left] {$y$};
+  \draw[thick, fill=dzTrois!25] (\t:\r) -- (\t:\r+\d) arc[start angle=\t, end angle=\t+\u, radius=\r+\d] -- (\t+\u:\r) arc[start angle=\t+\u, end angle=\t, radius=\r];
+  \draw[fin] (0,0) -- (\t:\r) node[midway, above, sloped, inner sep=2pt] {$r$}; \draw[aide] (0,0) -- (\t+\u:\r);
+  \draw[thin, ->] (0.9,0) arc[start angle=0, end angle=\t, radius=0.9]; \node at (\t/2:1.15) {$\theta$}; \draw[thin, <->] (\t:1.55) arc[start angle=\t, end angle=\t+\u, radius=1.55]; \node at (\t+\u+9:1.6) {$\mathrm{d}\theta$};
+  \node[below right, inner sep=2pt] at (\t:\r+\d/2) {$\mathrm{d}r$}; \node at (\t+\u/2:\r+\d+0.4) {$r\,\mathrm{d}\theta$}; \node[below left, inner sep=2pt] at (0,0) {$O$};
+\end{tikzpicture}

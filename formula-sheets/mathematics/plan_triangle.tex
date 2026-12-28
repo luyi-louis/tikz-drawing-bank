@@ -1,0 +1,12 @@
+% Triangle ABC : a = BC, b = CA, c = AB, cercles circonscrit et inscrit
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\bx}{0}\pgfmathsetmacro{\by}{0}\pgfmathsetmacro{\cx}{4.6}\pgfmathsetmacro{\cy}{0}\pgfmathsetmacro{\ax}{1.5}\pgfmathsetmacro{\ay}{3}
+  \pgfmathsetmacro{\ox}{\cx/2}\pgfmathsetmacro{\oy}{(\ax*\ax+\ay*\ay-\ax*\cx)/(2*\ay)}\pgfmathsetmacro{\R}{sqrt(\ox*\ox+\oy*\oy)}
+  \pgfmathsetmacro{\la}{\cx}\pgfmathsetmacro{\lb}{sqrt((\cx-\ax)^2+\ay*\ay)}\pgfmathsetmacro{\lc}{sqrt(\ax*\ax+\ay*\ay)}\pgfmathsetmacro{\p}{\la+\lb+\lc}
+  \pgfmathsetmacro{\ix}{(\la*\ax+\lc*\cx)/\p}\pgfmathsetmacro{\r}{\la*\ay/\p}
+  \draw[fin, dzAide] (\ox,\oy) circle (\R) (\ix,\r) circle (\r); \draw[trait] (0,0) -- (\cx,0) node[midway, below] {$a$} -- (\ax,\ay) node[midway, above right] {$b$} -- cycle node[midway, above left] {$c$};
+  \draw[aide] (\ox,\oy) -- (\cx,0); \node at (3.3,0.62) {$R$}; \draw[aide] (\ix,\r) -- (\ix,0) node[midway, left] {$r$};
+  \node[below left] at (0,0) {$B$}; \node[below right] at (\cx,0) {$C$}; \node[above] at (\ax,\ay) {$A$}; \node[point, scale=0.7] at (\ox,\oy) {}; \node[point, scale=0.7] at (\ix,\r) {};
+\end{tikzpicture}

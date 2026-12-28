@@ -1,0 +1,10 @@
+% Double vitrage 4-16-4 mm, 20 °C dedans et 0 °C dehors : température calculée ; dans la lame d'air, conduction et rayonnement en parallèle
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzMatiereDeux] (1.1,0) rectangle (1.4,2.8) (3.4,0) rectangle (3.7,2.8); \draw[trait] (1.1,0) -- (1.1,2.8) (1.4,0) -- (1.4,2.8) (3.4,0) -- (3.4,2.8) (3.7,0) -- (3.7,2.8);
+  \draw[rayon trois] (0,2.450) -- (0.4,2.450) .. controls (0.8,2.450) and (0.95,1.779) .. (1.1,1.679) -- (1.4,1.655) -- (3.4,0.611) -- (3.7,0.587) .. controls (3.8,0.400) and (4.0,0.350) .. (4.3,0.350) -- (4.9,0.350);
+  \node[below] at (0.35,2.450) {$T_i$}; \node[above] at (4.55,0.350) {$T_e$}; \draw[thick, dzDeux, ->] (1.55,2.55) -- (3.25,2.55) node[midway, below=2.2pt, text=black, font=\footnotesize, inner sep=2pt] {conduction}; \draw[onde, dzUn] (1.55,0.45) -- (3.25,0.45); \node[font=\footnotesize] at (2.4,0.17) {rayonnement};
+  \node[below] at (1.25,0) {verre}; \node[below] at (2.4,0) {air}; \node[below] at (3.55,0) {verre};
+\end{tikzpicture}

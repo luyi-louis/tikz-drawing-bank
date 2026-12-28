@@ -1,0 +1,13 @@
+% Directions de mesure qui donnent la plus grande violation : pour des spins, quatre directions de 45 en 45 degrés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[vecteur, dzUn] (0,0) -- (0:1.7) node[right, text=black] {$\vv a$};
+  \draw[vecteur, dzDeux] (0,0) -- (45:1.7) node[above right=-2pt, text=black] {$\vv b$};
+  \draw[vecteur, dzUn] (0,0) -- (90:1.7) node[above, text=black] {$\vv a\,'$};
+  \draw[vecteur, dzDeux] (0,0) -- (135:1.7) node[above left=-2pt, text=black] {$\vv b\,'$};
+  \draw[thin] (0:0.6) arc[start angle=0, end angle=45, radius=0.6]; \node[font=\footnotesize] at (22.5:1.08) {$45^\circ$};
+  \draw[thin] (45:0.72) arc[start angle=45, end angle=90, radius=0.72]; \node[font=\footnotesize] at (67.5:1.08) {$45^\circ$};
+  \draw[thin] (90:0.6) arc[start angle=90, end angle=135, radius=0.6]; \node[font=\footnotesize] at (112.5:1.08) {$45^\circ$};
+\end{tikzpicture}

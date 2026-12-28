@@ -1,0 +1,11 @@
+% Chaine fonctionnelle d'un asservissement, exemple du régulateur de vitesse d'une voiture
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \tikzset{b/.style={draw, thick, fill=gray!15, minimum height=7mm, minimum width=15mm, minimum height=9mm, align=center, font=\footnotesize, inner sep=3pt}, s/.style={draw, thick, circle, fill=white, minimum size=4.5mm, inner sep=0pt}, f/.style={thick, ->}, q/.style={font=\footnotesize, inner sep=2.5pt}}
+  \node[s] (s) at (0,0) {}; \node[q] at ($(s)+(145:0.40)$) {$+$}; \node[q] at ($(s)+(-55:0.40)$) {$-$};
+
+  \node[b] (c) at (2.0,0) {correcteur\\calculateur}; \node[b] (m) at (5.35,0) {actionneur\\moteur}; \node[b] (g) at (8.4,0) {procédé\\voiture}; \node[b] (k) at (5.35,-1.6) {capteur\\roue dentée};
+  \draw[f] (-2.0,0) -- (s) node[pos=0.4, above, q] {consigne} node[pos=0.4, below, q] {$130$ km/h}; \draw[f] (s) -- (c) node[pos=0.45, above, q] {écart}; \draw[f] (c) -- (m) node[pos=0.45, above, q] {commande}; \draw[f] (m) -- (g) node[pos=0.45, above, q] {action}; \draw[f] (g) -- (11.4,0) node[pos=0.65, above, q] {sortie} node[pos=0.65, below, q] {vitesse};
+  \draw[f, dzTrois] (8.4,1.25) node[above, q] {perturbation : pente, vent} -- (g); \node[point] at (9.7,0) {}; \draw[f] (9.7,0) |- (k); \draw[f] (k) -| (s) node[pos=0.25, above, q] {mesure};
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+% Sphère de centre Omega : latitude theta = 40 degrés, longitude phi = 60 degrés ; parties cachées en tireté
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}]
+  \pgfmathsetmacro{\R}{2.1}\pgfmathsetmacro{\t}{40}\pgfmathsetmacro{\f}{60}
+  \draw[trait] (0,0,0) circle[x radius=\R cm, y radius=\R cm, x={(1cm,0cm)}, y={(0cm,1cm)}]; \draw[fin] plot[domain=-65:115, samples=60] ({\R*cos(\x)},{\R*sin(\x)},0); \draw[aide] plot[domain=115:295, samples=60] ({\R*cos(\x)},{\R*sin(\x)},0);
+  \draw[fin] plot[domain=-65:90, samples=60] ({\R*cos(\x)*cos(\f)},{\R*cos(\x)*sin(\f)},{\R*sin(\x)}); \draw[axe] (0,0,0) -- (3.3,0,0) node[left] {$x$}; \draw[axe] (0,0,0) -- (0,2.9,0) node[right] {$y$}; \draw[axe] (0,0,0) -- (0,0,2.8) node[left] {$z$};
+  \draw[aide] (0,0,0) -- ({\R*cos(\f)},{\R*sin(\f)},0); \draw[rayon] (0,0,0) -- ({\R*cos(\t)*cos(\f)},{\R*cos(\t)*sin(\f)},{\R*sin(\t)}) node[pos=0.6, above left, inner sep=1pt] {$R$}; \node[point] at ({\R*cos(\t)*cos(\f)},{\R*cos(\t)*sin(\f)},{\R*sin(\t)}) {}; \node[above right, inner sep=2pt] at ({\R*cos(\t)*cos(\f)},{\R*cos(\t)*sin(\f)},{\R*sin(\t)}) {$M$};
+  \draw[->, fin] plot[domain=0:\f, samples=20] ({0.75*cos(\x)},{0.75*sin(\x)},0); \node at ({1.4*cos(\f/2)},{1.4*sin(\f/2)},0) {$\varphi$}; \draw[->, fin] plot[domain=0:\t, samples=20] ({1*cos(\x)*cos(\f)},{1*cos(\x)*sin(\f)},{1*sin(\x)}); \node at ({1.35*cos(\t/2)*cos(\f)},{1.35*cos(\t/2)*sin(\f)},{1.35*sin(\t/2)}) {$\theta$}; \node[left] at (0,0,0) {$\Omega$};
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+% Schéma équivalent de l'oscillateur à résistance négative : R, L, C et R_N en série
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \ctikzset{inductor=american}
+    \coordinate (M) at (0,0);
+    \draw (M) to[C, l_=$C$] ++(2.2,0) coordinate (P) to[R, l_=$R$] ++(2.2,0) coordinate (Q) to[L, l_=$L$] ++(2.2,0) coordinate (B) -- ++(0.5,0) coordinate (T) to[R, l_=$R_N$] ++(0,-2.4) node[ground] {};
+    \draw (M) -- ++(0,-0.6) node[ground] {};
+    \draw[fleche courant] ($(M)+(0.15,0)$) -- ++(0.4,0) node[midway, below] {$i$};
+    \draw[fleche tension] ($(P)+(-0.35,0.6)$) -- ($(M)+(0.35,0.6)$) node[midway, above] {$s$};
+    \draw[fleche tension] ($(Q)+(-0.35,0.6)$) -- ($(P)+(0.35,0.6)$) node[midway, above] {$U_R$};
+    \draw[fleche tension] ($(B)+(-0.35,0.6)$) -- ($(Q)+(0.35,0.6)$) node[midway, above] {$U_L$};
+    \draw[fleche tension] ($(T)+(0.6,-2)$) -- ($(T)+(0.6,-0.4)$) node[midway, right] {$e$};
+\end{tikzpicture}

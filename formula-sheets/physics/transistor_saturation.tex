@@ -1,0 +1,9 @@
+% Transistor en commutation : une sortie logique commande un relais ; la diode de roue libre protège le transistor
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw (0,0) node[npn] (T) {}; \draw (T.B) to[R, l_=$R_B$] ++(-1.5,0) node[ocirc] (e) {} (T.E) node[ground] {} (T.C) -- ++(0,0.1) coordinate (a) to[L, l=relais] ++(0,1.4) coordinate (h) node[vcc] {$V_{CC}$} (a) -- ++(1.4,0) coordinate (d) to[D] (d |- h) -- (h); \node[circ] at (a) {}; \node[circ] at (h) {}; \node[left] at (e) {$v_e$}; \draw[fleche courant] ($(T.B)+(-0.32,0.0)$) -- ++(0.28,0); \node[dzDeux, above=1pt] at ($(T.B)+(-0.15,0)$) {$i_B$};
+\end{tikzpicture}

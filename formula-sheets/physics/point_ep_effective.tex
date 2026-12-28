@@ -1,0 +1,15 @@
+% Énergie potentielle effective, force newtonienne attractive, C non nul, en unités réduites : états liés et de diffusion
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \def\ef#1{(1/((#1)*(#1))-2/(#1))}
+  \pgfmathsetmacro{\E}{0.75}\pgfmathsetmacro{\F}{-0.62}\pgfmathsetmacro{\ra}{1/(1+sqrt(1+\E))}\pgfmathsetmacro{\rm}{1/(1+sqrt(1+\F))}\pgfmathsetmacro{\rx}{1/(1-sqrt(1+\F))}
+  \begin{scope}[xscale=1.45, yscale=1.35]
+    \draw[axe] (-0.1,0) -- (3.35,0) node[below, inner sep=4pt] {$r$}; \draw[axe] (0,-1.35) -- (0,1.75) node[left] {$E_{p,\text{eff}}$}; \node[left, inner sep=3pt] at (0,0) {$O$};
+    \draw[rayon] plot[domain=0.366:3.25, samples=160] (\x,{\ef{\x}});
+    \draw[trait, dzTrois] (0,\E) -- (3.25,\E); \node[dzTrois, left] at (0,\E) {$E_m$}; \draw[trait, dzDeux] (0,\F) -- (3.25,\F); \node[dzDeux, left] at (0,\F) {$E_m'$}; \draw[aide] (0,-1) -- (1,-1);
+    \draw[aide] (\ra,\E) -- (\ra,0) (\rm,\F) -- (\rm,0) (\rx,\F) -- (\rx,0) (1,-1) -- (1,0); \fill[dzTrois] (\ra,\E) circle[radius=1.4pt]; \fill[dzDeux] (\rm,\F) circle[radius=1.4pt] (\rx,\F) circle[radius=1.4pt]; \fill[dzUn] (1,-1) circle[radius=1.6pt];
+    \node[below, inner sep=2pt, font=\footnotesize] at (\ra-0.14,0) {$r_1$}; \node[above, inner sep=2pt, font=\footnotesize] at (\rm+0.09,0) {$r_{min}$}; \node[above, inner sep=2pt, font=\footnotesize] at (1.09,0) {$r_0$}; \node[above, inner sep=2pt, font=\footnotesize] at (\rx,0) {$r_{max}$};
+    \node[above, inner sep=2pt] at (2.4,\E) {hyperbole}; \node[above, inner sep=2pt] at (1.75,0) {parabole}; \node[below, inner sep=4pt] at (2.75,\F) {ellipse}; \node[below, inner sep=4pt] at (1.1,-1) {cercle};
+  \end{scope}
+\end{tikzpicture}

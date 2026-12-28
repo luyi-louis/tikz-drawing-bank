@@ -1,0 +1,29 @@
+% Modulateur électro-optique en configuration longitudinale : champ appliqué et lumière selon z, électrodes sur les faces d'entrée et de sortie
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(1cm,0cm)}, y={(0cm,1cm)}, z={(0.62cm,0.55cm)}]
+    % axes du dessin : x = y' du cours, y = x' du cours, z = z du cours ; perspective cavalière
+    \def\Pave#1#2#3#4#5#6#7{% #1 à #2 selon x, #3 à #4 selon y, #5 à #6 selon z, #7 teinte : faces avant, droite et dessus
+        \draw[trait, fill=#7!60] (#2,#3,#5) -- (#2,#4,#5) -- (#2,#4,#6) -- (#2,#3,#6) -- cycle;
+        \draw[trait, fill=#7!30] (#1,#4,#5) -- (#2,#4,#5) -- (#2,#4,#6) -- (#1,#4,#6) -- cycle;
+        \draw[trait, fill=#7!45] (#1,#3,#5) -- (#2,#3,#5) -- (#2,#4,#5) -- (#1,#4,#5) -- cycle;}
+    \pgfmathsetmacro\L{3.4}\pgfmathsetmacro\d{0.14}
+    % fil de l'électrode de sortie, puis électrode de sortie, cristal, électrode d'entrée
+    \draw[trait] (2.2,1.1,\L+\d) -- (4.6,1.1,\L+\d) -- (4.6,-3.1,\L+\d);
+    \Pave{0}{2.2}{0}{2.2}{\L}{\L+\d}{black}
+    \Pave{0}{2.2}{0}{2.2}{0}{\L}{lightgray}
+    \Pave{0}{2.2}{0}{2.2}{-\d}{0}{black}
+    % fil de l'électrode d'entrée et générateur
+    \coordinate (P) at (1.5,0.6,-\d); \coordinate (Q) at (4.6,-3.1,\L+\d);
+    \draw[trait] (P) -- (P |- Q) -- (Q); \node[point] at (P) {};
+    \node[draw, thick, circle, fill=white, minimum size=9mm] at ($(P |- Q)!0.45!(Q)$) {$V$};
+    % champ appliqué, longueur
+    \draw[vecteur, dzDeux] (2.75,0,0.1) -- (2.75,0,\L-0.4) node[midway, below right=-1pt] {$\vec{\mathcal{E}}$};
+    \draw[cote] (-0.25,2.35,0) -- (-0.25,2.35,\L) node[midway, above left=-1pt] {$\ell$};
+    % lumière, le long de z
+    \draw[vecteur, dzUn] (0.6,1.3,-3.2) node[below] {lumière} -- (0.6,1.3,-\d);
+    % repère
+    \begin{scope}[shift={(-3.6,1.2,0)}]
+        \draw[axe] (0,0,0) -- (1.2,0,0) node[right] {$y'$}; \draw[axe] (0,0,0) -- (0,1.2,0) node[above] {$x'$}; \draw[axe] (0,0,0) -- (0,0,1.4) node[above right=-2pt] {$z$};
+    \end{scope}
+\end{tikzpicture}

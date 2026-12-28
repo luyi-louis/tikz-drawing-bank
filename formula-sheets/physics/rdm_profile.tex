@@ -1,0 +1,8 @@
+% Profilé IPE : hauteur h, largeur b, âme et semelles ; axe fort horizontal, axe faible vertical
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiere] (-0.75,-1.5) -- (0.75,-1.5) -- (0.75,-1.35) -- (0.13,-1.35) arc[start angle=270, end angle=180, radius=0.08] -- (0.05,1.27) arc[start angle=180, end angle=90, radius=0.08] -- (0.75,1.35) -- (0.75,1.5) -- (-0.75,1.5) -- (-0.75,1.35) -- (-0.13,1.35) arc[start angle=90, end angle=0, radius=0.08] -- (-0.05,-1.27) arc[start angle=0, end angle=-90, radius=0.08] -- (-0.75,-1.35) -- cycle;
+  \draw[axe optique, dzTrois] (-1.3,0) -- (1.3,0) node[right, inner sep=2pt] {$I_{max}$}; \draw[axe optique, dzUn] (0,-1.9) -- (0,1.9) node[above, inner sep=2pt] {$I_{min}$}; \draw[cote] (-1.45,-1.5) -- (-1.45,1.5) node[midway, left] {$h$}; \draw[cote] (-0.75,-1.75) -- (0.75,-1.75) node[pos=0.25, below=-1pt] {$b$}; \node[right] at (0.85,1.42) {semelle}; \node[right] at (0.12,0.7) {âme};
+\end{tikzpicture}

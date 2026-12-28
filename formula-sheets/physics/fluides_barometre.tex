@@ -1,0 +1,8 @@
+% Baromètre de Torricelli : tube retourné sur une cuve de mercure, vide au-dessus de la colonne
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\fill[black!55] (-1.5,0) rectangle (1.5,0.6); \fill[white] (-0.15,0.6) rectangle (0.15,3.4); \fill[black!55] (-0.15,0.2) rectangle (0.15,2.9);
+  \draw[trait] (-1.5,1.0) -- (-1.5,0) -- (1.5,0) -- (1.5,1.0); \draw[trait] (-0.15,0.2) -- (-0.15,3.3) arc[start angle=180, end angle=0, radius=0.15] -- (0.15,0.2);
+  \draw[aide] (0.15,2.9) -- (1.15,2.9); \Cote[right]{(0.95,0.6)}{(0.95,2.9)}{$h$} \draw[fin] (0,3.15) -- (-0.6,3.3) node[left, inner sep=2pt] {vide}; \draw[vecteur, dzTrois] (-0.85,1.4) -- (-0.85,0.64); \node[dzTrois, above, inner sep=3pt] at (-0.85,1.4) {$p_{atm}$}; \node[below, inner sep=4pt] at (0,0) {mercure, $\rho_m$};
+\end{tikzpicture}

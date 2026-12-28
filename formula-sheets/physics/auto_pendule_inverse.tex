@@ -1,0 +1,8 @@
+% Pendule inversé commandé par un couple au pivot
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \fill[pattern=north east lines] (-1.2,-0.25) rectangle (1.2,0); \draw[trait] (-1.2,0) -- (1.2,0); \draw[aide] (0,0) -- (0,2.9);
+  \draw[very thick] (0,0) -- (65:2.4); \fill[dzUn] (65:2.4) circle (2mm); \draw[thick, fill=white] (0,0) circle (1mm); \draw[thin, ->] (0,1.5) arc[start angle=90, end angle=65, radius=1.5] node[midway, above] {$\theta$};
+  \draw[vecteur, dzTrois] (65:2.4) -- ++(0,-1.1) node[right] {$m\,\vv g$}; \draw[vecteur, dzDeux] (155:0.6) arc[start angle=155, end angle=12, radius=0.6]; \node[dzDeux] at (0.88,0.32) {$C$}; \node[right] at (65:1.15) {$\ell$};
+\end{tikzpicture}

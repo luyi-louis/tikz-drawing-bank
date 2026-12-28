@@ -1,0 +1,9 @@
+% Point régulier, stationnaire, birégulier, double ; courbes (t ; 0,35 t + 0,45 t^3), (t^2 ; t^3), (t ; 0,6 t^2), (t^2 - 1 ; t^3 - t)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope} \draw[rayon] plot[domain=-1.1:1.1, samples=60, variable=\t] ({\t},{0.35*\t+0.45*\t^3}); \draw[vecteur, dzTrois] (0,0) -- (1.0,0.35) node[below right, inner sep=1pt] {$\vv{M'}$}; \node[point] at (0,0) {}; \node[align=center] at (0,-1.6) {régulier\\[2pt]$\vv{M'}\neq\vv0$}; \end{scope}
+  \begin{scope}[shift={(3.4,0)}] \draw[rayon] plot[domain=-1.05:1.05, samples=60, variable=\t] ({1.1*\t*\t-0.4},{0.85*\t^3}); \node[point] at (-0.4,0) {}; \node[align=center] at (0,-1.6) {stationnaire\\[2pt]$\vv{M'}=\vv0$}; \end{scope}
+  \begin{scope}[shift={(6.8,0)}] \draw[rayon] plot[domain=-1.1:1.25, samples=60, variable=\t] ({\t},{0.6*\t*\t-0.4}); \draw[vecteur, dzTrois] (0,-0.4) -- (1.0,-0.4) node[below, inner sep=2pt] {$\vv{M'}$}; \draw[vecteur, dzDeux] (0,-0.4) -- (0,0.8) node[right, inner sep=3pt] {$\vv{M''}$}; \node[point] at (0,-0.4) {}; \node[align=center] at (0,-1.6) {birégulier\\[2pt]$\vv{M'}\wedge\vv{M''}\neq\vv0$}; \end{scope}
+  \begin{scope}[shift={(10.2,0)}] \draw[rayon] plot[domain=-1.38:1.38, samples=80, variable=\t] ({1.1*(\t*\t-1)},{1.1*(\t^3-\t)}); \draw[vecteur, dzTrois] (0,0) -- (0.8,0.8) node[right, inner sep=2pt] {$\vv{M'}(t)$}; \draw[vecteur, dzTrois] (0,0) -- (-0.8,0.8) node[above, inner sep=2pt] {$\vv{M'}(u)$}; \node[point] at (0,0) {}; \node[align=center] at (0,-1.6) {double\\[2pt]$M(t)=M(u)$}; \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,20 @@
+% Effet de moiré : deux grilles de même pas p croisées de 20 degrés ; période du battement p/(2 sin(20°/2))
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % grille 1 verticale ; grille 2 tournée de th autour du centre C, où deux traits se superposent
+    \pgfmathsetmacro\th{20}\pgfmathsetmacro\p{0.1}\pgfmathtruncatemacro\N{22}\pgfmathsetmacro\Hg{2.05}
+    \pgfmathsetmacro\T{\p/(2*sin(\th/2))}% période du battement ; franges à th/2 de l'horizontale
+    \foreach \n in {-\N,...,\N} \draw[line cap=butt, line width=0.4mm] (\n*\p,-\Hg) -- (\n*\p,\Hg);
+    \begin{scope}[rotate=\th]
+        \foreach \n in {-31,...,13} \draw[line cap=butt, line width=0.4mm] (\n*\p,-\Hg) -- (\n*\p,\Hg);
+    \end{scope}
+    % deux franges claires voisines, là où les traits des deux grilles se superposent
+    \begin{scope}[rotate={\th/2}]
+        \foreach \y in {0,\T} \draw[dzDeux, line width=1.1pt] (-3.75,\y) -- (2.3,\y);
+        \draw[dzDeux, thin] (-3.55,\T) -- (-3.55,{\T+0.45}) (-3.55,0) -- (-3.55,-0.45);
+        \draw[dzDeux, thin, ->] (-3.55,{\T+0.45}) -- (-3.55,\T); \draw[dzDeux, thin, ->] (-3.55,-0.45) -- (-3.55,0);
+        \coordinate (P) at (-3.55,-0.45);
+    \end{scope}
+    \node[dzDeux, anchor=north east, align=right, inner sep=2pt] at (P -| -3.22,0) {période du\\battement};
+\end{tikzpicture}

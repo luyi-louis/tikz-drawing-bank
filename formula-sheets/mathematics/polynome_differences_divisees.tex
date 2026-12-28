@@ -1,0 +1,11 @@
+% Tableau triangulaire des différences divisées des points (0, 1), (1, 0), (2, 3) ; les coefficients du polynôme se lisent en haut
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \node at (0,0.75) {$x_i$}; \node at (0.8,0.75) {$y_i$}; \draw[fin] (-0.35,0.48) -- (4,0.48) (0.4,0.95) -- (0.4,-2.25);
+  \foreach \y/\x/\v in {0/0/1,-1/1/0,-2/2/3} {\node at (0,\y) {$\x$}; \node (a\x) at (0.8,\y) {$\v$};}
+  \node (b0) at (2.1,-0.5) {$-1$}; \node (b1) at (2.1,-1.5) {$3$}; \node (c0) at (3.4,-1) {$2$};
+  \begin{scope}[shorten >=3pt] \draw[fin, ->] (a0) -- (b0); \draw[fin, ->] (a1) -- (b0); \draw[fin, ->] (a1) -- (b1); \draw[fin, ->] (a2) -- (b1); \draw[fin, ->] (b0) -- (c0); \draw[fin, ->] (b1) -- (c0); \end{scope}
+  \foreach \n in {a0,b0,c0} {\draw[dzDeux, thick] (\n) circle (0.27);}
+  \node[font=\footnotesize] at (2.1,0.05) {$\frac{0-1}{1-0}$}; \node[font=\footnotesize] at (2.1,-2.05) {$\frac{3-0}{2-1}$}; \node[font=\footnotesize] at (3.75,-0.4) {$\frac{3-(-1)}{2-0}$};
+\end{tikzpicture}

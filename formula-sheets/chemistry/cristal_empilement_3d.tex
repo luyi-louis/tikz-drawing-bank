@@ -1,0 +1,58 @@
+% Couches compactes empilées : ABA, hexagonal compact ; ABCA, cubique à faces centrées, le cube posé sur un sommet
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thin, fill=gray!30] (0.182,0.250) circle (0.525cm);
+  \draw[thin, fill=gray!30] (-0.804,0.163) circle (0.525cm);
+  \draw[thin, fill=gray!30] (0.182,1.914) circle (0.525cm);
+  \draw[thin, fill=gray!30] (0.987,0.087) circle (0.525cm);
+  \draw[thin, fill=dzUn!35] (0.390,0.944) circle (0.525cm);
+  \draw[thin, fill=gray!30] (-0.804,1.827) circle (0.525cm);
+  \draw[thin, fill=gray!30] (0.000,0.000) circle (0.525cm);
+  \draw[thin, fill=gray!30] (0.987,1.751) circle (0.525cm);
+  \draw[thin, fill=dzUn!35] (-0.597,0.857) circle (0.525cm);
+  \draw[thin, fill=gray!30] (-0.987,-0.087) circle (0.525cm);
+  \draw[thin, fill=gray!30] (0.000,1.664) circle (0.525cm);
+  \draw[thin, fill=gray!30] (0.804,-0.163) circle (0.525cm);
+  \draw[thin, fill=dzUn!35] (0.207,0.694) circle (0.525cm);
+  \draw[thin, fill=gray!30] (-0.987,1.577) circle (0.525cm);
+  \draw[thin, fill=gray!30] (-0.182,-0.250) circle (0.525cm);
+  \draw[thin, fill=gray!30] (0.804,1.500) circle (0.525cm);
+  \draw[thin, fill=gray!30] (-0.182,1.414) circle (0.525cm);
+  \node at (-1.85,0.000) {$A$};
+  \node at (-1.85,0.832) {$B$};
+  \node at (-1.85,1.664) {$A$};
+  \node[align=center, below] at (0.00,-0.95) {hexagonal compact};
+  \draw[thin, fill=dzUn!35] (5.252,1.119) circle (0.525cm);
+  \draw[thin, fill=dzDeux!50] (4.099,1.860) circle (0.525cm);
+  \draw[thin, fill=dzUn!35] (4.549,0.930) circle (0.525cm);
+  \draw[thin, fill=dzDeux!50] (5.126,1.807) circle (0.525cm);
+  \draw[thin, fill=gray!30] (5.000,0.000) circle (0.525cm);
+  \draw[thin, fill=dzUn!35] (5.577,0.877) circle (0.525cm);
+  \draw[thin, fill=dzDeux!50] (6.153,1.754) circle (0.525cm);
+  \draw[thin, fill=dzUn!35] (3.847,0.741) circle (0.525cm);
+  \draw[thin, fill=dzDeux!50] (4.423,1.618) circle (0.525cm);
+  \draw[thin, fill=gray!30] (5.000,2.496) circle (0.525cm);
+  \draw[thin, fill=dzUn!35] (4.874,0.688) circle (0.525cm);
+  \draw[thin, fill=dzDeux!50] (5.451,1.566) circle (0.525cm);
+  \draw[thin, fill=dzUn!35] (5.901,0.636) circle (0.525cm);
+  \draw[thin, fill=dzDeux!50] (4.748,1.377) circle (0.525cm);
+  \draw[thick] (5.000,0.000) -- (3.847,0.741);
+  \draw[aide] (5.000,0.000) -- (5.252,1.119);
+  \draw[thick] (5.000,0.000) -- (5.901,0.636);
+  \draw[thick] (3.847,0.741) -- (4.099,1.860);
+  \draw[thick] (3.847,0.741) -- (4.748,1.377);
+  \draw[aide] (5.252,1.119) -- (4.099,1.860);
+  \draw[aide] (5.252,1.119) -- (6.153,1.754);
+  \draw[thick] (4.099,1.860) -- (5.000,2.496);
+  \draw[thick] (5.901,0.636) -- (4.748,1.377);
+  \draw[thick] (5.901,0.636) -- (6.153,1.754);
+  \draw[thick] (4.748,1.377) -- (5.000,2.496);
+  \draw[thick] (6.153,1.754) -- (5.000,2.496);
+  \node at (2.95,0.000) {$A$};
+  \node at (2.95,0.832) {$B$};
+  \node at (2.95,1.664) {$C$};
+  \node at (2.95,2.496) {$A$};
+  \node[align=center, below] at (5.00,-0.95) {cubique à faces centrées};
+\end{tikzpicture}

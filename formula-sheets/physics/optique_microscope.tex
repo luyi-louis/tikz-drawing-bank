@@ -1,0 +1,15 @@
+% Microscope : image intermédiaire A1B1 dans le plan focal objet de l'oculaire, image finale à l'infini ; f1' = 1, intervalle 4, f2' = 1,6
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\fa}{1.0}\pgfmathsetmacro{\It}{4.0}\pgfmathsetmacro{\fb}{1.6}\pgfmathsetmacro{\Oa}{\fa+\It}\pgfmathsetmacro{\L}{\Oa+\fb}\pgfmathsetmacro{\A}{1/(1/\Oa-1/\fa)}\pgfmathsetmacro{\h}{0.26}\pgfmathsetmacro{\g}{\Oa/\A}\pgfmathsetmacro{\yi}{\g*\h}\pgfmathsetmacro{\pe}{-\yi/\fb}
+  \draw[axe optique] (-1.8,0) -- (\L+3.0,0); \LentilleConvergente{(0,0)}{0.75} \LentilleConvergente{(\L,0)}{1.8}
+  \pgfmathsetmacro{\qa}{\h-\h/\fa*\L}\pgfmathsetmacro{\qb}{\h/(\A)*\L}
+  \draw[rayon, fleche] (\A,\h) -- (0,\h); \draw[rayon, fleche=0.6] (0,\h) -- (\L,\qa); \draw[rayon, fleche=0.7] (\L,\qa) -- ++(2.6,2.6*\pe);
+  \draw[rayon deux, fleche=0.55] (\A,\h) -- (\L,\qb); \draw[rayon deux, fleche=0.7] (\L,\qb) -- ++(2.6,2.6*\pe); \draw[aide] (\Oa,\yi) -- (\L+2.2,2.2*\pe);
+  \draw[vecteur] (\A,0) -- (\A,\h); \draw[vecteur, dzTrois] (\Oa,0) -- (\Oa,\yi);
+  \node[below] at (\A,0) {$A$}; \node[above] at (\A,\h) {$B$}; \node[above=2pt] at (\Oa,0) {$A_1=F_2$}; \node[below] at (\Oa,\yi) {$B_1$}; \fill (\fa,0) circle (1.3pt); \node[below left=0pt and -2pt] at (\fa,0) {$F_1'$}; \node[below right=0pt and -1pt] at (\L,0) {$O_2$};
+  \node[above] at (0,0.8) {$L_1$, objectif}; \node[above] at (\L,1.85) {$L_2$, oculaire}; \pgfmathsetmacro{\ap}{atan(\pe)}
+  \draw[thin] (\L+1.1,0) arc[start angle=0, end angle=\ap, radius=1.1]; \node at ($(\L,0)+(\ap/2:1.4)$) {$\alpha'$};
+  \draw[cote] (0,-1.95) -- (\fa,-1.95) node[midway, below] {$f_1'$}; \draw[cote] (\fa,-1.95) -- (\Oa,-1.95) node[midway, below] {$\Delta$}; \draw[cote] (\Oa,-1.95) -- (\L,-1.95) node[midway, below] {$f_2'$};
+\end{tikzpicture}

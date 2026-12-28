@@ -1,0 +1,28 @@
+% Ordres de grandeur des longueurs, du proton à l'Univers observable, échelle logarithmique
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (0,-0.15) -- (0,7.95) node[above] {$L$ [m]};
+  \draw[thin] (-0.12,0.000) -- (0,0.000); \node[left] at (-0.12,0.000) {$10^{-15}$};  \draw[thin] (-0.06,0.179) -- (0,0.179);  \draw[thin] (-0.06,0.357) -- (0,0.357);  \draw[thin] (-0.06,0.536) -- (0,0.536);  \draw[thin] (-0.06,0.714) -- (0,0.714);  \draw[thin] (-0.06,0.893) -- (0,0.893);
+  \draw[thin] (-0.12,1.071) -- (0,1.071); \node[left] at (-0.12,1.071) {$10^{-9}$};  \draw[thin] (-0.06,1.250) -- (0,1.250);  \draw[thin] (-0.06,1.429) -- (0,1.429);  \draw[thin] (-0.06,1.607) -- (0,1.607);  \draw[thin] (-0.06,1.786) -- (0,1.786);  \draw[thin] (-0.06,1.964) -- (0,1.964);
+  \draw[thin] (-0.12,2.143) -- (0,2.143); \node[left] at (-0.12,2.143) {$10^{-3}$};  \draw[thin] (-0.06,2.321) -- (0,2.321);  \draw[thin] (-0.06,2.500) -- (0,2.500);  \draw[thin] (-0.06,2.679) -- (0,2.679);  \draw[thin] (-0.06,2.857) -- (0,2.857);  \draw[thin] (-0.06,3.036) -- (0,3.036);
+  \draw[thin] (-0.12,3.214) -- (0,3.214); \node[left] at (-0.12,3.214) {$10^{3}$};  \draw[thin] (-0.06,3.393) -- (0,3.393);  \draw[thin] (-0.06,3.571) -- (0,3.571);  \draw[thin] (-0.06,3.750) -- (0,3.750);  \draw[thin] (-0.06,3.929) -- (0,3.929);  \draw[thin] (-0.06,4.107) -- (0,4.107);
+  \draw[thin] (-0.12,4.286) -- (0,4.286); \node[left] at (-0.12,4.286) {$10^{9}$};  \draw[thin] (-0.06,4.464) -- (0,4.464);  \draw[thin] (-0.06,4.643) -- (0,4.643);  \draw[thin] (-0.06,4.821) -- (0,4.821);  \draw[thin] (-0.06,5.000) -- (0,5.000);  \draw[thin] (-0.06,5.179) -- (0,5.179);
+  \draw[thin] (-0.12,5.357) -- (0,5.357); \node[left] at (-0.12,5.357) {$10^{15}$};  \draw[thin] (-0.06,5.536) -- (0,5.536);  \draw[thin] (-0.06,5.714) -- (0,5.714);  \draw[thin] (-0.06,5.893) -- (0,5.893);  \draw[thin] (-0.06,6.071) -- (0,6.071);  \draw[thin] (-0.06,6.250) -- (0,6.250);
+  \draw[thin] (-0.12,6.429) -- (0,6.429); \node[left] at (-0.12,6.429) {$10^{21}$};  \draw[thin] (-0.06,6.607) -- (0,6.607);  \draw[thin] (-0.06,6.786) -- (0,6.786);  \draw[thin] (-0.06,6.964) -- (0,6.964);  \draw[thin] (-0.06,7.143) -- (0,7.143);  \draw[thin] (-0.06,7.321) -- (0,7.321);
+  \draw[thin] (-0.12,7.500) -- (0,7.500); \node[left] at (-0.12,7.500) {$10^{27}$};
+  \fill[dzUn] (0,0.041) circle (1.5pt); \draw[fin, dzAide] (0.07,0.041) -- (0.4,0.041) -- (0.7,0.041); \node[right] at (0.7,0.041) {proton};
+  \fill[dzUn] (0,0.893) circle (1.5pt); \draw[fin, dzAide] (0.07,0.893) -- (0.4,0.893) -- (0.7,0.893); \node[right] at (0.7,0.893) {atome};
+  \fill[dzUn] (0,1.429) circle (1.5pt); \draw[fin, dzAide] (0.07,1.429) -- (0.4,1.429) -- (0.7,1.354); \node[right] at (0.7,1.354) {virus};
+  \fill[dzUn] (0,1.768) circle (1.5pt); \draw[fin, dzAide] (0.07,1.768) -- (0.4,1.768) -- (0.7,1.711); \node[right] at (0.7,1.711) {globule rouge};
+  \fill[dzUn] (0,1.937) circle (1.5pt); \draw[fin, dzAide] (0.07,1.937) -- (0.4,1.937) -- (0.7,2.068); \node[right] at (0.7,2.068) {cheveu};
+  \fill[dzUn] (0,2.720) circle (1.5pt); \draw[fin, dzAide] (0.07,2.720) -- (0.4,2.720) -- (0.7,2.720); \node[right] at (0.7,2.720) {être humain};
+  \fill[dzUn] (0,3.383) circle (1.5pt); \draw[fin, dzAide] (0.07,3.383) -- (0.4,3.383) -- (0.7,3.383); \node[right] at (0.7,3.383) {Everest};
+  \fill[dzUn] (0,3.947) circle (1.5pt); \draw[fin, dzAide] (0.07,3.947) -- (0.4,3.947) -- (0.7,3.947); \node[right] at (0.7,3.947) {Terre};
+  \fill[dzUn] (0,4.311) circle (1.5pt); \draw[fin, dzAide] (0.07,4.311) -- (0.4,4.311) -- (0.7,4.311); \node[right] at (0.7,4.311) {Soleil};
+  \fill[dzUn] (0,4.674) circle (1.5pt); \draw[fin, dzAide] (0.07,4.674) -- (0.4,4.674) -- (0.7,4.674); \node[right] at (0.7,4.674) {Terre -- Soleil};
+  \fill[dzUn] (0,5.531) circle (1.5pt); \draw[fin, dzAide] (0.07,5.531) -- (0.4,5.531) -- (0.7,5.531); \node[right] at (0.7,5.531) {année-lumière};
+  \fill[dzUn] (0,6.429) circle (1.5pt); \draw[fin, dzAide] (0.07,6.429) -- (0.4,6.429) -- (0.7,6.429); \node[right] at (0.7,6.429) {Voie lactée};
+  \fill[dzUn] (0,7.490) circle (1.5pt); \draw[fin, dzAide] (0.07,7.490) -- (0.4,7.490) -- (0.7,7.490); \node[right] at (0.7,7.490) {Univers observable};
+\end{tikzpicture}

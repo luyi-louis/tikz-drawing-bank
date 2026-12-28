@@ -1,0 +1,19 @@
+% Même niveau partout
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzUn!25] (0,0) rectangle (3.6,.35);
+  \fill[dzUn!25] (0,.35) -- (0.5,.35) -- (0.500,1.4) -- (0.000,1.4) -- cycle;
+  \draw[thin] (0.000,1.4) -- (0.500,1.4);
+  \fill[dzUn!25] (0.95,.35) -- (1.35,.35) -- (1.605,1.4) -- (0.759,1.4) -- cycle;
+  \draw[thin] (0.759,1.4) -- (1.605,1.4);
+  \fill[dzUn!25] (2.1,.35) -- (2.3,.35) -- (2.300,1.4) -- (2.100,1.4) -- cycle;
+  \draw[thin] (2.100,1.4) -- (2.300,1.4);
+  \fill[dzUn!25] (2.95,.35) -- (3.6,.35) -- (3.600,1.4) -- (2.950,1.4) -- cycle;
+  \draw[thin] (2.950,1.4) -- (3.600,1.4);
+  \draw[trait] (0,2) -- (0,0) -- (3.6,0) -- (3.6,2);
+  \draw[trait] (0.5,2) -- (0.5,.35) -- (0.95,.35) -- (0.65,2);
+  \draw[trait] (1.75,2) -- (1.35,.35) -- (2.1,.35) -- (2.1,2);
+  \draw[trait] (2.3,2) -- (2.3,.35) -- (2.95,.35) -- (2.95,2);
+\end{tikzpicture}

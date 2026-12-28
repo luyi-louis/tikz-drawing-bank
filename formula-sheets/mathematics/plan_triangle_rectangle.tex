@@ -1,0 +1,9 @@
+% Triangle rectangle en A, hauteur AH, milieu I de l'hypoténuse
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\R}{2.4}\pgfmathsetmacro{\a}{115}\pgfmathsetmacro{\h}{\R*cos(\a)}
+  \draw[aide] (\R,0) arc (0:180:\R); \draw[trait] (-\R,0) -- (\R,0) -- (\a:\R) -- cycle; \draw[rayon] (\a:\R) -- (\h,0); \draw[rayon deux] (\a:\R) -- (0,0);
+  \draw[fin] (\h-0.18,0) -- (\h-0.18,0.18) -- (\h,0.18); \draw[fin, shift={(\a:\R)}, rotate={180+\a/2}] (0.22,0) -- (0.22,0.22) -- (0,0.22);
+  \node[below] at (-\R,0) {$B$}; \node[below] at (\R,0) {$C$}; \node[above] at (\a:\R) {$A$}; \node[below] at (\h,0) {$H$}; \node[below] at (0,0) {$I$}; \node[point] at (0,0) {};
+\end{tikzpicture}

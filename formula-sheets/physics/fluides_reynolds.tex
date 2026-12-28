@@ -1,0 +1,7 @@
+% Expérience de Reynolds : filet coloré dans une conduite, écoulement laminaire puis turbulent
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\foreach \s/\n in {0/{laminaire, $Re<2\,000$}, -2/{turbulent, $Re>4\,000$}} {\fill[dzUn!10] (0,\s-0.55) rectangle (8.5,\s+0.55); \draw[trait] (0,\s+0.55) -- (8.5,\s+0.55) (0,\s-0.55) -- (8.5,\s-0.55); \draw[vecteur, dzUn] (-1,\s) -- (-0.2,\s); \draw[trait] (0,\s+0.07) -- (0.9,\s+0.07) (0,\s-0.07) -- (0.9,\s-0.07); \node[right] at (8.7,\s) {\n};}
+  \draw[rayon trois] (0.9,0) -- (8.5,0); \draw[rayon trois] plot[domain=0.9:8.5, samples=260] (\x,{-2+0.44*(1-exp(-((\x-0.9)/3)^2))*(0.45*sin(260*\x)+0.35*sin(617*\x+40)+0.25*sin(1130*\x+80))});
+\end{tikzpicture}

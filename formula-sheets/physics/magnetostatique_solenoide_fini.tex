@@ -1,0 +1,26 @@
+% Solénoïde fini en coupe : angles alpha_1 et alpha_2 sous lesquels M voit les bords, tranche dz ; proportions L = 9 R
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe] (-5.3,0) -- (5.7,0) node[right] {$z$}; \draw[thick] (-4.5,-1.0) -- (-4.5,1.0) (4.5,-1.0) -- (4.5,1.0);
+  \draw[aide, dzQuatre] (-2.2,0) -- (-4.50,1.0) (-2.2,0) -- (4.50,1.0); \draw[aide, dzTrois] (-2.2,0) -- (1.286,1.0);
+  \fill[dzMatiere] (1.136,-1.7) rectangle (1.436,1.45); \draw[fin, dzTrois, dashed] (1.136,-1.75) -- (1.136,1.45) (1.436,-1.75) -- (1.436,1.45);
+  \draw[axe] (-5.3,0) -- (5.7,0);
+  \draw[trait, fill=white] (-4.500,1.0) circle (0.2); \fill (-4.500,1.0) circle (0.07); \draw[trait, fill=white] (-4.500,-1.0) circle (0.2) ++(-45:0.2) -- ++(135:0.4) (-4.500,-1.0) ++(45:0.2) -- ++(-135:0.4);
+  \draw[trait, fill=white] (-3.857,1.0) circle (0.2); \fill (-3.857,1.0) circle (0.07); \draw[trait, fill=white] (-3.857,-1.0) circle (0.2) ++(-45:0.2) -- ++(135:0.4) (-3.857,-1.0) ++(45:0.2) -- ++(-135:0.4);
+  \draw[trait, fill=white] (-3.214,1.0) circle (0.2); \fill (-3.214,1.0) circle (0.07); \draw[trait, fill=white] (-3.214,-1.0) circle (0.2) ++(-45:0.2) -- ++(135:0.4) (-3.214,-1.0) ++(45:0.2) -- ++(-135:0.4);
+  \draw[trait, fill=white] (-2.571,1.0) circle (0.2); \fill (-2.571,1.0) circle (0.07); \draw[trait, fill=white] (-2.571,-1.0) circle (0.2) ++(-45:0.2) -- ++(135:0.4) (-2.571,-1.0) ++(45:0.2) -- ++(-135:0.4);
+  \draw[trait, fill=white] (-1.929,1.0) circle (0.2); \fill (-1.929,1.0) circle (0.07); \draw[trait, fill=white] (-1.929,-1.0) circle (0.2) ++(-45:0.2) -- ++(135:0.4) (-1.929,-1.0) ++(45:0.2) -- ++(-135:0.4);
+  \draw[trait, fill=white] (-1.286,1.0) circle (0.2); \fill (-1.286,1.0) circle (0.07); \draw[trait, fill=white] (-1.286,-1.0) circle (0.2) ++(-45:0.2) -- ++(135:0.4) (-1.286,-1.0) ++(45:0.2) -- ++(-135:0.4);
+  \draw[trait, fill=white] (-0.643,1.0) circle (0.2); \fill (-0.643,1.0) circle (0.07); \draw[trait, fill=white] (-0.643,-1.0) circle (0.2) ++(-45:0.2) -- ++(135:0.4) (-0.643,-1.0) ++(45:0.2) -- ++(-135:0.4);
+  \draw[trait, fill=white] (0.000,1.0) circle (0.2); \fill (0.000,1.0) circle (0.07); \draw[trait, fill=white] (0.000,-1.0) circle (0.2) ++(-45:0.2) -- ++(135:0.4) (0.000,-1.0) ++(45:0.2) -- ++(-135:0.4);
+  \draw[trait, fill=white] (0.643,1.0) circle (0.2); \fill (0.643,1.0) circle (0.07); \draw[trait, fill=white] (0.643,-1.0) circle (0.2) ++(-45:0.2) -- ++(135:0.4) (0.643,-1.0) ++(45:0.2) -- ++(-135:0.4);
+  \draw[trait, fill=white] (1.286,1.0) circle (0.2); \fill (1.286,1.0) circle (0.07); \draw[trait, fill=white] (1.286,-1.0) circle (0.2) ++(-45:0.2) -- ++(135:0.4) (1.286,-1.0) ++(45:0.2) -- ++(-135:0.4);
+  \draw[trait, fill=white] (1.929,1.0) circle (0.2); \fill (1.929,1.0) circle (0.07); \draw[trait, fill=white] (1.929,-1.0) circle (0.2) ++(-45:0.2) -- ++(135:0.4) (1.929,-1.0) ++(45:0.2) -- ++(-135:0.4);
+  \draw[trait, fill=white] (2.571,1.0) circle (0.2); \fill (2.571,1.0) circle (0.07); \draw[trait, fill=white] (2.571,-1.0) circle (0.2) ++(-45:0.2) -- ++(135:0.4) (2.571,-1.0) ++(45:0.2) -- ++(-135:0.4);
+  \draw[trait, fill=white] (3.214,1.0) circle (0.2); \fill (3.214,1.0) circle (0.07); \draw[trait, fill=white] (3.214,-1.0) circle (0.2) ++(-45:0.2) -- ++(135:0.4) (3.214,-1.0) ++(45:0.2) -- ++(-135:0.4);
+  \draw[trait, fill=white] (3.857,1.0) circle (0.2); \fill (3.857,1.0) circle (0.07); \draw[trait, fill=white] (3.857,-1.0) circle (0.2) ++(-45:0.2) -- ++(135:0.4) (3.857,-1.0) ++(45:0.2) -- ++(-135:0.4);
+  \draw[trait, fill=white] (4.500,1.0) circle (0.2); \fill (4.500,1.0) circle (0.07); \draw[trait, fill=white] (4.500,-1.0) circle (0.2) ++(-45:0.2) -- ++(135:0.4) (4.500,-1.0) ++(45:0.2) -- ++(-135:0.4);
+  \draw[->, dzQuatre, thick] (-1.7800000000000002,0) arc[start angle=0, end angle=156.50, radius=0.42] node[pos=0.72, above, inner sep=2pt] {$\alpha_1$}; \draw[->, dzTrois, thick] (-0.8500000000000001,0) arc[start angle=0, end angle=16.01, radius=1.35] node[midway, right, inner sep=2pt] {$\alpha$}; \draw[->, dzQuatre, thick] (2.3999999999999995,0) arc[start angle=0, end angle=8.49, radius=4.6] node[midway, right, inner sep=2pt] {$\alpha_2$};
+  \node[point] at (-2.2,0) {}; \node[below, inner sep=4pt] at (-2.2,0) {$M(z)$}; \node[point] at (0,0) {}; \node[below, inner sep=4pt] at (0,0) {$O$}; \node[dzTrois, below] at (1.286,-1.75) {$\mathrm{d}z$}; \Cote[above]{(-4.5,1.65)}{(4.5,1.65)}{$L$} \Cote[left]{(-4.9,0)}{(-4.9,1.0)}{$R$} \draw[vecteur, dzUn] (3.2,-0.38) -- ++(1.0,0) node[left=10mm, inner sep=3pt] {$\vv{B}$};
+\end{tikzpicture}

@@ -1,0 +1,7 @@
+% Surface libre d'un liquide en rotation uniforme : paraboloïde, niveau au repos à mi-hauteur
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\R}{1.5}\pgfmathsetmacro{\zo}{0.75}\pgfmathsetmacro{\H}{1.5}\fill[dzUn!14] (-\R,0) -- plot[domain=-\R:\R, samples=50] (\x,{\zo+\H*\x*\x/\R/\R}) -- (\R,0) -- cycle; \draw[rayon] plot[domain=-\R:\R, samples=50] (\x,{\zo+\H*\x*\x/\R/\R}); \draw[trait] (-\R,2.7) -- (-\R,0) -- (\R,0) -- (\R,2.7);
+  \draw[axe optique] (0,-0.35) -- (0,2.75); \draw[axe] (0,2.75) -- (0,3.35) node[left] {$z$}; \draw[aide] (-\R,{\zo+\H/2}) -- (\R,{\zo+\H/2}); \node[left] at (-\R,{\zo+\H/2}) {repos}; \draw[->, thick, dzDeux] (-0.4,2.95) arc[start angle=200, end angle=340, x radius=0.42, y radius=0.13]; \node[dzDeux, right, inner sep=3pt] at (0.4,2.95) {$\omega$}; \node[below left, inner sep=3pt] at (0,\zo) {$z_0$}; \draw[cote] (0,0.3) -- (\R,0.3) node[midway, above, inner sep=2pt] {$R$}; \draw[aide] (0,\zo) -- (2.15,\zo) (\R,{\zo+\H}) -- (2.15,{\zo+\H}); \Cote[right]{(2.05,\zo)}{(2.05,{\zo+\H})}{$\frac{\omega^2R^2}{2g}$}
+\end{tikzpicture}

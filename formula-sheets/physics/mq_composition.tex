@@ -1,0 +1,8 @@
+% Composition des moments cinétiques l = 1 et s = 1/2, longueurs racine(j(j+1)) à l'échelle : j = 3/2, presque alignés, ou j = 1/2, presque opposés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{scope}[xshift=0cm] \draw[vecteur, dzUn] (0,0) -- (0.722,1.614) node[midway, below right=-2pt, text=black] {$\vv L$}; \draw[vecteur, dzDeux] (0.722,1.614) -- (0,2.421) node[midway, above right=0pt and -3pt, text=black] {$\vv S$}; \draw[vecteur] (0,0) -- (0,2.421) node[midway, left] {$\vv J$}; \node[below] at (0.45,-0.1) {$J=\frac32$}; \end{scope}
+  \begin{scope}[xshift=2.7cm] \draw[vecteur, dzUn] (0,0) -- (1.021,1.443) node[midway, below right=-2pt, text=black] {$\vv L$}; \draw[vecteur, dzDeux] (1.021,1.443) -- (0,1.083) node[midway, above right=0pt and -3pt, text=black] {$\vv S$}; \draw[vecteur] (0,0) -- (0,1.083) node[midway, left] {$\vv J$}; \node[below] at (0.45,-0.1) {$J=\frac12$}; \end{scope}
+\end{tikzpicture}

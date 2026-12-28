@@ -1,0 +1,12 @@
+% Coordonnées cartésiennes (x, y, z) d'un point M et base (e_x, e_y, e_z)
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-.4226cm,-.31cm)}, y={(.9063cm,-.1445cm)}, z={(0cm,.9397cm)}]
+    \pgfmathsetmacro{\mx}{1.9}\pgfmathsetmacro{\my}{2.1}\pgfmathsetmacro{\mz}{2.2}% coordonnées de M
+    \draw[aide] (\mx,0,0) -- (\mx,\my,0) -- (0,\my,0) (0,0,0) -- (\mx,\my,0) -- (\mx,\my,\mz) -- (0,0,\mz);
+    \draw[axe] (0,0,0) -- (2.7,0,0) node[below left=-2pt] {$x$}; \draw[axe] (0,0,0) -- (0,2.6,0) node[right=-1pt] {$y$}; \draw[axe] (0,0,0) -- (0,0,3) node[above=-1pt] {$z$};
+    \draw[vecteur, dzUn] (0,0,0) -- (1,0,0) node[pos=.75, above left=-1pt] {$\overrightarrow{e_x}$};
+    \draw[vecteur, dzDeux] (0,0,0) -- (0,1,0) node[pos=.8, above=1pt] {$\overrightarrow{e_y}$};
+    \draw[vecteur, dzTrois] (0,0,0) -- (0,0,1) node[pos=.85, left=1pt] {$\overrightarrow{e_z}$};
+    \node[below=2pt] at (0,0,0) {$O$}; \node[point] at (\mx,\my,\mz) {}; \node[right=1pt] at (\mx,\my,\mz) {$M$};
+\end{tikzpicture}

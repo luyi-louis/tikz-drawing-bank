@@ -1,0 +1,23 @@
+% Hélice à droite, torsion positive ; hélice à gauche, torsion négative (convention dB/ds = - tau N)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-0.4226cm,-0.2801cm)}, y={(0.9063cm,-0.1306cm)}, z={(0cm,0.9511cm)}]
+  \begin{scope}[shift={(0cm,0cm)}] \fill[dzMatiere, opacity=0.6] plot[domain=-65:115, samples=30] ({0.85*cos(\x)},{0.85*sin(\x)},0) -- plot[domain=115:-65, samples=30] ({0.85*cos(\x)},{0.85*sin(\x)},3.1) -- cycle; \draw[fin] plot[domain=0:360, samples=50] ({0.85*cos(\x)},{0.85*sin(\x)},3.1); \draw[fin] plot[domain=-65:115, samples=30] ({0.85*cos(\x)},{0.85*sin(\x)},0); \draw[aide] plot[domain=115:295, samples=30] ({0.85*cos(\x)},{0.85*sin(\x)},0);
+    \draw[fin] ({0.85*cos(-65)},{0.85*sin(-65)},0) -- ({0.85*cos(-65)},{0.85*sin(-65)},3.1);
+    \draw[fin] ({0.85*cos(115)},{0.85*sin(115)},0) -- ({0.85*cos(115)},{0.85*sin(115)},3.1);
+    \draw[rayon] plot[domain=-65:115, samples=30] ({0.85*cos(\x)},{0.85*sin(\x)},{1.24*(\x--65)/360});
+    \draw[aide, dzUn!60] plot[domain=115:295, samples=30] ({0.85*cos(\x)},{0.85*sin(\x)},{1.24*(\x--65)/360});
+    \draw[rayon] plot[domain=295:475, samples=30] ({0.85*cos(\x)},{0.85*sin(\x)},{1.24*(\x--65)/360});
+    \draw[aide, dzUn!60] plot[domain=475:655, samples=30] ({0.85*cos(\x)},{0.85*sin(\x)},{1.24*(\x--65)/360});
+    \draw[rayon] plot[domain=655:835, samples=30] ({0.85*cos(\x)},{0.85*sin(\x)},{1.24*(\x--65)/360});
+    \node[align=center] at (0,0,-0.62) {$\tau>0$, à droite}; \end{scope}
+  \begin{scope}[shift={(2.9cm,0cm)}] \fill[dzMatiere, opacity=0.6] plot[domain=-65:115, samples=30] ({0.85*cos(\x)},{0.85*sin(\x)},0) -- plot[domain=115:-65, samples=30] ({0.85*cos(\x)},{0.85*sin(\x)},3.1) -- cycle; \draw[fin] plot[domain=0:360, samples=50] ({0.85*cos(\x)},{0.85*sin(\x)},3.1); \draw[fin] plot[domain=-65:115, samples=30] ({0.85*cos(\x)},{0.85*sin(\x)},0); \draw[aide] plot[domain=115:295, samples=30] ({0.85*cos(\x)},{0.85*sin(\x)},0);
+    \draw[fin] ({0.85*cos(-65)},{0.85*sin(-65)},0) -- ({0.85*cos(-65)},{0.85*sin(-65)},3.1);
+    \draw[fin] ({0.85*cos(115)},{0.85*sin(115)},0) -- ({0.85*cos(115)},{0.85*sin(115)},3.1);
+    \draw[rayon] plot[domain=-65:115, samples=30] ({0.85*cos((50-\x))},{0.85*sin((50-\x))},{1.24*(\x--65)/360});
+    \draw[aide, dzUn!60] plot[domain=115:295, samples=30] ({0.85*cos((50-\x))},{0.85*sin((50-\x))},{1.24*(\x--65)/360});
+    \draw[rayon] plot[domain=295:475, samples=30] ({0.85*cos((50-\x))},{0.85*sin((50-\x))},{1.24*(\x--65)/360});
+    \draw[aide, dzUn!60] plot[domain=475:655, samples=30] ({0.85*cos((50-\x))},{0.85*sin((50-\x))},{1.24*(\x--65)/360});
+    \draw[rayon] plot[domain=655:835, samples=30] ({0.85*cos((50-\x))},{0.85*sin((50-\x))},{1.24*(\x--65)/360});
+    \node[align=center] at (0,0,-0.62) {$\tau<0$, à gauche}; \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,70 @@
+% Diagramme de Grotrian du sodium : niveaux NIST ASD, n <= 10 ; longueurs d'onde en nm, déduites des niveaux, dans l'air ; en bleu, trois doublets
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw[line width=.45pt, black!22] (-1.5,0.000) -- (12.400000000000002,0.000); \node[left] at (-1.5,0.000) {$0{,}0$};
+    \draw[line width=.45pt, black!22] (-1.5,2.450) -- (12.400000000000002,2.450); \node[left] at (-1.5,2.450) {$1{,}0$};
+    \draw[line width=.45pt, black!22] (-1.5,4.900) -- (12.400000000000002,4.900); \node[left] at (-1.5,4.900) {$2{,}0$};
+    \draw[line width=.45pt, black!22] (-1.5,7.350) -- (12.400000000000002,7.350); \node[left] at (-1.5,7.350) {$3{,}0$};
+    \draw[line width=.45pt, black!22] (-1.5,9.800) -- (12.400000000000002,9.800); \node[left] at (-1.5,9.800) {$4{,}0$};
+    \draw[line width=.45pt, black!22] (-1.5,12.250) -- (12.400000000000002,12.250); \node[left] at (-1.5,12.250) {$5{,}0$};
+    \draw[trait] (-1.5,-0.6) rectangle (12.400000000000002,13.353); \node[rotate=90, font=\small\bfseries] at (-2.55,6.68) {Énergie $E$ [eV]};
+    \draw[thick, dashed] (-1.5,12.591) -- (12.400000000000002,12.591); \node[above, inner sep=2pt] at (5.45,12.591) {ionisation, $5{,}14$ eV};
+    \node[above] at (0.00,13.353) {${}^2\mathrm{S}_{1/2}$};
+    \draw[fin, dzAide] (0.00,0.000) -- (0.00,12.591);
+    \foreach \y in {7.819,10.085,11.049,11.547,11.837,12.021,12.145} \draw[niveau] (-0.30,\y) -- (0.30,\y);
+    \node[left, inner sep=2pt] at (-0.30,7.819) {4s};
+    \node[left, inner sep=2pt] at (-0.30,10.085) {5s};
+    \node[left, inner sep=2pt] at (-0.30,11.049) {6s};
+    \node[left, inner sep=2pt] at (-0.30,11.547) {7s};
+    \node[above] at (3.70,13.353) {${}^2\mathrm{P}_{1/2}$};
+    \draw[fin, dzAide] (3.70,5.151) -- (3.70,12.591);
+    \foreach \y in {5.151,9.194,10.644,11.329,11.707,11.937,12.088,12.192} \draw[niveau] (3.40,\y) -- (4.00,\y);
+    \node[anchor=north, inner sep=2pt] at (3.72,5.151) {3p};
+    \node[right, inner sep=2pt] at (4.00,9.194) {4p};
+    \node[left, inner sep=2pt] at (3.40,10.644) {5p};
+    \node[left, inner sep=2pt] at (3.40,11.329) {6p};
+    \node[above] at (7.40,13.353) {${}^2\mathrm{P}_{3/2}$};
+    \draw[fin, dzAide] (7.40,5.156) -- (7.40,12.591);
+    \foreach \y in {5.156,9.196,10.645,11.330,11.707,11.937,12.088,12.192} \draw[niveau] (7.10,\y) -- (7.70,\y);
+    \node[anchor=north, inner sep=2pt] at (7.42,5.156) {3p};
+    \node[right, inner sep=2pt] at (7.70,9.196) {4p};
+    \node[left, inner sep=2pt] at (7.10,10.645) {5p};
+    \node[left, inner sep=2pt] at (7.10,11.330) {6p};
+    \node[above] at (11.10,13.353) {${}^2\mathrm{D}_{3/2,5/2}$};
+    \draw[fin, dzAide] (11.10,8.862) -- (11.10,12.591);
+    \foreach \y in {8.862,10.495,11.250,11.661,11.908,12.068,12.178,12.256} \draw[niveau] (10.80,\y) -- (11.40,\y);
+    \node[left, inner sep=2pt] at (10.80,8.862) {3d};
+    \node[left, inner sep=2pt] at (10.80,10.495) {4d};
+    \node[left, inner sep=2pt] at (10.80,11.250) {5d};
+    \draw[niveau] (-.65,0) -- (1.4,0); \node[left, inner sep=2pt] at (-.65,0) {3s};
+    \draw[rayon, ->] (3.550,5.151) -- (0.500,0.000);
+    \draw[rayon, ->] (7.300,5.156) -- (1.150,0.000);
+    \draw[fin, ->] (3.550,9.194) -- (0.150,0.000);
+    \draw[fin, ->] (7.250,9.196) -- (0.800,0.000);
+    \draw[fin, ->] (3.550,10.644) -- (-0.500,0.000);
+    \draw[fin, ->] (7.250,10.645) -- (-0.300,0.000);
+    \draw[rayon, ->] (0.100,7.819) -- (3.500,5.151);
+    \draw[rayon, ->] (0.100,7.819) -- (7.200,5.156);
+    \draw[fin, ->] (0.100,10.085) -- (3.700,5.151);
+    \draw[fin, ->] (0.100,10.085) -- (7.400,5.156);
+    \draw[rayon, ->] (11.000,8.862) -- (3.950,5.151);
+    \draw[rayon, ->] (11.100,8.862) -- (7.650,5.156);
+    \draw[fin, ->] (11.000,10.495) -- (3.800,5.151);
+    \draw[fin, ->] (11.100,10.495) -- (7.500,5.156);
+    \node[fill=white, inner sep=1pt, rotate=59.4, text=dzUn] at (2.025,2.575) {$589{,}59$}; % 3p -> 3s
+    \node[fill=white, inner sep=1pt, rotate=40.0, text=dzUn] at (4.225,2.578) {$589{,}00$}; % 3p -> 3s
+    \node[fill=white, inner sep=1pt, rotate=69.7] at (1.850,4.597) {$330{,}30$}; % 4p -> 3s
+    \node[fill=white, inner sep=1pt, rotate=55.0] at (3.595,3.985) {$330{,}24$}; % 4p -> 3s
+    \node[fill=white, inner sep=1pt, rotate=69.2] at (1.525,5.322) {$285{,}30$}; % 5p -> 3s
+    \node[fill=white, inner sep=1pt, rotate=54.7] at (5.237,7.806) {$285{,}28$}; % 5p -> 3s
+    \node[fill=white, inner sep=1pt, rotate=-38.1, text=dzUn] at (1.290,6.885) {$1138{,}14$}; % 4s -> 3p
+    \node[fill=white, inner sep=1pt, rotate=-20.6, text=dzUn] at (3.413,6.576) {$1140{,}38$}; % 4s -> 3p
+    \node[fill=white, inner sep=1pt, rotate=-53.9] at (1.660,7.947) {$615{,}42$}; % 5s -> 3p
+    \node[fill=white, inner sep=1pt, rotate=-34.0] at (3.872,7.538) {$616{,}07$}; % 5s -> 3p
+    \node[fill=white, inner sep=1pt, rotate=27.8, text=dzUn] at (7.475,7.006) {$818{,}33$}; % 3d -> 3p
+    \node[fill=white, inner sep=1pt, rotate=47.0, text=dzUn] at (9.375,7.009) {$819{,}48$}; % 3d -> 3p
+    \node[fill=white, inner sep=1pt, rotate=36.6] at (7.400,7.823) {$568{,}26$}; % 4d -> 3p
+    \node[fill=white, inner sep=1pt, rotate=56.0] at (8.580,6.757) {$568{,}82$}; % 4d -> 3p
+    \node[anchor=south east, align=left, draw=black!18, fill=white, inner sep=4pt] at (12.28,-.48) {\textbf{Na}\\longueurs d'onde en nm, dans l'air\\niveaux du NIST};
+\end{tikzpicture}

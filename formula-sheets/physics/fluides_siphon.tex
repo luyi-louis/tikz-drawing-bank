@@ -1,0 +1,7 @@
+% Siphon : le tube plein monte de h' au-dessus de la surface puis débouche à h en dessous
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\fill[dzUn!14] (0,0) rectangle (2,1.9); \draw[trait, dzUn] (0,1.9) -- (1.02,1.9) (1.38,1.9) -- (2,1.9); \draw[trait] (0,2.4) -- (0,0) -- (2,0) -- (2,2.4); \fill[dzUn!25] (1.1,0.5) -- (1.1,2.6) arc[start angle=180, end angle=0, radius=0.85] -- (2.8,-1.1) -- (2.6,-1.1) -- (2.6,2.6) arc[start angle=0, end angle=180, radius=0.65] -- (1.3,0.5) -- cycle; \draw[trait] (1.1,0.5) -- (1.1,2.6) arc[start angle=180, end angle=0, radius=0.85] -- (2.8,-1.1) (2.6,-1.1) -- (2.6,2.6) arc[start angle=0, end angle=180, radius=0.65] -- (1.3,0.5); \draw[vecteur, dzTrois] (2.7,-1.1) -- ++(0,-0.8) node[left, inner sep=3pt] {$\vv v$};
+  \draw[aide] (2,1.9) -- (4.0,1.9) (2.8,-1.1) -- (4.0,-1.1) (1.95,3.35) -- (4.0,3.35); \Cote[right]{(3.7,-1.1)}{(3.7,1.9)}{$h$} \Cote[right]{(3.7,1.9)}{(3.7,3.35)}{$h'$} \fill[dzTrois] (1.95,3.35) circle (2pt) node[above, inner sep=4pt] {$H$}; \fill[dzTrois] (0.45,1.9) circle (2pt) node[above, inner sep=4pt] {$A$}; \fill[dzTrois] (2.7,-1.1) circle (2pt) node[right, inner sep=5pt, fill=white, xshift=2pt, inner sep=1pt] {$B$};
+\end{tikzpicture}

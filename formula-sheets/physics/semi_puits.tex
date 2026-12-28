@@ -1,0 +1,16 @@
+% Puits quantique : bords de bandes, niveaux, transition ; densité d'états en marches, comparée au même volume de cristal massif
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \draw[trait, dzUn] (0,2.6) -- (1.1,2.6) -- (1.1,1.55) -- (2.5,1.55) -- (2.5,2.6) -- (3.6,2.6); \draw[trait, dzTrois] (0,-0.62) -- (1.1,-0.62) -- (1.1,0) -- (2.5,0) -- (2.5,-0.62) -- (3.6,-0.62); \draw[thick] (1.1,1.78) -- (2.5,1.78) node[right, inner sep=2pt] {$E_1$} (1.1,2.38) -- (2.5,2.38) node[right, inner sep=2pt] {$E_2$} (1.1,-0.09) -- (2.5,-0.09) node[right, inner sep=2pt] {$H_1$};
+  \draw[thick, dzDeux, ->, decorate, decoration={snake, amplitude=0.5mm, segment length=2.2mm, post length=1.5mm}] (1.95,1.78) -- (1.95,-0.05) node[midway, right=2pt, black] {$h\nu$}; \draw[cote] (1.4,0) -- (1.4,1.55) node[midway, left, inner sep=1.5pt] {$E_g$}; \draw[cote] (1.1,-1.0) -- (2.5,-1.0) node[midway, below, inner sep=2pt] {$L$}; \node[left] at (0,2.6) {$E_c$}; \node[left] at (0,-0.62) {$E_v$};
+  \begin{axis}[graphetechnique, at={(-0.4cm,-5.2cm)}, width=4.85cm, height=3.00cm, xmin=0, xmax=16, ymin=0, ymax=4, xtick={0,4,...,16}, ytick={0,1,...,4}, minor x tick num=3, minor y tick num=4, xlabel={$(E-E_c)/E_1$ [--]}, ylabel={$g/g_0$ [--]}, legend pos=south east]
+    \addplot[dzUn, line width=1.2pt] coordinates {(0,0) (1,0) (1,1) (4,1) (4,2) (9,2) (9,3) (16,3)}; \addlegendentry{puits}
+    \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt] coordinates {(0,0) (0.2,0.4472) (0.4,0.6325) (0.6,0.7746) (0.8,0.8944) (1,1) (1.2,1.095) (1.4,1.183) (1.6,1.265) (1.8,1.342) (2,1.414) (2.2,1.483) (2.4,1.549) (2.6,1.612) (2.8,1.673) (3,1.732) (3.2,1.789) (3.4,1.844) (3.6,1.897) (3.8,1.949) (4,2) (4.2,2.049) (4.4,2.098) (4.6,2.145) (4.8,2.191) (5,2.236) (5.2,2.28) (5.4,2.324) (5.6,2.366) (5.8,2.408) (6,2.449) (6.2,2.49) (6.4,2.53) (6.6,2.569) (6.8,2.608) (7,2.646) (7.2,2.683) (7.4,2.72) (7.6,2.757) (7.8,2.793) (8,2.828) (8.2,2.864) (8.4,2.898) (8.6,2.933) (8.8,2.966) (9,3) (9.2,3.033) (9.4,3.066) (9.6,3.098) (9.8,3.13) (10,3.162) (10.2,3.194) (10.4,3.225) (10.6,3.256) (10.8,3.286) (11,3.317) (11.2,3.347) (11.4,3.376) (11.6,3.406) (11.8,3.435) (12,3.464) (12.2,3.493) (12.4,3.521) (12.6,3.55) (12.8,3.578) (13,3.606) (13.2,3.633) (13.4,3.661) (13.6,3.688) (13.8,3.715) (14,3.742) (14.2,3.768) (14.4,3.795) (14.6,3.821) (14.8,3.847) (15,3.873) (15.2,3.899) (15.4,3.924) (15.6,3.95) (15.8,3.975) (16,4)}; \addlegendentry{massif, épaisseur $L$}
+  \end{axis}
+\end{tikzpicture}

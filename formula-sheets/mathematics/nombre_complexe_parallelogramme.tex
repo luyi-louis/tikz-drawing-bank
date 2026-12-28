@@ -1,0 +1,9 @@
+% Milieu commun I des diagonales d'un parallélogramme, centre de gravité G de ABC aux deux tiers de la médiane
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \coordinate (A) at (0,0); \coordinate (B) at (2.9,0.35); \coordinate (D) at (1,1.75); \coordinate (C) at ($(B)+(D)$); \coordinate (I) at ($(A)!0.5!(C)$); \coordinate (G) at ($(B)!2/3!(I)$); \coordinate (K) at ($(A)!0.5!(B)$); \coordinate (L) at ($(B)!0.5!(C)$);
+  \fill[dzUn!12] (A) -- (B) -- (C) -- cycle; \draw[aide] (C) -- (K) (A) -- (L); \draw[thick, dzDeux] (A) -- (C) (B) -- (D); \draw[rayon] (A) -- (B) -- (C) -- (D) -- cycle;
+  \foreach \p in {A,B,C,D} {\node[point] at (\p) {};} \node[point, dzDeux, inner sep=1.6pt] at (I) {}; \node[point, dzTrois, inner sep=1.6pt] at (G) {};
+  \node[below left, inner sep=2pt] at (A) {$A$}; \node[below right, inner sep=2pt] at (B) {$B$}; \node[above right, inner sep=2pt] at (C) {$C$}; \node[above left, inner sep=2pt] at (D) {$D$}; \node[dzDeux] at ($(I)+(-0.02,0.34)$) {$I$}; \node[dzTrois] at ($(G)+(0.42,0.02)$) {$G$};
+\end{tikzpicture}

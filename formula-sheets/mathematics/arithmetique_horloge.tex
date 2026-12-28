@@ -1,0 +1,20 @@
+% Congruences modulo 7 sur une horloge : les entiers qui tombent au même endroit ont le même reste ; -4, 3 et 10 en magenta
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait] (0,0) circle (1.2); \draw[thick, dzUn, ->] (0,0) ++(80:0.42) arc[start angle=80, end angle=-190, radius=0.42]; \node[font=\footnotesize] at (0,0) {$+1$};
+  \fill[black] (0.0000,1.2000) circle (1.8pt); \node[black] at (0.0000,0.8800) {$0$};
+  \fill[black] (0.9382,0.7482) circle (1.8pt); \node[black] at (0.6880,0.5487) {$1$};
+  \fill[black] (1.1699,-0.2670) circle (1.8pt); \node[black] at (0.8579,-0.1958) {$2$};
+  \fill[dzTrois] (0.5207,-1.0812) circle (1.8pt); \node[dzTrois] at (0.3818,-0.7929) {$3$};
+  \fill[black] (-0.5207,-1.0812) circle (1.8pt); \node[black] at (-0.3818,-0.7929) {$4$};
+  \fill[black] (-1.1699,-0.2670) circle (1.8pt); \node[black] at (-0.8579,-0.1958) {$5$};
+  \fill[black] (-0.9382,0.7482) circle (1.8pt); \node[black] at (-0.6880,0.5487) {$6$};
+  \node[font=\footnotesize, anchor=270.0, black!65] at (0.0000,1.3000) {$-7,0,7$};
+  \node[font=\footnotesize, anchor=218.6, black!65] at (1.0164,0.8105) {$-6,1,8$};
+  \node[font=\footnotesize, anchor=167.1, black!65] at (1.2674,-0.2893) {$-5,2,9$};
+  \node[font=\footnotesize, anchor=115.7, dzTrois] at (0.5640,-1.1713) {$-4,3,10$};
+  \node[font=\footnotesize, anchor=64.3, black!65] at (-0.5640,-1.1713) {$-3,4,11$};
+  \node[font=\footnotesize, anchor=12.9, black!65] at (-1.2674,-0.2893) {$-2,5,12$};
+  \node[font=\footnotesize, anchor=-38.6, black!65] at (-1.0164,0.8105) {$-1,6,13$};
+\end{tikzpicture}

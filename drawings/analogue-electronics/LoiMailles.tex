@@ -1,0 +1,10 @@
+% Loi des mailles : deux sources et deux dipôles en série, tensions fléchées
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw (0,0) node[ground] {} to[european voltage source] (0,2.4) to[R] (2.4,2.4) to[R] (4.8,2.4) to[european voltage source] (4.8,0) node[ground] {};
+    \draw[fleche tension] (-0.75,1.9) -- (-0.75,0.5) node[midway, left] {$U_o$};
+    \draw[fleche tension] (0.5,2.9) -- (1.9,2.9) node[midway, above] {$U_1$};
+    \draw[fleche tension] (2.9,2.9) -- (4.3,2.9) node[midway, above] {$U_2$};
+    \draw[fleche tension] (5.55,0.5) -- (5.55,1.9) node[midway, right] {$U_3$};
+\end{tikzpicture}

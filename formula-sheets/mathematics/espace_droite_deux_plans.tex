@@ -1,0 +1,9 @@
+% Droite D commune à deux plans, dirigée par n wedge n'
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}]
+  \pgfmathsetmacro{\k}{0.55}
+  \draw[matiere, fill=dzUn!15] (2.4,0,0) -- (2.4,{1.2*\k},-1.2) -- (-2.4,{1.2*\k},-1.2) -- (-2.4,0,0) -- cycle; \draw[matiere] (2.4,-2,0) -- (2.4,2.6,0) -- (-2.4,2.6,0) -- (-2.4,-2,0) -- cycle;
+  \draw[matiere, fill=dzUn!15] (2.4,0,0) -- (2.4,{-2.2*\k},2.2) -- (-2.4,{-2.2*\k},2.2) -- (-2.4,0,0) -- cycle; \draw[rayon trois, line width=1.6pt] (3,0,0) node[left] {$D$} -- (-2.9,0,0);
+  \draw[vecteur] (0.9,1.9,0) -- (0.9,1.9,1) node[right] {$\vv{n}$}; \draw[vecteur, dzUn] (1,{-1.2*\k},1.2) -- (1,{-1.2*\k+1.16},{1.2+1.16*\k}) node[above, inner sep=2pt] {$\vv{n}'$}; \node at (1.9,2.2,0) {$P$}; \node[dzUn] at (1.7,{-1.85*\k},1.85) {$P'$};
+\end{tikzpicture}

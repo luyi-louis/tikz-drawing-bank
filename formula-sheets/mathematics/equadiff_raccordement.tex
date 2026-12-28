@@ -1,0 +1,15 @@
+% Solutions de t y' = 2 y sur R : deux demi-paraboles A t^2 et B t^2, raccordées en 0 avec la tangente horizontale
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.8, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=1.05},
+    trig format plots=rad, scale only axis, xlabel={$x$ [--]}, ylabel={$y$ [--]}, xlabel style={yshift=1mm}, ylabel style={yshift=-1mm},
+    width=5.82cm, height=3.60cm, xmin=-2, xmax=2, ymin=-2, ymax=5, xtick distance=1, ytick distance=2, minor x tick num=4, minor y tick num=3, xlabel={$t$ [--]}, legend pos=north west]
+    \addplot[dzUn, line width=1.2pt, domain=-2:0, samples=40] {-0.5*x^2}; \addlegendentry{$B=-\frac12,\ A=1$}
+    \addplot[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt, domain=-2:0, samples=40] {0.5*x^2}; \addlegendentry{$B=\frac12,\ A=-\frac14$}
+    \addplot[dzUn, line width=1.2pt, forget plot, domain=0:2, samples=40] {x^2}; \addplot[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt, forget plot, domain=0:2, samples=40] {-0.25*x^2};
+  \end{axis}
+\end{tikzpicture}

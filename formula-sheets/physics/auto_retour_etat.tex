@@ -1,0 +1,10 @@
+% Retour d'état : la commande est la consigne pondérée par N, moins une combinaison K x de toutes les variables d'état
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \tikzset{b/.style={draw, thick, fill=gray!15, minimum height=7mm, minimum width=9mm, inner sep=3pt}, s/.style={draw, thick, circle, fill=white, minimum size=4.5mm, inner sep=0pt}, f/.style={thick, ->}, q/.style={font=\footnotesize, inner sep=1pt}}
+  \node[s] (s1) at (2.0,0) {}; \node[q] at ($(s1)+(145:0.40)$) {$+$}; \node[q] at ($(s1)+(-55:0.40)$) {$-$};
+  \node[b] (n) at (0.6,0) {$N$}; \node[b, minimum height=9mm] (g) at (4.6,0) {$\dot x=A\,x+B\,u$}; \node[b] (c) at (7.9,0) {$C$}; \node[b, draw=dzUn] (k) at (4.6,-1.25) {$K$};
+  \draw[f] (-0.6,0) node[left] {$e$} -- (n); \draw[f] (n) -- (s1); \draw[f] (s1) -- (g) node[pos=0.5, above] {$u$}; \draw[f] (g) -- (c) node[pos=0.45, above] {$x$}; \draw[f] (c) -- (9.2,0) node[right] {$y$};
+  \node[point] at (6.75,0) {}; \draw[f, dzUn] (6.75,0) |- (k); \draw[f, dzUn] (k) -| (s1);
+\end{tikzpicture}

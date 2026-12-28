@@ -1,0 +1,14 @@
+% Décroissance radioactive : la moitié des noyaux restants disparaît à chaque période ; tangente à l'origine et durée de vie moyenne
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.18cm, height=3.20cm, xmin=0, xmax=5, ymin=0, ymax=1, xtick={0,1,...,5}, ytick={0,0.25,...,1}, minor x tick num=4, minor y tick num=4, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=2}, xlabel={$t/T_{1/2}$ [--]}, ylabel={$N/N_0$ [--]}]
+    \addplot[dzUn, line width=1.2pt] coordinates {(0,1) (0.125,0.917) (0.25,0.8409) (0.375,0.7711) (0.5,0.7071) (0.625,0.6484) (0.75,0.5946) (0.875,0.5453) (1,0.5) (1.125,0.4585) (1.25,0.4204) (1.375,0.3856) (1.5,0.3536) (1.625,0.3242) (1.75,0.2973) (1.875,0.2726) (2,0.25) (2.125,0.2293) (2.25,0.2102) (2.375,0.1928) (2.5,0.1768) (2.625,0.1621) (2.75,0.1487) (2.875,0.1363) (3,0.125) (3.125,0.1146) (3.25,0.1051) (3.375,0.09639) (3.5,0.08839) (3.625,0.08105) (3.75,0.07433) (3.875,0.06816) (4,0.0625) (4.125,0.05731) (4.25,0.05256) (4.375,0.04819) (4.5,0.04419) (4.625,0.04053) (4.75,0.03716) (4.875,0.03408) (5,0.03125)};
+    \draw[aide, black] (axis cs:0,1) -- (axis cs:1.4427,0); \fill (axis cs:1,0.5) circle (1.6pt) (axis cs:2,0.25) circle (1.6pt) (axis cs:3,0.125) circle (1.6pt); \node[fill=white, inner sep=1pt] at (axis cs:1.75,0.09) {$\tau$};
+  \end{axis}
+\end{tikzpicture}

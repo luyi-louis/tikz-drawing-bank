@@ -1,0 +1,9 @@
+% Gaz dans un cylindre fermé par un piston : force pressante extérieure, déplacement et variation de volume
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzMatiere!60] (0,0) rectangle (2.6,1.6); \draw[trait] (4.4,0) -- (0,0) -- (0,1.6) -- (4.4,1.6); \draw[trait, fill=dzMatiereDeux] (2.6,0) rectangle (2.85,1.6); \draw[aide] (2.0,0) -- (2.0,1.6);
+  \node at (1.0,0.8) {gaz $P,\,V,\,T$}; \draw[vecteur, dzTrois] (4.2,0.8) -- (2.88,0.8) node[midway, above, text=black] {$P_{\mathrm{ext}}\,S$};
+  \draw[cote] (2.0,-0.25) -- (2.6,-0.25) node[midway, below=2.2pt, inner sep=2pt] {$\mathrm dx$}; \draw[cote] (3.6,0) -- (3.6,0.62) ; \node[right] at (3.6,0.3) {$S$}; \node[above] at (2.0,1.6) {$\mathrm dV=-S\,\mathrm dx<0$};
+\end{tikzpicture}

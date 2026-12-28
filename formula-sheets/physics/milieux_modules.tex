@@ -1,0 +1,10 @@
+% Quatre essais, quatre modules : traction, cisaillement, compression hydrostatique, compression sans expansion latérale
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{scope}[xshift=0.00cm] \draw[aide] (0,0) rectangle (1.4,1.4); \draw[trait, fill=dzMatiere] (0.12,-0.2) rectangle (1.28,1.6); \draw[vecteur, dzTrois] (0.700,1.600) -- (0.700,2.200); \draw[vecteur, dzTrois] (0.700,-0.200) -- (0.700,-0.750);  \node[align=center] at (0.7,-1.25) {$E$, $\nu$\\ traction}; \end{scope}
+  \begin{scope}[xshift=3.40cm] \draw[aide] (0,0) rectangle (1.4,1.4); \draw[trait, fill=dzMatiere] (0,0) -- (1.4,0) -- (1.75,1.4) -- (0.35,1.4) -- cycle; \draw[vecteur, dzUn] (0.500,1.580) -- (1.600,1.580); \draw[vecteur, dzUn] (0.900,-0.180) -- (-0.100,-0.180); \node[dzUn] at (0.13,0.9) {$\gamma$}; \node[align=center] at (0.7,-1.25) {$G=\mu$\\ cisaillement}; \end{scope}
+  \begin{scope}[xshift=6.80cm] \draw[aide] (0,0) rectangle (1.4,1.4); \draw[trait, fill=dzMatiere] (0.12,0.12) rectangle (1.28,1.28); \draw[vecteur, dzTrois] (0.700,1.950) -- (0.700,1.280); \draw[vecteur, dzTrois] (0.700,-0.550) -- (0.700,0.120); \draw[vecteur, dzTrois] (-0.550,0.700) -- (0.120,0.700); \draw[vecteur, dzTrois] (1.950,0.700) -- (1.280,0.700);  \node[align=center] at (0.7,-1.25) {$K$\\ pression}; \end{scope}
+  \begin{scope}[xshift=10.20cm] \draw[aide] (0,0) rectangle (1.4,1.4); \draw[line width=2.4pt, black!70] (-0.13,1.45) -- (-0.13,-0.13) -- (1.53,-0.13) -- (1.53,1.45); \draw[trait, fill=dzMatiere] (0,0) rectangle (1.4,1.15); \draw[vecteur, dzTrois] (0.700,1.850) -- (0.700,1.150);  \node[align=center] at (0.7,-1.25) {$\lambda+2\mu$\\ enceinte rigide}; \end{scope}
+\end{tikzpicture}

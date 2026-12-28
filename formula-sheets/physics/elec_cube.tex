@@ -1,0 +1,16 @@
+% Cube de douze résistances égales, courant i entre deux sommets opposés : i/3, puis i/6, puis i/3
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85}
+  \coordinate (O) at (0,0); \coordinate (X) at (2,0); \coordinate (Y) at (0,2); \coordinate (Z) at (0.9,0.75);
+  \coordinate (XY) at (2,2); \coordinate (XZ) at (2.9,0.75); \coordinate (YZ) at (0.9,2.75); \coordinate (T) at (2.9,2.75);
+  \foreach \a/\b in {O/X, O/Y, O/Z} \draw[rayon, fleche] (\a) -- (\b);
+  \foreach \a/\b in {X/XY, X/XZ, Y/XY, Y/YZ, Z/XZ, Z/YZ} \draw[rayon deux, fleche] (\a) -- (\b);
+  \foreach \a/\b in {XY/T, XZ/T, YZ/T} \draw[rayon trois, fleche=0.6] (\a) -- (\b);
+  \foreach \p in {O,X,Y,Z,XY,XZ,YZ,T} \node[circ] at (\p) {};
+  \draw[thick, ->] (-0.8,-0.3) -- (-0.08,-0.03) node[near start, below] {$i$}; \draw[thick, ->] (2.98,2.78) -- (3.7,3.05) node[near end, below] {$i$};
+  \node[below right=1pt] at (0,0) {$A$}; \node[above] at (T) {$B$};
+  \draw[rayon] (3.5,1.9) -- ++(0.4,0) node[right] {$i/3$}; \draw[rayon deux] (3.5,1.4) -- ++(0.4,0) node[right] {$i/6$}; \draw[rayon trois] (3.5,0.9) -- ++(0.4,0) node[right] {$i/3$};
+\end{tikzpicture}

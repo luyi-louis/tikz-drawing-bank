@@ -1,0 +1,9 @@
+% Protection du fer : anode sacrificielle en zinc à gauche, générateur et anode inerte à droite ; le fer devient cathode
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \foreach \X in {0,3.4} {\fill[dzUn!12] (\X,0) rectangle (\X+2.6,1.5); \draw[trait] (\X,1.9) -- (\X,0) -- (\X+2.6,0) -- (\X+2.6,1.9); \draw[thin] (\X,1.5) -- (\X+2.6,1.5); \draw[matiere] (\X+1.8,0.3) rectangle (\X+2.2,2.2); \node[font=\footnotesize, inner sep=0pt] at (\X+2.0,0.9) {Fe};}
+  \draw[trait, fill=gray!45] (0.4,0.3) rectangle (0.75,2.2); \node[font=\scriptsize, inner sep=0pt] at (0.575,0.9) {Zn}; \draw[trait, fill=gray!80] (3.85,0.3) rectangle (4.1,2.2); \draw[trait] (0.575,2.2) -- (0.575,2.8) -- (2.0,2.8) -- (2.0,2.2) (3.975,2.2) -- (3.975,2.8) -- (4.4,2.8) (5.0,2.8) -- (5.4,2.8) -- (5.4,2.2); \draw[trait, fill=white] (4.7,2.8) circle (0.3) node {\footnotesize G};
+  \draw[thick, dzUn, ->] (0.95,2.95) -- (1.6,2.95) node[midway, above=2.2pt, inner sep=2pt] {$e^-$}; \draw[thick, dzUn, ->] (5.05,2.95) -- (5.55,2.95) node[midway, above=2.2pt, inner sep=2pt] {$e^-$}; \node[below] at (1.3,-0.05) {anode sacrificielle}; \node[below] at (4.7,-0.05) {courant imposé}; \node[left, inner sep=1pt] at (3.95,2.5) {$+$}; \node[right, inner sep=1pt] at (5.45,2.5) {$-$};
+\end{tikzpicture}

@@ -1,0 +1,29 @@
+% Transformée de Fourier d'une ouverture rectangulaire de côtés a et b = 1,5 a : sinc(pi a f_x) sinc(pi b f_y)
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % carte de |T|/T(0,0), produit d'un profil en x et d'un profil en y, calculée sur un quart et retournée ; dessous, coupe f_y = 0
+    \def\N{48}\def\F{4}\pgfmathtruncatemacro\Nc{\N+2}\pgfmathsetmacro\deb{-\F/\N}% pas par demi-côté, demi-étendue ; les quarts se recouvrent d'un pas
+    \def\sinc#1{sin(pi*#1*\f)/(pi*#1*\f)}% \f est décalé de 1e-9 : jamais 0/0
+    \pgfplotsset{carte/.style={view={0}{90}, scale only axis, height=4.45cm, axis lines=box, axis line style={black!93, line width=0.8pt}, axis on top, tick align=outside, tickwidth=1mm, minor tick length=0.6mm,
+        major tick style={black!67}, minor tick style={black!50}, label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67},
+        colormap={module}{gray(0cm)=(0); gray(1cm)=(1)}, point meta min=0, point meta max=1000}}
+    \foreach \i in {-1,...,\N} {\expandafter\xdef\csname pas\i\endcsname{\fpeval{round(\F*\i/\N,4)}}\edef\f{\fpeval{\csname pas\i\endcsname+1e-9}}% profils en millièmes
+        \expandafter\xdef\csname profilx\i\endcsname{\fpeval{round(1000*abs(\sinc{1}))}}\expandafter\xdef\csname profily\i\endcsname{\fpeval{round(1000*abs(\sinc{1.5}))}}}
+    \gdef\points{}\foreach \j in {-1,...,\N} {\gdef\rang{}
+        \foreach \i in {-1,...,\N} {\xdef\rang{\rang(\csname pas\i\endcsname,\csname pas\j\endcsname,\the\numexpr\csname profilx\i\endcsname*\csname profily\j\endcsname/1000\relax)}}\xdef\points{\points\rang}}
+    \ifdefined\quartdecarte\else\newsavebox{\quartdecarte}\fi
+    \node[inner sep=0pt, outer sep=0pt, anchor=north east] at (4.45,4.45) {\global\setbox\quartdecarte=\hbox{\begin{tikzpicture}\pgfmathsetmacro\c{2.225*(1+1/\N)}
+        \begin{axis}[carte, width=\c cm, height=\c cm, hide axis, xmin=\deb, xmax=\F, ymin=\deb, ymax=\F]\edef\trace{\noexpand\addplot3[surf, shader=interp, mesh/cols=\Nc] coordinates {\points};}\trace\end{axis}\end{tikzpicture}}\copy\quartdecarte};
+    \foreach \x/\y/\sx/\sy in {0/4.45/-1/1, 4.45/0/1/-1, 0/0/-1/-1} \node[inner sep=0pt, outer sep=0pt, anchor=north east, xscale=\sx, yscale=\sy] at (\x,\y) {\copy\quartdecarte};
+    \begin{axis}[carte, width=4.45cm, tick pos=left, xmin=-\F, xmax=\F, ymin=-\F, ymax=\F, xtick={-4,-2,0,2,4}, ytick={-4,-2,0,2,4}, minor tick num=3, xticklabels={}, ylabel={$a\,f_y$ [--]}]\end{axis}
+    \begin{axis}[carte, at={(4.65cm,0)}, width=0.22cm, xmin=0, xmax=1, ymin=0, ymax=1000, xtick=\empty, ytick={0,200,...,1000}, yticklabels={{0,0},{0,2},{0,4},{0,6},{0,8},{1,0}}, minor y tick num=3,
+        ytick pos=right, yticklabel pos=right, ylabel={$|\tilde{T}|\,/\,\tilde{T}(0,0)$ [--]}]
+        \addplot3[surf, shader=interp, samples=2, samples y=2, domain=0:1, y domain=0:1000] {y};
+    \end{axis}
+    \begin{axis}[graphetechnique,% nombre pair de points : x = 0 n'en est pas
+         scale only axis, at={(0,-3.3cm)}, width=4.45cm, height=2.8cm, xmin=-\F, xmax=\F, ymin=-0.4, ymax=1.2, ytick={-0.4,0,0.4,0.8,1.2}, minor y tick num=3, xtick={-4,-2,0,2,4}, minor x tick num=3,
+        xticklabel style={yshift=-0.6mm}, yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1, use comma}, xlabel={$a\,f_x$ [--]}, ylabel={$\tilde{T}\,/\,\tilde{T}(0,0)$ [--]}]
+        \addplot[black, solid, line width=1.0pt, domain=-\F:\F, samples=240] {sin(180*x)/(3.14159265*x)};
+    \end{axis}
+\end{tikzpicture}

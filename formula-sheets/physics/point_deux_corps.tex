@@ -1,0 +1,8 @@
+% Problème à deux corps, m1 = 2 m2 : orbites circulaires autour du centre d'inertie G
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\t}{28}\pgfmathsetmacro{\ra}{1}\pgfmathsetmacro{\rb}{2}\coordinate (G) at (0,0); \coordinate (A) at (\t+180:\ra); \coordinate (B) at (\t:\rb);
+  \draw[aide] (G) circle (\ra) (G) circle (\rb); \draw[vecteur] (A) -- (B) node[pos=0.62, above left, inner sep=2pt] {$\vv r$}; \fill[white] (G) circle (2.2pt); \draw[trait] (G) circle (2.2pt); \node[below right, inner sep=3pt] at (G) {$G$};
+  \fill[dzUn] (A) circle (4.2pt); \node[dzUn, left, inner sep=7pt] at (A) {$M_1$}; \fill[dzDeux] (B) circle (3pt); \node[dzDeux, right, inner sep=5pt] at (B) {$M_2$}; \draw[vecteur, dzUn] (A) -- ++(\t-90:0.75) node[below, inner sep=2pt] {$\vv{v_1}$}; \draw[vecteur, dzDeux] (B) -- ++(\t+90:1.2) node[left, inner sep=3pt] {$\vv{v_2}$};
+\end{tikzpicture}

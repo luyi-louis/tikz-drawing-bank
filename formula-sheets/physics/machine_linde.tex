@@ -1,0 +1,9 @@
+% Liquéfaction d'un gaz par le procédé de Linde : compression, échangeur à contre-courant, détente isenthalpique, séparation
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \node[boite] (K) at (0.4,3.4) {compresseur\\refroidi}; \draw[trait, fill=dzMatiere] (3.0,2.5) rectangle (4.4,4.3); \node[rotate=90] at (4.72,3.4) {échangeur}; \draw[trait, fill=dzMatiere] (3.1,0.45) -- (3.7,0.45) -- (3.1,1.15) -- (3.7,1.15) -- cycle; \node[left] at (3.05,0.8) {détendeur};
+  \draw[rayon trois, fleche=0.2] (K.east) -| (3.4,1.15); \draw[trait] (2.6,-1.7) rectangle (4.7,0.0); \fill[dzUn!35] (2.62,-1.68) rectangle (4.68,-1.1); \draw[trait, ->] (3.4,0.45) -- (3.4,-0.45); \draw[rayon, fleche=0.42] (4.05,0.0) -- (4.05,4.0) -- (4.05,4.75) -| (K.north); \node[below] at (3.65,-1.72) {liquide, fraction $y$}; \draw[vecteur, dzUn] (2.6,-1.4) -- (1.8,-1.4);
+  \draw[vecteur] (-0.4,4.75) -- (0.3,4.75) node[pos=0, above right] {gaz neuf}; \node[above] at (2.3,4.75) {$1$}; \node[above] at (2.5,3.4) {$2$}; \node[right] at (4.1,0.9) {$1-y$};
+\end{tikzpicture}

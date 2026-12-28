@@ -1,0 +1,18 @@
+% Cavité rectiligne générale : miroirs de rayons R1 et R2, milieux d'indices n1 et n2, de longueurs d1 et d2 ; M, départ d'un aller-retour
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \def\da{1.3}\def\db{3.9}\def\h{1.6}\def\Ra{9}\def\Rb{5.5}% longueurs, demi-hauteur, rayons
+    \pgfmathsetmacro{\L}{\da+\db}\pgfmathsetmacro{\a}{asin(\h/\Ra)}\pgfmathsetmacro{\b}{asin(\h/\Rb)}\pgfmathsetmacro{\s}{\Ra-sqrt(\Ra^2-.5^2)-.05}\pgfmathsetmacro{\t}{\L-\Rb+sqrt(\Rb^2-.5^2)+.05}
+    \fill[dzMatiereDeux] ($(\Ra,0)+(180-\a:\Ra)$) arc[start angle=180-\a, end angle=180+\a, radius=\Ra] -- (\da,-\h) -- (\da,\h) -- cycle;
+    \fill[dzMatiere] (\da,\h) -- (\da,-\h) -- ($(\L-\Rb,0)+(-\b:\Rb)$) arc[start angle=-\b, end angle=\b, radius=\Rb] -- cycle;
+    \draw[thin] (\da,-\h) -- (\da,\h);
+    \draw[axe optique, ->] (-1.1,0) -- (\L+1.2,0);
+    \MiroirSpherique{(\Ra,0)}{\Ra}{180-\a}{180+\a}\MiroirSpherique{(\L-\Rb,0)}{\Rb}{-\b}{\b}
+    \node at (.7,\h-.4) {$n_1$};\node at (\da+.5,\h-.4) {$n_2$};
+    \node[point] at (0,0) {};\node[below right=1pt] at (0,0) {M};
+    \draw[->] (-.65,1.1) node[above=-1pt] {$R_1$} to[out=-90, in=180] (\s,.5);
+    \draw[->] (\L+.65,1.1) node[above=-1pt] {$R_2$} to[out=-90, in=0] (\t,.5);
+    \foreach \x in {0,\da,\L} \draw[thin, dzAide] (\x,-\h-.12) -- (\x,-\h-.5);
+    \Cote[below]{(0,-\h-.37)}{(\da,-\h-.37)}{$d_1$}\Cote[below]{(\da,-\h-.37)}{(\L,-\h-.37)}{$d_2$}
+\end{tikzpicture}

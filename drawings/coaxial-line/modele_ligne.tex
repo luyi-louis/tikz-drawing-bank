@@ -1,0 +1,19 @@
+% Tronçon de longueur dz d'une ligne coaxiale : résistance et inductance en série, résistance de fuite et capacité en parallèle
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro\h{2.8}\pgfmathsetmacro\xa{0.6}\pgfmathsetmacro\xb{9.6} % hauteur entre fils, abscisses z et z + dz
+    % R, L en ohms et henrys par mètre ; r en ohms mètres, d'où r/dz
+    \draw (-1,\h) -- (\xa,\h) to[R, l={$R_\ell\,dz$}] (3.6,\h) to[L, l={$L_\ell\,dz$}] (6.4,\h) -- (\xb+1,\h);
+    \draw (-1,0) -- (\xb+1,0);
+    \draw (6.4,\h) to[R, l_={$r_\ell/dz$}, *-*] (6.4,0);
+    \draw (7.9,\h) to[C, l={$C_\ell\,dz$}, *-*] (7.9,0);
+    \foreach \x in {-1,\xb+1} {\node[ocirc] at (\x,\h) {}; \node[ocirc] at (\x,0) {};}
+    % tronçon étudié
+    \foreach \x/\t in {\xa/z, \xb/z+dz} \draw[aide] (\x,\h+0.75) -- (\x,-0.5) node[below, black, text height=1.6ex, text depth=0.4ex] {$\t$};
+    % courants et tensions
+    \draw[fleche courant] (-0.65,\h) -- (0.25,\h) node[midway, above=2pt] {$\mathcal{I}(t,z)$};
+    \draw[fleche courant] (\xb+0.05,\h) -- (\xb+0.75,\h) node[pos=0, above right=2pt] {$\mathcal{I}(t,z+dz)$};
+    \draw[fleche tension] (-1,0.25) -- (-1,\h-0.25) node[midway, left] {$\mathcal{V}(t,z)$};
+    \draw[fleche tension] (\xb+1,0.25) -- (\xb+1,\h-0.25) node[midway, right] {$\mathcal{V}(t,z+dz)$};
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+% Deux ondes planes dont les vecteurs d'onde font l'angle alpha = 40 degrés : plans d'onde, franges brillantes et interfrange
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\a}{40}\pgfmathsetmacro{\l}{0.55}\pgfmathsetmacro{\i}{\l/(2*sin(\a/2))}
+  \begin{scope} \clip (-2.2,-1.5) rectangle (2.2,1.5);
+    \foreach \m in {-2,...,2} \draw[line width=3pt, dzTrois!35] (-2.3,\m*\i) -- (2.3,\m*\i);
+    \foreach \k in {-6,...,6}{ \draw[thin, dzUn] ($(\a/2:\k*\l)+(90+\a/2:4)$) -- ($(\a/2:\k*\l)+(-90+\a/2:4)$); \draw[thin, dzDeux] ($(-\a/2:\k*\l)+(90-\a/2:4)$) -- ($(-\a/2:\k*\l)+(-90-\a/2:4)$);}
+  \end{scope}
+  \draw[vecteur, dzUn] (-3.1,-0.9) -- ++(\a/2:0.85) node[pos=0.25, below right=-1pt and -2pt] {$\vv{k_1}$}; \draw[vecteur, dzDeux] (-3.1,0.9) -- ++(-\a/2:0.85) node[pos=0.25, above right=-1pt and -2pt] {$\vv{k_2}$};
+  \draw[cote] (2.4,0) -- (2.4,\i) node[midway, right] {$i$};
+\end{tikzpicture}

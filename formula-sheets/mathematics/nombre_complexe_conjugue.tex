@@ -1,0 +1,11 @@
+% z, son conjugué, leurs opposés : un rectangle ; z plus son conjugué vaut deux fois la partie réelle
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\x}{1.45}\pgfmathsetmacro{\y}{0.85}
+  \draw[axe] (-1.7,0) -- (4.1,0) node[below] {$\operatorname{Re}$}; \draw[axe] (0,-1.25) -- (0,1.4) node[left] {$\operatorname{Im}$};
+  \draw[aide] (\x,\y) -- (\x,-\y) -- (-\x,-\y) -- (-\x,\y) -- cycle; \draw[thin, dzTrois] (\x,\y) -- (2*\x,0) -- (\x,-\y);
+  \draw[vecteur, dzUn] (0,0) -- (\x,\y); \draw[vecteur, dzDeux] (0,0) -- (\x,-\y); \draw[vecteur, dzTrois] (0,0) -- (2*\x,0);
+  \foreach \p/\q in {-\x/\y, -\x/-\y} {\node[point] at (\p,\q) {};}
+  \node[above right, inner sep=2pt, dzUn] at (\x,\y) {$z$}; \node[below right, inner sep=2pt, dzDeux] at (\x,-\y) {$\overline z$}; \node[above left, inner sep=2pt] at (-\x,\y) {$-\overline z$}; \node[below left, inner sep=2pt] at (-\x,-\y) {$-z$}; \node[anchor=south west, inner sep=2pt, dzTrois] at (2*\x,0.05) {$z+\overline z$};
+\end{tikzpicture}

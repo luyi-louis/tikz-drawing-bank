@@ -1,0 +1,11 @@
+% Rectangle de hauteur 2 i pi : un seul pôle, i pi ; en haut, la fonction est multipliée par e^{2 i pi s}
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \newcommand{\Pole}[2][dzTrois]{\draw[#1, very thick] #2 ++(-0.08,-0.08) -- ++(0.16,0.16) #2 ++(-0.08,0.08) -- ++(0.16,-0.16);}
+
+  \draw[axe] (-2.3,0) -- (2.6,0); \draw[axe] (0,-0.35) -- (0,2.7);
+  \draw[rayon, fleche=0.18, fleche=0.41, fleche=0.7, fleche=0.92] (-1.9,0) -- (1.9,0) -- (1.9,2) -- (-1.9,2) -- cycle; \Pole{(0,1)} \node[anchor=west] at (0.08,1) {$\mathrm{i}\pi$};
+  \node[anchor=south west, inner sep=2pt] at (0.02,2.02) {$2\mathrm{i}\pi$}; \node[anchor=north] at (1.9,0) {$R$}; \node[anchor=north] at (-1.9,0) {$-R$}; \node[font=\footnotesize, fill=white, inner sep=1.5pt] at (-1,0.35) {$f(x)$}; \node[font=\footnotesize, fill=white, inner sep=1.5pt] at (-1,1.65) {$\mathrm{e}^{2\mathrm{i}\pi s}f(x)$};
+\end{tikzpicture}

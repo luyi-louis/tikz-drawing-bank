@@ -1,0 +1,10 @@
+% Doubleur de tension de Schenkel : C1 se charge à l'alternance négative, C2 reçoit le tout à la positive
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw (0,0) to[sinusoidal voltage source] (0,2) to[C, l=$C_1$] (1.8,2) to[D, l=$D_2$] (3.6,2) to[C, l_=$C_2$] (3.6,0) -- (0,0) (1.8,0) to[D, l=$D_1$] (1.8,2) (3.6,2) -- (4.3,2) node[ocirc] {} (3.6,0) -- (4.3,0) node[ocirc] {};
+  \foreach \p in {(1.8,2),(3.6,2),(1.8,0),(3.6,0)} \node[circ] at \p {}; \draw[fleche tension] (-0.5,0.6) -- (-0.5,1.4) node[midway, left] {$v$}; \draw[fleche tension] (4.3,0.2) -- (4.3,1.8) node[midway, right] {$u_s$};
+\end{tikzpicture}

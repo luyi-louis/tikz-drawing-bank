@@ -1,0 +1,18 @@
+% Doublet accolé, raies F et C
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiere] (0,1) arc[start angle=150, end angle=210, radius=2] arc[start angle=-30, end angle=30, radius=2] -- cycle;
+  \draw[trait, fill=dzMatiereDeux] (0,1) arc[start angle=30, end angle=-30, radius=2] -- (.62,-1) -- (.62,1) -- cycle;
+  \draw[axe optique] (-1.7,0) -- (2.9,0);
+  \draw[thick, black, fleche=0.4] (-1.700,0.700) -- (0.200,0.700);
+  \draw[rayon, fleche=0.45] (0.200,0.700) -- (2.800,-0.127);
+  \draw[thick, dzRouge, densely dashed] (0.200,0.650) -- (2.800,-0.177);
+  \draw[thick, black, fleche=0.4] (-1.700,-0.700) -- (0.200,-0.700);
+  \draw[rayon, fleche=0.45] (0.200,-0.700) -- (2.800,0.127);
+  \draw[thick, dzRouge, densely dashed] (0.200,-0.750) -- (2.800,0.077);
+  \node[above, inner sep=2pt] at (-0.350,1.020) {$V_1,\ \nu_1$};
+  \node[above, inner sep=2pt] at (0.700,1.020) {$V_2,\ \nu_2$};
+  \node[above, inner sep=2pt] at (2.400,0.100) {F et C};
+\end{tikzpicture}

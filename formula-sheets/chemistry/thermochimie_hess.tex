@@ -1,0 +1,8 @@
+% Loi de Hess : l'enthalpie de réaction ne dépend pas du chemin, passage par les corps simples
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \node[boite] (a) at (0,1.9) {réactifs}; \node[boite] (b) at (3.9,1.9) {produits}; \node[boite] (c) at (1.95,0) {corps simples}; \draw[vecteur, dzTrois] (a) -- (b) node[midway, above] {$\Delta_{\mathrm r}H^\circ$};
+  \draw[thick, ->] (c) -- (a) node[midway, left=2pt] {$\sum|\nu_i|\,\Delta_{\mathrm f}H^\circ_i$}; \draw[thick, ->] (c) -- (b) node[midway, right=2pt] {$\sum\nu_i\,\Delta_{\mathrm f}H^\circ_i$};
+\end{tikzpicture}

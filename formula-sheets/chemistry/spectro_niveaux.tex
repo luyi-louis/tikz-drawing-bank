@@ -1,0 +1,49 @@
+% Niveaux d'une molécule : électroniques, de vibration, de rotation, emboîtés ; échelle non respectée
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (-0.35,-0.15) -- (-0.35,3.9) node[left] {$E$};
+  \draw[very thick, black] (0.000,0.000) -- (1.700,0.000);
+  \draw[thin, black] (1.750,0.000) -- (2.350,0.000);
+  \draw[thin, black] (1.750,0.040) -- (2.350,0.040);
+  \draw[thin, black] (1.750,0.120) -- (2.350,0.120);
+  \draw[thin, black] (1.750,0.240) -- (2.350,0.240);
+  \draw[thick, black] (0.000,0.408) -- (1.700,0.408);
+  \draw[thin, black] (1.750,0.408) -- (2.350,0.408);
+  \draw[thin, black] (1.750,0.448) -- (2.350,0.448);
+  \draw[thin, black] (1.750,0.528) -- (2.350,0.528);
+  \draw[thin, black] (1.750,0.648) -- (2.350,0.648);
+  \draw[thick, black] (0.000,0.792) -- (1.700,0.792);
+  \draw[thin, black] (1.750,0.792) -- (2.350,0.792);
+  \draw[thin, black] (1.750,0.832) -- (2.350,0.832);
+  \draw[thin, black] (1.750,0.912) -- (2.350,0.912);
+  \draw[thin, black] (1.750,1.032) -- (2.350,1.032);
+  \draw[thick, black] (0.000,1.152) -- (1.700,1.152);
+  \draw[very thick, black] (0.000,2.000) -- (1.700,2.000);
+  \draw[thin, black] (1.750,2.000) -- (2.350,2.000);
+  \draw[thin, black] (1.750,2.040) -- (2.350,2.040);
+  \draw[thin, black] (1.750,2.120) -- (2.350,2.120);
+  \draw[thin, black] (1.750,2.240) -- (2.350,2.240);
+  \draw[thick, black] (0.000,2.408) -- (1.700,2.408);
+  \draw[thin, black] (1.750,2.408) -- (2.350,2.408);
+  \draw[thin, black] (1.750,2.448) -- (2.350,2.448);
+  \draw[thin, black] (1.750,2.528) -- (2.350,2.528);
+  \draw[thin, black] (1.750,2.648) -- (2.350,2.648);
+  \draw[thick, black] (0.000,2.792) -- (1.700,2.792);
+  \draw[thin, black] (1.750,2.792) -- (2.350,2.792);
+  \draw[thin, black] (1.750,2.832) -- (2.350,2.832);
+  \draw[thin, black] (1.750,2.912) -- (2.350,2.912);
+  \draw[thin, black] (1.750,3.032) -- (2.350,3.032);
+  \draw[thick, black] (0.000,3.152) -- (1.700,3.152);
+  \draw[thick, ->, dzUn] (0.250,0.000) -- (0.250,2.000);
+  \draw[thick, ->, dzTrois] (1.580,0.000) -- (1.580,0.408);
+  \draw[thick, ->, dzQuatre!80!black] (2.550,0.000) -- (2.550,0.240);
+  \node[fill=white, inner sep=1pt] at (0.550,1.580) {\footnotesize\color{dzUn}électronique};
+  \node[left, inner sep=1pt] at (1.520,0.205) {\footnotesize\color{dzTrois}vibration};
+  \node[right, inner sep=2pt] at (2.600,0.120) {\footnotesize\color{dzQuatre!80!black}rotation};
+  \node[right, inner sep=1pt] at (2.450,1.100) {\footnotesize état électronique};
+  \node[right, inner sep=1pt] at (2.450,0.800) {\footnotesize fondamental};
+  \node[right, inner sep=1pt] at (2.450,2.900) {\footnotesize état électronique};
+  \node[right, inner sep=1pt] at (2.450,2.600) {\footnotesize excité};
+\end{tikzpicture}

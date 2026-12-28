@@ -1,0 +1,12 @@
+% Schéma équivalent d'une phase, Behn-Eschenburg : alternateur, puis moteur
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \begin{scope}[xshift=0cm] \draw (0,0) to[sV] (0,2.1) -- (0.2,2.1) to[L, l=$X$] (1.5,2.1) to[R, l=$R$] (2.9,2.1) -- (3.3,2.1) (0,0) -- (3.3,0); \node[ocirc] at (3.3,2.1) {}; \node[ocirc] at (3.3,0) {};
+  \draw[fleche tension] (-0.5,0.6) -- (-0.5,1.5) node[midway, left] {$\underline{E}$}; \draw[fleche tension] (3.5,0.15) -- (3.5,1.95) node[midway, right] {$\underline{V}$}; \draw[fleche courant] (2.85,2.1) -- (3.22,2.1) node[midway, below=1pt] {$\underline{I}$}; \node[align=center] at (1.6,-0.55) {alternateur}; \end{scope}
+  \begin{scope}[xshift=5.6cm] \draw (0,0) to[sV] (0,2.1) -- (0.2,2.1) to[L, l=$X$] (1.5,2.1) to[R, l=$R$] (2.9,2.1) -- (3.3,2.1) (0,0) -- (3.3,0); \node[ocirc] at (3.3,2.1) {}; \node[ocirc] at (3.3,0) {};
+  \draw[fleche tension] (-0.5,0.6) -- (-0.5,1.5) node[midway, left] {$\underline{E}$}; \draw[fleche tension] (3.5,0.15) -- (3.5,1.95) node[midway, right] {$\underline{V}$}; \draw[fleche courant] (3.22,2.1) -- (2.85,2.1) node[midway, below=1pt] {$\underline{I}$}; \node[align=center] at (1.6,-0.55) {moteur}; \end{scope}
+\end{tikzpicture}

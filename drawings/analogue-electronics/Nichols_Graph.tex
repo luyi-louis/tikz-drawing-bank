@@ -1,0 +1,16 @@
+% Diagramme de Black-Nichols de H = 1/(1+s), gradué en pulsation
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}
+    \begin{axis}[graphetechnique,
+        width=14.00cm, height=9.26cm, xmin=-100, xmax=10, ymin=-45, ymax=5, xtick={-100,-80,...,0}, ytick={-40,-30,...,0}, minor x tick num=3, minor y tick num=4,
+        xlabel={Phase [\textdegree]}, ylabel={Gain [dB]}]
+    % omega = 10^t, t de -2 à 2
+    \addplot[black, line width=1.2pt, domain=-2:2, samples=161, variable=\t] ({-atan(10^\t)},{-10*log10(1+10^(2*\t))});
+    \addplot[only marks, mark=*, mark size=1.8pt, black] coordinates {(-5.711,-0.043) (-45,-3.010) (-84.289,-20.043)};
+    \node[anchor=north, font=\small, fill=white, inner sep=2pt] at (axis cs:-5.7,-1.6) {$\omega=0.1$ rad/s};
+    \node[anchor=north west, font=\small, fill=white, inner sep=2pt] at (axis cs:-44,-4.2) {$\omega=1$ rad/s};
+    \node[anchor=west, font=\small, fill=white, inner sep=2pt] at (axis cs:-81.5,-20.5) {$\omega=10$ rad/s};
+    \node[anchor=south east, font=\small, fill=white, inner sep=3pt] at (axis cs:7,-42) {$H=\dfrac{1}{1+s}$};
+    \end{axis}
+\end{tikzpicture}

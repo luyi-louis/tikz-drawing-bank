@@ -1,0 +1,13 @@
+% Différence de marche d'une lentille : rayon à la distance rho de l'axe, de la source S à l'infini au point M à l'infini, entre les plans tangents aux sommets
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\R}{5}\pgfmathsetmacro{\h}{2.9}\pgfmathsetmacro{\r}{2}% rayon des faces, demi-hauteur, hauteur rho
+    \pgfmathsetmacro{\e}{\R-sqrt(\R*\R-\h*\h)}\pgfmathsetmacro{\s}{\R-sqrt(\R*\R-\r*\r)}\pgfmathsetmacro{\w}{asin(\h/\R)}% demi-épaisseur, flèche à la hauteur rho, demi-angle
+    \draw[matiere] (0,\h) arc[start angle={180-\w}, end angle={180+\w}, radius=\R] arc[start angle=-\w, end angle=\w, radius=\R] -- cycle;
+    \foreach \y in {0,\r} {\draw[rayon] (-4.6,\y) -- (4.6,\y);\draw[rayon, ->] (-3.2,\y) -- (-2.7,\y);\draw[rayon, ->] (2.9,\y) -- (3.4,\y);}
+    \foreach \q in {-1,1} {\draw[aide] (\q*\e,-.45) -- (\q*\e,\r+.5);\draw[aide] (\q*\e-\q*\s,.45) -- (\q*\e-\q*\s,\r+.95);\fill (\q*\e,0) circle[radius=2pt] (\q*\e,\r) circle[radius=2pt] (\q*\e-\q*\s,\r) circle[radius=2pt];}
+    \node[above] at (-4.4,\r) {$S_\infty$};\node[above] at (4.4,\r) {$M_\infty$};
+    \node[above left=1pt] at (-\e,\r) {$A'$};\node[above right=1pt] at (\e,\r) {$B'$};
+    \node[above] at (\s-\e,\r+.95) {$A''$};\node[above] at (\e-\s,\r+.95) {$B''$};
+\end{tikzpicture}

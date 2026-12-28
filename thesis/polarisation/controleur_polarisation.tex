@@ -1,0 +1,19 @@
+% Contrôleur de polarisation à fibre : trois boucles inclinables, quart d'onde, demi-onde, quart d'onde
+% Copyright 2026 ℓouis ; écrit de zéro avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(0cm,0.970cm)}, y={(-0.469cm,-0.214cm)}, z={(0.883cm,-0.114cm)}]
+    \pgfmathsetmacro{\R}{.95}% même rayon partout : la demi-onde a deux fois plus de tours
+    \draw[rayon, fleche=.6] (0,0,-1.6) node[left] {entrée} -- (0,0,1.2);
+    \foreach \n/\ang/\tours/\nom in {1/-38/2/{\lambda/4}, 2/12/4/{\lambda/2}, 3/48/2/{\lambda/4}} {
+        \pgfmathsetmacro{\z}{3.6*\n-2.4}\pgfmathsetmacro{\c}{cos(\ang)}\pgfmathsetmacro{\s}{sin(\ang)}
+        % palette dans le plan qui contient la fibre et la direction (cos, sin)
+        \draw[trait, fill=dzMatiere, fill opacity=.8, rounded corners=3pt] ({-.18*\c},{-.18*\s},\z-1.15) -- ({2.35*\c},{2.35*\s},\z-1.15) -- ({2.35*\c},{2.35*\s},\z+1.15) -- ({-.18*\c},{-.18*\s},\z+1.15) -- cycle;
+        \foreach \k in {1,...,\tours} {\pgfmathsetmacro{\q}{\R-.09*(\k-1)}
+            \draw[rayon] plot[domain=0:360, samples=73, variable=\t] ({(\R+.1-\q*cos(\t)+.09*(\k-1)*0)*\c},{(\R+.1-\q*cos(\t))*\s},{\z+\q*sin(\t)}) -- cycle;}
+        \draw[aide] (0,0,\z+1.15) -- (2.75,0,\z+1.15);
+        \draw[rayon trois, ->] plot[domain=0:\ang, samples=20, variable=\t] ({2.5*cos(\t)},{2.5*sin(\t)},\z+1.15);
+        \node[dzTrois] at ({2.85*cos(\ang/2)},{2.85*sin(\ang/2)},\z+1.15) {$\theta_\n$};
+        \node at (-.75,0,\z) {$\nom$};}
+    \draw[rayon] (0,0,1.2) -- (0,0,8.4);
+    \draw[rayon, fleche=.6] (0,0,8.4) -- (0,0,11) node[right] {sortie};
+\end{tikzpicture}

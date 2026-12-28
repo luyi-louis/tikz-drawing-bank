@@ -1,0 +1,16 @@
+% Sommateur inverseur à n entrées : Vs = -R (V1/R1 + V2/R2 + ... + Vn/Rn)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85}
+  \draw (0,0) node[op amp] (ali) {}; \node at ([xshift=1.5mm]ali.center) {$\infty$};
+  \coordinate (S) at ($(ali.out)+(0.25,0)$); \coordinate (s) at ($(S)+(0.4,0)$); \draw (ali.out) -- (s); \node[circ] at (S) {}; \node[ocirc] at (s) {};
+  \draw[fleche tension] (s |- 0,-1.2) -- ($(s)+(0,-0.13)$) node[midway, right] {$V_s$};
+  \coordinate (A) at ($(ali.-)+(-0.35,0)$); \coordinate (B) at ($(A)+(-0.35,0)$);
+  \draw (ali.-) -- (B) (A) -- ++(0,1) coordinate (H) to[R, l=$R$] (H -| S) -- (S);
+  \foreach \y/\k in {0/1, 0.85/2, 2.35/n} {\draw ($(B)+(-1.45,\y)$) node[ocirc] {} to[R, l=$R_\k$] ($(B)+(0,\y)$); \node[left] at ($(B)+(-1.45,\y)$) {$V_\k$};}
+  \draw (B) -- ++(0,1.15) ($(B)+(0,2.35)$) -- ++(0,-0.4); \draw[thick, dash pattern=on 1pt off 3pt] ($(B)+(0,1.2)$) -- ++(0,0.7) ($(B)+(-0.72,1.5)$) -- ++(0,0.55);
+  \node[circ] at (A) {}; \node[circ] at (B) {}; \node[circ] at ($(B)+(0,0.85)$) {};
+  \draw (ali.+) -- (ali.+ -| A) -- ++(0,-0.25) node[ground] {};
+\end{tikzpicture}

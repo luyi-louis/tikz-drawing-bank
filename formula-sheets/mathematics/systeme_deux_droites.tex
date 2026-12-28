@@ -1,0 +1,10 @@
+% Deux équations à deux inconnues : droites sécantes, parallèles, confondues
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \foreach \x/\t in {0/{sécantes : une solution}, 4.2/{parallèles : aucune}, 8.4/{confondues : une infinité}} {
+    \draw[axe] (\x-0.2,0) -- (\x+3,0) node[below] {$x_1$}; \draw[axe] (\x,-0.2) -- (\x,2.4) node[left] {$x_2$}; \node at (\x+1.4,-0.85) {\t}; }
+  \draw[rayon] (0.2,0.3) -- (2.7,1.8); \draw[rayon deux] (0.3,2.1) -- (2.6,0.3); \node[point, dzTrois] at ({(2.1+0.3*1.8/2.3-0.3+0.2*0.6)/(0.6+1.8/2.3)},{0.3+0.6*((2.1+0.3*1.8/2.3-0.3+0.2*0.6)/(0.6+1.8/2.3)-0.2)}) {};
+  \draw[rayon] (4.4,0.9) -- (6.7,2.05); \draw[rayon deux] (4.6,0.3) -- (6.9,1.45);
+  \draw[dzUn, line width=2.6pt] (8.6,0.5) -- (11.1,1.75); \draw[dzDeux, thick, dashed] (8.6,0.5) -- (11.1,1.75);
+\end{tikzpicture}

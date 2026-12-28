@@ -1,0 +1,8 @@
+% Sphère pressée sur un plan : cercle de contact de rayon a, pression en demi-ellipse
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\R}{2.0}\pgfmathsetmacro{\a}{0.95}\pgfmathsetmacro{\e}{\R-sqrt(\R^2-\a^2)}
+  \draw[trait, fill=dzMatiere] (-2.6,-1.3) rectangle (2.6,0); \draw[trait, fill=dzUn!10] (-\a,0) -- (\a,0) arc[start angle={-90+asin(\a/\R)}, end angle=20, radius=\R] -- ({\R*cos(20)-2*\R*cos(20)},{\R*sin(20)+\R-\e}) arc[start angle=160, end angle={270-asin(\a/\R)}, radius=\R]; \fill[dzDeux!35] plot[domain=-\a:\a, samples=60] (\x,{-0.95*sqrt(max(0,1-(\x/\a)^2))}) -- cycle; \draw[thick, dzDeux] plot[domain=-\a:\a, samples=80] (\x,{-0.95*sqrt(max(0,1-(\x/\a)^2))}); \foreach \x in {-0.7,-0.35,0,0.35,0.7} {\draw[thin, dzDeux, ->] (\x,0) -- (\x,{-0.95*sqrt(1-(\x/\a)^2)+0.03});} \draw[very thick, dzTrois] (-\a,0) -- (\a,0);
+  \node[dzDeux, right, inner sep=3pt] at (0.75,-0.72) {$p(r)$}; \draw[cote] (0,0.28) -- (\a,0.28) node[midway, above, inner sep=2pt] {$a$}; \draw[thin] (0,0) -- (0,0.38) (\a,0) -- (\a,0.38); \draw[vecteur, dzTrois] (0,2.95) -- (0,2.45) node[pos=0.3, right, inner sep=3pt] {$F$}; \fill (0,{\R-\e}) circle (1.5pt); \draw[fin, ->] (0,{\R-\e}) -- ++(-8:\R) node[pos=0.55, above, inner sep=3pt] {$R_1$}; \node at (-1.1,1.3) {$E_1,\ \nu_1$}; \node at (-1.9,-0.95) {$E_2,\ \nu_2$};
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+% Aire en coordonnées polaires : secteurs d'angle d theta ; r(theta) = 2,6 + 0,6 cos(3 theta)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathdeclarefunction*{rpol}{1}{\pgfmathparse{2.8+0.6*cos(3*(#1))}}
+  \fill[dzMatiere] (0,0) -- plot[domain=12:80, samples=50] ({\x}:{rpol(\x)}) -- cycle; \draw[thick, fill=dzTrois!25] (0,0) -- plot[domain=40:52, samples=8] ({\x}:{rpol(\x)}) -- cycle;
+  \draw[axe] (-0.3,0) -- (3.7,0) node[below] {$x$}; \draw[axe] (0,-0.3) -- (0,3.2) node[left] {$y$};
+  \draw[rayon] plot[domain=4:88, samples=70] ({\x}:{rpol(\x)}); \draw[fin] (0,0) -- (12:{rpol(12)}) (0,0) -- (80:{rpol(80)});
+  \draw[thin, ->] (1.35,0) arc[start angle=0, end angle=40, radius=1.35]; \node at (25:1.6) {$\theta$}; \draw[thin, <->] (40:2.85) arc[start angle=40, end angle=52, radius=2.85]; \node at (46:3.2) {$\mathrm{d}\theta$};
+  \node at (63:1.7) {$r(\theta)$}; \node[right] at (12:{rpol(12)}) {$\theta_1$}; \node[above] at (80:{rpol(80)}) {$\theta_2$}; \node[below left, inner sep=2pt] at (0,0) {$O$};
+\end{tikzpicture}

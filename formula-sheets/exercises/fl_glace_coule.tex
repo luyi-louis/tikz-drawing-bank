@@ -1,0 +1,13 @@
+% Entièrement sous l'eau
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \useasboundingbox (-1.75,-1.75) rectangle (1.75,1.32);
+  \fill[dzUn!25] (-1.7,-1.7) rectangle (1.7,0);
+  \draw[thin] (-1.7,0) -- (1.7,0);
+  \draw[trait, fill=white] (-.7,-1.680) rectangle (.7,-0.280);
+  \node[font=\footnotesize] at (0,-0.980) {glace};
+  \node[font=\footnotesize] at (-1.25,-1.4) {eau};
+  \draw[trait] (-1.7,.6) -- (-1.7,-1.7) -- (1.7,-1.7) -- (1.7,.6);
+\end{tikzpicture}

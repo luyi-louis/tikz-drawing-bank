@@ -1,0 +1,19 @@
+% Gram-Schmidt : v2 en retirant à u2 son projeté sur v1, puis v3 en retirant à u3 son projeté sur Vect(v1, v2)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[aide] (1.550,1.750) -- (1.775,0.270) (1.550,1.750) -- (-0.225,1.480);
+  \draw[thin] (1.597,0.243) -- (1.570,0.421) -- (1.748,0.448) (0.178,0.027) -- (0.151,0.205) -- (-0.027,0.178);
+  \draw[vecteur, dzUn] (0,0) -- (2.300,0.350) node[right, inner sep=3pt] {$v_1=u_1$};
+  \draw[vecteur] (0,0) -- (1.550,1.750) node[above right, inner sep=2pt] {$u_2$};
+  \draw[vecteur, dzDeux] (0,0) -- (-0.225,1.480) node[above, inner sep=3pt] {$v_2$};
+  \node[point] at (0,0) {}; \node[below, inner sep=6pt] at (1.775,0.270) {projeté de $u_2$};
+  \filldraw[thin, fill=dzMatiere] (6.380,0.459) -- (4.830,-0.718) -- (8.554,-1.660) -- (10.104,-0.483) -- cycle;
+  \draw[aide] (7.745,0.967) -- (7.745,-0.696) -- (6.600,0.100) (7.745,0.967) -- (6.600,1.763);
+  \draw[thin] (7.639,-0.622) -- (7.639,-0.442) -- (7.745,-0.516);
+  \draw[vecteur, dzUn] (6.600,0.100) -- (5.850,-0.469) node[left, inner sep=2pt] {$v_1$};
+  \draw[vecteur, dzDeux] (6.600,0.100) -- (7.899,-0.229) node[right, inner sep=3pt] {$v_2$};
+  \draw[vecteur] (6.600,0.100) -- (7.745,0.967) node[right, inner sep=3pt] {$u_3$};
+  \draw[vecteur, dzTrois] (6.600,0.100) -- (6.600,1.763) node[above, inner sep=3pt] {$v_3$};
+  \node[point] at (6.600,0.100) {}; \node[below, inner sep=4pt] at (7.745,-0.696) {projeté de $u_3$}; \node[anchor=south, inner sep=3pt] at (9.75,-0.28) {$\operatorname{Vect}(v_1,v_2)$};
+\end{tikzpicture}

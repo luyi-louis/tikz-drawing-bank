@@ -1,0 +1,22 @@
+% Faisceau gaussien : surface de rayon w(z) = w_o sqrt(1 + (z/z_R)²), du waist en z = o jusqu'à la cote z
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+% contour apparent d'une surface de révolution en perspective cavalière : sin(phi) + .4 cos(phi) = .46 w'(z), phi repérant un point de la section
+\begin{tikzpicture}[dessin, banc]
+    \def\wo{.95}\def\zR{2.6}\def\Z{5.6}% waist, longueur de Rayleigh, cote du second disque
+    \pgfmathsetmacro{\wZ}{\wo*sqrt(1+(\Z/\zR)^2)}\pgfmathsetmacro{\del}{atan(.4)}
+    \tikzset{declare function={w(\z)=\wo*sqrt(1+(\z/\zR)^2); b(\z)=asin(.46*\wo^2*\z/(\zR^2*w(\z))/sqrt(1.16)); haut(\z)=b(\z)-\del; bas(\z)=180-b(\z)-\del;}}
+    \fill[dzMatiere!60] plot[domain=0:\Z, samples=61, variable=\z] ({w(\z)*cos(haut(\z))},{w(\z)*sin(haut(\z))},\z) -- plot[domain=\Z:0, samples=61, variable=\z] ({w(\z)*cos(bas(\z))},{w(\z)*sin(bas(\z))},\z) -- cycle;
+    \foreach \z/\r in {0/\wo, \Z/\wZ} \fill[dzMatiere!60] plot[domain=0:360, samples=73, variable=\t] ({\r*cos(\t)},{\r*sin(\t)},\z) -- cycle;
+    \BancLentille{0}{\wo}
+    \draw[trait] plot[domain=0:\Z, samples=61, variable=\z] ({w(\z)*cos(haut(\z))},{w(\z)*sin(haut(\z))},\z) plot[domain=0:\Z, samples=61, variable=\z] ({w(\z)*cos(bas(\z))},{w(\z)*sin(bas(\z))},\z);
+    \BancLentille{\Z}{\wZ}
+    \draw[axe optique, ->] (0,0,-.9) -- (0,0,\Z+3.6) node[right] {$z$};
+    \foreach \z/\r in {0/\wo, \Z/\wZ} {\draw[aide] (-\r-.35,0,\z) -- (\r+.45,0,\z) (0,-\r-.45,\z) -- (0,\r+.45,\z);}
+    \foreach \z in {0,\Z} \fill[dzDeux] (0,0,\z) circle[radius=2pt];
+    \draw[thin, dzAide] (\wo,0,-.1) -- (\wo,0,-1.45) (0,0,-1) -- (0,0,-1.45);
+    \draw[cote] (0,0,-1.3) -- (\wo,0,-1.3) node[midway, left] {$\omega_o=d_o/2$};
+    \draw[thin, dzAide] (\wZ,0,\Z+.1) -- (\wZ,0,\Z+2);
+    \draw[cote] (0,0,\Z+1.85) -- (\wZ,0,\Z+1.85) node[midway, right] {$\omega(z)=\omega_o\cdot \sqrt{1+\left(z/z_R\right)^2}$};
+    \node[dzDeux, anchor=north] at (-\wo-.4,0,0) {$z=o$};
+\end{tikzpicture}

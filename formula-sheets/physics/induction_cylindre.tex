@@ -1,0 +1,7 @@
+% Cylindre conducteur dans un champ axial alternatif : courants orthoradiaux, nuls sur l'axe
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe] (0,-0.7) -- (0,3.0) node[left] {$z$}; \fill[dzMatiere, fill opacity=0.8] (-1.1,0) arc[start angle=180, end angle=360, x radius=1.1, y radius=0.32] -- (1.1,2.1) arc[start angle=0, end angle=180, x radius=1.1, y radius=0.32] -- cycle; \draw[trait] (-1.1,2.1) -- (-1.1,0) arc[start angle=180, end angle=360, x radius=1.1, y radius=0.32] -- (1.1,2.1); \draw[trait, fill=dzMatiere] (0,2.1) ellipse[x radius=1.1, y radius=0.32]; \draw[aide] (-1.1,0) arc[start angle=180, end angle=0, x radius=1.1, y radius=0.32];
+  \draw[dzDeux, line width=0.5pt] (0,1.05) ellipse[x radius=0.35, y radius=0.10]; \foreach \k/\w/\q in {0.65/1.0pt/0.8,0.95/1.6pt/0.64} \draw[dzDeux, line width=\w, postaction={decorate, decoration={markings, mark=at position \q with {\arrowreversed{Stealth[length=2.4mm, width=1.8mm]}}}}] (0,1.05) ellipse[x radius=\k, y radius=0.29*\k]; \node[dzDeux, right] at (1.12,1.05) {$\vv{j}(r)$}; \draw[axe] (0,2.1) -- (0,3.0); \draw[fin, ->] (0,2.1) -- (1.1,2.1) node[midway, below, inner sep=2pt] {$a$}; \foreach \x in {-1.6,1.9} \draw[vecteur, dzUn, thick] (\x,1.6) -- ++(0,1.1); \node[dzUn, right, align=left] at (1.9,2.1) {$\vv{B}(t)$\\[-1pt] croissant}; \draw[cote] (-1.4,0) -- (-1.4,2.1) node[pos=0.35, left] {$h$};
+\end{tikzpicture}

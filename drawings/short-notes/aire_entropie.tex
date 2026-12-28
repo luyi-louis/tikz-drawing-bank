@@ -1,0 +1,13 @@
+% Transfert thermique reçu de A à B, réversible : aire sous la courbe T(s) ; rendu de B à A
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\sa}{.6}\pgfmathsetmacro{\sb}{3.0}\pgfmathsetmacro{\ta}{.8}\pgfmathsetmacro{\k}{.53}% T(s) exponentielle : isobare d'un gaz parfait
+    \fill[dzMatiere] plot[domain=\sa:\sb, samples=41] (\x,{\ta*exp(\k*(\x-\sa))}) -- (\sb,0) -- (\sa,0) -- cycle;
+    \draw[rayon] plot[domain=\sa:\sb, samples=41] (\x,{\ta*exp(\k*(\x-\sa))});
+    \draw[rayon, ->] plot[domain=2.2:2.45, samples=6] (\x,{\ta*exp(\k*(\x-\sa))}); \draw[rayon, ->] plot[domain=1.45:1.2, samples=6] (\x,{\ta*exp(\k*(\x-\sa))});
+    \draw[thin] (\sa,0) -- (\sa,\ta) (\sb,0) -- (\sb,{\ta*exp(\k*(\sb-\sa))});
+    \draw[axe] (0,0) -- (4.1,0) node[below left=1pt] {$s$}; \draw[axe] (0,0) -- (0,3.6) node[left] {$T$};
+    \node[point] at (\sa,\ta) {}; \node[above=1pt] at (\sa,\ta) {$A$}; \node[point] at (\sb,{\ta*exp(\k*(\sb-\sa))}) {}; \node[above=1pt] at (\sb,{\ta*exp(\k*(\sb-\sa))}) {$B$};
+    \draw[thin] (1.75,.6) -- (1.15,2.0); \fill (1.75,.6) circle (.8pt); \node[above, align=left] at (1.15,1.95) {$Q_{AB}>0$\\$Q_{BA}<0$};
+\end{tikzpicture}

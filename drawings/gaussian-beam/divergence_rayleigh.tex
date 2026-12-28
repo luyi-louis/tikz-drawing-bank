@@ -1,0 +1,15 @@
+% Longueur de Rayleigh z_R = pi w_o²/lambda et divergence theta = lambda/(pi w_o) en fonction du waist, lambda = 1 µm
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \def\la{1}% longueur d'onde en µm, celle qui redonne les courbes de la source
+    \pgfplotsset{waist/.style={graphetechnique, scale only axis, width=9cm, height=4cm, xmin=0, xmax=500, xtick={0,100,...,500}, minor x tick num=4, minor y tick num=4, /pgf/number format/use comma, ylabel style={at={(axis description cs:-.12,.5)}}}}
+    \begin{axis}[waist, xticklabels={}, ymin=0, ymax=1000, ytick={0,200,...,1000}, minor y tick num=3, /pgf/number format/1000 sep={\,}, ylabel={Longueur $z_R$ [mm]}]
+        \addplot[black, line width=1.2pt, domain=0:500, samples=101] {pi*x^2/\la/1000};
+        \node[anchor=north west, fill=white, inner sep=3pt] at (axis cs:20,960) {$\lambda=1$~µm};
+    \end{axis}
+    \begin{axis}[waist, at={(0,-4.5cm)}, ymin=0, ymax=80, ytick={0,20,...,80}, minor y tick num=3, xlabel={Waist $\omega_o$ [µm]}, ylabel={Divergence $\theta$ [mrad]}]
+        \addplot[black, line width=1.2pt, domain=ln(5):ln(500), samples=101] ({exp(x)},{1000*\la/(pi*exp(x))});
+        \node[anchor=north east, fill=white, inner sep=3pt] at (axis cs:480,76) {$\theta$ : demi-angle};
+    \end{axis}
+\end{tikzpicture}

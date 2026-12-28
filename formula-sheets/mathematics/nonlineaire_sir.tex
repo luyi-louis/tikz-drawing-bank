@@ -1,0 +1,15 @@
+% Modèle SIR, R0 = 2,5 : sensibles, infectés, guéris
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.8},
+    scale only axis, xlabel={Temps $\gamma\,t$ [--]}, ylabel={Fraction [--]}, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    width=6.31cm, height=3.90cm, xmin=0, xmax=15, ymin=0, ymax=1.4, xtick distance=5, ytick distance=0.2, minor x tick num=4, minor y tick num=4, legend style={font=\footnotesize}, legend columns=3, legend pos=north east, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}]
+    \addplot[dzUn, line width=1.2pt] coordinates {(0,0.999) (1.0553,0.993) (1.4322,0.987) (1.809,0.976) (2.1106,0.963) (2.3367,0.949) (2.5628,0.930) (2.7889,0.905) (3.0151,0.872) (3.1658,0.846) (3.4673,0.783) (3.7688,0.706) (4.6734,0.449) (4.9749,0.377) (5.201,0.331) (5.5025,0.280) (5.804,0.241) (6.1809,0.204) (6.5578,0.178) (7.0101,0.156) (7.5377,0.139) (8.1407,0.127) (8.8945,0.118) (9.799,0.113) (10.93,0.110) (15,0.107)}; \addlegendentry{$s$}
+    \addplot[dzTrois, dash pattern=on 2pt off 3pt, line width=1.2pt] coordinates {(0,0.001) (0.90452,0.004) (1.5075,0.009) (2.0352,0.020) (2.4121,0.034) (2.7889,0.056) (3.0905,0.080) (3.392,0.111) (3.995,0.181) (4.2965,0.210) (4.598,0.229) (4.7487,0.233) (4.8995,0.234) (5.201,0.227) (5.5025,0.211) (6.7085,0.121) (7.3116,0.084) (7.9899,0.054) (8.6683,0.034) (9.5729,0.018) (10.779,0.007) (12.362,0.002) (15,0.000)}; \addlegendentry{$i$}
+    \addplot[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt] coordinates {(0,0.000) (1.3568,0.004) (1.809,0.009) (2.1859,0.016) (2.4874,0.026) (2.7889,0.040) (3.0905,0.060) (3.3166,0.081) (3.6935,0.127) (3.9196,0.163) (4.1457,0.205) (4.5226,0.285) (5.5025,0.508) (5.8794,0.583) (6.1809,0.635) (6.5578,0.690) (6.9347,0.735) (7.3869,0.777) (7.8392,0.808) (8.3668,0.834) (8.8945,0.853) (9.4975,0.867) (10.176,0.877) (10.93,0.884) (11.91,0.888) (15,0.892)}; \addlegendentry{$g$}
+  \end{axis}
+\end{tikzpicture}

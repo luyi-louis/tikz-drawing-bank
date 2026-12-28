@@ -1,0 +1,12 @@
+% Potentiel du pendule pesant en fonction de l'abscisse x de sa masse : V = m g L (1 - racine(1 - (x/L)^2)), tracé par l'angle de -90 à 90 degrés
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \begin{axis}[graphetechnique, scale only axis, width=7.28cm, height=4.5cm,
+        xmin=-1.25, xmax=1.25, xtick distance=0.5, minor x tick num=4, ymin=0, ymax=1.2, ytick distance=0.2, minor y tick num=3,
+        xticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1}, yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1},
+        xlabel={Position $x/L$ [--]}, ylabel={Potentiel $V(x)/(mgL)$ [--]}]
+        \addplot[black, line width=1.2pt, domain=-90:90, samples=121, variable=\t] ({sin(\t)},{1-cos(\t)});
+        \node[align=center, font=\small, fill=white, fill opacity=.8, text opacity=1, inner sep=2pt] at (axis cs:0,0.8) {masse $m$, longueur $L$\\pesanteur $g$};
+    \end{axis}
+\end{tikzpicture}

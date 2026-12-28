@@ -1,0 +1,10 @@
+% Calorimètre : vase isolé, thermomètre, agitateur, corps plongé dans l'eau
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=gray!15] (0,0) -- (0,2.4) -- (0.25,2.4) -- (0.25,0.25) -- (2.95,0.25) -- (2.95,2.4) -- (3.2,2.4) -- (3.2,0) -- cycle; \fill[dzMatiere!60] (0.25,0.25) rectangle (2.95,1.7); \draw[fin] (0.25,1.7) -- (2.95,1.7);
+  \draw[trait, fill=gray!15] (-0.1,2.4) rectangle (3.3,2.6); \draw[trait, fill=dzMatiereDeux] (1.75,0.25) rectangle (2.5,0.8); \node at (2.12,0.52) {$m_2$};
+  \draw[trait, fill=white] (0.62,0.75) rectangle (0.74,3.1); \fill[dzTrois] (0.68,0.72) circle (2.4pt); \draw[very thick, dzTrois] (0.68,0.75) -- (0.68,2.2);
+  \draw[trait] (1.3,3.1) -- (1.3,0.9) (1.05,0.9) -- (1.55,0.9); \draw[cote] (1.5,2.72) -- (1.5,3.1); \node[right] at (3.35,1.25) {eau, $m_1$}; \draw[fin] (3.32,1.25) -- (2.6,1.25); \node[right] at (3.35,0.15) {isolant}; \draw[fin] (3.32,0.15) -- (3.1,0.15);
+\end{tikzpicture}

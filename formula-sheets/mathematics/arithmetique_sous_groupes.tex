@@ -1,0 +1,41 @@
+% Multiples de 4, de 6 ; leur somme : les multiples de 2, le pgcd ; leur intersection : les multiples de 12, le ppcm
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[fin, <->] (-2.80,0) -- (2.80,0); \foreach \k in {-13,...,13} {\draw[fin] (\k*0.2,-0.05) -- (\k*0.2,0.05);}
+  \node[anchor=west, inner sep=0pt, dzUn] at (-2.80,0.36) {$4\Z$};
+  \fill[dzUn] (-2.40,0) circle (1.9pt); \node[below, font=\footnotesize, inner sep=4.5pt] at (-2.40,0) {$-12$};
+  \fill[dzUn] (-1.60,0) circle (1.9pt); \node[below, font=\footnotesize, inner sep=4.5pt] at (-1.60,0) {$-8$};
+  \fill[dzUn] (-0.80,0) circle (1.9pt); \node[below, font=\footnotesize, inner sep=4.5pt] at (-0.80,0) {$-4$};
+  \fill[dzUn] (0.00,0) circle (1.9pt); \node[below, font=\footnotesize, inner sep=4.5pt] at (0.00,0) {$0$};
+  \fill[dzUn] (0.80,0) circle (1.9pt); \node[below, font=\footnotesize, inner sep=4.5pt] at (0.80,0) {$4$};
+  \fill[dzUn] (1.60,0) circle (1.9pt); \node[below, font=\footnotesize, inner sep=4.5pt] at (1.60,0) {$8$};
+  \fill[dzUn] (2.40,0) circle (1.9pt); \node[below, font=\footnotesize, inner sep=4.5pt] at (2.40,0) {$12$};
+  \draw[fin, <->] (-2.80,-1.05) -- (2.80,-1.05); \foreach \k in {-13,...,13} {\draw[fin] (\k*0.2,-1.10) -- (\k*0.2,-1.00);}
+  \node[anchor=west, inner sep=0pt, dzDeux!85!black] at (-2.80,-0.69) {$6\Z$};
+  \fill[dzDeux] (-2.40,-1.05) circle (1.9pt); \node[below, font=\footnotesize, inner sep=4.5pt] at (-2.40,-1.05) {$-12$};
+  \fill[dzDeux] (-1.20,-1.05) circle (1.9pt); \node[below, font=\footnotesize, inner sep=4.5pt] at (-1.20,-1.05) {$-6$};
+  \fill[dzDeux] (0.00,-1.05) circle (1.9pt); \node[below, font=\footnotesize, inner sep=4.5pt] at (0.00,-1.05) {$0$};
+  \fill[dzDeux] (1.20,-1.05) circle (1.9pt); \node[below, font=\footnotesize, inner sep=4.5pt] at (1.20,-1.05) {$6$};
+  \fill[dzDeux] (2.40,-1.05) circle (1.9pt); \node[below, font=\footnotesize, inner sep=4.5pt] at (2.40,-1.05) {$12$};
+  \draw[fin, <->] (-2.80,-2.1) -- (2.80,-2.1); \foreach \k in {-13,...,13} {\draw[fin] (\k*0.2,-2.15) -- (\k*0.2,-2.05);}
+  \node[anchor=west, inner sep=0pt, dzTrois] at (-2.80,-1.74) {$4\Z+6\Z=2\Z$};
+  \fill[dzTrois] (-2.40,-2.1) circle (1.9pt); \node[below, font=\footnotesize, inner sep=4.5pt] at (-2.40,-2.1) {$-12$};
+  \fill[dzTrois] (-2.00,-2.1) circle (1.9pt);
+  \fill[dzTrois] (-1.60,-2.1) circle (1.9pt); \node[below, font=\footnotesize, inner sep=4.5pt] at (-1.60,-2.1) {$-8$};
+  \fill[dzTrois] (-1.20,-2.1) circle (1.9pt);
+  \fill[dzTrois] (-0.80,-2.1) circle (1.9pt); \node[below, font=\footnotesize, inner sep=4.5pt] at (-0.80,-2.1) {$-4$};
+  \fill[dzTrois] (-0.40,-2.1) circle (1.9pt);
+  \fill[dzTrois] (0.00,-2.1) circle (1.9pt); \node[below, font=\footnotesize, inner sep=4.5pt] at (0.00,-2.1) {$0$};
+  \fill[dzTrois] (0.40,-2.1) circle (1.9pt);
+  \fill[dzTrois] (0.80,-2.1) circle (1.9pt); \node[below, font=\footnotesize, inner sep=4.5pt] at (0.80,-2.1) {$4$};
+  \fill[dzTrois] (1.20,-2.1) circle (1.9pt);
+  \fill[dzTrois] (1.60,-2.1) circle (1.9pt); \node[below, font=\footnotesize, inner sep=4.5pt] at (1.60,-2.1) {$8$};
+  \fill[dzTrois] (2.00,-2.1) circle (1.9pt);
+  \fill[dzTrois] (2.40,-2.1) circle (1.9pt); \node[below, font=\footnotesize, inner sep=4.5pt] at (2.40,-2.1) {$12$};
+  \draw[fin, <->] (-2.80,-3.15) -- (2.80,-3.15); \foreach \k in {-13,...,13} {\draw[fin] (\k*0.2,-3.20) -- (\k*0.2,-3.10);}
+  \node[anchor=west, inner sep=0pt, black] at (-2.80,-2.79) {$4\Z\cap6\Z=12\Z$};
+  \fill[black] (-2.40,-3.15) circle (1.9pt); \node[below, font=\footnotesize, inner sep=4.5pt] at (-2.40,-3.15) {$-12$};
+  \fill[black] (0.00,-3.15) circle (1.9pt); \node[below, font=\footnotesize, inner sep=4.5pt] at (0.00,-3.15) {$0$};
+  \fill[black] (2.40,-3.15) circle (1.9pt); \node[below, font=\footnotesize, inner sep=4.5pt] at (2.40,-3.15) {$12$};
+\end{tikzpicture}

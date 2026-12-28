@@ -1,0 +1,8 @@
+% Quotient de 1+i racine de 3 par 1+i : argument pi/3 - pi/4 = pi/12
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\u}{1.5}\pgfmathsetmacro{\w}{\u*sqrt(2)}
+  \draw[axe] (-0.3,0) -- (3.4,0) node[below] {$\operatorname{Re}$}; \draw[axe] (0,-0.3) -- (0,3.1) node[left] {$\operatorname{Im}$}; \draw[aide] (\w,0) arc (0:90:\w); \draw[aide] ({\w*cos(15)},0) -- (15:\w);
+  \draw[vecteur, dzUn] (0,0) -- (60:2*\u) node[right] {$1+\ii\sqrt3$}; \draw[vecteur, dzDeux] (0,0) -- (45:\w) node[right] {$1+\ii$}; \draw[vecteur, dzTrois] (0,0) -- (15:\w) node[right] {quotient}; \draw[fin] (1.4,0) arc (0:15:1.4); \node[below] at (1.4,0) {$\frac{\pi}{12}$}; \draw[fin] (45:1.4) arc (45:60:1.4); \node at (52.5:1.78) {$\frac{\pi}{12}$};
+\end{tikzpicture}

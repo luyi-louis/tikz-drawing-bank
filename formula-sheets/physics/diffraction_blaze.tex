@@ -1,0 +1,8 @@
+% Réseau à échelettes : rayons incident et diffracté symétriques par rapport à la normale n de la facette, inclinée de gamma
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \filldraw[matiere] (0,-0.45) -- (0,0.690) -- (1.550,0) -- (1.550,0.690) -- (3.100,0) -- (3.100,0.690) -- (4.650,0) -- (4.650,-0.45) -- cycle; \draw[axe optique] (2.325,0.345) -- (2.325,2.945) node[above] {$\vv{N}$}; \draw[axe optique, dzTrois] (2.325,0.345) -- (3.383,2.720) node[above right=-2pt and -2pt] {$\vv{n}$};
+  \draw[rayon, fleche] (4.532,1.519) -- (2.325,0.345); \draw[rayon deux, ->] (2.325,0.345) -- (1.756,2.625) node[left=1pt] {ordre $p$}; \draw[thin] (2.325,2.295) arc[start angle=90.00, end angle=66.00, radius=1.95]; \node at (2.827,2.487) {$\gamma$}; \draw[thin] (2.325,1.695) arc[start angle=90.00, end angle=28.00, radius=1.35]; \node at (3.528,1.369) {$i$};
+  \draw[cote] (0,-0.65) -- (1.55,-0.65) node[midway, below] {$a$}; \draw[thin] (0.930,0) arc[start angle=180, end angle=156.00, radius=0.62]; \node at (0.720,0.13) {$\gamma$}; \draw[aide] (0,0) -- (1.55,0);
+\end{tikzpicture}

@@ -1,0 +1,16 @@
+% Machine synchrone bipolaire : rotor aimanté, stator triphasé ; coupe perpendiculaire à l'axe
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiere, even odd rule] (0,0) circle (1.75) circle (1.4);
+  \draw[thick, dzUn, fill=white] (0.000,1.575) circle (1.2mm);  \draw[thick, dzUn, fill=white] (0.000,-1.575) circle (1.2mm); \draw[thin, dash pattern=on 4pt off 2pt on 1pt off 2pt, black!55] (0.050,0.000) -- (1.380,0.000);
+  \node[dzUn, font=\footnotesize] at (1.575,0.000) {1};
+  \draw[thick, dzDeux, fill=white] (-1.364,-0.788) circle (1.2mm);  \draw[thick, dzDeux, fill=white] (1.364,0.787) circle (1.2mm); \draw[thin, dash pattern=on 4pt off 2pt on 1pt off 2pt, black!55] (-0.025,0.043) -- (-0.690,1.195);
+  \node[dzDeux, font=\footnotesize] at (-0.787,1.364) {2};
+  \draw[thick, dzTrois, fill=white] (1.364,-0.788) circle (1.2mm);  \draw[thick, dzTrois, fill=white] (-1.364,0.787) circle (1.2mm); \draw[thin, dash pattern=on 4pt off 2pt on 1pt off 2pt, black!55] (-0.025,-0.043) -- (-0.690,-1.195);
+  \node[dzTrois, font=\footnotesize] at (-0.788,-1.364) {3};
+
+  \draw[trait, fill=dzMatiereDeux, rotate=58] (-1.1,-0.32) rectangle (1.1,0.32); \node[rotate=58] at (58:0.8) {N}; \node[rotate=58] at (238:0.8) {S}; \fill (0,0) circle (0.8mm); \draw[vecteur, dzUn] (58:1.12) -- (58:2.25) node[right, inner sep=2pt] {$\vv{B_r}$}; \draw[->, thick] (143:0.95) arc[start angle=143, end angle=195, radius=0.95]; \node at (169:0.66) {$\Omega$};
+  \draw[thin] (-35:1.6) -- (2.3,-1.3) node[right] {stator, trois phases}; \draw[thin] (0,-0.45) -- (2.3,-1.9) node[right] {rotor : aimant ou bobine};
+\end{tikzpicture}

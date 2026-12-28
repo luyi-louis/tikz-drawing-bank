@@ -1,0 +1,18 @@
+% Système à trois niveaux : pompe en orange, laser en bleu, émission spontanée en vert, autres désexcitations en noir
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, transition/.append style={shorten >=1pt, shorten <=1pt}, pompe/.style={transition, dzDeux!80!black}]
+    \draw[axe, dashed] (-1.5,-0.4) -- (-1.5,5.2) node[above] {énergie};
+    \foreach \i/\x/\y in {1/0/0, 2/5.0/2.8, 3/0/4.5} \draw[niveau] (\x,\y) -- (9.6,\y) node[right] {$\i,~N_\i$};
+    % pompe, de 1 à 3
+    \draw[pompe] (1.0,0) -- (1.0,4.5) node[pos=0.75, left] {$\sigma\Phi_p\cdot  N_1$};
+    \draw[pompe] (1.4,4.5) -- (1.4,0) node[pos=0.25, right] {$\sigma\Phi_p\cdot  N_3$};
+    % désexcitations du niveau 3
+    \draw[transition] (3.9,4.5) -- (3.9,0) node[pos=0.7, left] {$\gamma_{31}\cdot  N_3$};
+    \draw[transition] (5.9,4.5) -- (5.9,2.8) node[midway, right] {$\gamma_{32}\cdot  N_3$};
+    % du niveau 2 au niveau 1 : émission spontanée, puis effet laser
+    \draw[transition, dzQuatre] (5.5,2.8) -- (5.5,0) node[pos=0.65, right] {$\gamma_{21}\cdot  N_2$};
+    \draw[transition, dzUn] (8.4,0) -- (8.4,2.8) node[pos=0.75, left] {$\sigma_L\Phi\cdot  N_1$};
+    \draw[transition, dzUn] (8.8,2.8) -- (8.8,0) node[pos=0.65, right] {$\sigma_L\Phi\cdot  N_2$};
+    \node[right, dzUn] at (8.8,1.6) {effet laser};
+\end{tikzpicture}

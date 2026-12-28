@@ -1,0 +1,8 @@
+% Arbre dans un palier à jeu : la réaction est tangente au cercle de frottement de rayon r sin(phi)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\r}{1.15}\pgfmathsetmacro{\f}{28}\pgfmathsetmacro{\q}{\r*sin(\f)}\pgfmathsetmacro{\J}{0.16}\coordinate (C) at ({-90-\f}:-\J);
+  \fill[dzMatiere, even odd rule] (-1.9,-1.75) rectangle (1.9,1.95) (C) circle (\r+\J); \draw[trait] (-1.9,-1.75) rectangle (1.9,1.95) (C) circle (\r+\J); \draw[trait, fill=dzUn!12] (0,0) circle (\r); \fill (0,0) circle (1.6pt); \draw[aide] (0,0) circle (\q);
+  \draw[vecteur, dzTrois] (0,0) -- (0,-0.85) node[pos=0.7, right, inner sep=5pt] {$\vv F$}; \draw[vecteur, dzDeux] ({-90-\f}:\r) -- ++(0,0.85) node[left, inner sep=4pt] {$\vv R$}; \draw[thin] ({-90-\f}:\r) -- (0,0); \fill[dzTrois] ({-90-\f}:\r) circle (1.9pt); \draw[thin] (0,-0.66) arc[start angle=-90, end angle=-90-\f, radius=0.66]; \node at (-90-0.56*\f:0.86) {$\varphi$}; \draw[thick, ->] (15:0.75) arc[start angle=15, end angle=105, radius=0.75]; \node at (58:0.98) {$\omega$}; \draw[thin] (8:\q) -- (2.1,0.35) node[right, inner sep=2pt] {$r\sin\varphi$};
+\end{tikzpicture}

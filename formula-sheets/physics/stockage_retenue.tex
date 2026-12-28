@@ -1,0 +1,10 @@
+% Pompage-turbinage : lac haut, conduite, groupe réversible, lac bas, dénivelé
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzUn!25] (0.15,3) -- (1.75,3) -- (1.45,2.5) -- (0.45,2.5) -- cycle; \draw[dzUn, thick] (0.15,3) -- (1.75,3); \fill[dzUn!25] (4.35,0.6) -- (6.15,0.6) -- (5.9,0.1) -- (4.6,0.1) -- cycle; \draw[dzUn, thick] (4.35,0.6) -- (6.15,0.6);
+  \draw[trait] (-0.3,3.25) -- (0,3.25) -- (0.45,2.5) -- (1.45,2.5) -- (1.9,3.25) -- (2.3,3.25) -- (3.1,0.85) -- (4.2,0.85) -- (4.6,0.1) -- (5.9,0.1) -- (6.3,0.85) -- (6.6,0.85);
+  \draw[dzUn, line width=2.2pt] (1.3,2.5) -- (2.75,-0.1) -- (3.3,-0.1) (3.7,-0.1) -- (4.4,-0.1) -- (4.75,0.1); \draw[trait, fill=white] (3.5,-0.1) circle (0.27) node[font=\footnotesize] {T}; \draw[trait] (3.5,-0.37) -- (3.5,-0.62); \draw[trait, fill=white] (3.5,-0.89) circle (0.27) node[font=\footnotesize] {G};
+  \draw[->, thick, dzUn] (1.25,1.65) -- (1.75,0.75) node[left, inner sep=4pt, font=\footnotesize, black] {turbinage}; \draw[fin, dashed] (1.75,3) -- (6.5,3); \draw[<->, thin] (5.6,0.6) -- (5.6,3) node[midway, right] {$H$}; \node[font=\footnotesize] at (0.95,3.45) {volume $V$};
+\end{tikzpicture}

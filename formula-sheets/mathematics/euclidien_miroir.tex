@@ -1,0 +1,16 @@
+% Réflexion d'une base orthonormée directe : l'image est indirecte, son troisième vecteur est l'opposé du produit vectoriel des deux premiers
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \filldraw[thin, fill=dzMatiere] (0.650,-0.552) -- (-0.747,-1.536) -- (-0.747,1.195) -- (0.650,2.180) -- cycle;
+  \draw[vecteur, dzUn] (1.970,-0.463) -- (1.320,-0.921) node[below left, inner sep=2pt] {$e_1$};
+  \draw[vecteur, dzDeux] (1.970,-0.463) -- (3.096,-0.727) node[right, inner sep=3pt] {$e_2$};
+  \draw[vecteur, dzTrois] (1.970,-0.463) -- (1.970,0.725) node[above, inner sep=3pt] {$e_3=e_1\wedge e_2$};
+  \node[point] at (1.970,-0.463) {};
+  \draw[vecteur, dzUn] (-1.970,0.463) -- (-2.620,0.005) node[below, inner sep=4pt] {$f(e_1)$};
+  \draw[vecteur, dzDeux] (-1.970,0.463) -- (-3.096,0.727) node[above, inner sep=4pt] {$f(e_2)$};
+  \draw[vecteur, dzTrois] (-1.970,0.463) -- (-1.970,1.650) node[above, inner sep=3pt] {$f(e_3)$};
+  \draw[vecteur, dzTrois, dashed] (-1.970,0.463) -- (-1.970,-0.725) node[below, inner sep=3pt] {$f(e_1)\wedge f(e_2)$};
+  \node[point] at (-1.970,0.463) {};
+  \node[below, inner sep=5pt] at (-0.747,-1.536) {miroir};
+\end{tikzpicture}

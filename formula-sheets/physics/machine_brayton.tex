@@ -1,0 +1,23 @@
+% Cycle de Joule (turbine à gaz), rapport de pression 8, en diagramme (T,s) : deux isentropiques et deux isobares
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.50cm, height=3.40cm, xmin=-0.2, xmax=1.2, ymin=0, ymax=5, xtick={0,0.4,0.8,1.2}, ytick={0,1,...,5}, minor x tick num=3, minor y tick num=4, xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={$(s-s_1)/c_P$ [--]}, ylabel={$T/T_1$ [--]}]
+    \addplot[draw=none, fill=black!12] coordinates {(0,1) (0,1.406) (0,1.811) (0,1.811) (0.0671,1.937) (0.13,2.063) (0.1891,2.189) (0.245,2.314) (0.2979,2.44) (0.3481,2.566) (0.396,2.691) (0.4416,2.817) (0.4853,2.943) (0.5271,3.069) (0.5672,3.194) (0.6058,3.32) (0.643,3.446) (0.6788,3.571) (0.7134,3.697) (0.7469,3.823) (0.7792,3.949) (0.8106,4.074) (0.841,4.2) (0.841,4.2) (0.841,3.259) (0.841,2.319) (0.841,2.319) (0.8106,2.249) (0.7792,2.18) (0.7469,2.11) (0.7134,2.041) (0.6788,1.972) (0.643,1.902) (0.6058,1.833) (0.5672,1.763) (0.5271,1.694) (0.4853,1.625) (0.4416,1.555) (0.396,1.486) (0.3481,1.416) (0.2979,1.347) (0.245,1.278) (0.1891,1.208) (0.13,1.139) (0.0671,1.069) (0,1)} -- cycle;
+    \addplot[black, line width=1.2pt] coordinates {(0,1) (0,1.406) (0,1.811)};
+    \addplot[dzTrois, line width=1.2pt] coordinates {(0,1.811) (0.0671,1.937) (0.13,2.063) (0.1891,2.189) (0.245,2.314) (0.2979,2.44) (0.3481,2.566) (0.396,2.691) (0.4416,2.817) (0.4853,2.943) (0.5271,3.069) (0.5672,3.194) (0.6058,3.32) (0.643,3.446) (0.6788,3.571) (0.7134,3.697) (0.7469,3.823) (0.7792,3.949) (0.8106,4.074) (0.841,4.2)};
+    \addplot[black, line width=1.2pt] coordinates {(0.841,4.2) (0.841,3.259) (0.841,2.319)};
+    \addplot[dzUn, line width=1.2pt] coordinates {(0.841,2.319) (0.8106,2.249) (0.7792,2.18) (0.7469,2.11) (0.7134,2.041) (0.6788,1.972) (0.643,1.902) (0.6058,1.833) (0.5672,1.763) (0.5271,1.694) (0.4853,1.625) (0.4416,1.555) (0.396,1.486) (0.3481,1.416) (0.2979,1.347) (0.245,1.278) (0.1891,1.208) (0.13,1.139) (0.0671,1.069) (0,1)};
+    \draw[black, line width=1.2pt, -{Stealth[length=2.4mm, width=1.8mm]}] (axis cs:0,1.35) -- (axis cs:0,1.56);
+    \draw[dzTrois, line width=1.2pt, -{Stealth[length=2.4mm, width=1.8mm]}] (axis cs:0.4853,2.943) -- (axis cs:0.5083,3.012);
+    \draw[black, line width=1.2pt, -{Stealth[length=2.4mm, width=1.8mm]}] (axis cs:0.841,3.4) -- (axis cs:0.841,3.12);
+    \draw[dzUn, line width=1.2pt, -{Stealth[length=2.4mm, width=1.8mm]}] (axis cs:0.5271,1.694) -- (axis cs:0.5041,1.656);
+    \fill (axis cs:0,1) circle (1.6pt) node[left=-0.5pt] {$1$}; \fill (axis cs:0,1.811) circle (1.6pt) node[left=-0.5pt] {$2$}; \fill (axis cs:0.841,4.2) circle (1.6pt) node[right=-0.5pt] {$3$}; \fill (axis cs:0.841,2.319) circle (1.6pt) node[right=-0.5pt] {$4$};
+    \node[above left] at (axis cs:0.45,2.8) {$P_2$}; \node[below right] at (axis cs:0.45,1.55) {$P_1$};
+  \end{axis}
+\end{tikzpicture}

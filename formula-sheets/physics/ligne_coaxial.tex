@@ -1,0 +1,8 @@
+% Câble coaxial en coupe : champ électrique radial (bleu), champ magnétique circulaire (orange, tirets), courant vers le lecteur dans l'âme et vers le fond dans la tresse
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \fill[dzMatiereDeux] (0,0) circle (1.95); \fill[black!5] (0,0) circle (1.7); \draw[trait] (0,0) circle (1.95) (0,0) circle (1.7); \draw[trait, fill=dzMatiereDeux] (0,0) circle (0.5);
+  \foreach \t in {0,45,...,315} \draw[thick, dzUn, ->, >={Stealth[length=2mm, width=1.6mm]}] (\t:0.5) -- (\t:1.68); \foreach \r in {0.85,1.25} \draw[thick, dzDeux, dash pattern=on 4pt off 2.5pt, ->] (22:\r) arc[start angle=22, end angle=380, radius=\r]; \VersNous{(0,0)}
+  \draw[fin] (0.35,-0.35) -- (1.75,-1.9) node[right, inner sep=2pt] {âme, rayon $R_1$}; \draw[fin] (1.55,0.95) -- (2.15,1.35) node[right, inner sep=2pt] {tresse, rayon intérieur $R_2$}; \draw[fin] (1.42,-0.5) -- (2.25,-0.6) node[right, inner sep=2pt] {isolant $\varepsilon_r$}; \node[dzUn] at (2.65,0.55) {$\vv{E}$}; \draw[fin, dzUn] (2.4,0.5) -- (1.4,0.05); \node[dzDeux] at (-2.35,0.95) {$\vv{B}$}; \draw[fin, dzDeux] (-2.15,0.85) -- (-1.1,0.62);
+\end{tikzpicture}

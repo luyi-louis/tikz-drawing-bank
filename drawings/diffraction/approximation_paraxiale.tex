@@ -1,0 +1,26 @@
+% Approximation paraxiale : sphère des vecteurs d'onde de rayon k, étendue Delta k_x (à gauche) et écart Delta k_z = k_z - k (à droite) d'un faisceau de demi-angle theta
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, banc, y={(-.3cm,-.26cm)}]
+    % (k_x, k_y, k_z) : k_x vers le haut, k_y vers l'avant, k_z vers la droite ; contour de la sphère et équateur
+    \pgfmathsetmacro{\k}{2.6}\pgfmathsetmacro{\t}{30}\pgfmathsetmacro{\kx}{\k*sin(\t)}\pgfmathsetmacro{\kz}{\k*cos(\t)}
+    \def\sphere#1{% #1 position du plan (k_x, k_y) déplacé
+        \fill[dzMatiere, fill opacity=.6] (3.1,3.4,#1) -- (3.1,-3.4,#1) -- (-3.1,-3.4,#1) -- (-3.1,3.4,#1) -- cycle;
+        \draw[trait] plot[domain=0:360, samples=91, variable=\u] ({\k*sin(\u)},0,{\k*cos(\u)}) -- cycle;
+        \draw[thin, dashed] plot[domain=180:360, samples=61, variable=\u] ({-.26*\k*sin(\u)},0,{\k*cos(\u)});\draw[thin] plot[domain=0:180, samples=61, variable=\u] ({-.26*\k*sin(\u)},0,{\k*cos(\u)});% équateur : arrière en tirets, avant en trait plein, extrémités sur le contour
+        \draw[axe] (0,0,0) -- (3.3,0,0) node[left] {$k_x$};\draw[axe] (0,0,0) -- (0,4.4,0) node[below left=-2pt] {$k_y$};\draw[axe] (0,0,0) -- (0,0,4.1) node[right] {$k_z$};
+        \draw[vecteur, dzUn] (0,0,0) -- (\kx,0,\kz) node[pos=.6, above left=-2pt] {$\vec k$};
+        \draw[thin] plot[domain=0:\t, samples=20, variable=\u] ({.9*sin(\u)},0,{.9*cos(\u)});\node at ({1.15*sin(\t/2)},0,{1.15*cos(\t/2)}) {$\theta$};}
+    \begin{scope}
+        \sphere{0}
+        \draw[dzDeux, line width=2.4pt] plot[domain=-\t:\t, samples=31, variable=\u] ({\k*sin(\u)},0,{\k*cos(\u)});
+        \foreach \s in {-1,1} \draw[aide] (\s*\kx,0,\kz) -- (\s*\kx,0,\k+.75);
+        \draw[cote, dzDeux] (-\kx,0,\k+.6) -- (\kx,0,\k+.6) node[pos=.8, right] {$\Delta k_x$};
+    \end{scope}
+    \begin{scope}[shift={(0,0,8.6)}]
+        \sphere{\k}
+        \draw[thin, dashed] (-2.4,0,\k) -- (2.4,0,\k) (0,-2.2,\k) -- (0,2.2,\k);
+        \draw[dzTrois, line width=2.4pt, line cap=butt] (\kx,0,\kz) -- (\kx,0,\k);
+        \draw[thin, dzTrois] ({\kx+.06},0,{(\k+\kz)/2}) -- ++(.45,0,.6) node[right=-2pt, inner sep=2pt] {$\Delta k_z=k_z-k$};
+    \end{scope}
+\end{tikzpicture}

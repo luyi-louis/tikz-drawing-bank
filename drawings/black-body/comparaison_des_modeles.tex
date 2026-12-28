@@ -1,0 +1,16 @@
+% Densité spectrale d'énergie du corps noir à 5000 K : loi de Rayleigh-Jeans (classique) et loi de Planck (quantique)
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]% x en THz, y en fJ / m^3 / Hz ; 8 pi h / c^3 = 6,1806e-7, h / k T = 9,5985e-3, 8 pi k T / c^3 = 6,4392e-5
+    \begin{axis}[graphetechnique, scale only axis, width=9.72cm, height=6cm, xmin=0, xmax=1000, ymin=0, ymax=1.4, xtick distance=200, ytick distance=0.2, minor x tick num=3, minor y tick num=3,
+        /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1},
+        xlabel={Fréquence $\nu$ [THz]}, ylabel={Densité spectrale $\rho(\nu)$ [fJ\,m$^{-3}$\,Hz$^{-1}$]}]
+        \addplot[courbea, domain=0:136.5, samples=60] {6.4392e-5*x^2};
+        \addplot[courbeb, domain=1:1000, samples=121] {6.1806e-7*x^3/(exp(9.5985e-3*x)-1)};
+        \draw[thick, oiBleu, ->] (axis cs:136.5,1.2) -- (axis cs:146.5,1.375);
+        \node[anchor=west, oiBleu, fill=white, fill opacity=.85, text opacity=1, inner sep=1.5pt] at (axis cs:170,1.11) {vers la \guillemotleft\,catastrophe ultraviolette\,\guillemotright};
+        \node[anchor=west, oiBleu, fill=white, fill opacity=.85, text opacity=1, inner sep=1.5pt] at (axis cs:170,1.23) {loi de Rayleigh-Jeans (classique)};
+        \node[anchor=west, oiVermillon, fill=white, fill opacity=.85, text opacity=1, inner sep=1.5pt] at (axis cs:400,0.97) {loi de Planck (quantique)};
+        \node[anchor=north east, draw=black!18, fill=white, inner sep=3pt] at (axis cs:985,1.375) {$T=5000$ K};
+    \end{axis}
+\end{tikzpicture}

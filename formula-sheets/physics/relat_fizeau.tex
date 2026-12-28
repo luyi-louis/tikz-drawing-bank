@@ -1,0 +1,11 @@
+% Expérience de Fizeau : un faisceau suit toujours l'eau, l'autre va toujours contre elle
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+
+  \draw[trait, fill=dzMatiere] (0,0.55) rectangle (4,0.95); \draw[trait, fill=dzMatiere] (0,-0.95) rectangle (4,-0.55); \draw[vecteur, dzDeux] (1.6,1.25) -- (2.5,1.25) node[right, text=black] {eau, $V$}; \draw[vecteur, dzDeux] (2.5,-1.25) -- (1.6,-1.25);
+  \draw[rayon, fleche=0.3] (-0.75,0) -- (-0.75,0.8) -- (4.75,0.8); \draw[rayon] (4.75,0.8) -- (4.75,-0.7); \draw[rayon, fleche=0.7] (4.75,-0.7) -- (-0.7,-0.7);
+  \draw[rayon deux, fleche=0.3] (-0.75,0) -- (-0.75,-0.8) -- (4.85,-0.8); \draw[rayon deux] (4.85,-0.8) -- (4.85,0.7); \draw[rayon deux, fleche=0.7] (4.85,0.7) -- (-0.7,0.7);
+  \Miroir{(5.1,0.5)}{(4.5,1.1)} \Miroir{(4.5,-1.1)}{(5.1,-0.5)} \draw[boite, minimum width=0mm] (-1.35,-0.35) rectangle (-0.55,0.35); \node at (-0.95,0) {$S,E$}; \node[dzUn] at (2,0.25) {1, avec l'eau}; \node[dzDeux] at (2,-0.25) {2, contre l'eau};
+\end{tikzpicture}

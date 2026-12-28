@@ -1,0 +1,8 @@
+% Même collision vue du laboratoire puis du référentiel du centre de masse ; masses égales, p1 = 2mc : p* = 0,79 mc, flèches à l'échelle
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[vecteur, dzUn] (-1.900,0) -- (0,0) node[midway, above, text=black] {$\vv{p_1}$}; \fill[dzUn] (-1.900,0) circle (2.4pt); \fill[dzDeux] (0.5,0) circle (2.4pt) node[above, text=black] {$m_2$, au repos}; \node[left] at (-2.2,0) {$\mathcal R$};
+  \begin{scope}[shift={(-0.3,-1.15)}] \draw[vecteur, dzUn] (-0.897,0) -- (-0.15,0) node[midway, above, text=black] {$\vv{p}^*$}; \fill[dzUn] (-0.897,0) circle (2.4pt); \draw[vecteur, dzDeux] (0.897,0) -- (0.15,0) node[midway, above, text=black] {$-\vv{p}^*$}; \fill[dzDeux] (0.897,0) circle (2.4pt); \node[left] at (-1.9,0) {$\mathcal R^*$}; \end{scope}
+\end{tikzpicture}

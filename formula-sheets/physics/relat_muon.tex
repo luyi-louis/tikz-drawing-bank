@@ -1,0 +1,8 @@
+% Muon cosmique, gamma = 10, à l'échelle : longue chute et vie dilatée vues du sol, atmosphère contractée vue du muon
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzMatiere] (0,0) rectangle (2.3,-0.3); \draw[trait] (0,0) -- (2.3,0); \draw[cote] (0.3,0) -- (0.3,3.4) node[midway, left, inner sep=2pt] {$H$}; \draw[thin, dashed] (0,3.4) -- (2.3,3.4); \fill[dzUn] (1.2,3.4) circle (2.2pt) node[above, text=black] {$\mu$, vie $\gamma\,\tau$}; \draw[vecteur, dzUn] (1.2,3.4) -- (1.2,2.5) node[right, text=black] {$v$}; \draw[aide] (1.2,2.5) -- (1.2,0); \node[below] at (1.15,-0.35) {vu du sol};
+  \begin{scope}[shift={(3.6,0)}] \draw[thin, dashed] (0,3.4) -- (2.3,3.4); \fill[dzUn] (1.2,3.4) circle (2.2pt) node[above, text=black] {$\mu$ au repos, vie $\tau$}; \fill[dzMatiere] (0,3.06) rectangle (2.3,2.76); \draw[trait] (0,3.06) -- (2.3,3.06); \draw[thin] (0,3.4) -- (-0.25,3.4) (0,3.06) -- (-0.25,3.06); \node[left, inner sep=2pt] at (-0.2,3.23) {$\frac H\gamma$}; \draw[vecteur, dzDeux] (1.2,2.6) -- (1.2,3.4); \node[right] at (1.2,2.35) {sol, vitesse $v$}; \node[below] at (1.15,-0.35) {vu du muon}; \end{scope}
+\end{tikzpicture}

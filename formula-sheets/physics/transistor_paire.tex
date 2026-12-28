@@ -1,0 +1,10 @@
+% Paire différentielle : deux transistors se partagent un courant constant
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw (0,0) node[npn] (A) {} (2.8,0) node[npn, xscale=-1] (B) {}; \draw (A.E) -- ++(0,-0.15) coordinate (a) -- (a -| B.E) -- (B.E) ($(a)!0.5!(a -| B.E)$) coordinate (m) to[american current source, l=$I_0$] ++(0,-1.2) node[ground] {} (A.C) to[R, l=$R_C$] ++(0,1.3) coordinate (h) (B.C) to[R, l_=$R_C$] ++(0,1.3) -- (h) ($(h)!0.5!(h -| B.C)$) node[vcc] {$V_{CC}$};
+  \draw (A.B) -- ++(-0.2,0) node[ocirc] {} node[left] {$V_1$} (B.B) -- ++(0.2,0) node[ocirc] {} node[right] {$V_2$} (A.C) -- ++(0.35,0) node[ocirc] {} (B.C) -- ++(-0.35,0) node[ocirc] {}; \node[circ] at (m) {}; \node[circ] at ($(h)!0.5!(h -| B.C)$) {}; \node[circ] at (A.C) {}; \node[circ] at (B.C) {}; \draw[fleche tension] ($(A.C)+(0.55,0)$) -- ($(B.C)+(-0.5,0)$) node[midway, above] {$u_d$};
+\end{tikzpicture}

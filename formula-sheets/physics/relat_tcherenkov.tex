@@ -1,0 +1,13 @@
+% Rayonnement Tcherenkov dans l'eau (n = 1,33), particule à 0,95 c : les ondes émises le long du trajet s'ajoutent sur un cône ; theta = 37,7 degrés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope} \clip (-0.45,-2.75) rectangle (4.3,2.75);
+  \draw[thin] (3.420,0) circle (0.617); \fill (3.420,0) circle (1pt);
+  \draw[thin] (2.640,0) circle (1.235); \fill (2.640,0) circle (1pt);
+  \draw[thin] (1.860,0) circle (1.852); \fill (1.860,0) circle (1pt);
+  \draw[thin] (1.080,0) circle (2.469); \fill (1.080,0) circle (1pt);
+  \draw[thin] (0.300,0) circle (3.087); \fill (0.300,0) circle (1pt);
+  \end{scope}
+  \draw[thick, dzUn] (2.743,1.887) -- (4.2,0) -- (2.743,-1.887); \draw[vecteur, dzDeux] (-0.400,0) -- (4.2,0) node[below, text=black, xshift=1mm] {$\vv v$}; \draw[thick, dzTrois, ->] (0.300,0) -- (2.743,1.887) node[above right, inner sep=2pt, text=black] {lumière, $\frac{c}{n}t$}; \draw[thin, ->] (1.100,0) arc[start angle=0, end angle=37.68, radius=0.8]; \node[fill=white, inner sep=1pt] at (1.294,0.339) {$\theta$}; \fill[dzDeux] (4.2,0) circle (2pt);
+\end{tikzpicture}

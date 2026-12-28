@@ -1,0 +1,21 @@
+% Plan de phase, zone 2 : p = p_o.exp(-32 t), e = e_inf - p/32. \po : p(t = o), 1 ou -1 ; \pbas, \phaut : bornes de p ; \coin : place de la légende
+% abscisse en 1e-3 USI : b'.tau' = 1/32 s = 31.25e-3 s
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+% valeurs par défaut, celles de p(t = o) = 1 ; un cours les redéfinit avant l'appel
+\ifdefined\pbas\else \def\po{1}\def\pbas{-0.25}\def\phaut{1.5}\def\coin{north east}\fi
+\begin{tikzpicture}[dessin]
+    \begin{axis}[graphetechnique, width=7.80cm, height=5.42cm, xmin=-40, xmax=40, xtick={-40,-20,...,40}, minor x tick num=3, xticklabel style={yshift=-2pt},
+        ymin=\pbas, ymax=\phaut, ytick distance=0.5, minor y tick num=4,
+        yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=1, /pgf/number format/fixed zerofill},
+        xlabel={Écart $e$ [$10^{-3}$ USI]}, ylabel={Vitesse $p = \dot{e}$ [USI/s]}, legend pos=\coin]
+    \addlegendimage{courbea}\addlegendentry{$e_\infty = o$}
+    \addplot[courbea, forget plot, domain=0:1, samples=2, postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=3mm]}}}] ({-\po*31.25*(1-x)}, {\po*(1-x)});
+    \addlegendimage{courbeb}\addlegendentry{$e(t = o) = o$}
+    \addplot[courbeb, forget plot, domain=0:1, samples=2, postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=3mm]}}}] ({\po*31.25*x}, {\po*(1-x)});
+    \addplot[only marks, mark=*, mark size=2pt, oiBleu, forget plot] coordinates {({-\po*31.25},\po)};
+    \addplot[only marks, mark=square*, mark size=2pt, oiVermillon, forget plot] coordinates {(0,\po)};
+    \node[font=\small, fill=white, inner sep=1.5pt] at (axis cs:{-\po*23},{\po*0.3}) {$t \to +\infty$};
+    \draw[->, thin] (axis cs:{-\po*12},{\po*0.24}) -- (axis cs:{-\po*3},{\po*0.05});
+    \end{axis}
+\end{tikzpicture}

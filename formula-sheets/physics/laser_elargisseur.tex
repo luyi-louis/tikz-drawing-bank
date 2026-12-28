@@ -1,0 +1,8 @@
+% Élargisseur de Galilée : lentille divergente puis convergente, foyers confondus
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe optique] (-1.6,0) -- (4.1,0); \LentilleDivergente{(0,0)}{0.75} \LentilleConvergente{(2.6,0)}{1.45}
+  \draw[rayon, fleche] (-1.1,0.35) -- (0,0.35); \draw[rayon, fleche] (0,0.35) -- (2.6,1.05); \draw[rayon, fleche] (2.6,1.05) -- (4,1.05); \draw[rayon, fleche] (-1.1,-0.35) -- (0,-0.35); \draw[rayon, fleche] (0,-0.35) -- (2.6,-1.05); \draw[rayon, fleche] (2.6,-1.05) -- (4,-1.05);
+  \draw[aide] (-1.3,0) -- (0,0.35) (-1.3,0) -- (0,-0.35); \node[point] at (-1.3,0) {}; \node[above] at (-1.3,0.03) {$F$}; \draw[cote] (0,-1.7) -- (2.6,-1.7) node[midway, below] {$f_1'+f_2'$}; \node[above] at (0,0.75) {$f_1'<0$}; \node[above] at (2.6,1.45) {$f_2'$};
+\end{tikzpicture}

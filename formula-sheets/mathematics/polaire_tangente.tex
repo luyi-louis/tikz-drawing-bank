@@ -1,0 +1,9 @@
+% Courbe polaire rho = 1,15 + 1,375 theta : angle V entre le rayon et la tangente, tan V = rho/rho'
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe] (-0.4,0) -- (3.9,0) node[below] {$x$}; \draw[axe] (0,-0.3) -- (0,3.6) node[left] {$y$}; \draw[rayon] plot[domain=0:82, samples=60] (\x:{1.15+0.024*\x}); \node[below left, inner sep=2pt] at (0,0) {$O$};
+  \coordinate (M) at (38:2.062); \draw[trait] (0,0) -- (M) node[pos=0.55, above left, inner sep=1pt] {$\rho$}; \draw[aide] (M) -- ++(38:1.5); \draw[fin] (M) ++(274.30:1.5) -- ++(94.30:3.0);
+  \draw[vecteur, dzDeux] (M) -- ++(38:0.95) node[below right, inner sep=1pt] {$\vv u$}; \draw[vecteur, dzDeux] (M) -- ++(128:0.95) node[left, inner sep=2pt] {$\vv v$}; \draw[vecteur, dzTrois] (M) -- ++(94.30:1.25) node[right, inner sep=3pt] {$\vv T$};
+  \draw[->, thick, dzTrois] (M) ++(38:0.55) arc[start angle=38, end angle=94.30, radius=0.55]; \node[dzTrois] at ($(M)+(66.15:0.78)$) {$V$}; \draw[->, fin] (0.7,0) arc[start angle=0, end angle=38, radius=0.7]; \node at (19.0:0.95) {$\theta$}; \node[point] at (M) {}; \node[right, inner sep=7pt, yshift=-7pt] at (M) {$M$};
+\end{tikzpicture}

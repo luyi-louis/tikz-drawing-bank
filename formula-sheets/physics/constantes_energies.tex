@@ -1,0 +1,20 @@
+% Ordres de grandeur des énergies à l'échelle d'une particule, échelle logarithmique
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (0,-0.15) -- (0,7.05) node[above] {$E$ [eV]};
+  \draw[thin] (-0.12,0.000) -- (0,0.000); \node[left] at (-0.12,0.000) {$10^{-3}$};  \draw[thin] (-0.06,0.412) -- (0,0.412);  \draw[thin] (-0.06,0.825) -- (0,0.825);  \draw[thin] (-0.06,1.237) -- (0,1.237);  \draw[thin] (-0.12,1.650) -- (0,1.650); \node[left] at (-0.12,1.650) {$10^{1}$};  \draw[thin] (-0.06,2.062) -- (0,2.062);
+  \draw[thin] (-0.06,2.475) -- (0,2.475);  \draw[thin] (-0.06,2.887) -- (0,2.887);  \draw[thin] (-0.12,3.300) -- (0,3.300); \node[left] at (-0.12,3.300) {$10^{5}$};  \draw[thin] (-0.06,3.712) -- (0,3.712);  \draw[thin] (-0.06,4.125) -- (0,4.125);  \draw[thin] (-0.06,4.537) -- (0,4.537);
+  \draw[thin] (-0.12,4.950) -- (0,4.950); \node[left] at (-0.12,4.950) {$10^{9}$};  \draw[thin] (-0.06,5.362) -- (0,5.362);  \draw[thin] (-0.06,5.775) -- (0,5.775);  \draw[thin] (-0.06,6.188) -- (0,6.188);  \draw[thin] (-0.12,6.600) -- (0,6.600); \node[left] at (-0.12,6.600) {$10^{13}$};
+  \fill[dzUn] (0,0.583) circle (1.5pt); \draw[fin, dzAide] (0.07,0.583) -- (0.4,0.583) -- (0.7,0.510); \node[right] at (0.7,0.510) {$k_{\mathrm B}T$ à 300 K};
+  \fill[dzUn] (0,0.956) circle (1.5pt); \draw[fin, dzAide] (0.07,0.956) -- (0.4,0.956) -- (0.7,0.868); \node[right] at (0.7,0.868) {liaison hydrogène};
+  \fill[dzUn] (0,1.379) circle (1.5pt); \draw[fin, dzAide] (0.07,1.379) -- (0.4,1.379) -- (0.7,1.223); \node[right] at (0.7,1.223) {photon visible};
+  \fill[dzUn] (0,1.483) circle (1.5pt); \draw[fin, dzAide] (0.07,1.483) -- (0.4,1.483) -- (0.7,1.573); \node[right] at (0.7,1.573) {liaison covalente};
+  \fill[dzUn] (0,1.705) circle (1.5pt); \draw[fin, dzAide] (0.07,1.705) -- (0.4,1.705) -- (0.7,1.931); \node[right] at (0.7,1.931) {ionisation de H};
+  \fill[dzUn] (0,3.208) circle (1.5pt); \draw[fin, dzAide] (0.07,3.208) -- (0.4,3.208) -- (0.7,3.208); \node[right] at (0.7,3.208) {rayon X médical};
+  \fill[dzUn] (0,3.592) circle (1.5pt); \draw[fin, dzAide] (0.07,3.592) -- (0.4,3.592) -- (0.7,3.592); \node[right] at (0.7,3.592) {$m_ec^2$};
+  \fill[dzUn] (0,4.085) circle (1.5pt); \draw[fin, dzAide] (0.07,4.085) -- (0.4,4.085) -- (0.7,4.085); \node[right] at (0.7,4.085) {liaison d'un nucléon};
+  \fill[dzUn] (0,4.939) circle (1.5pt); \draw[fin, dzAide] (0.07,4.939) -- (0.4,4.939) -- (0.7,4.939); \node[right] at (0.7,4.939) {$m_pc^2$};
+  \fill[dzUn] (0,6.531) circle (1.5pt); \draw[fin, dzAide] (0.07,6.531) -- (0.4,6.531) -- (0.7,6.531); \node[right] at (0.7,6.531) {proton au LHC};
+\end{tikzpicture}

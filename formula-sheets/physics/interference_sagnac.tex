@@ -1,0 +1,10 @@
+% Interféromètre de Sagnac : deux ondes parcourent la même boucle en sens contraires, plateau tournant à la vitesse Omega
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[thin, fill=dzMatiere!60] (1.5,1.5) circle (2.35); \draw[rayon, fleche=0.35] (-1.7,0) -- (0,0);
+  \draw[rayon, fleche] (0,-0.06) -- (3.06,-0.06); \draw[rayon, fleche] (3.06,-0.06) -- (3.06,3.06); \draw[rayon, fleche] (3.06,3.06) -- (-0.06,3.06); \draw[rayon, fleche] (-0.06,3.06) -- (-0.06,0);
+  \draw[rayon deux, fleche=0.6] (0.08,0) -- (0.08,2.92); \draw[rayon deux, fleche=0.6] (0.08,2.92) -- (2.92,2.92); \draw[rayon deux, fleche=0.6] (2.92,2.92) -- (2.92,0.08); \draw[rayon deux, fleche=0.6] (2.92,0.08) -- (0,0.08);
+  \draw[rayon trois, ->] (0,0) -- (0,-1.5) node[right] {sortie}; \Lame{(0,0)}{0.12}{1.0}{-45} \Miroir{(2.65,-0.35)}{(3.35,0.35)} \Miroir{(3.35,2.65)}{(2.65,3.35)} \Miroir{(0.35,3.35)}{(-0.35,2.65)}
+  \node at (1.5,1.75) {aire $\mathcal{A}$}; \draw[thick, ->] (0.95,1.0) arc[start angle=215, end angle=325, radius=0.67]; \node at (1.5,1.15) {$\Omega$};
+\end{tikzpicture}

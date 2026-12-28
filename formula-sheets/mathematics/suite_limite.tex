@@ -1,0 +1,20 @@
+% Convergence d'une suite : u_n = 2 + 2 cos(2n)/n, limite 2, bande de demi-largeur epsilon = 0,3 ; à partir du rang N = 6, tous les termes y sont
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfplotsset{graphetechnique/.style={width=5.9cm, height=5.2cm, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    xlabel near ticks, ylabel near ticks, label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67},
+    /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.8, text opacity=1, font=\small}, legend cell align=left}}
+  \pgfmathsetmacro{\l}{2}\pgfmathsetmacro{\eps}{0.3}
+  \begin{axis}[graphetechnique, xmin=0, xmax=20.5, ymin=0.8, ymax=3.2, xtick={0,5,10,15,20}, ytick={1,2,3}, yticklabels={,$\ell$,}, minor x tick num=4, minor y tick num=4,
+    xlabel={Rang $n$ [--]}, ylabel={Terme $u_n$ [--]}]
+    \fill[dzUn!12] (axis cs:0,\l-\eps) rectangle (axis cs:20.5,\l+\eps);
+    \draw[thin, dashed, dzUn] (axis cs:0,\l+\eps) -- (axis cs:20.5,\l+\eps) (axis cs:0,\l-\eps) -- (axis cs:20.5,\l-\eps);
+    \draw[thin] (axis cs:0,\l) -- (axis cs:20.5,\l);
+    \draw[thick, dashed, dzDeux] (axis cs:6,0.8) -- (axis cs:6,3.2);
+    \addplot[only marks, mark=*, mark size=1.4pt, black, samples at={1,...,20}] {\l+2*cos(deg(2*x))/x};
+    \node[font=\small, fill=white, inner sep=1.5pt, anchor=west] at (axis cs:6.6,2.8) {rang $N$};
+    \node[font=\small, fill=white, inner sep=1.2pt, anchor=south] at (axis cs:17,\l+\eps+0.05) {$\ell+\varepsilon$}; \node[font=\small, fill=white, inner sep=1.2pt, anchor=north] at (axis cs:17,\l-\eps-0.05) {$\ell-\varepsilon$};
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+% Choc entre deux points sur une droite, avant et après, m1 plus grande que m2
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\foreach \y/\n in {0/avant, -1.5/après} {\draw[axe] (-0.4,\y) -- (8.2,\y) node[right] {$x$}; \node[left] at (-0.5,\y) {\n};}
+  \fill[dzUn] (1.2,0) circle (6pt); \fill[dzDeux] (5.2,0) circle (4.2pt); \draw[vecteur, dzUn] (1.2,0.42) -- (2.9,0.42) node[right, inner sep=3pt] {$v_1$}; \draw[vecteur, dzDeux] (5.2,0.42) -- (5.9,0.42) node[right, inner sep=3pt] {$v_2$}; \node[below, inner sep=8pt] at (1.2,0) {$m_1$}; \node[below, inner sep=8pt] at (5.2,0) {$m_2$};
+  \fill[dzUn] (4.0,-1.5) circle (6pt); \fill[dzDeux] (6.0,-1.5) circle (4.2pt); \draw[vecteur, dzUn] (4.0,-1.08) -- (4.9,-1.08) node[right, inner sep=3pt] {$v_1'$}; \draw[vecteur, dzDeux] (6.0,-1.08) -- (7.6,-1.08) node[right, inner sep=3pt] {$v_2'$};
+\end{tikzpicture}

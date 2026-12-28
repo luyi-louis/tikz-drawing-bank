@@ -1,0 +1,7 @@
+% Rhomboèdre de Fresnel, verre d'indice 1,51 : deux réflexions totales à 54,6 degrés, 45 degrés de déphasage chacune
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \filldraw[matiere] (0.000,0.000) -- (3.799,0.000) -- (4.759,1.350) -- (0.959,1.350) -- cycle; \draw[rayon, fleche] (-0.417,1.312) -- (0.480,0.675); \draw[rayon] (0.480,0.675) -- (1.430,0.000); \draw[rayon, fleche] (1.430,0.000) -- (3.329,1.350); \draw[rayon] (3.329,1.350) -- (4.279,0.675); \draw[rayon, ->] (4.279,0.675) -- (5.176,0.038);
+  \draw[axe optique] (1.430,-0.45) -- (1.430,0.95); \draw[thin] (1.430,0.5) arc[start angle=90, end angle=35.4, radius=0.5]; \node at (1.790,0.72) {$i$}; \node[left] at (-0.417,1.312) {rectiligne}; \node[below] at (5.176,0.038) {circulaire};
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+% Chaîne de cotes minimale d'un jeu J entre une boîte (cote a) et une pièce (cote b)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzMatiere!60] (0,0) -- (0,2) -- (.6,2) -- (.6,.6) -- (5.6,.6) -- (5.6,2) -- (6.2,2) -- (6.2,0) -- cycle; \draw[thick, pattern=north east lines, pattern color=black!45] (0,0) -- (0,2) -- (.6,2) -- (.6,.6) -- (5.6,.6) -- (5.6,2) -- (6.2,2) -- (6.2,0) -- cycle;
+  \fill[dzUn!18] (.6,.6) rectangle (4.7,1.6); \draw[thick, pattern=north west lines, pattern color=black!45] (.6,.6) rectangle (4.7,1.6);
+  \draw[thin] (.6,2) -- (.6,3.55) (4.7,1.6) -- (4.7,2.85) (5.6,2) -- (5.6,3.55);
+  \draw[vecteur, dzDeux] (4.7,2.1) -- (5.6,2.1) node[midway, above=2pt] {$J$}; \draw[vecteur, dzTrois] (4.7,2.7) -- (.6,2.7) node[midway, above=2pt] {$b$}; \draw[vecteur, dzUn] (.6,3.4) -- (5.6,3.4) node[midway, above=2pt] {$a$};
+  \node[anchor=west] at (6.35,2.1) {$J=a-b$};
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+% Entropie et capacité thermique au voisinage d'une transition du premier et du second ordre
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \foreach \x/\n in {0/premier ordre,2.75/second ordre} { \foreach \y/\l in {0/$C_P$,2.2/$S$} { \draw[axe] (\x,\y) -- (\x+2.35,\y) node[below left=-1pt] {$T$}; \draw[axe] (\x,\y) -- (\x,\y+1.75) node[right] {\l}; \draw[aide] (\x+1.15,\y) -- (\x+1.15,\y+1.6); } \node[above, text height=1.6ex, text depth=0.5ex] at (\x+1.15,4.1) {\n}; }
+  \draw[thick, dzUn] (0.15,2.35) .. controls (0.6,2.5) .. (1.15,2.75); \draw[thick, dzDeux] (1.15,2.75) -- (1.15,3.4); \draw[thick, dzUn] (1.15,3.4) .. controls (1.5,3.55) .. (2.05,3.75);
+  \draw[thick, dzUn] (0.15,0.4) .. controls (0.7,0.45) .. (1.15,0.55); \draw[thick, dzUn] (1.15,0.8) .. controls (1.6,0.82) .. (2.05,0.86); \draw[very thick, dzDeux, ->] (1.15,0.55) -- (1.15,1.6);
+  \draw[thick, dzUn] (2.9,2.35) .. controls (3.4,2.5) and (3.7,2.75) .. (3.9,3.2) .. controls (4.3,3.4) .. (4.8,3.6);
+  \draw[thick, dzUn] (2.9,0.3) .. controls (3.4,0.45) .. (3.9,1.35); \draw[thick, dzDeux] (3.9,1.35) -- (3.9,0.6); \draw[thick, dzUn] (3.9,0.6) .. controls (4.3,0.62) .. (4.8,0.66); \node[left] at (1.13,3.1) {$\ell/T$}; \node[right] at (3.92,1.05) {$\Delta C_P$};
+\end{tikzpicture}

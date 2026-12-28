@@ -1,0 +1,31 @@
+% Estimation du profil de puissance d'une liaison à partir du signal reçu : dispersion remise puis compensée en deux parties, effet Kerr compensé entre les deux, corrélation avec le signal reconstruit
+% Copyright 2022-2026 ℓouis ; dessin neuf en TikZ avec Claude (Opus 5.6), 2026-12-28, d'après l'algorithme de Tanimura et al., Journal of Lightwave Technology 38, 2726 (2020)
+% SPDX-License-Identifier: Apache-2.0
+% convention de signe e^{+i(wt - kz)} : la fibre multiplie par e^{-i gamma |A|^2 z}, la compensation par e^{+i epsilon |u|^2}, epsilon > 0
+\begin{tikzpicture}[dessin, bloc/.style={boite, minimum width=12.5mm, inner xsep=4pt}, large/.style={boite, minimum width=43mm, minimum height=9mm}, lien/.style={thick, ->}, nom/.style={inner sep=4pt, align=center}]
+    \pgfmathsetmacro{\g}{2.8}\pgfmathsetmacro{\d}{9.35}% axes des deux colonnes : prise du signal après AEQ, sortie de la décision
+    % démodulation
+    \foreach \n/\x/\t in {cd/0/$CD^{-1}$, aeq/1.75/AEQ, foc/3.85/FOC, cpr/5.55/CPR, fec/7.25/FEC, dec/\d/décision} \node[bloc] (\n) at (\x,0) {\t};
+    \node[nom, inner sep=2pt, anchor=south] at (cd.north) {$\mathit{TotalCD}$};
+    \draw[thin, dashed] (-.85,-.7) rectangle (10.4,1.4);\node[anchor=north east] at (10.3,1.3) {traitement numérique de démodulation};
+    \draw[lien] (-1.1,0) node[left, align=center] {HI, HQ,\\VI et VQ,\\récepteur\\cohérent} -- (cd);
+    \foreach \u/\v in {cd/aeq, aeq/foc, foc/cpr, cpr/fec, fec/dec} \draw[lien] (\u) -- (\v);
+    \draw[lien] (dec) -- (10.85,0) node[right] {données};
+    \node[bloc] (rcd) at (\g,-1.8) {$CD$};\node[nom, anchor=east] at (rcd.west) {$\mathit{TotalCD}$};
+    \fill (\g,0) circle[radius=1.8pt];\draw[lien] (\g,0) -- (rcd);\node[nom, anchor=east] at (\g,-1.1) {signal reçu};\node[nom, anchor=west] at (\d,-1.1) {mot de code décodé};
+    % estimation : un cadre par polarisation
+    \draw[trait, fill=white] (-.85,-8.52) rectangle (12.05,-2.95);\draw[trait, fill=white] (-1.2,-8.17) rectangle (11.7,-2.6);
+    \node[large] (part) at (\g,-3.45) {$CD^{-1}$ partielle : $n\Delta c$};
+    \node[large] (nl) at (\g,-5.3) {compensation non linéaire partielle\\$u_{out,x}(t)=u_{in,x}(t)\cdot PNL$\\$u_{out,y}(t)=u_{in,y}(t)\cdot PNL$\\$PNL=exp\left[+i\varepsilon\cdot\left(|u_{in,x}(t)|^2+|u_{in,y}(t)|^2\right)\right]$};
+    \node[large] (res) at (\g,-7.32) {$CD^{-1}$ restante :\\$\mathit{TotalCD}-n\Delta c$};
+    \node[bloc] (absg) at (6.5,-7.32) {$|\cdot|$};
+    \node[large] (rec) at (\d,-3.45) {reconstruction du signal};\node[large] (nyq) at (\d,-4.8) {filtre de Nyquist};\node[bloc] (absd) at (\d,-6.1) {$|\cdot|$};
+    \node[boite, minimum width=25mm] (cor) at (\d,-7.32) {corrélation};
+    \foreach \u/\v in {rcd/part, part/nl, nl/res, res/absg, absg/cor, dec/rec, rec/nyq, nyq/absd, absd/cor} \draw[lien] (\u) -- (\v);
+    % répétition et somme des deux polarisations
+    \draw[very thick, ->] ($(-1.2,-8.17)+(80:.42)$) arc[start angle=80, end angle=-215, radius=.42];\node[nom, anchor=west] at (-.85,-8.92) {répété pour chaque $n$};
+    \node[draw, thick, circle, inner sep=1pt] (som) at (9.95,-9.42) {$+$};
+    \draw[lien] (cor) |- (som);\draw[lien] (10.55,-8.52) |- (som);
+    \node[nom, anchor=east] at (\d,-8.92) {polarisation H};\node[nom, anchor=west] at (10.55,-8.92) {polarisation V};
+    \draw[lien] (som) -- ++(0,-.8) node[below] {profil de puissance, valeur en $n\Delta c$};
+\end{tikzpicture}

@@ -1,0 +1,17 @@
+% Pôles, zéros et partie entière sur le graphe de F = (X^2-1)/(X-2) = X + 2 + 3/(X-2) ; la droite y = x + 2 est asymptote
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    title style={font=\small, yshift=-1.5mm}, /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\small, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}}}
+  \begin{axis}[graphetechnique, width=6.80cm, height=4.20cm, xmin=-4, xmax=8, ymin=-10, ymax=20, xtick={-4,0,4,8}, ytick={-10,0,10,20}, minor x tick num=3, minor y tick num=4, xlabel={$x$ [--]}, ylabel={$F(x)$ [--]}, legend pos=north west, restrict y to domain=-40:40]
+    \draw[thin, black!75] (axis cs:-4,0) -- (axis cs:8,0);
+    \addplot[dzUn, line width=1.1pt, domain=-4:1.8, samples=101] {(x^2-1)/(x-2)}; \addplot[dzDeux, line width=1.1pt, dash pattern=on 7pt off 4pt, domain=-4:8, samples=2] {x+2}; \addplot[dzUn, line width=1.1pt, domain=2.15:8, samples=101, forget plot] {(x^2-1)/(x-2)};
+    \draw[dzTrois, thick, dash pattern=on 2pt off 2.5pt] (axis cs:2,-10) -- (axis cs:2,20);
+    \addplot[only marks, mark=*, mark size=1.7pt, black, forget plot] coordinates {(-1,0) (1,0)};
+    \node[font=\small, fill=white, inner sep=1.5pt, anchor=west] at (axis cs:2.4,-7) {pôle $2$}; \node[font=\small, fill=white, inner sep=1.5pt, anchor=north] at (axis cs:-1,-3.2) {zéros $\pm1$};
+    \legend{$F$,$X+2$}
+  \end{axis}
+\end{tikzpicture}

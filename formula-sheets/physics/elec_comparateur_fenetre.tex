@@ -1,0 +1,10 @@
+% Comparateur à fenêtre : la sortie n'est haute que si l'entrée est entre les deux seuils
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+  \draw (0,0.75) node[op amp, noinv input up] (a) {}; \node at ([xshift=1.5mm]a.center) {$\infty$}; \draw (0,-0.75) node[op amp, noinv input up] (b) {}; \node at ([xshift=1.5mm]b.center) {$\infty$};
+  \node[draw, thick, fill=gray!15, minimum width=6mm, minimum height=8mm] (E) at (1.6,0) {$\&$}; \draw (a.out) -| ($(E.west)+(-0.2,0.2)$) -- ($(E.west)+(0,0.2)$) (b.out) -| ($(E.west)+(-0.2,-0.2)$) -- ($(E.west)+(0,-0.2)$) (E.east) -- ++(0.35,0) node[ocirc] (s) {}; \node[right] at (s) {$V_s$};
+  \draw (a.+) -- ++(-0.6,0) node[ocirc] (h) {} (b.-) -- ++(-0.6,0) node[ocirc] (l) {} (a.-) -- ++(-0.2,0) coordinate (m) -- (m |- b.+) -- (b.+); \draw ($(m)!0.5!(m |- b.+)$) node[circ] {} -- ++(-0.4,0) node[ocirc] (e) {}; \node[left] at (h) {$V_{\mathrm{haut}}$}; \node[left] at (l) {$V_{\mathrm{bas}}$}; \node[left] at (e) {$V_e$};
+\end{tikzpicture}

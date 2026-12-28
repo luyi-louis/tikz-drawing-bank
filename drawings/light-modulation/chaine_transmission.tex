@@ -1,0 +1,41 @@
+% Chaîne de transmission : porteuse, multiplication par le signal modulant, canal sans fil ou fibre optique, réception
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \def\Oscillateur#1#2{\draw[trait] #1 circle (#2); \draw[trait, shift={#1}] plot[domain=-0.66:0.66, samples=40, variable=\t] ({\t*#2},{0.38*#2*sin(\t*360/1.32)});}% #1 centre, #2 rayon
+    \def\Multiplieur#1#2{\draw[trait, fill=white] #1 circle (#2); \foreach \a in {45,135} \draw[trait] ($#1+(\a:0.55*#2)$) -- ($#1-(\a:0.55*#2)$);}
+    \def\Antenne#1#2{% #1 pied, #2 direction visée ; réflecteur parabolique de focale 0,38, source au foyer
+        \begin{scope}[shift={#1}]
+            \draw[trait] (-0.26,0) -- (0,0.8) -- (0.26,0) -- cycle;
+            \begin{scope}[shift={(0,0.8)}, rotate=#2]
+                \draw[very thick] plot[domain=-0.55:0.55, samples=30, variable=\t] ({\t*\t/4/0.38},{\t});
+                \draw[fin] (0,0) -- (0.38,0) node[point] {};
+            \end{scope}
+        \end{scope}}
+    \def\Photodiode#1{% #1 centre du boîtier de 1 cm
+        \draw[trait, rounded corners=1.5pt, fill=white] ($#1-(0.5,0.5)$) rectangle ($#1+(0.5,0.5)$);
+        \draw[trait] ($#1+(0.12,-0.4)$) -- ($#1+(0.12,0.4)$); \draw[trait, fill=black] ($#1+(-0.1,-0.17)$) -- ($#1+(0.34,-0.17)$) -- ($#1+(0.12,0.17)$) -- cycle;
+        \draw[trait] ($#1+(-0.1,0.17)$) -- ($#1+(0.34,0.17)$); \draw[thin, ->] ($#1+(-0.42,0.42)$) -- ($#1+(-0.1,0.06)$);}
+    % émission
+    \Oscillateur{(0.6,0)}{0.55} \node[below=2pt] at (0.6,-0.55) {porteuse};
+    \draw[trait, ->] (1.15,0) -- (3.0,0) node[midway, above] {$e^{j2\pi f_0t}$};
+    \draw[trait, ->] (3.4,1.5) node[above] {$x(t)$} -- (3.4,0.4);
+    \node[align=right, left] at (2.85,1.75) {signal modulant\\ (complexe)};
+    \Multiplieur{(3.4,0)}{0.4}
+    \draw[trait] (3.8,0) -- (7.1,0) node[midway, above] {$s(t)=x(t)\,e^{j2\pi f_0t}$};
+    % canal sans fil
+    \draw[trait] (7.1,-1.5) -- (7.1,1.5) -- (7.55,1.5);
+    \Antenne{(7.8,1.5)}{35} \Antenne{(11.9,1.5)}{145}
+    \draw[onde, dzUn] (8.35,2.7) -- (9.55,2.7); \draw[onde, dzUn] (10.1,2.7) -- (11.3,2.7);
+    \node[dzUn] at (9.85,1.75) {canal sans fil};
+        \node[boite] (Ra) at (13.45,1.5) {récepteur};
+    \draw[trait] (12.16,1.5) -- (Ra.west); \draw[trait, ->] (Ra.east) -- ++(1.1,0) node[midway, above] {$x(t)$};
+    \node[boite, dzUn, fill=white] at (9.85,0.5) {onde électromagnétique};
+    % canal à fibre optique
+    \draw[trait, dzUn] (7.1,-1.5) -- (11.4,-1.5);
+    \foreach \d in {-0.25,0,0.25} \draw[trait, dzUn] (9.85+\d,-1.05) circle (0.45);
+    \node[dzUn, below, align=center] at (9.85,-1.6) {canal à\\ fibre optique};
+    \Photodiode{(11.9,-1.5)} \node[below=2pt] at (11.9,-2) {O/E};
+        \node[boite] (Rb) at (13.45,-1.5) {récepteur};
+    \draw[trait] (12.4,-1.5) -- (Rb.west); \draw[trait, ->] (Rb.east) -- ++(1.1,0) node[midway, above] {$x(t)$};
+\end{tikzpicture}

@@ -1,0 +1,30 @@
+% Michelson en coin d'air : bras égaux, miroir M2 tourné de alpha ; images successives de la source S
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\s}{2}\pgfmathsetmacro{\L}{1.8}\pgfmathsetmacro{\al}{10}% distance de S à la séparatrice, bras, angle de M2
+    \coordinate (S) at (-\s,0); \coordinate (S1) at (0,-\s);                    % symétrique de S par la séparatrice, droite y = x
+    \coordinate (S2) at ($(0,\L)+(90+2*\al:\L+\s)$);                            % symétrique de S1 par M2 : tourné de 2 alpha
+    \coordinate (S1p) at (2*\L+\s,0); \coordinate (S2p) at (0,2*\L+\s);         % symétrique de S par M1, puis par la séparatrice
+    % axes optiques, plan de la séparatrice, droite des sources, parallèle à M2
+    \draw[axe optique] (-\s-0.6,0) -- (2*\L+\s+0.9,0) (0,-\s-0.4) -- (0,2*\L+\s+0.9);
+    \draw[aide] (-2.1,-2.1) -- (4,4) ($(S2p)+(\al:3)$) -- ($(S2p)+(180+\al:3)$);
+    \draw[aide] ($(0,\L)+(\al:2.1)$) -- ($(0,\L)+(180+\al:2.4)$) (-2.4,\L) -- (1.4,\L);
+    \Lame{(0,0)}{0.16}{2}{-45} \node[right] at (0.75,0.62) {Sep};
+    \Miroir{(\L,-0.95)}{(\L,0.95)} \node[right] at (\L+0.25,0.7) {$M_1$};
+    \Miroir{($(0,\L)+(\al:0.95)$)}{($(0,\L)+(180+\al:0.95)$)} \node[above] at ($(0,\L)+(\al:1.1)+(0,0.15)$) {$M_2$};
+    \draw[thin] ($(0,\L)+(180:2.1)$) arc[start angle=180, end angle=180+\al, radius=2.1]; \node at ($(0,\L)+(180+0.5*\al:2.65)$) {$\alpha$};
+    % d'une image à la suivante : bras 2, puis bras 1
+    \draw[rayon] (S) -- (S1);
+    \draw[rayon deux] (S1) -- (S2);
+    \draw[rayon trois] (S1p) -- (S2p);
+    \node[point, dzUn, inner sep=1.8pt, label={above:$S$}] at (S) {};
+    \node[point, dzDeux, inner sep=1.8pt, label={[dzDeux]right:$S_1=\mathrm{sym}_{\perp,\mathrm{Sep}}\left(S\right)$}] at (S1) {};
+    \node[point, dzDeux, inner sep=1.8pt, label={[dzDeux]above left:$S_2=\mathrm{sym}_{\perp,M_2}\left(S_1\right)$}] at (S2) {};
+    \node[point, dzTrois, inner sep=1.8pt, label={[dzTrois]below:$S_1'=\mathrm{sym}_{\perp,M_1}\left(S\right)$}] at (S1p) {};
+    \node[point, dzTrois, inner sep=1.8pt] at (S2p) {}; \node[dzTrois, right] at ($(S2p)+(0.3,-0.2)$) {$S_2'=\mathrm{sym}_{\perp,\mathrm{Sep}}\left(S_1'\right)$};
+    % bras de même longueur
+    \Cote[left]{(-1.35,0)}{(-1.35,\L)}{$L$}
+    \draw[aide] (\L,-0.95) -- (\L,-1.4);
+    \Cote[below]{(0,-1.25)}{(\L,-1.25)}{$L$}
+\end{tikzpicture}

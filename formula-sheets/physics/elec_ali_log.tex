@@ -1,0 +1,10 @@
+% Amplificateur logarithmique et amplificateur exponentiel : la diode passe de la contre-réaction à l'entrée
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+  \draw (0,0) node[op amp] (ali) {}; \node at ([xshift=1.5mm]ali.center) {$\infty$};
+  \coordinate (S) at ($(ali.out)+(0.2,0)$); \draw (ali.out) -- (S) -- ++(0.3,0) node[ocirc] (s) {}; \node[above] at (s) {$V_s$}; \coordinate (A) at ($(ali.-)+(-0.2,0)$); \draw (ali.-) -- (A) -- ++(0,0.75) coordinate (a) to[D] (a -| S) -- (S) (A) to[R, l_=$R$] ++(-1.2,0) node[ocirc] (e) {}; \node[above] at (e) {$V_e$}; \draw (ali.+) -- ++(-0.1,0) -- ++(0,-0.25) node[ground] {}; \node[circ] at (A) {}; \node[circ] at (S) {}; \node at (0,-1.35) {logarithme};
+  \draw (0,-3.6) node[op amp] (bli) {}; \node at ([xshift=1.5mm]bli.center) {$\infty$}; \coordinate (T) at ($(bli.out)+(0.2,0)$); \draw (bli.out) -- (T) -- ++(0.3,0) node[ocirc] (t) {}; \node[above] at (t) {$V_s$}; \coordinate (B) at ($(bli.-)+(-0.2,0)$); \draw (bli.-) -- (B) -- ++(0,0.75) coordinate (b) to[R, l=$R$] (b -| T) -- (T) (B) ++(-1.2,0) node[ocirc] (f) {} to[D] (B); \node[above] at (f) {$V_e$}; \draw (bli.+) -- ++(-0.1,0) -- ++(0,-0.25) node[ground] {}; \node[circ] at (B) {}; \node[circ] at (T) {}; \node at (0,-4.95) {exponentielle};
+\end{tikzpicture}

@@ -1,0 +1,19 @@
+% RLC série : amplitude du courant (en haut) et tension du condensateur (en bas) selon la pulsation, trois facteurs de qualité
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, at={(0cm,0cm)}, width=4.3cm, height=2.7cm, xmin=0, xmax=3, ymin=0, ymax=1.2, xtick={0,0.5,...,3}, xticklabels={}, ytick={0,0.4,0.8,1.2}, minor x tick num=4, minor y tick num=3,
+    yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=1, /pgf/number format/zerofill}, ylabel={$R\,I_m/E_m$ [--]}]
+    \addplot[dzUn, line width=1.2pt, domain=0.01:3, samples=151] {1/sqrt(1+25*(x-1/x)^2)}; \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt, domain=0.01:3, samples=80] {1/sqrt(1+(x-1/x)^2)}; \addplot[dzTrois, dash pattern=on 2pt off 2pt, line width=1.2pt, domain=0.01:3, samples=60] {1/sqrt(1+0.25*(x-1/x)^2)};
+  \end{axis}
+  \begin{axis}[graphetechnique, at={(0cm,-3.3cm)}, width=4.3cm, height=3cm, xmin=0, xmax=3, ymin=0, ymax=6, xtick={0,0.5,...,3}, ytick={0,2,4,6}, minor x tick num=4, minor y tick num=3,
+    xticklabel style={/pgf/number format/fixed, /pgf/number format/precision=1, /pgf/number format/zerofill}, xlabel={$x=\omega/\omega_0$ [--]}, ylabel={$U_{C,m}/E_m$ [--]}, legend pos=north east]
+    \addplot[dzUn, line width=1.2pt, domain=0:3, samples=151] {1/sqrt((1-x^2)^2+x^2/25)}; \addlegendentry{$Q=5$}
+    \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt, domain=0:3, samples=80] {1/sqrt((1-x^2)^2+x^2)}; \addlegendentry{$Q=1$}
+    \addplot[dzTrois, dash pattern=on 2pt off 2pt, line width=1.2pt, domain=0:3, samples=60] {1/sqrt((1-x^2)^2+4*x^2)}; \addlegendentry{$Q=0{,}5$}
+  \end{axis}
+\end{tikzpicture}

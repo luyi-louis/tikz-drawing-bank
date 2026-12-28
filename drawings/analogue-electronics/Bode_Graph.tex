@@ -1,0 +1,16 @@
+% Diagrammes de Bode de H = 1/(1+s) : gain et phase
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}
+    \begin{semilogxaxis}[graphetechnique, name=gain,
+        width=14cm, height=6cm, xmin=0.01, xmax=100, ymin=-50, ymax=10, ytick={-50,-40,...,10}, minor y tick num=4,
+        ylabel={Gain [dB]}, xticklabels=\empty]
+    \addplot[black, line width=1.2pt, domain=0.01:100, samples=161] {-10*log10(1+x^2)};
+    \node[anchor=south west, font=\small, fill=white, inner sep=3pt] at (axis cs:0.014,-46) {$H=\dfrac{1}{1+s}$};
+    \end{semilogxaxis}
+    \begin{semilogxaxis}[graphetechnique, at={(gain.south west)}, anchor=north west, yshift=-5mm,
+        width=14cm, height=6cm, xmin=0.01, xmax=100, ymin=-100, ymax=20, ytick={-100,-80,...,20}, minor y tick num=3,
+        xlabel={Pulsation $\omega$ [rad/s]}, ylabel={Phase [\textdegree]}]
+    \addplot[black, line width=1.2pt, domain=0.01:100, samples=161] {-atan(x)};
+    \end{semilogxaxis}
+\end{tikzpicture}

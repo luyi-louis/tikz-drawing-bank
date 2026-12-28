@@ -1,0 +1,7 @@
+% Tube de Pitot dans un écoulement à Mach 2 : choc détaché devant le nez, pression d'arrêt lue en aval du choc
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \foreach \y in {-1.2,-0.8,-0.4,0,0.4,0.8,1.2} \draw[thin, dzUn, ->] (-2.6,\y) -- (-1.9,\y); \draw[very thick, dzTrois] plot coordinates {(1.305,-1.750) (0.964,-1.488) (0.651,-1.225) (0.418,-1.006) (0.216,-0.788) (0.114,-0.656) (0.054,-0.569) (-0.043,-0.394) (-0.094,-0.263) (-0.116,-0.175) (-0.130,-0.088) (-0.135,0.000) (-0.130,0.087) (-0.116,0.175) (-0.094,0.262) (-0.043,0.394) (0.054,0.569) (0.114,0.656) (0.216,0.787) (0.418,1.006) (0.651,1.225) (0.964,1.487) (1.305,1.750)}; \draw[trait, fill=dzMatiere] (3.3,-0.42) -- (0.42,-0.42) arc[start angle=270, end angle=90, radius=0.42] -- (3.3,0.42); \fill[white] (0.02,-0.07) rectangle (3.3,0.07); \draw[trait] (0.0,0.07) -- (3.3,0.07) (0.0,-0.07) -- (3.3,-0.07); \fill[dzDeux] (0,0) circle (2.2pt);
+  \node[dzTrois, right, inner sep=4pt] at (1.30,1.65) {choc détaché}; \node at (-2.2,1.6) {$Ma_1$, $p_1$, $p_{01}$}; \draw[thin, dzDeux!80!black] (0,0) -- (-0.75,-1.45); \node[dzDeux!80!black, below, inner sep=2pt] at (-0.8,-1.45) {$p_{02}$, $v=0$}; \draw[thin] (-1.5,0) -- (-0.14,0) (-1.5,0) -- (-1.9,0);
+\end{tikzpicture}

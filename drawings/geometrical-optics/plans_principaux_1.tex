@@ -1,0 +1,16 @@
+% Système convergent : tracé avec les plans principaux H et H', rayon parallèle à l'axe et rayon passant par F
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % H'F' = f' = -HF, mêmes indices de part et d'autre ; d'un plan à l'autre, grandissement 1 : les deux rayons gardent leur hauteur h
+    \def\f{2.3} \def\e{5.4} \def\h{1.4}
+    \coordinate (H) at (0,0); \coordinate (Hp) at (\e,0); \coordinate (F) at (-\f,0); \coordinate (Fp) at (\e+\f,0);
+    \coordinate (I) at (0,\h); \coordinate (J) at (\e,\h);
+    \draw[axe optique, ->] (-3.6,0) -- (\e+4.4,0);
+    \draw[very thick] (0,-2.1) -- (0,2.3) (\e,-2.1) -- (\e,2.3);
+    \draw[rayon, fleche] (-3.4,\h) -- (I); \draw[rayon deux, fleche=0.35] ($(I)!2!(F)$) -- (I);
+    \draw[rayon, dash pattern=on 3pt off 5pt, line cap=butt] (I) -- (J); \draw[rayon deux, dash pattern=on 3pt off 5pt, dash phase=4pt, line cap=butt] (I) -- (J);
+    \draw[rayon, ->] (J) -- ($(J)!2!(Fp)$); \draw[rayon deux, ->] (J) -- ++(3.2,0);
+    \node[point] at (F) {}; \node[point] at (Fp) {}; \node[point] at (H) {}; \node[point] at (Hp) {};
+    \node[above left] at (F) {$\mathrm{F}$}; \node[above right] at (Fp) {$\mathrm{F'}$}; \node[below right] at (H) {$\mathrm{H}$}; \node[below left] at (Hp) {$\mathrm{H'}$};
+\end{tikzpicture}

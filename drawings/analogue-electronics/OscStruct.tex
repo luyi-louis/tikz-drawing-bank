@@ -1,0 +1,17 @@
+% Structure générale d'un oscillateur : chaîne directe H, chaîne de retour B, sommateur
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \node[draw, thick, circle, minimum size=11mm] (som) at (0,0) {};
+    \draw[thin] (som.45) -- (som.225) (som.135) -- (som.315);
+    \node at ($(som.center)+(180:0.33)$) {$+$}; \node at ($(som.center)+(270:0.33)$) {$+$};
+    \node[boite, minimum width=22mm, minimum height=11mm] (H) at (4,0) {$H$};
+    \node[boite, minimum width=22mm, minimum height=11mm] (B) at (4,-2) {$B$};
+    \coordinate (S) at (6.4,0);
+    \draw[thick, ->] (-2,0) -- (som.west) node[pos=0.4, above] {$E$};
+    \draw[thick, ->] (som.east) -- (H.west) node[midway, above] {$\delta_{Black}$};
+    \draw[thick, ->] (H.east) -- (7.8,0) node[pos=0.75, above] {$S$};
+    \draw[thick, ->] (S) |- (B.east);
+    \draw[thick, ->] (B.west) -| (som.south) node[pos=0.25, above] {$B\cdot S$};
+    \node[circ] at (S) {};
+\end{tikzpicture}

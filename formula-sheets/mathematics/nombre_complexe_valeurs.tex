@@ -1,0 +1,11 @@
+% Complexes usuels du demi-plan supérieur, sur les cercles de rayons 1, racine de 2 et 2
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\u}{1.75}\pgfmathsetmacro{\w}{\u*sqrt(2)}
+  \foreach \r in {\u,\w,2*\u} {\draw[thin, dzAide] (\r,0) arc (0:180:\r);} \draw[axe] (-3.9,0) -- (4.3,0) node[below] {$\operatorname{Re}$}; \draw[axe] (0,-0.3) -- (0,4.1) node[left] {$\operatorname{Im}$};
+  \foreach \a/\r/\k in {30/2/dzUn, 60/2/dzUn, 120/2/dzUn, 150/2/dzUn, 45/1.41421/dzDeux, 135/1.41421/dzDeux} {\draw[thin, \k] (0,0) -- (\a:\r*\u); \node[point, \k] at (\a:\r*\u) {};}
+  \foreach \a in {0,90,180} {\node[point, dzTrois] at (\a:\u) {};}
+  \node[right, dzUn] at (30:2*\u) {$\sqrt3+\ii$}; \node[above right, inner sep=2pt, dzUn] at (60:2*\u) {$1+\ii\sqrt3$}; \node[above left, inner sep=3pt, dzUn] at (120:2*\u) {$-1+\ii\sqrt3$}; \node[left, dzUn] at (150:2*\u) {$-\sqrt3+\ii$};
+  \node[above right, inner sep=1.5pt, dzDeux] at (45:\w) {$1+\ii$}; \node[above left, inner sep=3pt, dzDeux] at (135:\w) {$-1+\ii$}; \node[above right, inner sep=2pt, dzTrois] at (0,\u) {$\ii$}; \node[below, dzTrois] at (\u,0) {$1$}; \node[below, dzTrois] at (-\u,0) {$-1$}; \node[below] at (2*\u,0) {$2$};
+\end{tikzpicture}

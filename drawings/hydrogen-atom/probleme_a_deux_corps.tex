@@ -1,0 +1,35 @@
+% Problème à deux corps : noyau (r_n), électron (r_e), barycentre G (r_G) placé par la relation (32), vecteur relatif r = r_n - r_e
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-.4226cm,-.31cm)}, y={(.9063cm,-.1445cm)}, z={(0cm,.9397cm)}]
+    % noyau : distance, theta, phi ; électron : idem ; rapport des masses du dessin
+    \pgfmathsetmacro{\Rn}{4.6}\pgfmathsetmacro{\tn}{36}\pgfmathsetmacro{\fn}{66}
+    \pgfmathsetmacro{\Re}{7}\pgfmathsetmacro{\te}{66}\pgfmathsetmacro{\fe}{82}
+    \pgfmathsetmacro{\rap}{3}% m_n/m_e
+    \pgfmathsetmacro{\xn}{\Rn*sin(\tn)*cos(\fn)}\pgfmathsetmacro{\yn}{\Rn*sin(\tn)*sin(\fn)}\pgfmathsetmacro{\zn}{\Rn*cos(\tn)}
+    \pgfmathsetmacro{\xe}{\Re*sin(\te)*cos(\fe)}\pgfmathsetmacro{\ye}{\Re*sin(\te)*sin(\fe)}\pgfmathsetmacro{\ze}{\Re*cos(\te)}
+    \pgfmathsetmacro{\xg}{(\rap*\xn+\xe)/(\rap+1)}\pgfmathsetmacro{\yg}{(\rap*\yn+\ye)/(\rap+1)}\pgfmathsetmacro{\zg}{(\rap*\zn+\ze)/(\rap+1)}
+    \SphereReperage{1.6}
+    \draw[axe] (0,0,0) -- (3.9,0,0) node[below left=-2pt] {$x$};
+    \draw[axe] (0,0,0) -- (0,7.4,0) node[right] {$y$};
+    \draw[axe] (0,0,0) -- (0,0,5.1) node[above] {$z$};
+    \coordinate (O) at (0,0,0); \coordinate (N) at (\xn,\yn,\zn); \coordinate (E) at (\xe,\ye,\ze); \coordinate (G) at (\xg,\yg,\zg);
+    % projections dans le plan (x, y)
+    \draw[aide] (N) -- (\xn,\yn,0) -- (O); \draw[aide] (E) -- (\xe,\ye,0) -- (O); \draw[aide, dzUn!70] (G) -- (\xg,\yg,0) -- (O);
+    % angles du noyau
+    \draw[thin, ->] plot[domain=0:\tn, samples=25, variable=\t] ({1.6*sin(\t)*cos(\fn)},{1.6*sin(\t)*sin(\fn)},{1.6*cos(\t)});
+    \node at ({1.2*sin(\tn*.6)*cos(\fn)},{1.2*sin(\tn*.6)*sin(\fn)},{1.2*cos(\tn*.6)}) {$\theta$};
+    \draw[thin, ->] plot[domain=0:\fn, samples=25, variable=\t] ({1.6*cos(\t)},{1.6*sin(\t)},0);
+    \node at ({1.15*cos(\fn*.42)},{1.15*sin(\fn*.42)},0) {$\varphi$};
+    % vecteur relatif, de l'électron au noyau
+    \node[circle, draw, thick, fill=dzMatiereDeux, inner sep=0pt, minimum size=8mm] (n) at (N) {};
+    \node[circle, draw, thick, fill=dzMatiereDeux, inner sep=0pt, minimum size=4mm] (e) at (E) {};
+    \draw[vecteur, dzDeux] (e) -- (n) node[pos=.55, above right=3pt] {$\vec r=\vec r_n-\vec r_e$};
+    \draw[vecteur] (O) -- (n) node[pos=.82, left=5pt] {$\vec r_n$};
+    \draw[vecteur] (O) -- (e) node[pos=.7, below right=1pt] {$\vec r_e$};
+    \draw[vecteur, dzUn] (O) -- (G) node[pos=.7, right=5pt] {$\vec r_G$};
+    \node[point, dzUn] at (G) {};
+    \node[above=1pt] at (n.north) {noyau, $m_n$}; \node[right=1pt] at (e.east) {électron, $m_e$};
+    \node[dzUn, above right=1pt] at (G) {$G$};
+    \node[anchor=west] at (0,3.9,5.2) {dessin : $m_n=3\,m_e$};
+\end{tikzpicture}

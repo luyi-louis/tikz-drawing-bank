@@ -1,0 +1,13 @@
+% Travail reçu pendant la compression d'un gaz de A à B : aire sous la courbe P(v), ici P.v^1,4 constant
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\va}{3.1}\pgfmathsetmacro{\vb}{.95}\pgfmathsetmacro{\pa}{.55}\pgfmathsetmacro{\pb}{\pa*(\va/\vb)^1.4}% états A et B
+    \fill[dzMatiere] plot[domain=\vb:\va, samples=41] (\x,{\pa*(\va/\x)^1.4}) -- (\va,0) -- (\vb,0) -- cycle;
+    \draw[rayon, fleche=.42] plot[domain=\va:\vb, samples=41] (\x,{\pa*(\va/\x)^1.4});
+    \draw[thin] (\va,0) -- (\va,\pa) (\vb,0) -- (\vb,\pb);
+    \draw[axe] (0,0) -- (4.1,0) node[below left=1pt] {$v$}; \draw[axe] (0,0) -- (0,3.6) node[left] {$P$};
+    \node[point] at (\va,\pa) {}; \node[above right=-1pt] at (\va,\pa) {$A$}; \node[point] at (\vb,\pb) {}; \node[above left=-1pt] at (\vb,\pb) {$B$};
+    \draw[thin] (1.55,.55) -- (2.15,2.0) node[above right=-3pt] {$W_{A\rightarrow B}>0$}; \fill (1.55,.55) circle (.8pt);
+    \node[below] at (2.0,-.05) {Compression};
+\end{tikzpicture}

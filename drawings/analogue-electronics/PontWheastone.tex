@@ -1,0 +1,20 @@
+% Pont de Wheatstone : tension Vref mesurée entre A et B, courants de P vers N
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \coordinate (N) at (0,0); \coordinate (P) at (6.8,0);
+    \coordinate (A) at (3.4,1.4); \coordinate (B) at (3.4,-1.4);
+    \draw (N) -- (N |- A) -- (0.7,1.4) to[R, l=$R_2$] (2.7,1.4) -- (A) -- (4.1,1.4) to[R, l=$R_1$] (6.1,1.4) -- (P |- A) -- (P);
+    \draw (N) -- (N |- B) -- (0.7,-1.4) to[R, l_=$R_3$] (2.7,-1.4) -- (B) -- (4.1,-1.4) to[R, l_=$R_T$] (6.1,-1.4) -- (P |- B) -- (P);
+    \draw (A) to[rmeter, t=V] (B);
+    \draw (N) -- (-1.4,0) coordinate (Em) (P) -- (8,0) -- (8,2.7) -- (-1.4,2.7) coordinate (Ep);
+    \foreach \p in {N,P,A,B} \node[circ] at (\p) {};
+    \node[ocirc] at (Em) {}; \node[ocirc] at (Ep) {};
+    \node[above left] at (N) {$N$}; \node[above right] at (P) {$P$}; \node[above] at (A) {$A$}; \node[below] at (B) {$B$};
+    \draw[fleche courant] (0.85,1.4) -- (0.12,1.4) node[midway, above] {$i_2$};
+    \draw[fleche courant] (0.85,-1.4) -- (0.12,-1.4) node[midway, below] {$i_3$};
+    \draw[fleche courant] (6.68,1.4) -- (5.95,1.4) node[midway, above] {$i_1$};
+    \draw[fleche courant] (6.68,-1.4) -- (5.95,-1.4) node[midway, below] {$i_t$};
+    \draw[fleche tension] ($(Em)+(0,0.15)$) -- ($(Ep)+(0,-0.15)$) node[midway, left] {$V_e$};
+    \draw[fleche tension] (4.1,-0.7) -- (4.1,0.7) node[midway, right] {$V_{ref}$};
+\end{tikzpicture}

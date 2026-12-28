@@ -1,0 +1,39 @@
+% Empilement compact : couche A, sphères B posées dans un creux sur deux, creux C restants ; ABAB donne l'hexagonal, ABCABC le CFC
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thin, fill=gray!20] (0.000,0.000) circle (0.5);
+  \draw[thin, fill=gray!20] (1.000,0.000) circle (0.5);
+  \draw[thin, fill=gray!20] (2.000,0.000) circle (0.5);
+  \draw[thin, fill=gray!20] (3.000,0.000) circle (0.5); \node at (3.000,0.000) {\footnotesize $A$};
+  \draw[thin, fill=gray!20] (4.000,0.000) circle (0.5); \node at (4.000,0.000) {\footnotesize $A$};
+  \draw[thin, fill=gray!20] (0.500,0.866) circle (0.5);
+  \draw[thin, fill=gray!20] (1.500,0.866) circle (0.5);
+  \draw[thin, fill=gray!20] (2.500,0.866) circle (0.5); \node at (2.500,0.866) {\footnotesize $A$};
+  \draw[thin, fill=gray!20] (3.500,0.866) circle (0.5); \node at (3.500,0.866) {\footnotesize $A$};
+  \draw[thin, fill=gray!20] (4.500,0.866) circle (0.5); \node at (4.500,0.866) {\footnotesize $A$};
+  \draw[thin, fill=gray!20] (0.000,1.732) circle (0.5); \node at (0.000,1.732) {\footnotesize $A$};
+  \draw[thin, fill=gray!20] (1.000,1.732) circle (0.5);
+  \draw[thin, fill=gray!20] (2.000,1.732) circle (0.5); \node at (2.000,1.732) {\footnotesize $A$};
+  \draw[thin, fill=gray!20] (3.000,1.732) circle (0.5); \node at (3.000,1.732) {\footnotesize $A$};
+  \draw[thin, fill=gray!20] (4.000,1.732) circle (0.5); \node at (4.000,1.732) {\footnotesize $A$};
+  \draw[thin, fill=gray!20] (0.500,2.598) circle (0.5); \node at (0.500,2.598) {\footnotesize $A$};
+  \draw[thin, fill=gray!20] (1.500,2.598) circle (0.5); \node at (1.500,2.598) {\footnotesize $A$};
+  \draw[thin, fill=gray!20] (2.500,2.598) circle (0.5); \node at (2.500,2.598) {\footnotesize $A$};
+  \draw[thin, fill=gray!20] (3.500,2.598) circle (0.5); \node at (3.500,2.598) {\footnotesize $A$};
+  \draw[thin, fill=gray!20] (4.500,2.598) circle (0.5); \node at (4.500,2.598) {\footnotesize $A$};
+  \draw[thick, dzUn, fill=dzUn!30, fill opacity=0.6, text opacity=1] (0.500,0.289) circle (0.5); \node[text=dzUn] at (0.500,0.289) {\footnotesize $B$};
+  \draw[thick, dzUn, fill=dzUn!30, fill opacity=0.6, text opacity=1] (1.500,0.289) circle (0.5); \node[text=dzUn] at (1.500,0.289) {\footnotesize $B$};
+  \draw[thick, dzUn, fill=dzUn!30, fill opacity=0.6, text opacity=1] (1.000,1.155) circle (0.5); \node[text=dzUn] at (1.000,1.155) {\footnotesize $B$};
+  \fill[dzTrois] (3.000,0.577) circle (0.075);
+  \fill[dzTrois] (4.000,0.577) circle (0.075);
+  \fill[dzTrois] (2.500,1.443) circle (0.075);
+  \fill[dzTrois] (3.500,1.443) circle (0.075);
+  \fill[dzTrois] (4.500,1.443) circle (0.075);
+  \fill[dzTrois] (1.000,2.309) circle (0.075);
+  \fill[dzTrois] (2.000,2.309) circle (0.075);
+  \fill[dzTrois] (3.000,2.309) circle (0.075);
+  \fill[dzTrois] (4.000,2.309) circle (0.075);
+  \fill[dzTrois] (0.2,-0.85) circle (0.075) node[right=1mm, text=black] {creux $C$ ; $B$ se pose sur l'autre moitié};
+\end{tikzpicture}

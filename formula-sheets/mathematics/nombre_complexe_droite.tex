@@ -1,0 +1,7 @@
+% Droite de vecteur normal u, à la distance |c|/2|u| de O
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope} \pgfmathsetmacro{\t}{50}\pgfmathsetmacro{\e}{1.35} \draw[axe] (-0.6,0) -- (3.2,0) node[below] {$\operatorname{Re}$}; \draw[axe] (0,-0.6) -- (0,2.7) node[left] {$\operatorname{Im}$}; \coordinate (H) at (\t:\e);
+    \draw[rayon] ($(H)+(\t+90:1.45)$) -- ($(H)+(\t-90:1.9)$); \draw[thick, dzDeux] (0,0) -- (H) node[pos=0.55, below right, inner sep=1pt] {$\frac{\abs{c}}{2\abs{u}}$}; \draw[vecteur] (H) -- (\t:\e+1) node[right] {$u$}; \draw[thin] ($(H)+(\t:0.16)$) -- ++(\t-90:0.16) -- ++(\t+180:0.16); \node[below left, inner sep=2pt] at (0,0) {$O$}; \end{scope}
+\end{tikzpicture}

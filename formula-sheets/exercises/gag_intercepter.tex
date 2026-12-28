@@ -1,0 +1,17 @@
+% Deux droites qui interceptent un point, au sens du rugby
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[fin] (-3.6,0) -- (3.6,0);
+  \draw[very thick, dzUn] (-2.9,0.55) -- (-1.35,2.75);
+  \draw[trait, dzUn] (-2.62,0.95) -- (-3.1,0.4) -- (-3.45,0.55) (-2.62,0.95) -- (-2.15,0.55) -- (-2.25,0) -- (-2.05,0) (-1.98,1.86) -- (-1.35,1.75) (-1.98,1.86) -- (-1.4,1.45);
+  \node[dzUn, above left, inner sep=2pt] at (-1.75,2.3) {$D_1$};
+  \draw[very thick, dzDeux, dash pattern=on 9pt off 2pt] (3.05,0.85) -- (0.95,2.35);
+  \draw[trait, dzDeux] (2.75,1.06) -- (3.3,0.45) -- (3.6,0.6) (2.75,1.06) -- (2.45,0.45) -- (2.75,0.12) (1.5,1.96) -- (0.75,1.75) (1.35,2.06) -- (0.55,2.1);
+  \node[dzDeux, above right, inner sep=2pt] at (1.95,1.75) {$D_2$};
+  \draw[aide] (-1.25,1.62) to[out=35, in=160] (0.22,1.95);
+  \fill (0.36,1.9) circle[radius=0.11];
+  \draw[fin] (0.05,2.12) -- (-0.12,2.2) (0,1.93) -- (-0.18,1.93);
+  \node[below, align=center] at (0,-0.08) {« Et $D_2$ intercepte le point ! Quel match ! »};
+\end{tikzpicture}

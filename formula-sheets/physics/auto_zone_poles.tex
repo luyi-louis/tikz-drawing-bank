@@ -1,0 +1,13 @@
+% Cahier des charges dans le plan des pôles : rapidité (droite verticale), amortissement (droites à cos psi = xi)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\angpsi}{acos(0.6)} \pgfmathsetmacro{\sg}{1.0} \pgfmathsetmacro{\R}{2.35}
+  \begin{scope} \clip (-3.3,-2.4) rectangle (0,2.4); \fill[dzUn!14] (-\sg,{\sg*tan(\angpsi)}) -- ({-3},{3*tan(\angpsi)}) -- (-6,{3*tan(\angpsi)}) -- (-6,{-3*tan(\angpsi)}) -- (-3,{-3*tan(\angpsi)}) -- (-\sg,{-\sg*tan(\angpsi)}) -- cycle; \end{scope}
+  \draw[axe] (-3.4,0) -- (1.0,0) node[below] {$\operatorname{Re}p$}; \draw[axe] (0,-2.5) -- (0,2.8) node[right] {$\operatorname{Im}p$};
+  \draw[dzTrois, thick] (0,0) -- ({180-\angpsi}:2.62) (0,0) -- ({180+\angpsi}:2.62); \draw[dzDeux, thick, dash pattern=on 7pt off 3pt] (-\sg,-2.4) -- (-\sg,2.4);
+  \draw[thin] (180:0.62) arc[start angle=180, end angle=141.71, radius=0.62]; \node[font=\footnotesize] at (161:0.82) {$\psi$};
+  \coordinate (P) at (-1.9,1.5); \draw[very thick] (P) ++(-0.09,-0.09) -- ++(0.18,0.18) (P) ++(-0.09,0.09) -- ++(0.18,-0.18); \coordinate (Q) at (-1.9,-1.5); \draw[very thick] (Q) ++(-0.09,-0.09) -- ++(0.18,0.18) (Q) ++(-0.09,0.09) -- ++(0.18,-0.18);
+  \draw[aide] (0,0) -- (P) node[pos=0.62, sloped, above, black, font=\footnotesize, inner sep=3pt] {$\omega_0$}; \draw[aide] (P) -- (0,1.5) node[right, black, font=\footnotesize] {$\omega_0\sqrt{1-\xi^2}$}; \draw[aide] (P) -- (-1.9,0) node[below, black, font=\footnotesize, fill=white, inner sep=1pt, xshift=-1mm] {$-\xi\omega_0$};
+  \node[font=\footnotesize, dzDeux, anchor=west] at (0.05,-2.2) {$-3/t_{5\%}$}; \draw[thin, dzDeux] (-\sg,-2.2) -- (0.05,-2.2); \node[font=\footnotesize, dzTrois, anchor=east] at (-1.71,2.12) {$\cos\psi=\xi_{\min}$}; \node[font=\footnotesize] at (-2.65,-0.75) {permis};
+\end{tikzpicture}

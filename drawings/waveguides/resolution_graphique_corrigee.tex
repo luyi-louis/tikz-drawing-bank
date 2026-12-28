@@ -1,0 +1,19 @@
+% Résolution graphique de 2u = arctan(w/u) + arctan(w'/u) + q.pi pour w = 1, w' = 2 ; intersections calculées par dichotomie
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\begin{axis}[graphetechnique, width=13cm, height=8.6cm, xmin=-2, xmax=6, ymin=-5, ymax=15, xtick distance=1, ytick distance=5, minor x tick num=4, minor y tick num=4,
+    xlabel={$u$ [rad]}, ylabel={$\arctan\left(\frac{w}{u}\right)+\arctan\left(\frac{w'}{u}\right)+q\pi$ et $2u$ [rad]},
+    legend columns=3, legend style={at={(0.985,0.03)}, anchor=south east}, clip mode=individual]
+\addplot[black, line width=1.2pt, domain=-2:6, samples=2] {2*x}; \addlegendentry{$2u$}
+\foreach \q/\s in {0/courbea,1/courbeb,2/courbec,3/courbed} {
+    \edef\trace{\noexpand\addplot[\s, domain=0.005:6, samples=161] {(atan(1/x)+atan(2/x))*pi/180+\q*pi}; \noexpand\addlegendentry{$q=\q$}
+        \noexpand\addplot[\s, forget plot, domain=-2:-0.005, samples=81] {(atan(1/x)+atan(2/x))*pi/180+\q*pi};}\trace}
+\addplot[only marks, mark=*, mark size=1.8pt, black, forget plot] coordinates {(0.963,1.926) (2.161,4.322) (3.537,7.073) (5.001,10.003)};
+\node[font=\small, anchor=north west, fill=white, inner sep=1.5pt, xshift=5pt, yshift=-3pt] at (axis cs:0.963,0.9) {$u=0{,}96$};
+\node[font=\small, anchor=north west, fill=white, inner sep=1.5pt, xshift=5pt, yshift=-12pt] at (axis cs:2.161,4.322) {$u=2{,}16$};
+\node[font=\small, anchor=north west, fill=white, inner sep=1.5pt, xshift=5pt, yshift=-10pt] at (axis cs:3.537,7.073) {$u=3{,}54$};
+\node[font=\small, anchor=north west, fill=white, inner sep=1.5pt, xshift=-8pt, yshift=-11pt] at (axis cs:5.001,10.003) {$u=5{,}00$};
+\node[anchor=north west, fill=white, inner sep=2pt] at (rel axis cs:0.02,0.96) {$w=1$, $w'=2$};
+\end{axis}
+\end{tikzpicture}

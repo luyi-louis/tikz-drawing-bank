@@ -1,0 +1,18 @@
+% Densité spectrale de la tension de bruit d'un amplificateur : 4 nV par racine de hertz, fréquence de coude 100 Hz
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{axis}[scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad,
+    width=4.85cm, height=3.00cm, xmode=log, ymode=log, xmin=1, xmax=1e5, ymin=1, ymax=100, minor x tick num=8, minor y tick num=8, xtick={1,10,100,1e3,1e4,1e5}, xlabel={$f$ [Hz]}, ylabel={$e_n$ [nV/$\sqrt{\mathrm{Hz}}$]}]
+    \addplot[dzUn, line width=1.3pt, forget plot] coordinates {(1,40.2) (1.212,36.56) (1.468,33.26) (1.778,30.26) (2.154,27.54) (2.61,25.08) (3.162,22.85) (3.831,20.82) (4.642,18.99) (5.623,17.34) (6.813,15.84) (8.254,14.49) (10,13.27) (12.12,12.17) (14.68,11.18) (17.78,10.29) (21.54,9.501) (26.1,8.792) (31.62,8.161) (38.31,7.6) (46.42,7.104) (56.23,6.667) (68.13,6.284) (82.54,5.948) (100,5.657) (121.2,5.404) (146.8,5.187) (177.8,5) (215.4,4.84) (261,4.704) (316.2,4.589) (383.1,4.492) (464.2,4.41) (562.3,4.341) (681.3,4.284) (825.4,4.235) (1000,4.195) (1212,4.162) (1468,4.134) (1778,4.111) (2154,4.092) (2610,4.076) (3162,4.063) (3831,4.052) (4642,4.043) (5623,4.035) (6813,4.029) (8254,4.024) (1e+04,4.02) (1.212e+04,4.016) (1.468e+04,4.014) (1.778e+04,4.011) (2.154e+04,4.009) (2.61e+04,4.008) (3.162e+04,4.006) (3.831e+04,4.005) (4.642e+04,4.004) (5.623e+04,4.004) (6.813e+04,4.003) (8.254e+04,4.002) (1e+05,4.002)};
+    \addplot[black, thin, forget plot] coordinates {(1,40) (100,4) (1e+05,4)};
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:300,20) {en $1/\sqrt f$};
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:6e3,2.2) {blanc};
+    \draw[aide] (axis cs:100,1) -- (axis cs:100,4);
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:180,1.45) {$f_c$};
+  \end{axis}
+\end{tikzpicture}

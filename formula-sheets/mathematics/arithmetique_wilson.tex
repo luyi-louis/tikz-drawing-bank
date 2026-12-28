@@ -1,0 +1,10 @@
+% Théorème de Wilson modulo 11 : chaque reste s'associe à son inverse, produit 1 ; restent 1 et 10, soit -1
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[x=0.52cm]
+    \foreach \a/\b/\c in {2/6/dzUn, 3/4/dzDeux, 5/9/dzUn, 7/8/dzDeux} {\draw[thick, \c] (\a,0.24) to[out=70, in=110] (\b,0.24);}
+    \foreach \n in {2,...,9} {\node at (\n,0) {$\n$};} \foreach \n in {1,10} {\node[draw, fin, inner sep=2pt] at (\n,0) {$\n$};}
+    \node at (5.5,-0.7) {$10!\equiv1\cdot10\equiv-1\ [11]$};
+  \end{scope}
+\end{tikzpicture}

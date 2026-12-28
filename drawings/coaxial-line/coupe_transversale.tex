@@ -1,0 +1,38 @@
+% Ligne coaxiale en perspective : conducteurs, diélectrique, champs E et B, densité de courant J, tension U, rayons, trièdre direct
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % face de devant de centre O ; l'axe z s'éloigne du lecteur, B tourne donc dans le sens horaire
+    \pgfmathsetmacro\inc{33}\pgfmathsetmacro\L{5.4}                       % inclinaison et longueur de l'axe
+    \pgfmathsetmacro\R{2.3}\pgfmathsetmacro\Re{2.5}\pgfmathsetmacro\ro{0.55} % rayon intérieur puis extérieur de la gaine métallique, rayon du fil
+    \coordinate (O) at (0,0); \coordinate (F) at (\inc:\L);
+    % gaine métallique
+    \draw[trait, fill=white] (\inc+90:\Re) -- ($(F)+(\inc+90:\Re)$) arc[start angle=\inc+90, end angle=\inc-90, radius=\Re] -- (\inc-90:\Re);
+    \draw[trait, fill=dzMatiereDeux] (O) circle[radius=\Re];
+    \draw[trait, fill=dzMatiere!60] (O) circle[radius=\R];
+    % fil central : arêtes cachées et axe
+    \foreach \s in {90,-90} \draw[aide, black!70] (\inc+\s:\ro) -- ($(F)+(\inc+\s:\ro)$);
+    \draw[aide, black!70] ($(F)+(\inc+90:\ro)$) arc[start angle=\inc+90, end angle=\inc-90, radius=\ro];
+    \draw[trait, fill=dzMatiereDeux] (O) circle[radius=\ro];
+    % champs et courant
+    \draw[vecteur, dzTrois] (\inc:0.95) -- (\inc:2.1);
+    \node[dzTrois] at ($(\inc:1.45)+(\inc+90:0.93)$) {$\overrightarrow{\mathcal{J}}$};
+    \draw[vecteur, dzUn] (118:\ro) -- (118:\R) node[pos=0.55, right=2pt] {$\vec{E}$};
+    \draw[vecteur, dzDeux] (-18:1.6) arc[start angle=-18, end angle=-78, radius=1.6];
+    \node[dzDeux!80!black] at (-48:1.22) {$\vec{B}$};
+    % tension entre les conducteurs, comptée vers le fil
+    \draw[fleche tension, dzQuatre] (158:\R) -- (158:\ro);
+    \node[dzQuatre, anchor=east] at (150:2.75) {$U=V_o-V_e$};
+    % rayons
+    \draw[cote] (O) -- (-108:\R) node[pos=0.62, right=1pt] {$R$};
+    \draw[cote, >={Stealth[length=1.5mm, width=1.2mm]}] (O) -- (-160:\ro); \draw[fin] (-160:0.28) -- ++(-130:0.85) node[below left=-3pt] {$r_o$};
+    \node[point] at (O) {};
+    % trièdre local, sur le rayon incliné de 195 degrés
+    \begin{scope}[shift={(195:4)}]
+        \draw[vecteur] (0,0) -- (195:0.95) node[left] {$\hat{r}$};
+        \draw[vecteur] (0,0) -- (105:0.95) node[above] {$\hat{\theta}$};
+        \draw[vecteur] (0,0) -- (\inc:0.95) node[above=1pt] {$\hat{z}$};
+        \node[point] at (0,0) {};
+    \end{scope}
+    \draw[axe optique, ->] (F) -- ++(\inc:3.7) node[right] {$z$};
+\end{tikzpicture}

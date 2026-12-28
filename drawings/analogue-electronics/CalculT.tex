@@ -1,0 +1,13 @@
+% Quadripôle en T : D1 à l'entrée, D2 à la sortie, D3 vers le fil commun
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\providecommand{\AccesQuadripole}[2]{% #1 longueur, #2 hauteur : bornes, fil commun, courants entrants, tensions vers le fil du haut
+    \draw (0,0) node[ocirc] {} -- (#1,0) node[ocirc] {};
+    \draw[fleche courant] (-1,#2) -- (-0.1,#2) node[midway, above] {$I_1$}; \draw[fleche courant] (#1+1,#2) -- (#1+0.1,#2) node[midway, above] {$I_2$};
+    \draw[fleche tension] (0,0.15) -- (0,#2-0.15) node[midway, left] {$V_1$}; \draw[fleche tension] (#1,0.15) -- (#1,#2-0.15) node[midway, right] {$V_2$};
+    \node[ocirc] at (0,#2) {}; \node[ocirc] at (#1,#2) {};}
+\begin{tikzpicture}[dessin]
+    \draw (0,2) to[R, l=$D_1$] (3,2) to[R, l=$D_2$] (6,2) (3,2) to[R, l_=$D_3$] (3,0);
+    \foreach \y in {0,2} \node[circ] at (3,\y) {};
+    \AccesQuadripole{6}{2}
+\end{tikzpicture}

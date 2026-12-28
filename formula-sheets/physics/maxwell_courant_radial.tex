@@ -1,0 +1,6 @@
+% Courant radial isotrope : tout plan contenant OM est de symétrie, le champ magnétique est nul
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[aide] (0,0) circle (1.55); \foreach \u in {0,45,...,315} \draw[vecteur, dzDeux, thick] (\u:0.62) -- (\u:1.15); \draw[trait, fill=dzMatiereDeux] (0,0) circle (0.52); \node at (0,0) {$Q(t)$}; \node[dzDeux] at (68:1.25) {$\vv{j}$}; \node[point] at (22.5:1.55) {}; \node[above, inner sep=4pt] at (22.5:1.6) {$M$}; \draw[vecteur, dzUn] (22.5:1.55) -- (22.5:2.45) node[right, inner sep=2pt] {$\vv{E}$}; \draw[thick, dash pattern=on 6pt off 3pt] (202.5:2.0) -- (202.5:0.52) (22.5:0.52) -- (22.5:1.55); \node[left] at (202.5:2.0) {$\Pi$}; \draw[fin, ->] (0,0) ++(-60:0.52) -- (-60:1.55) node[pos=0.55, left, inner sep=3pt] {$r$};
+\end{tikzpicture}

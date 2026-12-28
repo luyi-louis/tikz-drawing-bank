@@ -1,0 +1,7 @@
+% Tranche de fluide au repos, puis déplacée et dilatée par le passage du son
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\fill[dzUn!10] (0,1.5) rectangle (5.2,2.5) (0,0) rectangle (5.2,1); \fill[dzUn!38] (1.2,1.5) rectangle (2.1,2.5) (1.75,0) rectangle (3.05,1); \foreach \y in {0,1.5} \draw[trait] (0,\y) -- (5.2,\y) (0,\y+1) -- (5.2,\y+1); \draw[trait, dzUn] (1.2,1.5) -- (1.2,2.5) (2.1,1.5) -- (2.1,2.5) (1.75,0) -- (1.75,1) (3.05,0) -- (3.05,1); \draw[aide] (1.2,1.5) -- (1.2,-0.35) (2.1,1.5) -- (2.1,1.05) (2.1,0) -- (2.1,-0.35) (1.75,0) -- (1.75,-0.35) (3.05,0) -- (3.05,-0.35);
+  \draw[vecteur, dzTrois] (1.2,-0.25) -- (1.75,-0.25) node[midway, below, inner sep=4pt] {$\xi(x)$}; \draw[vecteur, dzTrois] (2.1,-0.25) -- (3.05,-0.25) node[midway, below, inner sep=4pt, xshift=14pt] {$\xi(x+\dd x)$}; \draw[cote] (1.2,2.75) -- (2.1,2.75) node[midway, above] {$\dd x$}; \node[right, inner sep=3pt] at (2.9,2.0) {repos}; \node[right, inner sep=3pt] at (3.7,0.72) {à $t$}; \draw[thick, dzDeux, ->] (1.1,0.5) -- (1.7,0.5); \draw[thick, dzDeux, ->] (3.5,0.3) -- (3.1,0.3); \node[dzDeux, right, inner sep=2pt] at (3.5,0.3) {$P(x+\dd x)$}; \node[dzDeux, left, inner sep=2pt] at (1.1,0.5) {$P(x)$};
+\end{tikzpicture}

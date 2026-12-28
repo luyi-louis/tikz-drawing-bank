@@ -1,0 +1,20 @@
+% Dioptre sphérique
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzMatiere] (0.531,0.883) arc[start angle=118, end angle=242, radius=1.0] -- (3.6,-0.883) -- (3.6,0.883) -- cycle;
+  \draw[trait] (0.531,0.883) arc[start angle=118, end angle=242, radius=1.0];
+  \draw[axe optique] (-3,0) -- (3.6,0);
+  \draw[vecteur] (-2.600,0.000) -- (-2.600,0.550);
+  \draw[vecteur] (3.250,0.000) -- (3.250,-0.344);
+  \draw[rayon deux, fleche=0.3] (-2.600,0.550) -- (3.250,-0.344);
+  \draw[rayon, fleche=0.45] (-2.600,0.550) -- (0.000,0.000);
+  \draw[rayon, fleche=0.6] (0.000,0.000) -- (3.250,-0.344);
+  \draw[thin] (1.000,-.06) -- (1.000,.06) (1.000,0) node[below=2.5pt, inner sep=1pt] {$C$};
+  \node[below left, inner sep=2pt] at (0.000,0.000) {$S$};
+  \node[below, inner sep=2pt] at (-2.600,0.000) {$A$};
+  \node[above, inner sep=2pt] at (3.250,0.000) {$A'$};
+  \node[inner sep=2pt] at (-1.200,0.750) {$n_1$};
+  \node[inner sep=2pt] at (2.000,0.700) {$n_2$};
+\end{tikzpicture}

@@ -1,0 +1,19 @@
+% Preamble common to every drawing of drawings/, thesis/ and earlier-drawings/. Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{cmbright}
+\input{Settings/packages}
+\usepackage{mathtools,siunitx,circuitikz}
+\pgfplotsset{compat=1.18}
+\input{Settings/0_Alphabets}
+\input{Settings/0_Colours}
+\input{Settings/0_Shortcuts_PPE}
+\input{Settings/0_Shortcuts_DSP}
+\input{Settings/0_Shortcuts_Prop}
+\input{Settings/0_Mathematics}
+\input{Settings/0_Graphs}
+\input{Settings/1_Dessins}
+\DeclareUnicodeCharacter{00C5}{\symbol{197}} % the shortcuts redefine \r, the ring accent
+% one page per drawing, cut to its size
+\usepackage[active,tightpage]{preview}\PreviewEnvironment{tikzpicture}\setlength\PreviewBorder{4pt}\pagestyle{empty}

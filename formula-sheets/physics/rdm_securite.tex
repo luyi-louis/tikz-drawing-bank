@@ -1,0 +1,9 @@
+% Échelle des contraintes : contrainte calculée, contrainte admissible, limite élastique, résistance
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzUn!22] (0,0) rectangle (2.4,0.4); \fill[dzDeux!25] (2.4,0) rectangle (3.6,0.4); \fill[dzTrois!25] (3.6,0) rectangle (5.1,0.4); \draw[trait] (0,0) rectangle (5.1,0.4); \draw[axe] (0,0) -- (5.7,0) node[below, inner sep=4pt] {$\sigma$};
+  \draw[trait] (2.4,-0.08) -- (2.4,0.48) (3.6,-0.08) -- (3.6,0.48) (5.1,-0.08) -- (5.1,0.48); \node[below, inner sep=4pt] at (0,0) {$0$}; \node[below, inner sep=4pt] at (2.4,0) {$\frac{R_e}s$}; \node[below, inner sep=4pt] at (3.6,0) {$R_e$}; \node[below, inner sep=4pt] at (5.1,0) {$R_m$};
+  \draw[vecteur, dzUn] (1.9,0.95) node[above, inner sep=2pt] {$\sigma_{max}$} -- (1.9,0.42); \node[font=\footnotesize] at (0.95,0.2) {admis}; \node[font=\footnotesize] at (3.0,0.2) {marge}; \node[font=\footnotesize] at (4.35,0.2) {plastique}; \node[font=\footnotesize, above] at (5.1,0.5) {rupture};
+\end{tikzpicture}

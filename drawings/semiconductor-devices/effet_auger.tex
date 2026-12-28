@@ -1,0 +1,11 @@
+% Effet Auger : l'électron 1 se recombine avec un trou et cède son énergie à l'électron 2, qui monte d'autant dans la bande de conduction ; aucun photon
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw[niveau] (0,1.7) -- (4.2,1.7) (0,0) -- (4.2,0); \node[left] at (0,1.7) {$E_C$}; \node[left] at (0,0) {$E_V$};
+    \draw[onde, dzTrois] (4.5,0.85) -- (5.45,0.85) node[midway, above=3pt] {$h\nu$};
+    \draw[thick] (4.6,0.5) -- (5.3,1.5);
+    \draw[thick, densely dotted, dzUn, fill=white] (1.0,1.7) circle (0.13); \draw[very thick, dzDeux, fill=white] (1.0,0) circle (0.13); \draw[transition, dzUn] (1.0,1.5) -- (1.0,0.2) node[midway, left, inner sep=2pt] {1};
+    \draw[thick, densely dotted, dzUn, fill=white] (2.6,1.7) circle (0.13); \fill[dzUn] (2.6,3.4) circle (0.13); \draw[transition, dzUn] (2.6,1.9) -- (2.6,3.2) node[midway, right, inner sep=3pt] {2};
+    \draw[thin, dashed, ->] (1.2,0.95) to[bend right=20] (2.42,2.35); \node[anchor=north west, inner sep=1pt] at (2.15,1.45) {énergie cédée};
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+% Action caractéristique rapportée à h, échelle logarithmique : électron de l'hydrogène, molécule d'air, poussière, bille
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (-0.4,0) -- (4.6,0) node[above] {$\mathcal A/h$}; \fill[dzUn!20] (-0.4,-0.12) rectangle (0.25,0.12); \draw[thin, ->] (-0.4,0) -- (4.6,0); \foreach \x/\n in {0/0,1.25/10,2.5/20,3.75/30} \draw (\x,0.08) -- (\x,-0.08) node[below] {$10^{\n}$};
+  \fill (-0.100,0) circle (1.6pt); \draw[fin] (-0.100,0) -- (-0.100,1.35); \node[above, align=center] at (0.200,1.35) {électron de H};
+  \fill (0.128,0) circle (1.6pt); \draw[fin] (0.128,0) -- (0.128,0.85); \node[above, align=center] at (0.928,0.85) {molécule d'air};
+  \fill (1.647,0) circle (1.6pt); \draw[fin] (1.647,0) -- (1.647,0.4); \node[above, align=center] at (1.797,0.4) {poussière};
+  \fill (3.647,0) circle (1.6pt); \draw[fin] (3.647,0) -- (3.647,0.4); \node[above, align=center] at (3.647,0.4) {bille};
+  \node[below, text=dzUn] at (0,-0.45) {quantique}; \node[below] at (3.0,-0.45) {classique};
+\end{tikzpicture}

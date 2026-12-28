@@ -1,0 +1,15 @@
+% Injection de porteurs : le niveau de Fermi se dédouble en deux quasi-niveaux, vers E_C pour les électrons, vers E_V pour les trous ; positions schématiques
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \foreach \x in {0,7.4} {\begin{scope}[shift={(\x,0)}]
+        \draw[axe] (0,-1.1) -- (0,3.7) node[above] {énergie}; \draw[niveau] (0,2.4) -- (3.4,2.4) (0,0) -- (3.4,0);
+        \node[left] at (0,2.4) {$E_C$}; \node[left] at (0,0) {$E_V$}; \draw[thick, black!60] (0,1.2) -- (3.4,1.2); \node[left] at (0,1.2) {$E_{\mathcal{F}_i}$};
+    \end{scope}}
+    \fill[dzUn] (3.3,3.25) circle (0.08) node[right] {$e^-$}; \draw[transition, dzUn] (3.12,3.27) to[bend right=30] (2.3,2.52);
+    \draw[thick, dzDeux, fill=white] (3.3,-0.85) circle (0.08) node[right] {$h^+$}; \draw[transition, dzDeux] (3.12,-0.87) to[bend left=30] (2.3,-0.12);
+    \draw[vecteur] (4.5,1.2) -- (5.7,1.2);
+    \draw[thick, dashed, dzUn] (7.4,1.9) -- (10.8,1.9); \node[left, dzUn] at (7.4,1.87) {${E_\mathcal{F}}^n$};
+    \draw[thick, dash pattern=on 2pt off 3pt, dzDeux] (7.4,0.45) -- (10.8,0.45); \node[left, dzDeux!85!black] at (7.4,0.5) {${E_\mathcal{F}}^p$};
+    \draw[transition, dzUn] (9.0,1.28) to[bend right=25] (9.8,1.82); \draw[transition, dzDeux] (9.0,1.12) to[bend left=25] (9.8,0.53);
+\end{tikzpicture}

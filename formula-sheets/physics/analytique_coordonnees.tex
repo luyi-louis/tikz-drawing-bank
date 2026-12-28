@@ -1,0 +1,9 @@
+% Pendule double : deux angles suffisent à repérer les deux points
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\a}{28}\pgfmathsetmacro{\b}{55}\coordinate (O) at (0,0); \coordinate (A) at (\a-90:1.9); \coordinate (B) at ($(A)+(\b-90:1.7)$);
+  \draw[trait] (-0.9,0) -- (0.9,0); \Hachures{(0.9,0)}{(-0.9,0)}
+  \draw[axe] (0,0) -- (0,-3.4) node[left] {$y$}; \draw[axe] (0,0) -- (3.0,0) node[below] {$x$}; \draw[aide] (A) -- ++(0,-1.35); \draw[trait] (O) -- (A) node[pos=0.72, above right, inner sep=2pt] {$\ell_1$} -- (B) node[midway, above right, inner sep=2pt] {$\ell_2$}; \fill[dzUn] (A) circle (4pt); \fill[dzDeux] (B) circle (4pt); \node[right, inner sep=6pt, yshift=1mm] at (A) {$m_1$}; \node[below, inner sep=6pt] at (B) {$m_2$};
+  \draw[->, thick, dzUn] (0,-1.1) arc[start angle=-90, end angle=-90+\a, radius=1.1]; \node[dzUn] at (-90+\a/2:1.42) {$\theta_1$}; \draw[->, thick, dzDeux] ($(A)+(0,-0.8)$) arc[start angle=-90, end angle=-90+\b, radius=0.8]; \node[dzDeux] at ($(A)+(-90+\b/2:1.12)$) {$\theta_2$}; \fill (O) circle (1.6pt); \node[above left, inner sep=2pt, xshift=-1mm, yshift=2mm] at (O) {$O$};
+\end{tikzpicture}

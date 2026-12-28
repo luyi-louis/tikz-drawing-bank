@@ -1,0 +1,9 @@
+% Trains d'onde successifs d'un même atome : phase tirée au hasard à chaque émission, durée moyenne tau_c
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe] (0,0) -- (5.6,0) node[below left=1pt and -3pt] {$t$}; \draw[axe] (0,-0.85) -- (0,1.0) node[left] {$s$};
+  \foreach \a/\b/\p/\c in {0/1.15/20/dzUn,1.15/2.75/200/dzDeux,2.75/3.85/70/dzQuatre,3.85/5.3/300/dzTrois}{ \draw[\c, thick] plot[domain=\a:\b, samples=70, variable=\t] (\t,{0.6*sin(360*\t/0.32+\p)}); }
+  \foreach \x in {1.15,2.75,3.85} \draw[aide] (\x,-0.95) -- (\x,0.8);
+  \draw[cote] (1.15,-0.95) -- (2.75,-0.95) node[midway, below] {$\tau_c$};
+\end{tikzpicture}

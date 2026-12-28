@@ -1,0 +1,9 @@
+% Engrenage extérieur, 12 et 24 dents : sens de rotation opposés, contact des cercles primitifs en I
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\R}{0.85}\pgfmathsetmacro{\S}{1.7}
+  \draw[trait, fill=dzMatiere] plot[domain=0:360, samples=361] (\x:{\R+0.085*max(-1,min(1,2.2*cos(12*\x)))}) -- cycle; \draw[trait, fill=dzMatiere, shift={(\R+\S,0)}] plot[domain=0:360, samples=481] (\x:{\S+0.085*max(-1,min(1,-2.2*cos(24*\x)))}) -- cycle;
+  \draw[axe optique] (0,0) circle (\R); \draw[axe optique] (\R+\S,0) circle (\S); \fill (0,0) circle (1.6pt) (\R+\S,0) circle (1.6pt); \fill[dzTrois] (\R,0) circle (2pt); \node[dzTrois, right, inner sep=4pt] at (\R,0) {$I$};
+  \draw[vecteur, dzUn] (60:0.5) arc[start angle=60, end angle=300, radius=0.5]; \node[dzUn, right, inner sep=3pt] at (0,0) {$\omega_1$}; \draw[vecteur, dzDeux] ($(\R+\S,0)+(150:1.05)$) arc[start angle=150, end angle=30, radius=1.05]; \node[dzDeux, below, inner sep=4pt] at (\R+\S,0) {$\omega_2$};
+\end{tikzpicture}

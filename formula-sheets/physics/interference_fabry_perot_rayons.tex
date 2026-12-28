@@ -1,0 +1,11 @@
+% Réflexions multiples entre les deux miroirs d'un Fabry-Perot d'indice 1,5, réfraction calculée ; épaisseur des miroirs négligée pour le tracé
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \filldraw[matiere] (-0.22,-2.05) rectangle (0,1.0); \filldraw[matiere] (1.5,-2.05) rectangle (1.72,1.0); \draw[rayon, fleche] (-1.42,-2.284) -- (-0.22,-1.75); \draw[rayon] (-0.22,-1.75) -- (0,-1.75);
+  \draw[rayon, line width=1.3pt, fleche] (0,-1.750) -- (1.5,-1.327); \draw[rayon deux, line width=1.3pt] (1.5,-1.327) -- (1.72,-1.327); \draw[rayon deux, line width=1.3pt, ->] (1.72,-1.327) -- (3.0,-0.758); \node[right] at (2.95,-0.758) {$1$}; \draw[rayon, line width=1.1pt, fleche=0.7] (1.5,-1.327) -- (0,-0.905);
+  \draw[rayon, line width=0.9pt, fleche] (0,-0.905) -- (1.5,-0.482); \draw[rayon deux, line width=0.9pt] (1.5,-0.482) -- (1.72,-0.482); \draw[rayon deux, line width=0.9pt, ->] (1.72,-0.482) -- (3.0,0.088); \node[right] at (2.95,0.088) {$R$}; \draw[rayon, line width=0.7pt, fleche=0.7] (1.5,-0.482) -- (0,-0.060);
+  \draw[rayon, line width=0.5pt, fleche] (0,-0.060) -- (1.5,0.363); \draw[rayon deux, line width=0.5pt] (1.5,0.363) -- (1.72,0.363); \draw[rayon deux, line width=0.5pt, ->] (1.72,0.363) -- (3.0,0.933); \node[right] at (2.95,0.933) {$R^2$};
+  \draw[axe optique] (0,-0.905) -- (1.45,-0.905); \draw[thin] (0.95,-0.905) arc[start angle=0, end angle=15.73, radius=0.95]; \node[inner sep=0pt, font=\footnotesize] at (1.13,-0.775) {$r$};
+  \draw[cote] (0,-2.3) -- (1.5,-2.3) node[midway, below] {$e$}; \node[above] at (-0.11,1.0) {$R$}; \node[above] at (1.61,1.0) {$R$}; \node at (0.75,0.75) {$n$};
+\end{tikzpicture}

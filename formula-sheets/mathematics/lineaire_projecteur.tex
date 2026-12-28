@@ -1,0 +1,11 @@
+% Projection sur F parallèlement à G : x = x1 + x2, p(x) = x1, q(x) = x - p(x) = x2
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \coordinate (a) at (15:1); \coordinate (b) at (75:1); \coordinate (xa) at ($2.5*(a)$); \coordinate (xb) at ($1.6*(b)$);
+  \draw[rayon] ($-1.0*(a)$) -- ($3.9*(a)$) node[above left, inner sep=4pt] {$F$}; \draw[rayon deux] ($-0.8*(b)$) -- ($2.5*(b)$) node[left, inner sep=4pt] {$G$};
+  \draw[aide] ($(xa)-0.6*(b)$) -- ($(xa)+2.35*(b)$); \draw[aide] (xb) -- ($(xa)+(xb)$);
+  \draw[vecteur] (0,0) -- ($(xa)+(xb)$) node[right, inner sep=4pt] {$x$};
+  \draw[vecteur, dzUn] (0,0) -- (xa) node[below right, inner sep=3pt] {$p(x)=x_1$}; \draw[vecteur, dzDeux] (0,0) -- (xb) node[left, inner sep=4pt] {$q(x)=x_2$};
+  \node[point] at (0,0) {}; \node[below right, inner sep=3pt] at (0,0) {$0_E$};
+\end{tikzpicture}

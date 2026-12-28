@@ -1,0 +1,9 @@
+% Terre au solstice de juin : axe des pôles incliné de 23,4 degrés sur la perpendiculaire au plan de l'écliptique
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \foreach \y in {-0.8,0,0.8} \draw[rayon deux, ->] (-3.0,\y) -- (-1.7,\y); \node[above, text=black] at (-2.4,0.85) {Soleil}; \fill[black!30] (0,1.3) arc[start angle=90, end angle=-90, radius=1.3] -- cycle; \draw[trait] (0,0) circle (1.3);
+  \begin{scope}[rotate=23.44] \draw[thick, dzUn] (-1.3,0) -- (1.3,0); \draw[very thick] (0,-1.8) -- (0,1.8) node[above] {N}; \draw[thin] (-1.193,0.517) -- (1.193,0.517); \end{scope}
+  \draw[aide] (0,-1.9) -- (0,2.0); \draw[aide] (-1.5,0) -- (2.4,0); \draw[thin, ->] (0,1.55) arc[start angle=90, end angle=113.44, radius=1.55]; \node[right] at (0.05,1.75) {$23{,}4^\circ$}; \node[right] at (1.3,0.75) {équateur}; \node[below] at (2.05,0) {écliptique};
+\end{tikzpicture}

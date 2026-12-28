@@ -1,0 +1,9 @@
+% Moment d'une force par rapport à O : droite d'action et bras de levier d
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\coordinate (O) at (0,0); \coordinate (M) at (3,1); \pgfmathsetmacro{\a}{65}\coordinate (F) at ($(M)+(\a:1.6)$); \coordinate (H) at ($(M)!(O)!(F)$);
+  \draw[aide] ($(M)+(\a:-2.6)$) -- ($(M)+(\a:2.1)$); \draw[trait] (O) -- (M) node[midway, above, sloped] {$\vv{OM}$}; \draw[fin, <->, dzDeux] (O) -- (H) node[midway, below, inner sep=4pt] {$d$}; \pic[draw, thin, angle radius=2.2mm] {right angle=O--H--M}; \node[right, inner sep=4pt] at (H) {$H$};
+  \draw[vecteur, dzUn] (M) -- (F) node[left, inner sep=3pt] {$\vv F$}; \node[point] at (M) {}; \node[right, inner sep=5pt] at (M) {$M$}; \VersNous[dzTrois]{(O)} \node[dzTrois, left, inner sep=6pt] at (O) {$\vv{\mathcal M_O}$}; \node[below, inner sep=6pt] at (O) {$O$};
+  \draw[->, thick, dzTrois] (-60:0.75) arc[start angle=-60, end angle=75, radius=0.75];
+\end{tikzpicture}

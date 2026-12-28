@@ -1,0 +1,10 @@
+% Loi de Hooke : chaque traction allonge dans son sens et contracte en travers ; les déformations s'ajoutent (grossies, nu = 0,3)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{scope}[xshift=0cm] \draw[trait, fill=dzMatiere] (-0.910,-0.637) rectangle (0.910,0.637); \draw[thin, dashed] (-0.7,-0.7) rectangle (0.7,0.7); \draw[vecteur, dzTrois] (0.910,0.000) -- (1.420,0.000); \draw[vecteur, dzTrois] (-0.910,-0.000) -- (-1.420,-0.000); \node[align=center] at (0,-2.0) {$\sigma_{xx}$ seule\\[2pt] $\varepsilon_{yy}=-\frac{\nu}{E}\,\sigma_{xx}$}; \end{scope}
+  \begin{scope}[xshift=3.9cm] \draw[trait, fill=dzMatiere] (-0.650,-0.868) rectangle (0.650,0.868); \draw[thin, dashed] (-0.7,-0.7) rectangle (0.7,0.7); \draw[vecteur, dzTrois] (0.000,0.868) -- (0.000,1.324); \draw[vecteur, dzTrois] (-0.000,-0.868) -- (-0.000,-1.324); \node[align=center] at (0,-2.0) {$\sigma_{yy}$ seule\\[2pt] $\varepsilon_{xx}=-\frac{\nu}{E}\,\sigma_{yy}$}; \end{scope}
+  \begin{scope}[xshift=7.9cm] \draw[trait, fill=dzMatiere] (-0.860,-0.805) rectangle (0.860,0.805); \draw[thin, dashed] (-0.7,-0.7) rectangle (0.7,0.7); \draw[vecteur, dzTrois] (0.860,0.000) -- (1.370,0.000); \draw[vecteur, dzTrois] (-0.860,-0.000) -- (-1.370,-0.000); \draw[vecteur, dzTrois] (0.000,0.805) -- (0.000,1.213); \draw[vecteur, dzTrois] (-0.000,-0.805) -- (-0.000,-1.213); \node[align=center] at (0,-2.0) {les deux\\[2pt] $\varepsilon_{xx}=\frac{\sigma_{xx}-\nu\,\sigma_{yy}}{E}$}; \end{scope}
+  \node at (1.95,0) {$+$}; \node at (5.85,0) {$=$};
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+% Un pas de la méthode des pas fractionnés, symétrique : demi-pas de dispersion, pas non linéaire, demi-pas de dispersion
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[fill=dzMatiere!60, thick] (0,1.25) rectangle (12.4,1.65); \foreach \x in {0,3.1,6.2,9.3,12.4} \draw[thin] (\x,1.1) -- (\x,1.8); \draw[cote] (0,1.98) -- (3.1,1.98) node[midway, above] {$h$}; \node at (4.65,1.45) {fibre}; \draw[axe] (11.2,2.0) -- (12.5,2.0) node[above] {$z$};
+  \draw[thin, dzAide] (0,1.1) -- (0,0.55) (3.1,1.1) -- (12.4,0.55);
+  \node[boite, minimum width=9mm] (a) at (0.45,0) {$A(z)$}; \node[boite, minimum width=9mm, fill=dzUn!12] (b) at (2.15,0) {FFT}; \node[boite, minimum width=9mm, fill=dzUn!12] (c) at (4.05,0) {$\times D$}; \node[boite, minimum width=9mm, fill=dzUn!12] (d) at (5.75,0) {FFT$^{-1}$}; \node[boite, minimum width=9mm, fill=dzDeux!25] (e) at (7.6,0) {$\times\mathcal{N}$}; \node[boite, fill=dzUn!12, minimum width=20mm] (f) at (9.75,0) {FFT, $\times D$, FFT$^{-1}$}; \node[boite, minimum width=9mm] (g) at (12.2,0) {$A(z+h)$};
+  \foreach \u/\v in {a/b,b/c,c/d,d/e,e/f,f/g} \draw[thick, ->] (\u) -- (\v);
+  \draw[decorate, decoration={brace, mirror, amplitude=4pt}] (1.6,-0.62) -- (6.4,-0.62) node[midway, below=4pt] {dispersion sur $\frac h2$, en fréquence}; \node at (7.6,-0.95) {Kerr sur $h$}; \draw[decorate, decoration={brace, mirror, amplitude=4pt}] (8.5,-0.62) -- (11.0,-0.62) node[midway, below=4pt] {dispersion sur $\frac h2$};
+\end{tikzpicture}

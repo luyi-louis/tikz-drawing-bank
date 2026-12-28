@@ -1,0 +1,31 @@
+% Condition des sinus d'Abbe : objet AB et image A'B' transverses, H et H' pieds des perpendiculaires aux rayons
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % faces de S : cercles de rayon 6, sommets en 4,4 et 7,6 ; I et K à la hauteur h
+    \pgfmathsetmacro\h{1.7}\pgfmathsetmacro\Rf{6}\pgfmathsetmacro\Xg{4.4}\pgfmathsetmacro\Xd{7.6}
+    \pgfmathsetmacro\Xi{\Xg+\Rf-sqrt(\Rf*\Rf-\h*\h)}\pgfmathsetmacro\Xk{\Xd-\Rf+sqrt(\Rf*\Rf-\h*\h)}\pgfmathsetmacro\T{asin(2.3/\Rf)}
+    % A en 0,5, A' en 10,8 ; n AB sin(u) = n' A'B' sin(u'), tracé pour n = n' : l'image est renversée
+    \pgfmathsetmacro\Y{1.05}\pgfmathsetmacro\Yp{-\Y*sin(atan(\h/(\Xi-0.5)))/sin(atan(\h/(10.8-\Xk)))}
+    \coordinate (A) at (0.5,0); \coordinate (B) at (0.5,\Y); \coordinate (I) at (\Xi,\h);
+    \coordinate (K) at (\Xk,\h); \coordinate (Ap) at (10.8,0); \coordinate (Bp) at (10.8,\Yp);
+    \coordinate (H) at ($(A)!(B)!(I)$); \coordinate (Hp) at ($(K)!(Ap)!(Bp)$);
+    \fill[dzMatiere] ($(\Xg+\Rf,0)+(180-\T:\Rf)$) arc[start angle=180-\T, end angle=180+\T, radius=\Rf] -- ($(\Xd-\Rf,0)+(-\T:\Rf)$) arc[start angle=-\T, end angle=\T, radius=\Rf] -- cycle;
+    \draw[axe optique, ->] (-0.3,0) -- (13.4,0);
+    \draw[very thick] ($(\Xg+\Rf,0)+(180-\T:\Rf)$) arc[start angle=180-\T, end angle=180+\T, radius=\Rf];
+    \draw[very thick] ($(\Xd-\Rf,0)+(-\T:\Rf)$) arc[start angle=-\T, end angle=\T, radius=\Rf];
+    \draw[aide] ($(B)!-0.3!(H)$) -- ($(B)!1.4!(H)$); \draw[aide] ($(Ap)!-0.25!(Hp)$) -- ($(Ap)!1.5!(Hp)$);
+    \pic[draw, thin, angle radius=1.6mm] {right angle=B--H--I}; \pic[draw, thin, angle radius=1.6mm] {right angle=Ap--Hp--K};
+    \draw[rayon, fleche=0.75] (A) -- (I); \draw[rayon deux, fleche=0.7] (B) -- (I);
+    \draw[rayon, fleche=0.45] (K) -- (Ap); \draw[rayon, ->] (Ap) -- ($(K)!1.6!(Ap)$);
+    \draw[rayon deux, fleche=0.4] (K) -- (Bp); \draw[rayon deux, ->] (Bp) -- ($(K)!1.35!(Bp)$);
+    \draw[vecteur] (A) -- (B); \draw[vecteur] (Ap) -- (Bp);
+    \pic[draw, thin, ->, angle radius=24mm, angle eccentricity=1.1, "$u$"] {angle=Ap--A--I};
+    \pic[draw, thin, <-, angle radius=17mm] {angle=K--Ap--A}; \node at (8.68,0.25) {$u'$};
+    \foreach \p in {A,I,K,Ap,H,Hp} \node[point] at (\p) {};
+    \node[below=2pt] at (A) {A}; \node[left=1pt] at (B) {B}; \node[above right=3pt and 1pt] at (H) {H};
+    \node[above left] at (I) {I}; \node[above right] at (K) {K};
+    \node[above right=0pt and 1pt] at (Ap) {$\mathrm{A'}$}; \node[right=3pt] at (Bp) {$\mathrm{B'}$}; \node[left=4pt] at (Hp) {$\mathrm{H'}$};
+    \node[font=\large] at (6,0.75) {S};
+    \Milieu{(1.6,2.1)}{$n$} \Milieu{(10.6,2.1)}{$n'$}
+\end{tikzpicture}

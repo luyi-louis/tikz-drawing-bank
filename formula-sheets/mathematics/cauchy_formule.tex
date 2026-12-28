@@ -1,0 +1,9 @@
+% Formule de Cauchy : la valeur en a se lit sur le bord ; f holomorphe sur tout l'intérieur du contour
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[rayon, fill=dzUn!8, fleche=0.93, fleche=0.3, fleche=0.62] plot[smooth cycle, tension=0.8] coordinates {(2,0.2) (1,1.35) (-0.8,1.2) (-1.9,0.2) (-1.2,-1) (0.6,-1.1)};
+  \coordinate (a) at (-0.3,-0.1); \coordinate (z) at (1,1.35); \fill (a) circle (1.6pt) node[below left, inner sep=2pt] {$a$}; \fill (z) circle (1.6pt) node[above, inner sep=3pt] {$z$}; \draw[thick, ->, dzDeux] (a) -- (z) node[midway, right, inner sep=5pt, black] {$z-a$};
+  \node at (0.05,-0.68) {$f$ holomorphe}; \node[dzUn, anchor=west, inner sep=2pt] at (2.1,0.3) {$\gamma$};
+\end{tikzpicture}

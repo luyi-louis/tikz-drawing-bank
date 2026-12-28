@@ -1,0 +1,43 @@
+% Schémas de Lewis de l'eau, de l'ammoniac, du dioxyde de carbone et du diazote
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \node[inner sep=0pt] at (0.000,0.000) {O};
+  \draw[thick, black] (0.031,0.271) -- (0.244,0.122);
+  \draw[thick, black] (-0.244,0.122) -- (-0.031,0.271);
+  \node[inner sep=0pt] at (-0.617,-0.478) {H};
+  \draw[thick] (-0.182,-0.141) -- (-0.435,-0.337);
+  \node[inner sep=0pt] at (0.617,-0.478) {H};
+  \draw[thick] (0.182,-0.141) -- (0.435,-0.337);
+  \node at (0.000,-1.000) {$\mathrm{H_2O}$};
+  \node[inner sep=0pt] at (2.600,0.100) {N};
+  \draw[thick, black] (2.470,0.340) -- (2.730,0.340);
+  \node[inner sep=0pt] at (1.925,-0.290) {H};
+  \draw[thick] (2.401,-0.015) -- (2.124,-0.175);
+  \node[inner sep=0pt] at (2.600,-0.680) {H};
+  \draw[thick] (2.600,-0.130) -- (2.600,-0.450);
+  \node[inner sep=0pt] at (3.275,-0.290) {H};
+  \draw[thick] (2.799,-0.015) -- (3.076,-0.175);
+  \node at (2.600,-1.000) {$\mathrm{NH_3}$};
+  \node[inner sep=0pt] at (0.100,-2.000) {C};
+  \node[inner sep=0pt] at (-0.680,-2.000) {O};
+  \draw[thick] (-0.130,-1.950) -- (-0.450,-1.950);
+  \draw[thick] (-0.130,-2.050) -- (-0.450,-2.050);
+  \draw[thick, black] (-0.913,-1.857) -- (-0.687,-1.727);
+  \draw[thick, black] (-0.687,-2.273) -- (-0.913,-2.143);
+  \node[inner sep=0pt] at (0.880,-2.000) {O};
+  \draw[thick] (0.330,-2.050) -- (0.650,-2.050);
+  \draw[thick] (0.330,-1.950) -- (0.650,-1.950);
+  \draw[thick, black] (0.887,-1.727) -- (1.113,-1.857);
+  \draw[thick, black] (1.113,-2.143) -- (0.887,-2.273);
+  \node at (0.100,-2.650) {$\mathrm{CO_2}$};
+  \node[inner sep=0pt] at (2.200,-2.000) {N};
+  \node[inner sep=0pt] at (3.000,-2.000) {N};
+  \draw[thick] (2.430,-2.080) -- (2.770,-2.080);
+  \draw[thick] (2.430,-2.000) -- (2.770,-2.000);
+  \draw[thick] (2.430,-1.920) -- (2.770,-1.920);
+  \draw[thick, black] (1.960,-2.130) -- (1.960,-1.870);
+  \draw[thick, black] (3.240,-1.870) -- (3.240,-2.130);
+  \node at (2.6,-2.65) {$\mathrm{N_2}$};
+\end{tikzpicture}

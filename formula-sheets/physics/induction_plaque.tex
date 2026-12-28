@@ -1,0 +1,9 @@
+% Plaque à induction en coupe : bobine plate sous la vitre, champ alternatif refermé dans le fond de la casserole, courants de Foucault dans l'épaisseur de peau
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait, fill=dzMatiereDeux] (-2.4,2.0) -- (-2.4,0.5) -- (2.4,0.5) -- (2.4,2.0) -- (2.2,2.0) -- (2.2,0.95) -- (-2.2,0.95) -- (-2.2,2.0) -- cycle; \fill[dzDeux, fill opacity=0.45] (-2.4,0.5) rectangle (2.4,0.74); \draw[trait, fill=dzMatiere] (-3.1,0.2) rectangle (3.1,0.42);
+  \foreach \x in {0.5,0.75,...,1.8} {\draw[trait, fill=white] (-\x,-0.1) circle (0.1); \fill (-\x,-0.1) circle (0.033); \draw[trait, fill=white] (\x,-0.1) circle (0.1) ++(-45:0.1) -- ++(135:0.2) (\x,-0.1) ++(45:0.1) -- ++(-135:0.2);}
+  \foreach \g/\ang in {1/1,-1/-1} {\draw[rayon, rounded corners=7pt, postaction={decorate, decoration={markings, mark=at position 0.265 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}, mark=at position 0.785 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (\g*0.28,-0.1) -- (\g*0.28,0.57) -- (\g*2.02,0.57) -- (\g*2.02,-0.5) -- (\g*0.28,-0.5) -- cycle; \draw[rayon, rounded corners=6pt, postaction={decorate, decoration={markings, mark=at position 0.785 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (\g*0.12,-0.1) -- (\g*0.12,0.68) -- (\g*2.24,0.68) -- (\g*2.24,-0.72) -- (\g*0.12,-0.72) -- cycle;}
+  \node[font=\small, right] at (3.15,0.31) {vitre}; \node[font=\small] at (0,1.4) {casserole en acier}; \node[font=\small, right] at (3.15,-0.15) {bobine, $20$ à $100\ \mathrm{kHz}$}; \draw[fin] (1.87,-0.11) -- (3.15,-0.15); \node[dzUn, below] at (1.3,-0.72) {$\vv{B}$}; \draw[fin, dzDeux] (2.33,0.64) -- (3.15,1.05) node[right, inner sep=2pt] {$\vv{j}$, épaisseur $\delta$};
+\end{tikzpicture}

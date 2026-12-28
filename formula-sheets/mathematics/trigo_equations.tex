@@ -1,0 +1,9 @@
+% cos a = cos b : points b et -b ; sin a = sin b : points b et pi - b ; b = 40 degrés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\R}{1.6}\pgfmathsetmacro{\b}{40}
+  \foreach \x in {0,6} {\begin{scope}[shift={(\x,0)}] \draw[trait] (0,0) circle (\R); \draw[axe] (-2,0) -- (2.3,0); \draw[axe] (0,-2) -- (0,2.1); \draw[rayon] (0,0) -- (\b:\R); \node[point, dzUn] at (\b:\R) {}; \node[dzUn, right] at (\b:\R) {$b$}; \end{scope}}
+  \draw[aide] (\b:\R) -- (-\b:\R); \draw[rayon deux] (0,0) -- (-\b:\R); \node[point, dzDeux] at (-\b:\R) {}; \node[dzDeux, right] at (-\b:\R) {$-b$}; \node at (0,-2.4) {$\cos a=\cos b$};
+  \begin{scope}[shift={(6,0)}] \draw[aide] (\b:\R) -- (180-\b:\R); \draw[rayon deux] (0,0) -- (180-\b:\R); \node[point, dzDeux] at (180-\b:\R) {}; \node[dzDeux, left] at (180-\b:\R) {$\pi-b$}; \node at (0,-2.4) {$\sin a=\sin b$}; \end{scope}
+\end{tikzpicture}

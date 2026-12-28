@@ -1,0 +1,14 @@
+% Passe bande du second ordre : phase, -arctan(Q (x - 1/x))
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}    \begin{semilogxaxis}[graphetechnique,
+        width=12.00cm, height=8.02cm, xlabel={Pulsation réduite $x=\omega/\omega_o$ [--]}, xmin=0.01, xmax=100, ymin=-105, ymax=105, ytick={-90,-45,...,90}, minor y tick num=2,
+        ylabel={Phase $\varphi$ [\textdegree]}, legend pos=south west]
+    \addplot[courbea, domain=0.01:100, samples=401] {-atan(0.1*(x-1/x))};
+    \addlegendentry{$Q=0.1$}
+    \addplot[courbec, domain=0.01:100, samples=401] {-atan(0.5*(x-1/x))};
+    \addlegendentry{$Q=0.5$}
+    \addplot[courbeb, domain=0.01:100, samples=401] {-atan(10*(x-1/x))};
+    \addlegendentry{$Q=10$}
+    \end{semilogxaxis}
+\end{tikzpicture}

@@ -1,0 +1,31 @@
+% Les entiers de 0 à 14 rangés par reste modulo 3 (lignes) et modulo 5 (colonnes) : chaque case une fois ; restes 2 et 3 donnent 8
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[thin, step=0.62, shift={(-0.31,-1.55)}] (0,0) grid (3.1,1.8599999999999999);
+  \node at (0.000,0.000) {0};
+  \node at (0.620,-0.620) {1};
+  \node at (1.240,-1.240) {2};
+  \node at (1.860,0.000) {3};
+  \node at (2.480,-0.620) {4};
+  \node at (0.000,-1.240) {5};
+  \node at (0.620,0.000) {6};
+  \node at (1.240,-0.620) {7};
+  \fill[dzDeux!45] (1.550,-1.550) rectangle +(0.62,0.62);
+  \node[font=\small\bfseries] at (1.860,-1.240) {8};
+  \node at (2.480,0.000) {9};
+  \node at (0.000,-0.620) {10};
+  \node at (0.620,-1.240) {11};
+  \node at (1.240,0.000) {12};
+  \node at (1.860,-0.620) {13};
+  \node at (2.480,-1.240) {14};
+  \node[black!60] at (0.000,0.527) {$0$};
+  \node[black!60] at (0.620,0.527) {$1$};
+  \node[black!60] at (1.240,0.527) {$2$};
+  \node[black!60] at (1.860,0.527) {$3$};
+  \node[black!60] at (2.480,0.527) {$4$};
+  \node[black!60] at (-0.527,0.000) {$0$};
+  \node[black!60] at (-0.527,-0.620) {$1$};
+  \node[black!60] at (-0.527,-1.240) {$2$};
+  \node[font=\small] at (1.240,0.992) {reste modulo $5$}; \node[font=\small, rotate=90] at (-0.992,-0.620) {modulo $3$};
+\end{tikzpicture}

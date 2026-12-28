@@ -1,0 +1,10 @@
+% Repère tournant d, q lié au rotor ; repère fixe des trois phases ; courant du stator et ses deux composantes
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \foreach \a/\n/\k in {0/a/dzUn, 120/b/dzDeux, 240/c/dzTrois} \draw[thin, \k, ->] (0,0) -- (\a:1.9) node[pos=1.12] {$\n$};
+  \draw[trait, fill=dzMatiereDeux, rotate=50] (-1.05,-0.36) rectangle (1.05,0.36); \node[rotate=50] at ($(50:0.82)+(140:0.19)$) {N}; \node[rotate=50] at ($(230:0.48)+(140:0.19)$) {S};
+  \draw[vecteur] (0,0) -- (50:2.7) node[right] {$d$}; \draw[vecteur] (0,0) -- (140:2.4) node[above] {$q$}; \draw[fin, ->] (1.45,0) arc[start angle=0, end angle=50, radius=1.45]; \node at (25.0:1.72) {$p\theta$};
+  \draw[vecteur, dzQuatre, line width=1.6pt] (0,0) -- (165:1.9) node[left, inner sep=2pt] {$\vv i$}; \draw[aide] (165:1.9) -- (140:1.7220) node[right, inner sep=3pt, black] {$i_q$}; \draw[aide] (165:1.9) -- (230:0.8030) coordinate (id); \draw[thin] (id) -- (-1.5,-0.55) node[left, inner sep=1.5pt] {$i_d$};
+\end{tikzpicture}

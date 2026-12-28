@@ -1,0 +1,14 @@
+% Système optique quelconque entre deux diaphragmes : point objet B, point image B'
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, banc]
+    \pgfmathsetmacro{\d}{2.6}\pgfmathsetmacro{\s}{5.6}\pgfmathsetmacro{\q}{3.2}% B en z = 0, diaphragme d'entrée en d, de sortie en d + s
+    \draw[axe optique, ->] (0,0,-1) -- (0,0,\d+\s+\q+1.6) node[right] {$z$};
+    \BancPlan{0}{x_B}{y_B}\fill (.8,.6,0) circle[radius=2pt] node[above left=-1pt] {$B$};
+    \BancDiaphragme{\d}{1.35}{.8}\fill (0,0,\d) circle[radius=1.7pt];
+    \draw[trait, fill=dzMatiere, rounded corners=3pt] (-1.15,0,\d+1.05) rectangle (1.15,0,\d+\s-1.05);\node[align=center] at (0,0,\d+.5*\s) {optical system\\focal length $f'$\\transmission $T$};
+    \BancDiaphragme{\d+\s}{1.35}{.8}\fill (0,0,\d+\s) circle[radius=1.7pt];\draw[<-] ({-.8*cos(40)},{-.8*sin(40)},\d+\s) -- ++(-.25,0,.42) node[below right=-3pt] {$R$};
+    \BancPlan{\d+\s+\q}{x'_B}{y'_B}\fill (.8,.6,\d+\s+\q) circle[radius=2pt] node[above left=-1pt] {$B'$};
+    \node[anchor=south] at (2.45,0,0) {$B\,(x_B,y_B,z_B)$};\node[anchor=south] at (2.45,0,\d+\s+\q) {$B'\,(x'_B,y'_B,z'_B)$};
+    \BancCote{0}{\d}{d}\BancCote{\d+\s}{\d+\s+\q}{d'}
+\end{tikzpicture}

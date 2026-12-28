@@ -1,0 +1,9 @@
+% Ellipse a = 2,4, b = 1,6 : foyers à c, M à l'angle t = 55 degrés, MF + MF' = 2a
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\a}{2.4}\pgfmathsetmacro{\b}{1.6}\pgfmathsetmacro{\c}{sqrt(\a*\a-\b*\b)}\pgfmathsetmacro{\t}{55}
+  \draw[axe] (-2.8,0) -- (3,0) node[below] {$x$}; \draw[axe] (0,-1.9) -- (0,2.1) node[left] {$y$}; \draw[trait] (0,0) ellipse (\a cm and \b cm);
+  \coordinate (M) at ({\a*cos(\t)},{\b*sin(\t)}); \draw[rayon] (\c,0) -- (M); \draw[rayon deux] (-\c,0) -- (M); \node[point] at (M) {}; \node[above right, inner sep=2pt] at (M) {$M$};
+  \node[point] at (\c,0) {}; \node[point] at (-\c,0) {}; \node[below] at (\c,0) {$F$}; \node[below] at (-\c,0) {$F'$}; \node[below right, inner sep=2pt] at (\a,0) {$a$}; \node[below left, inner sep=2pt] at (0,-\b) {$-b$}; \node[below left, inner sep=2pt] at (0,0) {$O$};
+\end{tikzpicture}

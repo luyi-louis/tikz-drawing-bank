@@ -1,0 +1,9 @@
+% Droite ax + by + c = 0 avec a = 1, b = 2 : normale n(a ; b), directeur u(-b ; a)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe] (-1.1,0) -- (4.3,0) node[below] {$x$}; \draw[axe] (0,-0.4) -- (0,3.3) node[left] {$y$};
+  \draw[trait] (-1,2.4) -- (4.1,-0.15) node[pos=0.88, above right] {$D$}; \coordinate (P) at (2.2,0.8);
+  \draw[vecteur, dzUn] (P) -- ++(0.8,1.6) node[right] {$\vv{n}\,(a\,;b)$}; \draw[vecteur, dzDeux] (P) -- ++(-1.6,0.8) node[above right, xshift=-1mm, yshift=1mm] {$\vv{u}\,(-b\,;a)$};
+  \draw[fin, shift={(P)}, rotate={atan(2)}] (0.2,0) -- (0.2,0.2) -- (0,0.2); \node[below left] at (0,0) {$O$};
+\end{tikzpicture}

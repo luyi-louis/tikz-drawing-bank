@@ -1,0 +1,24 @@
+% Formule du crible à trois ensembles : nombre de fois où chaque zone est comptée après chaque étape
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[shift={(0.0,0)}]
+    \foreach \a/\k in {90/dzUn,210/dzDeux,330/dzTrois} {\fill[\k, fill opacity=0.16] (\a:0.72) circle (1.15);}
+    \foreach \a in {90,210,330} {\draw[trait] (\a:0.72) circle (1.15); \node at (\a:1.3) {$1$};}
+    \foreach \a in {30,150,270} {\node at (\a:0.82) {$2$};} \node at (0,0) {$3$};
+    \node at (1.15,1.45) {$A$}; \node at (-1.95,-0.95) {$B$}; \node at (1.95,-0.95) {$C$}; \node at (0,-1.95) {$\sum\mathrm{card}(A)$};
+  \end{scope}
+  \begin{scope}[shift={(4.5,0)}]
+    \foreach \a/\k in {90/dzUn,210/dzDeux,330/dzTrois} {\fill[\k, fill opacity=0.16] (\a:0.72) circle (1.15);}
+    \foreach \a in {90,210,330} {\draw[trait] (\a:0.72) circle (1.15); \node at (\a:1.3) {$1$};}
+    \foreach \a in {30,150,270} {\node at (\a:0.82) {$1$};} \node at (0,0) {$0$};
+    \node at (1.15,1.45) {$A$}; \node at (-1.95,-0.95) {$B$}; \node at (1.95,-0.95) {$C$}; \node at (0,-1.95) {$-\sum\mathrm{card}(A\cap B)$};
+  \end{scope}
+  \begin{scope}[shift={(9.0,0)}]
+    \foreach \a/\k in {90/dzUn,210/dzDeux,330/dzTrois} {\fill[\k, fill opacity=0.16] (\a:0.72) circle (1.15);}
+    \foreach \a in {90,210,330} {\draw[trait] (\a:0.72) circle (1.15); \node at (\a:1.3) {$1$};}
+    \foreach \a in {30,150,270} {\node at (\a:0.82) {$1$};} \node at (0,0) {$1$};
+    \node at (1.15,1.45) {$A$}; \node at (-1.95,-0.95) {$B$}; \node at (1.95,-0.95) {$C$}; \node at (0,-1.95) {$+\,\mathrm{card}(A\cap B\cap C)$};
+  \end{scope}
+  \draw[thick, ->] (2.0,0.35) -- (2.55,0.35); \draw[thick, ->] (6.5,0.35) -- (7.05,0.35);
+\end{tikzpicture}

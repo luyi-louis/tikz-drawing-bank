@@ -1,0 +1,10 @@
+% Les deux racines sont symétriques par rapport à -b/2a, à la distance |delta/2a| ; ici 1+i et 2+3i
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[scale=0.74]
+  \draw[axe] (-0.3,0) -- (3.8,0) node[below] {$\operatorname{Re}$}; \draw[axe] (0,-0.3) -- (0,3.5) node[left] {$\operatorname{Im}$}; \coordinate (a) at (1,1); \coordinate (b) at (2,3); \coordinate (m) at (1.5,2);
+  \draw[aide] (0,0) -- (m); \draw[vecteur, dzUn] (m) -- (b) node[midway, right] {$\frac{\delta}{2a}$}; \draw[vecteur, dzDeux] (m) -- (a) node[midway, right] {$-\frac{\delta}{2a}$}; \node[point] at (m) {}; \node[left, inner sep=5pt] at (m) {$-\frac{b}{2a}$};
+  \node[right, dzUn] at (b) {$z_1$}; \node[below, inner sep=3pt, dzDeux] at (a) {$z_2$};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+% Résultante et moment d'un torseur au point A, avec leurs composantes
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}]
+  \draw[axe] (0,0,0) -- (3.1,0,0) node[left] {$x$}; \draw[axe] (0,0,0) -- (0,2.9,0) node[right] {$y$}; \draw[axe] (0,0,0) -- (0,0,2.7) node[above] {$z$};
+  \draw[aide] (1.3,0,0) -- (1.3,2.0,0) -- (0,2.0,0) (1.3,2.0,0) -- (1.3,2.0,1.6) -- (0,0,1.6) (0,0,0) -- (1.3,2.0,0);
+  \draw[vecteur, dzUn] (0,0,0) -- (1.3,2.0,1.6) node[right, inner sep=3pt] {$\vv R$};
+  \draw[very thick, dzDeux, ->] (0,0,0) -- (1.2,-0.7,1.9) node[left, inner sep=3pt] {$\vv{\mathcal M_A}$};
+  \node[left, inner sep=3pt] at (1.3,0,0.05) {$X$}; \node[above right, inner sep=3pt] at (0,2.0,0) {$Y$}; \node[left, inner sep=3pt] at (0,0,1.6) {$Z$}; \fill (0,0,0) circle (1.6pt); \node[below, inner sep=5pt] at (0,0.05,0) {$A$};
+\end{tikzpicture}

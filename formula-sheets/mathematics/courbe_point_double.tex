@@ -1,0 +1,8 @@
+% Courbe x = t/(t^2 - 1), y = t^2/(t - 1) près de son point double (-1 ; -1), atteint en t = 0,618 et t = -1,618
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[x=1.35cm, y=1.35cm] \draw[axe] (-2.7,0) -- (0.65,0) node[below] {$x$}; \draw[axe] (0,-2.5) -- (0,0.5) node[left] {$y$}; \draw[aide] (-1,0) node[above, black] {$-1$} -- (-1,-1) -- (0,-1) node[right, black] {$-1$};
+    \draw[rayon] plot[domain=-0.42:0.752, samples=80, variable=\t] ({\t/(\t*\t-1)},{\t*\t/(\t-1)}); \draw[rayon trois] plot[domain=-3.05:-1.213, samples=80, variable=\t] ({\t/(\t*\t-1)},{\t*\t/(\t-1)});
+    \node[dzUn, font=\footnotesize, left, inner sep=3pt] at (-1.62,-1.95) {$t\approx0{,}62$}; \node[dzTrois, font=\footnotesize, left, inner sep=3pt] at (-0.42,-2.2) {$t\approx-1{,}62$}; \node[point] at (-1,-1) {}; \node[point] at (0,0) {}; \end{scope}
+\end{tikzpicture}

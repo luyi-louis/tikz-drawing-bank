@@ -1,0 +1,8 @@
+% Image du quadrillage par 1/z : les droites deviennent des cercles passant par 0
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope} \foreach \x in {-1.5,-1,-0.5,0.5,1,1.5} {\draw[rayon] (\x,-1.9) -- (\x,1.9); \draw[rayon deux] (-1.9,\x) -- (1.9,\x);} \draw[dzUn, line width=1.9pt] (0.5,-1.9) -- (0.5,1.9); \draw[dzDeux, line width=1.9pt] (-1.9,0.5) -- (1.9,0.5); \draw[axe] (-2.2,0) -- (2.4,0) node[below] {$\operatorname{Re}$}; \draw[axe] (0,-2.2) -- (0,2.4) node[left] {$\operatorname{Im}$}; \node[below left, inner sep=2pt] at (0.5,0) {$\frac12$}; \node at (0,-2.6) {$z$}; \end{scope}
+  \draw[transition] (2.7,0.5) to[bend left=20] node[above] {$\frac1z$} (4.1,0.5);
+  \begin{scope}[shift={(6.8,0)}] \foreach \x in {0.5,1,1.5} {\pgfmathsetmacro{\r}{0.5/\x} \draw[rayon] (\r,0) circle (\r) (-\r,0) circle (\r); \draw[rayon deux] (0,\r) circle (\r) (0,-\r) circle (\r);} \draw[dzUn, line width=1.9pt] (1,0) circle (1); \draw[dzDeux, line width=1.9pt] (0,-1) circle (1); \draw[axe] (-2.3,0) -- (3,0) node[below] {$\operatorname{Re}$}; \draw[axe] (0,-2.2) -- (0,2.4) node[left] {$\operatorname{Im}$}; \node[below right, inner sep=2pt] at (2,0) {$2$}; \node at (0,-2.6) {$1/z$}; \end{scope}
+\end{tikzpicture}

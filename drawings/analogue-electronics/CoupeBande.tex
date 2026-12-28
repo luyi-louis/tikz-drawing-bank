@@ -1,0 +1,12 @@
+% Filtre coupe bande : circuit bouchon LC en série, sortie aux bornes de la résistance
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \ctikzset{inductor=american}
+    \draw (0,0) node[ocirc] {} -- (0.8,0) (0.8,-0.6) -- (0.8,0.6) to[L, l=$L$] (3.2,0.6) -- (3.2,-0.6) (0.8,-0.6) to[C, l_=$C$] (3.2,-0.6);
+    \draw (3.2,0) -- (4.2,0) to[R, l_=$R$] (4.2,-2.2) node[ground] {};
+    \draw (4.2,0) -- (5.2,0) node[ocirc] {};
+    \foreach \x in {0.8,3.2,4.2} \node[circ] at (\x,0) {};
+    \draw[fleche tension] (0,-2.2) -- (0,-0.15) node[midway, left] {$e$};
+    \draw[fleche tension] (5.2,-2.2) -- (5.2,-0.15) node[midway, right] {$s$};
+\end{tikzpicture}

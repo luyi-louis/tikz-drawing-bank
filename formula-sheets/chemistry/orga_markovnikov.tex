@@ -1,0 +1,19 @@
+% Addition d'un proton sur le propène : le carbocation le plus substitué l'emporte
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thick, black] (-0.360,0.000) -- (0.300,0.300);
+  \draw[thick, black] (-0.310,0.132) -- (0.168,0.350);
+  \draw[thick, black] (0.300,0.300) -- (0.960,0.000);
+  \node[inner sep=0pt] at (0.350,-0.450) {\footnotesize propène, $\mathrm{H^+}$};
+  \draw[thick, ->] (1.35,0.35) -- (2.05,0.9); \draw[thin, ->] (1.35,-0.05) -- (2.05,-0.6);
+  \draw[thick, black] (2.400,0.850) -- (3.000,1.150);
+  \draw[thick, black] (3.000,1.150) -- (3.600,0.850);
+  \node[font=\tiny, draw, circle, thin, inner sep=0.2pt, text=black, draw=black] at (3.000,1.380) {$+$};
+  \node[inner sep=0pt] at (3.000,0.500) {\footnotesize secondaire, stable};
+  \draw[thick, black] (2.400,-0.950) -- (3.000,-0.650);
+  \draw[thick, black] (3.000,-0.650) -- (3.600,-0.950);
+  \node[font=\tiny, draw, circle, thin, inner sep=0.2pt, text=black, draw=black] at (3.620,-0.720) {$+$};
+  \node[inner sep=0pt] at (3.000,-1.300) {\footnotesize primaire, instable};
+\end{tikzpicture}

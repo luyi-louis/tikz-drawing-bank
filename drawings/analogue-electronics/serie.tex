@@ -1,0 +1,10 @@
+% Impédances en série : même courant i, tensions qui s'ajoutent
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw (0,0) to[R, l_=$Z_1$] (2.8,0) to[R, l_=$Z_2$] (5.6,0);
+    \draw[fleche courant] (-0.4,0) -- (0.5,0) node[midway, below=1mm] {$i$};
+    \draw[fleche tension] (2.2,0.5) -- (0.6,0.5) node[midway, above] {$V_1$};
+    \draw[fleche tension] (5.0,0.5) -- (3.4,0.5) node[midway, above] {$V_2$};
+    \draw[fleche tension] (5.4,-1.05) -- (0.2,-1.05) node[midway, below] {$V$};
+\end{tikzpicture}

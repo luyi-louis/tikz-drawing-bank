@@ -1,0 +1,8 @@
+% Deux éléments de surface à la distance d : normales et angles qui entrent dans le facteur de forme
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \coordinate (A) at (0,0); \coordinate (B) at (3.3,1.5); \draw[trait, fill=dzMatiereDeux] (-0.75,-0.3) -- (0.45,-0.3) -- (0.75,0.3) -- (-0.45,0.3) -- cycle; \draw[trait, fill=dzMatiereDeux] (3.1,0.85) -- (3.6,1.3) -- (3.5,2.15) -- (3.0,1.7) -- cycle; \draw[aide] (A) -- (B); \fill (A) circle (1.2pt) (B) circle (1.2pt);
+  \draw[vecteur, dzUn] (A) -- (0,1.35) node[left, text=black] {$\overrightarrow{n}_1$}; \draw[vecteur, dzDeux] (B) -- ++(172:1.3) node[above, text=black] {$\overrightarrow{n}_2$}; \draw[thin] (0,0.75) arc[start angle=90, end angle=24.4, radius=0.75]; \node at (57:1.0) {$\theta_1$}; \draw[thin] ($(B)+(172:0.75)$) arc[start angle=172, end angle=204.4, radius=0.75]; \node at ($(B)+(188:1.02)$) {$\theta_2$}; \node[below] at (1.9,0.75) {$d$}; \node[below] at (0,-0.3) {$\mathrm dS_1$}; \node[right] at (3.6,1.6) {$\mathrm dS_2$};
+\end{tikzpicture}

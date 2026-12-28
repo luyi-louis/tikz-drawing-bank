@@ -1,0 +1,28 @@
+% Intensité des modes de Hermite d'une fibre à gradient d'indice, n = m = 1, 2, 3
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % |E|² = [H_m(xi) H_n(zeta)]² exp(-xi²-zeta²) rapporté à son maximum, où xi = rac(V).x/a et zeta = rac(V).y/a
+    \def\N{48}\pgfmathtruncatemacro\Nc{\N+1}% pas par côté, soit 1/6
+    \pgfplotsset{carte/.style={view={0}{90}, scale only axis, width=3.6cm, height=3.6cm, xmin=-4, xmax=4, ymin=-4, ymax=4,
+        axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=outside, tickwidth=1mm, major tick style={black!67}, minor tick length=0.6mm, minor tick style={black!50}, tick pos=left,
+        xtick={-2,0,2}, ytick={-2,0,2}, minor x tick num=3, minor y tick num=3, label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67},
+        colormap={intensite}{gray(0cm)=(0); gray(1cm)=(1)}, point meta min=0, point meta max=1}}
+    % H_m(u)² exp(-u²) rapporté à son maximum, une fois par ordre et par pas ; la carte est le produit de deux ordres
+    \def\herm#1#2{\ifcase#1 1\or 2*#2\or 4*#2^2-2\or 8*#2^3-12*#2\fi}
+    \foreach \i in {0,...,\N} {\expandafter\xdef\csname pas\i\endcsname{\fpeval{-4+8*\i/\N}}
+        \foreach \m/\M in {1/1.471518, 2/5.253440, 3/29.404209} {\expandafter\xdef\csname ordre\m-\i\endcsname{\fpeval{(\herm{\m}{(-4+8*\i/\N)})^2*exp(-(-4+8*\i/\N)^2)/\M}}}}
+    \foreach \m in {1,2,3} {
+        \edef\noms{\ifnum\m=1 ylabel={$\zeta$ [--]}\else yticklabels={}\fi}
+        \gdef\points{}\foreach \j in {0,...,\N} {\gdef\rang{}
+            \foreach \i in {0,...,\N} {\xdef\rang{\rang(\csname pas\i\endcsname,\csname pas\j\endcsname,\fpeval{round(\csname ordre\m-\i\endcsname*\csname ordre\m-\j\endcsname,4)})}}\xdef\points{\points\rang}}
+        \edef\trace{\noexpand\begin{axis}[carte, at={(\fpeval{4*(\m-1)}cm,0cm)}, xlabel={$\xi$ [--]}, \noms]
+            \noexpand\addplot3[surf, shader=interp, mesh/cols=\Nc] coordinates {\points};
+            \noexpand\end{axis}}\trace
+        \node[anchor=north west, white, inner sep=3pt] at ({4*(\m-1)},3.6) {$m=\m$};}
+    % échelle commune
+    \begin{axis}[carte, at={(11.85cm,0)}, width=0.25cm, xmin=0, xmax=1, ymin=0, ymax=1, xtick=\empty, ytick={0,0.2,0.4,0.6,0.8,1}, minor y tick num=3, ytick pos=right, yticklabel pos=right,
+        yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1}, ylabel={$|E|^2/\max|E|^2$ [--]}]
+        \addplot3[surf, shader=interp, samples=2, samples y=11, domain=0:1, y domain=0:1] {y};
+    \end{axis}
+\end{tikzpicture}

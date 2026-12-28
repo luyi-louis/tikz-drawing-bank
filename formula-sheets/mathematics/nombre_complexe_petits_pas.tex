@@ -1,0 +1,9 @@
+% Puissances de 1 + i pi/n jusqu'au rang n, pour n = 4, 10 et 40 : la marche se rapproche du demi-cercle et de -1
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\u}{0.95}
+  \draw[axe] (-4,0) -- (1.6,0) node[below] {$\operatorname{Re}$}; \draw[axe] (0,-0.9) -- (0,2.2) node[left] {$\operatorname{Im}$}; \draw[thin, dzAide] (\u,0) arc (0:180:\u);
+  \foreach \n/\c in {4/dzTrois, 10/dzDeux, 40/dzUn} {\pgfmathsetmacro{\m}{sqrt(1+(pi/\n)^2)}\pgfmathsetmacro{\a}{atan(pi/\n)} \draw[thick, \c] (\u,0) \foreach \k in {1,...,\n} { -- ({\k*\a}:{\u*\m^\k})}; \node[point, \c] at ({\n*\a}:{\u*\m^\n}) {};}
+  \node[dzTrois, above, inner sep=4pt] at (-3.45,0.72) {$n=4$}; \node[dzDeux, above left, inner sep=1pt] at (-1.48,0.42) {$10$}; \node[dzUn, below, inner sep=4pt] at (-1.1,0) {$40$}; \node[below] at (\u,0) {$1$};
+\end{tikzpicture}

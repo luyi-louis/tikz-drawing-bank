@@ -1,0 +1,14 @@
+% Filiation radioactive, molybdène 99 (66 h) puis technétium 99m (6 h) : l'activité du fils monte, passe par un maximum, puis suit celle du père ; toutes les désintégrations supposées donner le fils
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=4.85cm, height=3.00cm, xmin=0, xmax=96, ymin=0, ymax=1, xtick={0,24,...,96}, ytick={0,0.25,...,1}, minor x tick num=3, minor y tick num=4, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=2}, xlabel={$t$ [h]}, ylabel={$A/A_0$ [--]}, legend pos=north east]
+    \addplot[dzUn, line width=1.2pt] coordinates {(0,1) (4,0.9589) (8,0.9194) (12,0.8816) (16,0.8453) (20,0.8105) (24,0.7772) (28,0.7452) (32,0.7146) (36,0.6852) (40,0.657) (44,0.63) (48,0.604) (52,0.5792) (56,0.5554) (60,0.5325) (64,0.5106) (68,0.4896) (72,0.4695) (76,0.4502) (80,0.4316) (84,0.4139) (88,0.3969) (92,0.3805) (96,0.3649)}; \addlegendentry{père}
+    \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt] coordinates {(0,0) (2,0.2038) (4,0.3613) (6,0.4823) (8,0.5742) (10,0.6433) (12,0.6942) (14,0.7309) (16,0.7562) (18,0.7727) (20,0.7822) (22,0.7862) (24,0.786) (26,0.7824) (28,0.7763) (30,0.7683) (32,0.7587) (34,0.748) (36,0.7365) (38,0.7244) (40,0.7119) (42,0.6991) (44,0.6862) (46,0.6732) (48,0.6602) (50,0.6473) (52,0.6345) (54,0.6218) (56,0.6093) (58,0.5969) (60,0.5848) (62,0.5728) (64,0.5611) (66,0.5495) (68,0.5382) (70,0.5271) (72,0.5162) (74,0.5055) (76,0.4951) (78,0.4848) (80,0.4748) (82,0.4649) (84,0.4553) (86,0.4458) (88,0.4366) (90,0.4275) (92,0.4186) (94,0.4099) (96,0.4014)}; \addlegendentry{fils}
+  \end{axis}
+\end{tikzpicture}

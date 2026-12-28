@@ -1,0 +1,29 @@
+% Spectre électromagnétique en échelle logarithmique de longueur d'onde, et détail du visible (couleurs en aplats)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait, fill=white] (0.000,0) rectangle (1.373,0.75); \node[font=\small] at (0.687,0.375) {gamma};
+  \draw[trait, fill=dzMatiere] (1.373,0) rectangle (4.120,0.75); \node[font=\small] at (2.746,0.375) {X};
+  \draw[trait, fill=white] (4.120,0) rectangle (5.586,0.75); \node[font=\small] at (4.853,0.375) {UV};
+  \draw[trait, fill=dzMatiere] (5.586,0) rectangle (5.836,0.75); \node[font=\small] at (5.711,0.375) {};
+  \draw[trait, fill=white] (5.836,0) rectangle (8.697,0.75); \node[font=\small] at (7.267,0.375) {infrarouge};
+  \draw[trait, fill=dzMatiere] (8.697,0) rectangle (11.444,0.75); \node[font=\small] at (10.070,0.375) {micro-ondes};
+  \draw[trait, fill=white] (11.444,0) rectangle (13.000,0.75); \node[font=\small] at (12.222,0.375) {radio};
+  \draw[thick] (0.458,0.75) -- ++(0,0.18) node[above, font=\small] {1 pm};
+  \draw[thick] (3.204,0.75) -- ++(0,0.18) node[above, font=\small] {1 nm};
+  \draw[thick] (5.951,0.75) -- ++(0,0.18) node[above, font=\small] {1 $\mu$m};
+  \draw[thick] (8.697,0.75) -- ++(0,0.18) node[above, font=\small] {1 mm};
+  \draw[thick] (11.444,0.75) -- ++(0,0.18) node[above, font=\small] {1 m};
+  \draw[thick] (1.373,0) -- ++(0,-0.18) node[below, font=\small] {$3\cdot10^{19}$ Hz};
+  \draw[thick] (4.120,0) -- ++(0,-0.18) node[below, xshift=-3mm, font=\small] {$3\cdot10^{16}$ Hz};
+  \draw[thick] (8.697,0) -- ++(0,-0.18) node[below, font=\small] {300 GHz};
+  \draw[thick] (11.444,0) -- ++(0,-0.18) node[below, font=\small] {300 MHz};
+  \draw[aide] (5.586,0) -- (4.1,-1.3) (5.836,0) -- (9.5,-1.3);
+  \fill[violet!75] (4.100,-1.85) rectangle (4.871,-1.3); \node[font=\small, white] at (4.486,-1.575) {violet};
+  \fill[blue!70] (4.871,-1.85) rectangle (5.489,-1.3); \node[font=\small, white] at (5.180,-1.575) {bleu};
+  \fill[green!65!black] (5.489,-1.85) rectangle (6.723,-1.3); \node[font=\small, white] at (6.106,-1.575) {vert};
+  \fill[yellow] (6.723,-1.85) rectangle (7.031,-1.3);
+  \fill[orange] (7.031,-1.85) rectangle (7.494,-1.3);
+  \fill[red!85] (7.494,-1.85) rectangle (9.500,-1.3); \node[font=\small, white] at (8.497,-1.575) {rouge};
+  \draw[trait] (4.1,-1.85) rectangle (9.5,-1.3); \draw[thick] (4.100,-1.85) -- ++(0,-0.12) node[below, font=\small] {400}; \draw[thick] (5.643,-1.85) -- ++(0,-0.12) node[below, font=\small] {500}; \draw[thick] (7.186,-1.85) -- ++(0,-0.12) node[below, font=\small] {600}; \draw[thick] (8.729,-1.85) -- ++(0,-0.12) node[below, font=\small] {700}; \node[right, font=\small] at (9.5,-2.12) {nm};
+\end{tikzpicture}

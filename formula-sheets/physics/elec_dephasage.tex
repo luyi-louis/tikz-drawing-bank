@@ -1,0 +1,9 @@
+% Oscillateur à déphasage : trois cellules RC et un amplificateur inverseur de gain 29
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw[trait, fill=dzMatiere] (0,0.55) -- (0,-0.55) -- (1.05,0) -- cycle; \node at (0.38,0) {$-A$}; \draw (1.05,0) -- (1.35,0) to[R, l=$R$] (2.55,0) to[R, l=$R$] (3.75,0) to[R, l=$R$] (4.95,0); \foreach \x in {2.55,3.75,4.95} { \draw (\x,0) to[C, l_=$C$] (\x,-1.4) node[ground] {}; \node[circ] at (\x,0) {}; } \draw (4.95,0) -- (4.95,0.95) -- (-0.4,0.95) -- (-0.4,0) -- (0,0);
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+% Coordonnées cartésiennes : projections du point M et base fixe
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}]
+  \pgfmathsetmacro{\a}{2}\pgfmathsetmacro{\b}{2.6}\pgfmathsetmacro{\c}{1.9}
+  \draw[axe] (0,0,0) -- (3.6,0,0) node[left] {$x$}; \draw[axe] (0,0,0) -- (0,3.6,0) node[right] {$y$}; \draw[axe] (0,0,0) -- (0,0,2.9) node[left] {$z$}; \node[above left, inner sep=2pt] at (0,0,0) {$O$};
+  \draw[aide] (\a,0,0) -- (\a,\b,0) -- (0,\b,0) (\a,\b,0) -- (\a,\b,\c) -- (0,0,\c) (0,0,0) -- (\a,\b,0);
+  \draw[trait, dzTrois] (0,0,0) -- (\a,\b,\c); \node[point] at (\a,\b,\c) {}; \node[right, inner sep=4pt] at (\a,\b,\c) {$M$};
+  \draw[vecteur, dzUn] (0,0,0) -- (1,0,0) node[left, inner sep=3pt] {$\vv{u_x}$}; \draw[vecteur, dzUn] (0,0,0) -- (0,1,0) node[above right, inner sep=1pt] {$\vv{u_y}$}; \draw[vecteur, dzUn] (0,0,0) -- (0,0,1) node[left, inner sep=2pt] {$\vv{u_z}$};
+  \node[left, inner sep=2pt] at (\a,0,0) {$x$}; \node[above right, inner sep=1pt] at (0,\b,0) {$y$}; \node[left, inner sep=2pt] at (0,0,\c) {$z$};
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+% Inverse de z : symétrie par rapport à l'axe réel, puis module inversé ; cercle unité
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\u}{1.5}\pgfmathsetmacro{\r}{1.75}\pgfmathsetmacro{\t}{40}
+  \draw[fin] (0,0) circle (\u); \draw[axe] (-1.8,0) -- (2.9,0) node[below] {$\operatorname{Re}$}; \draw[axe] (0,-2) -- (0,2.1) node[left] {$\operatorname{Im}$};
+  \draw[aide] (\t:\u*\r) -- (-\t:\u*\r); \draw[aide] (0,0) -- (-\t:\u*\r); \node[point, dzAide] at (-\t:\u*\r) {}; \node[right] at (-\t:\u*\r) {$\overline z$};
+  \draw[vecteur, dzUn] (0,0) -- (\t:\u*\r) node[right] {$z$}; \draw[vecteur, dzDeux] (0,0) -- (-\t:\u/\r) node[below, xshift=-2pt] {$\frac1z$};
+  \draw[fin, dzUn] (0.4,0) arc (0:\t:0.4); \draw[fin, dzDeux] (0.4,0) arc (0:-\t:0.4); \node[below right, inner sep=2pt] at (\u,0) {$1$}; \node[point] at (\u,0) {};
+\end{tikzpicture}

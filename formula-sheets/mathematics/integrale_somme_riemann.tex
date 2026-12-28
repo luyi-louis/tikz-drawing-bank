@@ -1,0 +1,11 @@
+% Somme de Riemann à gauche, n = 6 rectangles ; f(x) = 0,7 + 0,13 x^2
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\a}{0.5}\pgfmathsetmacro{\b}{4.1}\pgfmathsetmacro{\h}{(\b-\a)/6}
+  \foreach \k in {0,...,5} {\draw[thin, fill=dzUn!15] ({\a+\k*\h},0) rectangle ({\a+(\k+1)*\h},{0.7+0.13*(\a+\k*\h)^2}); \fill[dzUn] ({\a+\k*\h},{0.7+0.13*(\a+\k*\h)^2}) circle (1.5pt);}
+  \draw[axe] (-0.3,0) -- (4.8,0) node[below] {$x$}; \draw[axe] (0,-0.3) -- (0,3.4) node[left] {$y$};
+  \draw[rayon] plot[domain=0.2:4.3, samples=50] (\x,{0.7+0.13*\x*\x}) node[left] {$f$};
+  \node[below] at (\a,0) {$a$}; \node[below] at (\b,0) {$b$}; \node[below] at ({\a+3*\h},0) {$a+k\,h$}; \draw[cote] ({\a+4*\h},-0.55) -- ({\a+5*\h},-0.55) node[midway, below] {$h$};
+  \draw[aide] ({\a+4*\h},0) -- ({\a+4*\h},-0.6) ({\a+5*\h},0) -- ({\a+5*\h},-0.6);
+\end{tikzpicture}

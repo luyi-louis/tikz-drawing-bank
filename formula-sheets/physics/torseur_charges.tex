@@ -1,0 +1,13 @@
+% Charges réparties et leur résultante : uniforme, au milieu ; triangulaire, aux deux tiers
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}
+    \draw[trait, fill=dzMatiere] (0,-0.13) rectangle (3.6,0.13); \draw[thin, dzUn] (0,0.95) -- (3.6,0.95); \foreach \x in {0,0.4,...,3.61} {\draw[thin, dzUn, ->] (\x,0.95) -- (\x,0.16);} \node[dzUn, above, inner sep=2pt] at (0.5,0.95) {$q$};
+    \draw[vecteur, dzTrois] (1.8,1.75) -- (1.8,0.16); \node[dzTrois, right, inner sep=3pt] at (1.8,1.5) {$q\,L$}; \draw[cote] (0,-0.45) -- (1.8,-0.45) node[midway, below, inner sep=2pt] {$\frac L2$}; \draw[cote] (1.8,-0.45) -- (3.6,-0.45) node[midway, below, inner sep=2pt] {$\frac L2$};
+  \end{scope}
+  \begin{scope}[xshift=5cm]
+    \draw[trait, fill=dzMatiere] (0,-0.13) rectangle (3.6,0.13); \draw[thin, dzUn] (0,0.13) -- (3.6,1.2); \foreach \x in {0.8,1.2,...,3.61} {\draw[thin, dzUn, ->] (\x,{0.13+\x*1.07/3.6}) -- (\x,0.16);} \node[dzUn, right, inner sep=3pt] at (3.6,1.0) {$q_0$};
+    \draw[vecteur, dzTrois] (2.4,1.85) -- (2.4,0.16); \node[dzTrois, left, inner sep=3pt] at (2.4,1.6) {$\frac12\,q_0\,L$}; \draw[cote] (0,-0.45) -- (2.4,-0.45) node[midway, below, inner sep=2pt] {$\frac{2L}3$}; \draw[cote] (2.4,-0.45) -- (3.6,-0.45) node[midway, below, inner sep=2pt] {$\frac L3$};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+% Bras de pont réversible en courant alimentant un moteur : deux transistors et leurs diodes antiparallèles
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw (0,0) to[european voltage source] (0,3.2) -- (3,3.2) (0,0) -- (6.7,0) (1.8,3.2) to[nos, l_=$T_1$] (1.8,1.6) to[nos, l_=$T_2$] (1.8,0) (3,1.6) to[D, l_=$D_1$] (3,3.2) (3,0) to[D, l_=$D_2$] (3,1.6) (1.8,1.6) -- (3,1.6) to[L, l=$L$] (4.4,1.6) to[R, l=$r$] (5.7,1.6) -- (6.7,1.6) to[european voltage source] (6.7,0);
+  \draw[fleche tension] (-0.5,1.2) -- (-0.5,2) node[midway, left] {$E$}; \draw[fleche tension] (7.25,0.4) -- (7.25,1.2) node[midway, right] {$e$}; \draw[fleche courant] (5.85,1.6) -- (6.35,1.6) node[midway, above=1pt] {$i$}; \draw[fleche tension] (4.2,0.12) -- (4.2,1.35) node[midway, left] {$u$}; \foreach \p in {(1.8,1.6),(3,1.6),(1.8,3.2),(1.8,0),(3,0)} \node[circ] at \p {};
+\end{tikzpicture}

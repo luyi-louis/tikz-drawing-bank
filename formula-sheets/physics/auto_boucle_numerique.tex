@@ -1,0 +1,10 @@
+% Boucle à correcteur numérique : échantillonnage, calcul, blocage d'ordre zéro
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \tikzset{b/.style={draw, thick, fill=gray!15, minimum height=7mm, minimum width=9mm, inner sep=3pt}, s/.style={draw, thick, circle, fill=white, minimum size=4.5mm, inner sep=0pt}, f/.style={thick, ->}, q/.style={font=\footnotesize, inner sep=1pt}}
+  \node[s] (s1) at (0,0) {}; \node[q] at ($(s1)+(145:0.40)$) {$+$}; \node[q] at ($(s1)+(-55:0.40)$) {$-$};
+
+  \begin{scope}[on background layer] \draw[aide, fill=dzUn!4] (-0.55,-0.75) rectangle (3.0,0.75); \end{scope} \node[q, dzUn, anchor=south west] at (-0.55,0.8) {calculateur};
+  \node[b] (c) at (1.7,0) {$C(z)$}; \node[b] (k) at (4.2,0) {CNA}; \node[b] (g) at (6.5,0) {$G(p)$}; \node[b] (m) at (4.2,-1.4) {CAN}; \draw[f] (-1.4,0) node[left] {$e_n$} -- (s1); \draw[f] (s1) -- (c) node[midway, above] {$\varepsilon_n$}; \draw[f] (c) -- (k) node[pos=0.72, above] {$u_n$}; \draw[f] (k) -- (g) node[midway, above] {$u(t)$}; \draw[f] (g) -- (8.6,0) node[right] {$s(t)$}; \node[point] at (7.8,0) {}; \draw[f] (7.8,0) |- (m); \draw[f] (m) -| (s1) node[pos=0.25, above] {$s_n$}; \draw[thin, ->] (4.2,-2.15) node[below, q] {horloge, période $T_e$} -- (m);
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+% Condensateur en charge : même contour Gamma, surface S1 coupée par le fil, surface S2 qui passe entre les armatures
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait, draw=none, fill=dzMatiere] (0.6,1.05) .. controls (2.2,1.75) and (3.05,1.5) .. (3.05,0) .. controls (3.05,-1.5) and (2.2,-1.75) .. (0.6,-1.05) arc[start angle=-90, end angle=-270, x radius=0.32, y radius=1.05]; \draw[trait] (0.6,1.05) .. controls (2.2,1.75) and (3.05,1.5) .. (3.05,0) .. controls (3.05,-1.5) and (2.2,-1.75) .. (0.6,-1.05); \draw[trait, draw=none, fill=dzMatiereDeux] (0.6,0) ellipse[x radius=0.32, y radius=1.05];
+  \draw[very thick] (0.6,0) -- (2.5,0) (3.6,0) -- (5,0); \draw[very thick, postaction={decorate, decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (-0.9,0) -- (0.6,0); \draw[line width=2.2pt] (2.5,-0.95) -- (2.5,0.95) (3.6,-0.95) -- (3.6,0.95); \draw[very thick, dzUn, postaction={decorate, decoration={markings, mark=at position 0.53 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (0.92,0) arc[start angle=0, end angle=-360, x radius=0.32, y radius=1.05]; \foreach \y in {-0.6,-0.2,0.2,0.6} \draw[vecteur, dzTrois, thick] (2.58,\y) -- (3.52,\y);
+  \node[above] at (-0.55,0) {$i$}; \node[dzUn, above] at (0.6,1.05) {$\Gamma$}; \node at (0.6,-0.45) {$S_1$}; \node at (1.7,-0.85) {$S_2$}; \node[dzTrois, above] at (3.75,1.25) {$\varepsilon_0\dfrac{\partial\vv{E}}{\partial t}$}; \node[below] at (2.5,-0.95) {}; \node at (2.15,0.7) {$Q$}; \node at (4.0,0.7) {$-Q$};
+\end{tikzpicture}

@@ -1,0 +1,9 @@
+% Détente de Joule-Gay-Lussac : un gaz et le vide dans deux récipients rigides et calorifugés, reliés par un robinet fermé
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \fill[dzMatiere] (0,0) rectangle (1.75,2.1) (1.75,1.7) rectangle (2.4,2.1);
+    \draw[trait] (0,0) -- (0,2.1) -- (4.8,2.1) -- (4.8,0) -- (3.05,0) -- (3.05,1.7) -- (1.75,1.7) -- (1.75,0) -- cycle;
+    \draw[very thick] (2.4,1.55) -- (2.4,2.45) (2.18,2.45) -- (2.62,2.45);
+    \node at (.875,.95) {gaz}; \node at (3.925,.95) {vide};
+\end{tikzpicture}

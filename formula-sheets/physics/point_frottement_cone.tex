@@ -1,0 +1,12 @@
+% Bloc posé et poussé : réaction du support R, composantes N et T, cône de frottement
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\f}{30}\pgfmathsetmacro{\a}{19}\pgfmathsetmacro{\n}{2.1}
+  \draw[fin, decorate, decoration={border, segment length=1.5mm, amplitude=2.2mm, angle=-50}] (-2.3,0) -- (2.4,0); \draw[trait] (-2.3,0) -- (2.4,0); \draw[trait, fill=dzMatiere] (-0.95,0) rectangle (0.95,0.8);
+  \fill[dzDeux!18] (0,0) -- (90-\f:2.75) arc[start angle=90-\f, end angle=90+\f, radius=2.75] -- cycle; \draw[fin, dzDeux] (90-\f:2.75) -- (0,0) -- (90+\f:2.75); \draw[trait] (-0.95,0) rectangle (0.95,0.8);
+  \draw[aide] ({-\n*tan(\a)},\n) -- (0,\n) ({-\n*tan(\a)},\n) -- ({-\n*tan(\a)},0);
+  \draw[->, fin] (0,2.45) arc[start angle=90, end angle=90-\f, radius=2.45] node[midway, above, inner sep=2pt] {$\varphi_s$};
+  \draw[vecteur, dzUn] (0,0) -- (0,\n) node[right, inner sep=3pt] {$\vv N$}; \draw[vecteur, dzTrois] (0,0) -- ({-\n*tan(\a)},\n) node[above, inner sep=2pt] {$\vv R$}; \draw[vecteur, dzUn] (0,0) -- ({-\n*tan(\a)},0); \node[dzUn, below, inner sep=7pt] at ({-0.6*\n*tan(\a)},0) {$\vv T$};
+  \draw[vecteur] (0.95,0.4) -- (2.1,0.4) node[above, inner sep=3pt] {$\vv F$};
+\end{tikzpicture}

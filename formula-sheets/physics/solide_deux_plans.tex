@@ -1,0 +1,7 @@
+% Rotor : un balourd à l'abscisse z, compensé par deux masses dans les plans A et B
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe optique] (-0.7,0) -- (5.1,0) node[right, inner sep=2pt] {$z$}; \draw[trait, fill=dzMatiere] (0,-0.75) rectangle (4.2,0.75); \draw[trait] (-0.45,-0.09) rectangle (0,0.09) (4.2,-0.09) rectangle (4.65,0.09); \draw[axe optique] (0,0) -- (4.2,0); \draw[thin, dashed] (0.6,-1.7) -- (0.6,1.1) node[above, inner sep=2pt] {plan $A$} (3.7,-1.7) -- (3.7,1.1) node[above, inner sep=2pt] {plan $B$};
+  \fill[dzTrois] (1.7,0.6) circle (3pt); \draw[vecteur, dzTrois] (1.7,0.6) -- (1.7,1.75) node[right, inner sep=3pt] {$\vv U$}; \fill[dzUn] (0.6,-0.6) circle (2.6pt) (3.7,-0.6) circle (2.1pt); \draw[vecteur, dzUn] (0.6,-0.6) -- (0.6,{-0.6-1.15*2.0/3.1}) node[right, inner sep=3pt] {$\vv{U_A}$}; \draw[vecteur, dzUn] (3.7,-0.6) -- (3.7,{-0.6-1.15*1.1/3.1}); \node[dzUn, right, inner sep=3pt] at (3.7,-1.05) {$\vv{U_B}$};
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+% Lentille gravitationnelle mince : observateur O, masse M, source S, image S' ; angles exagérés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe optique] (-0.3,0) -- (6.6,0); \draw[aide] (3.0,-0.9) -- (3.0,1.6) (6.2,-0.4) -- (6.2,2.6);
+  \draw[rayon, fleche] (6.2,0.8) -- (3.0,1.16); \draw[rayon, fleche] (3.0,1.16) -- (0,0); \draw[aide] (3.0,1.16) -- (6.2,2.397); \draw[thin, dashed] (0,0) -- (6.2,0.8);
+  \fill (0,0) circle (2pt) node[below left, inner sep=2pt] {$O$}; \draw[trait, fill=dzMatiereDeux] (3.0,0) circle (0.2) node[below left=4pt and 2pt, inner sep=1pt] {$M$}; \fill[dzDeux] (6.2,0.8) circle (2.4pt) node[right, text=black] {$S$}; \draw[dzDeux, thick, fill=white] (6.2,2.397) circle (2.4pt) node[right, text=black] {$S'$};
+  \draw[thin, ->] (2.1,0) arc[start angle=0, end angle=7.35, radius=2.1]; \node[right, inner sep=2pt] at (2.24,0.13) {$\beta$}; \draw[thin, ->] (1.1,0) arc[start angle=0, end angle=21.14, radius=1.1]; \node at (0.8,0.52) {$\theta$};
+  \draw[cote] (0,-0.75) -- (3.0,-0.75) node[midway, below] {$D_L$}; \draw[cote] (3.0,-0.75) -- (6.2,-0.75) node[midway, below] {$D_{LS}$}; \draw[cote] (0,-1.35) -- (6.2,-1.35) node[midway, below] {$D_S$}; \node at (4.25,1.3) {$\alpha$}; \draw[thin, ->] (3.0+0.95*0.9327,1.16+0.95*0.3606) arc[start angle=21.14, end angle=-6.42, radius=0.95];
+\end{tikzpicture}

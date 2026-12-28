@@ -1,0 +1,28 @@
+% Ellipse de polarisation : amplitudes a_x et a_y, axes propres à l'angle psi, demi-axes a_x' et a_y', ellipticité tan(chi)
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+% calculée à partir de a_x, a_y et delta : psi, chi et les demi-axes en découlent
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\ax}{2.75}\pgfmathsetmacro{\ay}{1.7}\pgfmathsetmacro{\d}{63.5}
+    \pgfmathsetmacro{\carre}{\ax*\ax+\ay*\ay}
+    \pgfmathsetmacro{\anglepsi}{atan2(2*\ax*\ay*cos(\d),\ax*\ax-\ay*\ay)/2}
+    \pgfmathsetmacro{\anglechi}{asin(2*\ax*\ay*sin(\d)/\carre)/2}
+    \pgfmathsetmacro{\axp}{sqrt(\carre)*cos(\anglechi)}\pgfmathsetmacro{\ayp}{sqrt(\carre)*sin(\anglechi)}
+    \draw[fin] (-\ax,-\ay) rectangle (\ax,\ay);
+    \draw[axe] (-\ax-0.4,0) -- (\ax+1,0) node[right] {$A_x$};
+    \draw[axe] (0,-\ay-0.3) -- (0,\ay+0.8) node[above] {$A_y$};
+    \draw[very thick] plot[domain=0:360, samples=181, variable=\u] ({\ax*cos(\u)},{\ay*cos(\u+\d)}) -- cycle;
+    \begin{scope}[rotate=\anglepsi]
+        \draw[rayon, ->] (-\axp-0.6,0) -- (\axp+1,0) node[above=1pt] {$A_x'$};
+        \draw[rayon, ->] (0,-\ayp-1) -- (0,\ayp+1.5) node[left=1pt] {$A_y'$};
+        \draw[rayon] (-\anglepsi:1.6) arc[start angle=-\anglepsi, end angle=0, radius=1.6];
+        \node[dzUn] at (-0.5*\anglepsi:1.86) {$\psi$};
+        \node[dzUn, above] at (0.55*\axp,0) {$a_x'$};
+        \node[dzUn, right] at (0,-0.62*\ayp) {$a_y'$};
+        \draw[rayon trois] (-\axp,0) -- (0,\ayp) (-\axp+0.95,0) arc[start angle=0, end angle=\anglechi, radius=0.95];
+        \node[dzTrois] at ({-\axp+1.24*cos(\anglechi/2)},{1.24*sin(\anglechi/2)}) {$\chi$};
+    \end{scope}
+    \draw[cote] (-\ax-0.65,0) -- (-\ax-0.65,\ay) node[midway, left] {$a_y$};
+    \draw[aide] (-\ax-0.75,\ay) -- (-\ax,\ay) (-\ax-0.75,0) -- (-\ax-0.4,0) (-\ax,-\ay) -- (-\ax,-\ay-0.6) (0,-\ay-0.3) -- (0,-\ay-0.6);
+    \draw[cote] (-\ax,-\ay-0.5) -- (0,-\ay-0.5) node[midway, below] {$a_x$};
+\end{tikzpicture}

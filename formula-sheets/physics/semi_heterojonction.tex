@@ -1,0 +1,10 @@
+% Trois alignements de bandes entre deux semi-conducteurs, et le côté où vont électrons et trous
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thick, dzUn] (0.00,2.97) -- (0.80,2.97) -- (0.80,2.17) -- (1.60,2.17); \draw[thick, dzTrois] (0.00,0.00) -- (0.80,0.00) -- (0.80,0.58) -- (1.60,0.58); \fill[dzUn] (1.25,2.28) circle (1.6pt); \draw[thick, dzTrois, fill=white] (1.25,0.46) circle (1.6pt); \node[above] at (0.80,3.1) {type I};
+  \draw[thick, dzUn] (2.05,2.68) -- (2.85,2.68) -- (2.85,1.89) -- (3.65,1.89); \draw[thick, dzTrois] (2.05,0.22) -- (2.85,0.22) -- (2.85,-0.58) -- (3.65,-0.58); \fill[dzUn] (3.30,2.00) circle (1.6pt); \draw[thick, dzTrois, fill=white] (2.45,0.10) circle (1.6pt); \node[above] at (2.85,3.1) {type II};
+  \draw[thick, dzUn] (4.10,2.75) -- (4.90,2.75) -- (4.90,1.09) -- (5.70,1.09); \draw[thick, dzTrois] (4.10,1.38) -- (4.90,1.38) -- (4.90,-0.43) -- (5.70,-0.43); \fill[dzUn] (5.35,1.20) circle (1.6pt); \draw[thick, dzTrois, fill=white] (4.50,1.26) circle (1.6pt); \node[above] at (4.90,3.1) {type III};
+  \draw[cote] (0.62,2.175) -- (0.62,2.972) node[midway, left, inner sep=2pt, font=\footnotesize] {$\Delta E_c$}; \draw[cote] (0.62,0) -- (0.62,0.580) node[midway, left, inner sep=2pt, font=\footnotesize] {$\Delta E_v$}; \draw[aide] (0.5,2.175) -- (0.8,2.175) (0.5,0.580) -- (0.8,0.580); \node[left] at (0,2.972) {$E_c$}; \node[left] at (0,0) {$E_v$};
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+% Champ des vitesses d'un solide : vitesses calculées autour du centre instantané, projections égales sur la droite (AB)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\w}{0.42}\coordinate (A) at (0,0); \coordinate (B) at (2.9,0.55); \pgfmathsetmacro{\ix}{0.9}\pgfmathsetmacro{\iy}{-2.6}\pgfmathsetmacro{\s}{atan2(0.55,2.9)}
+  \pgfmathsetmacro{\ax}{-\w*(0-\iy)}\pgfmathsetmacro{\ay}{\w*(0-\ix)}\pgfmathsetmacro{\bx}{-\w*(0.55-\iy)}\pgfmathsetmacro{\by}{\w*(2.9-\ix)}\pgfmathsetmacro{\p}{\ax*cos(\s)+\ay*sin(\s)}
+  \draw[trait, fill=dzMatiere] plot[smooth cycle, tension=0.75] coordinates {(-0.8,-0.2) (-0.1,0.75) (1.5,0.9) (3.2,1.25) (3.75,0.4) (2.7,-0.45) (0.7,-0.75)}; \draw[aide] (\s+180:1.75) -- (\s:4.1);
+  \draw[vecteur, dzUn] (A) -- ++(\ax,\ay) node[left, inner sep=2pt] {$\vv{v_A}$}; \draw[vecteur, dzUn] (B) -- ++(\bx,\by) node[above, inner sep=2pt] {$\vv{v_B}$}; \draw[aide] (\ax,\ay) -- (\s:\p); \draw[aide] ($(B)+(\bx,\by)$) -- ($(B)+(\s:\p)$); \draw[vecteur, dzDeux] (A) -- (\s:\p); \draw[vecteur, dzDeux] (B) -- ++(\s:\p);
+  \node[point] at (A) {}; \node[point] at (B) {}; \node[below, inner sep=4pt] at (A) {$A$}; \node[below, inner sep=4pt] at (B) {$B$}; \VersNous[dzTrois]{(1.6,-0.35)} \node[dzTrois, right, inner sep=5pt] at (1.6,-0.35) {$\vv\omega$};
+\end{tikzpicture}

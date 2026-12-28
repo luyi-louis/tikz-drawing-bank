@@ -1,0 +1,13 @@
+% Transformée de Fourier : d'une fonction de la position l à une fonction de la fréquence nu
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % un arc sur la fonction : transformée ; arc retourné : transformée inverse
+    \def\tfun#1{\overset{\scriptscriptstyle\frown}{#1}}
+    \def\arcs#1#2{\overset{\substack{#1\\[-0.7ex] #2}}{I}}
+    \draw[very thick] (0,-1.1) -- (0,1.1) node[above] {$\ell$};
+    \draw[very thick] (12,-1.1) -- (12,1.1) node[above] {$\nu$};
+    \node[right] (direct) at (0.1,0) {$\ell\mapsto I\left(\ell\right)=\arcs{\scriptscriptstyle\smile}{\scriptscriptstyle\frown}\left(\ell\right)=\arcs{\scriptscriptstyle\frown}{\scriptscriptstyle\frown}\left(-\ell\right)$};
+    \node[left] (dual) at (11.9,0) {$\nu\mapsto\mathcal{F}\left[\ell\mapsto I\left(\ell\right)\right]\left(\nu\right)=\tfun{I}\left(\nu\right)$};
+    \draw[vecteur, dzUn] (4.6,0.55) to[out=35, in=145] node[midway, above] {$\mathcal{F}$} (7.9,0.55);
+\end{tikzpicture}

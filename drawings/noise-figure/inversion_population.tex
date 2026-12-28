@@ -1,0 +1,12 @@
+% Ion erbium : pompage à 980 nm, chute sans rayonnement, émission stimulée à 1550 nm ; hauteurs des niveaux à l'échelle des énergies
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, transition/.append style={shorten >=1pt, shorten <=1pt}]
+    \pgfmathsetmacro\deux{2.1}\pgfmathsetmacro\trois{\deux*1550/980}% énergie en 1/longueur d'onde
+    \draw[niveau] (0,0) -- (5.2,0) node[right] {$^4I_{15/2}$};
+    \draw[niveau] (0,\deux) -- (5.2,\deux) node[right] {$^4I_{13/2}$};
+    \draw[niveau] (0,\trois) -- (5.2,\trois) node[right] {$^4I_{11/2}$};
+    \draw[transition, very thick, dzTrois] (0.9,0) -- (0.9,\trois) node[pos=0.31, right=4pt, align=left] {pompe\\980 nm};
+    \draw[transition, dashed] (2.6,\trois) -- (2.6,\deux) node[midway, right=4pt] {sans rayonnement};
+    \draw[transition, very thick, dzUn] (3.4,\deux) -- (3.4,0) node[midway, right=4pt, align=left] {signal\\1550 nm};
+\end{tikzpicture}

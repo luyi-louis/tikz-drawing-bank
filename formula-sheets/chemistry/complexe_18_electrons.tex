@@ -1,0 +1,36 @@
+% Hexacarbonylechrome et ferrocène : dix-huit électrons autour du métal
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thick, black] (0.000,0.200) -- (0.000,0.800);
+  \draw[thick, black] (0.000,-0.200) -- (0.000,-0.800);
+  \fill[black] (-0.236,-0.095) -- (-0.676,-0.351) -- (-0.731,-0.212) -- cycle;
+  \fill[black] (0.236,-0.095) -- (0.731,-0.212) -- (0.676,-0.351) -- cycle;
+  \draw[thick, black] (-0.323,0.104) -- (-0.305,0.148);
+  \draw[thick, black] (-0.405,0.124) -- (-0.379,0.190);
+  \draw[thick, black] (-0.487,0.144) -- (-0.453,0.232);
+  \draw[thick, black] (-0.570,0.165) -- (-0.526,0.274);
+  \draw[thick, black] (-0.652,0.185) -- (-0.600,0.316);
+  \draw[thick, black] (-0.734,0.205) -- (-0.673,0.358);
+  \draw[thick, black] (0.305,0.148) -- (0.323,0.104);
+  \draw[thick, black] (0.379,0.190) -- (0.405,0.124);
+  \draw[thick, black] (0.453,0.232) -- (0.487,0.144);
+  \draw[thick, black] (0.526,0.274) -- (0.570,0.165);
+  \draw[thick, black] (0.600,0.316) -- (0.652,0.185);
+  \draw[thick, black] (0.673,0.358) -- (0.734,0.205);
+  \node[inner sep=0pt, text=black] at (0.000,0.000) {$\mathrm{Cr}$};
+  \node[inner sep=0pt, text=black] at (0.000,1.000) {$\mathrm{CO}$};
+  \node[inner sep=0pt, text=black] at (0.000,-1.000) {$\mathrm{CO}$};
+  \node[inner sep=0pt, text=black] at (-0.940,-0.340) {$\mathrm{OC}$};
+  \node[inner sep=0pt, text=black] at (0.940,-0.340) {$\mathrm{CO}$};
+  \node[inner sep=0pt, text=black] at (-0.940,0.340) {$\mathrm{OC}$};
+  \node[inner sep=0pt, text=black] at (0.940,0.340) {$\mathrm{CO}$};
+  \node[inner sep=0pt] at (0.000,-1.650) {\footnotesize $6+6\times2=18$};
+  \draw[thick] (3.500,0.650) -- (4.185,0.788) -- (3.923,1.012) -- (3.077,1.012) -- (2.815,0.788) -- cycle;
+  \draw[thick] (3.5,0.85) -- (3.5,0.2);
+  \draw[thick] (3.500,-0.650) -- (2.815,-0.788) -- (3.077,-1.012) -- (3.923,-1.012) -- (4.185,-0.788) -- cycle;
+  \draw[thick] (3.5,-0.85) -- (3.5,-0.2);
+  \node[inner sep=0pt] at (3.500,0.000) {Fe};
+  \node[inner sep=0pt] at (3.500,-1.650) {\footnotesize $8+2\times5=18$};
+\end{tikzpicture}

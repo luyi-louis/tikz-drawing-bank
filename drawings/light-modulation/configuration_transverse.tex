@@ -1,0 +1,29 @@
+% Modulateur électro-optique en configuration transverse : champ appliqué selon z, lumière selon y', électrodes dessus et dessous
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(1cm,0cm)}, y={(0cm,1cm)}, z={(0.62cm,0.55cm)}]
+    % axes du dessin : x = x' du cours, y = z du cours, z = y' du cours ; perspective cavalière
+    \def\Pave#1#2#3#4#5#6#7{% #1 à #2 selon x, #3 à #4 selon y, #5 à #6 selon z, #7 teinte : faces avant, droite et dessus
+        \draw[trait, fill=#7!60] (#2,#3,#5) -- (#2,#4,#5) -- (#2,#4,#6) -- (#2,#3,#6) -- cycle;
+        \draw[trait, fill=#7!30] (#1,#4,#5) -- (#2,#4,#5) -- (#2,#4,#6) -- (#1,#4,#6) -- cycle;
+        \draw[trait, fill=#7!45] (#1,#3,#5) -- (#2,#3,#5) -- (#2,#4,#5) -- (#1,#4,#5) -- cycle;}
+    \pgfmathsetmacro\L{3.4}\pgfmathsetmacro\e{2}\pgfmathsetmacro\d{0.14}
+    % fil de l'électrode du dessous, électrodes et cristal
+    \coordinate (P) at (1.1,\e+\d,1.7); \coordinate (Q) at (6.2,-0.9,0);
+    \draw[trait] (1.1,-\d,0) -- (1.1,-0.9,0) -- (Q) -- ($(Q |- P)+(0,1.5)$) -- ($(P)+(0,1.5)$) -- (P);
+    \Pave{0}{2.2}{-\d}{0}{0}{\L}{black}
+    \Pave{0}{2.2}{0}{\e}{0}{\L}{lightgray}
+    \Pave{0}{2.2}{\e}{\e+\d}{0}{\L}{black}
+    \draw[trait] (P) -- ++(0,1.5); \node[point] at (P) {};
+    \node[draw, thick, circle, fill=white, minimum size=9mm] at ($(Q)!0.5!($(Q |- P)+(0,1.5)$)$) {$V$};
+    % champ appliqué, longueur, épaisseur
+    \draw[vecteur, dzDeux] (2.6,0,\L) -- (2.6,\e,\L) node[midway, right] {$\vec{\mathcal{E}}$};
+    \draw[cote] (-0.15,\e+\d+0.15,0) -- (-0.15,\e+\d+0.15,\L) node[midway, above left=-1pt] {$\ell$};
+    \draw[cote] (-0.25,0,0) -- (-0.25,\e,0) node[midway, left] {$e$};
+    % lumière, le long de y'
+    \draw[vecteur, dzUn] (1.1,1,-3.2) node[below] {lumière} -- (1.1,1,0);
+    % repère
+    \begin{scope}[shift={(-3.4,0.9,0)}]
+        \draw[axe] (0,0,0) -- (1.2,0,0) node[right] {$x'$}; \draw[axe] (0,0,0) -- (0,1.2,0) node[above] {$z$}; \draw[axe] (0,0,0) -- (0,0,1.4) node[above right=-2pt] {$y'$};
+    \end{scope}
+\end{tikzpicture}

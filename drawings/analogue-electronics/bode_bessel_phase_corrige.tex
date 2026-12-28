@@ -1,0 +1,14 @@
+% Filtres de Bessel d'ordre 1 à 3 : phase ; 15 + 15s + 6s^2 + s^3 = (s + 2.3222)(s^2 + 3.6778 s + 6.4594)
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}    \begin{semilogxaxis}[graphetechnique,
+        xlabel={Pulsation réduite $\tilde{x}$ [--]}, xmin=0.1, xmax=10, ymin=-270, ymax=0, ytick={-270,-225,...,0}, minor y tick num=2,
+        ylabel={Phase $\varphi$ [\textdegree]}, legend pos=south west]
+    \addplot[courbea, domain=0.1:10, samples=300] {-atan(x)};
+    \addlegendentry{ordre $n=1$}
+    \addplot[courbeb, domain=0.1:10, samples=300] {-90+atan((3-x^2)/(3*x))};
+    \addlegendentry{ordre $n=2$}
+    \addplot[courbec, domain=0.1:10, samples=300] {-atan(x/2.3222)-90+atan((6.4594-x^2)/(3.6778*x))};
+    \addlegendentry{ordre $n=3$}
+    \end{semilogxaxis}
+\end{tikzpicture}

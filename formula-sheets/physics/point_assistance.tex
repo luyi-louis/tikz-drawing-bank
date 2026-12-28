@@ -1,0 +1,12 @@
+% Assistance gravitationnelle : hyperbole vue de la planète, puis vitesses vues du Soleil ; déviation de 75 degrés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[rayon, fleche=0.2, fleche=0.85] plot[smooth] coordinates {(1.159,-2.784) (0.792,-2.316) (0.537,-1.983) (0.349,-1.731) (0.207,-1.533) (0.095,-1.372) (0.005,-1.237) (-0.069,-1.123) (-0.130,-1.024) (-0.181,-0.937) (-0.225,-0.859) (-0.263,-0.789) (-0.295,-0.725) (-0.323,-0.667) (-0.348,-0.613) (-0.370,-0.562) (-0.389,-0.515) (-0.406,-0.470) (-0.420,-0.428) (-0.434,-0.387) (-0.445,-0.348) (-0.455,-0.311) (-0.464,-0.274) (-0.472,-0.239) (-0.479,-0.204) (-0.484,-0.170) (-0.489,-0.137) (-0.493,-0.104) (-0.496,-0.071) (-0.499,-0.039) (-0.500,-0.006) (-0.501,0.026) (-0.501,0.059) (-0.500,0.092) (-0.498,0.126) (-0.495,0.160) (-0.492,0.195) (-0.487,0.231) (-0.482,0.268) (-0.475,0.306) (-0.467,0.346) (-0.457,0.388) (-0.446,0.431) (-0.434,0.477) (-0.419,0.526) (-0.402,0.579) (-0.382,0.635) (-0.360,0.695) (-0.333,0.762) (-0.302,0.835) (-0.265,0.916) (-0.222,1.008) (-0.170,1.112) (-0.107,1.233) (-0.030,1.374) (0.067,1.545) (0.191,1.755) (0.355,2.023) (0.579,2.379) (0.902,2.878)}; \draw[trait, fill=dzMatiere] (0,0) circle (0.27); \draw[vecteur] (0.27,0) -- (1.5,0) node[above, inner sep=3pt] {$\vv V$}; \node[right, inner sep=1pt] at (0.32,-0.42) {planète};
+  \draw[aide] (1.159,-2.784) -- ++(130:4.6); \draw[aide] (0.902,2.878) -- ++(235:4.6); \coordinate (I) at (intersection of {1.159,-2.784--0.516,-2.018} and {0.902,2.878--1.475,3.697});
+  \draw[->, thick, dzTrois] ($(I)+(130:1.05)$) arc[start angle=130, end angle=55, radius=1.05]; \node[dzTrois] at ($(I)+(92:1.32)$) {$\delta$}; \node[dzUn, right, inner sep=5pt] at (0.005,-1.237) {$\vv{v_\infty}$}; \node[dzUn, right, inner sep=5pt] at (-0.030,1.374) {$\vv{v_\infty'}$}; \node at (0.3,-3.75) {vu de la planète};
+\begin{scope}[xshift=4.6cm, yshift=-1.2cm]
+  \draw[vecteur] (0,0) -- (3.1,0) node[midway, below, inner sep=4pt] {$\vv V$}; \draw[vecteur, dzUn] (3.1,0) -- (1.606,1.781) node[pos=0.8, right, inner sep=5pt] {$\vv{v_\infty}$}; \draw[vecteur, dzUn] (3.1,0) -- (4.434,1.905) node[pos=0.4, right, inner sep=5pt] {$\vv{v_\infty'}$};
+  \draw[vecteur, dzDeux] (0,0) -- (1.606,1.781) node[pos=0.6, above left, inner sep=2pt] {$\vv v$, avant}; \draw[vecteur, dzTrois] (0,0) -- (4.434,1.905) node[right, inner sep=4pt] {$\vv{v'}$, après}; \draw[aide] (3.1,0) ++(40:2.325) arc[start angle=40, end angle=145, radius=2.325]; \node at (2.4,-2.55) {vu du Soleil};
+\end{scope}
+\end{tikzpicture}

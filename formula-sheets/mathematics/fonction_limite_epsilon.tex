@@ -1,0 +1,15 @@
+% Limite finie en a : à la bande de demi-largeur epsilon répond l'intervalle de demi-largeur alpha ; f(x) = x^2/4 + 1/2, a = 2, epsilon = 1/2
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\a}{2}\pgfmathsetmacro{\l}{\a*\a/4+0.5}\pgfmathsetmacro{\eps}{0.5}
+  \pgfmathsetmacro{\al}{min(2*sqrt(\l+\eps-0.5)-\a, \a-2*sqrt(\l-\eps-0.5))}
+  \fill[dzUn!10] (0,\l-\eps) rectangle (3.6,\l+\eps); \fill[dzDeux!25] (\a-\al,0) rectangle (\a+\al,\l+\eps);
+  \draw[axe] (-0.3,0) -- (3.9,0) node[below] {$x$}; \draw[axe] (0,-0.3) -- (0,3.4) node[left] {$y$};
+  \draw[aide] (0,\l) -- (\a,\l) -- (\a,0); \draw[aide] (0,\l+\eps) -- (3.6,\l+\eps) (0,\l-\eps) -- (3.6,\l-\eps);
+  \draw[aide] (\a-\al,0) -- (\a-\al,\l+\eps) (\a+\al,0) -- (\a+\al,\l+\eps);
+  \draw[rayon] plot[domain=0.1:3.3, samples=50] (\x,{\x*\x/4+0.5});
+  \node[left] at (0,\l) {$\ell$}; \node[left] at (0,\l+\eps) {$\ell+\varepsilon$}; \node[left] at (0,\l-\eps) {$\ell-\varepsilon$};
+  \node[below] at (\a,0) {$a$}; \draw[cote] (\a-\al,-0.6) -- (\a+\al,-0.6) node[midway, below] {$2\alpha$};
+  \draw[aide] (\a-\al,0) -- (\a-\al,-0.65) (\a+\al,0) -- (\a+\al,-0.65);
+\end{tikzpicture}

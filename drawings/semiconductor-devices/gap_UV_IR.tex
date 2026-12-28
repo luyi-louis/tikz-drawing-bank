@@ -1,0 +1,11 @@
+% Longueur d'onde du gap, hc/E, sur une échelle logarithmique de 200 à 2200 nm : diamant 5,47 eV, silicium 1,12 eV, germanium 0,66 eV
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw[trait, fill=dzMatiereDeux] (0,0) rectangle (2.71,0.7) node[midway] {UV}; \draw[trait] (2.71,0) rectangle (5.32,0.7) node[midway] {visible};
+    \draw[trait, fill=dzMatiere] (5.32,0) rectangle (9.37,0.7) node[midway] {IR};
+    \draw[thick, dzUn] (0.49,0.7) -- (0.49,1.0) node[above, black, align=center] {$\mathrm{C}$\\ $5.47$ eV};
+    \draw[thick, dzUn] (6.69,0.7) -- (6.69,1.0) node[above, black, align=center] {$\mathrm{Si}$\\ $1.12$ eV};
+    \draw[thick, dzUn] (8.76,0.7) -- (8.76,1.0) node[above, black, align=center] {$\mathrm{Ge}$\\ $0.66$ eV};
+    \draw[transition] (0,2.25) -- (9.37,2.25) node[midway, above] {$E_{\text{gap}}$ décroissante}; \draw[axe] (0,-0.35) -- (9.37,-0.35) node[midway, below] {longueur d'onde $\lambda=hc/E_{\text{gap}}$};
+\end{tikzpicture}

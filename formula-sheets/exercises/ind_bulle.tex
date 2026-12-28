@@ -1,0 +1,14 @@
+% Bulle de savon : un film, deux surfaces
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thick, dzUn, fill=dzUn!25] (0,0) circle (1.05);
+  \draw[thick, dzUn, fill=white] (0,0) circle (.9);
+  \node[inner sep=2pt] at (0.000,-0.350) {$p_{int}$};
+  \node[inner sep=2pt] at (-1.350,0.900) {$p_{ext}$};
+  \draw[thin, ->] (0,0) -- (150:.9) node[midway, above, inner sep=3pt] {$R$};
+  \draw[thin] (2,.75) -- (1.02,.25) (2,-.35) -- (.87,-.2);
+  \node[right, font=\footnotesize, inner sep=2pt] at (2.000,0.750) {surface extérieure};
+  \node[right, font=\footnotesize, inner sep=2pt] at (2.000,-0.350) {surface intérieure};
+\end{tikzpicture}

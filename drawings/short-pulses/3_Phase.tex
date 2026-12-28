@@ -1,0 +1,33 @@
+% Intensité, fréquence instantanée et phase temporelle d'une impulsion brève en fonction du temps, phase spectrale quartique
+% Copyright 2021-2026 ℓouis ; recalculé et refait en TikZ avec Claude (Opus 5.6), 2026-12-28 (figure d'après R. Trebino, Frequency-Resolved Optical Gating, 2000, fig. 2.10a)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % impulsion gaussienne de 10 fs à 800 nm (mi-hauteur en intensité) ; phase spectrale beta_4 z (omega - omega_o)^4 / 4!, beta_4 z = +6160 fs^4
+    % valeur : beta_n z = n! c / (2 pi)^n, où c (nu - nu_o)^n est la phase du livre, c = 4e5 rad fs^4
+    % enveloppe A = sqrt(I) exp(-i Phi), nu_o = 0,375 PHz ; phase constante ôtée : Phi(0) = 0
+    \pgfplotsset{impulsion/.style={graphetechnique, scale only axis, width=5.55cm, height=2.2cm, xmin=-75, xmax=75, xtick distance=25, minor x tick num=4,
+        label style={font=\fontsize{10.95}{13.6}\selectfont\bfseries, align=center}, tick label style={font=\fontsize{10.95}{13.6}\selectfont}, ylabel style={at={(axis description cs:-.16,.5)}, anchor=south}}}
+    \begin{axis}[impulsion, name=intensite, ymin=0, ymax=1.1, ytick={0,0.5,1}, minor y tick num=4, yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1}, xticklabels={}, ylabel={Intensity\\{}[--]}]
+        \addplot[black, line width=1pt, no marks] coordinates {
+            (-75,0) (-41.1,0.002) (-23,0.013) (-18.2,0.011) (-16.5,0.015) (-15.2,0.027) (-13.9,0.049) (-12.8,0.083) (-11.7,0.129) (-10.7,0.189) (-9.6,0.264) (-8.5,0.359)
+            (-7.4,0.465) (-4.7,0.74) (-3.9,0.814) (-3.2,0.871) (-2.3,0.929) (-1.5,0.969) (-0.8,0.992) (0,1) (0.8,0.992) (1.5,0.969) (2.3,0.929) (3.2,0.871)
+            (3.9,0.814) (4.7,0.74) (7.4,0.465) (8.5,0.359) (9.6,0.264) (10.7,0.189) (11.7,0.129) (12.8,0.083) (13.9,0.049) (15.2,0.027) (16.5,0.015) (18.2,0.011)
+            (23,0.013) (41.1,0.002) (75,0)};
+    \end{axis}
+    \begin{axis}[impulsion, name=frequence, at={($(intensite.south west)+(0,-2.5mm)$)}, anchor=north west, ymin=0.28, ymax=0.47, ytick={0.3,0.35,0.4,0.45}, minor y tick num=4, yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=2}, xticklabels={}, ylabel={Frequency\\$\nu_{inst}$ [PHz]}]
+        \addplot[black, line width=1pt, no marks] coordinates {% nu_inst = nu_o - (dPhi/dt) / (2 pi)
+            (-75,0.3084) (-54,0.3153) (-37.6,0.3222) (-31.9,0.323) (-29.6,0.3255) (-25.2,0.3338) (-23.5,0.3352) (-22.1,0.3337) (-20.9,0.3295) (-19.9,0.3229) (-18.2,0.3069) (-17.7,0.3046)
+            (-17.4,0.304) (-16.9,0.3054) (-16.5,0.3089) (-14.6,0.3319) (-13.5,0.3425) (-12.2,0.3509) (-10.5,0.3576) (-8.5,0.3627) (-6,0.3673) (7.1,0.3846) (9.6,0.3898) (11.5,0.3958)
+            (12.7,0.402) (13.8,0.4097) (14.7,0.4195) (16.5,0.4406) (16.9,0.4443) (17.3,0.4459) (17.7,0.4456) (18.1,0.4433) (19.9,0.4271) (20.9,0.4203) (22.1,0.4162) (23.5,0.4148)
+            (25.2,0.4162) (29.6,0.4245) (31.9,0.427) (37.6,0.4278) (54,0.4347) (75,0.4416)};
+    \end{axis}
+    \begin{axis}[impulsion, at={($(frequence.south west)+(0,-2.5mm)$)}, anchor=north west, ymin=-25, ymax=3, ytick={-20,-10,0}, minor y tick num=4, xlabel={Time [fs]}, ylabel={Phase\\$\Phi$ [rad]}]
+        \addplot[black, line width=1pt, no marks] coordinates {
+            (-75,-22.67) (-67.4,-19.56) (-60,-16.63) (-52.9,-13.9) (-45.8,-11.33) (-39.1,-9.01) (-29.7,-5.93) (-26.7,-5.04) (-21.7,-3.74) (-19.9,-3.24) (-18.6,-2.74) (-16.2,-1.7)
+            (-15,-1.31) (-13.9,-1.01) (-12.6,-0.76) (-11,-0.54) (-9.2,-0.36) (-7.2,-0.2) (-4.9,-0.09) (-2.5,-0.02) (0,0) (2.5,-0.02) (4.9,-0.09) (7.2,-0.2)
+            (9.2,-0.36) (11,-0.54) (12.6,-0.76) (13.9,-1.01) (15,-1.31) (16.2,-1.7) (18.6,-2.74) (19.9,-3.24) (21.7,-3.74) (26.7,-5.04) (29.7,-5.93) (39.1,-9.01)
+            (45.8,-11.33) (52.9,-13.9) (60,-16.63) (67.4,-19.56) (75,-22.67)};
+    \end{axis}
+    \node[anchor=south, align=center, font=\fontsize{10.95}{13.6}\selectfont] at (intensite.north) {10 fs, 800 nm input\\$\beta_4\cdot z=+6160$ fs$^4$};
+    \path ([xshift=-1.85cm]intensite.west) ([xshift=.35cm]intensite.east);% même encombrement pour les huit graphes : cadres alignés
+\end{tikzpicture}

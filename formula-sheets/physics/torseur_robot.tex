@@ -1,0 +1,13 @@
+% Bras à deux pivots, angles relatifs 35 et 50 degrés : vitesse du bout P, somme des deux rotations
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\p}{35}\pgfmathsetmacro{\q}{50}\pgfmathsetmacro{\L}{2.1}\pgfmathsetmacro{\M}{1.5}\pgfmathsetmacro{\k}{0.36}
+  \coordinate (O) at (0,0); \coordinate (A) at (\p:\L); \coordinate (P) at ($(A)+(\p+\q:\M)$);
+  \draw[trait] (-0.55,-0.5) -- (0.55,-0.5); \Hachures{(-0.55,-0.5)}{(0.55,-0.5)} \draw[trait] (-0.3,-0.5) -- (O) -- (0.3,-0.5);
+  \draw[line width=5pt, dzMatiereDeux] (O) -- (A) -- (P); \draw[trait] (O) circle (0.13); \fill[white] (O) circle (0.11); \draw[trait, fill=white] (A) circle (0.13); \draw[trait, fill=white] (O) circle (0.13);
+  \draw[aide] (O) -- (1.6,0) (A) -- ($(A)+(\p:1.15)$) (O) -- (P); \draw[->, thin] (0.95,0) arc[start angle=0, end angle=\p, radius=0.95]; \node at (\p/2:1.2) {$\theta_1$}; \draw[->, thin] ($(A)+(\p:0.75)$) arc[start angle=\p, end angle=\p+\q, radius=0.75]; \node at ($(A)+(\p+\q/2:1.0)$) {$\theta_2$};
+  \path let \p1=(P) in coordinate (V1) at ({-\k*\y1},{\k*\x1}); \path let \p1=($(P)-(A)$) in coordinate (V2) at ({-1.1*\k*\y1},{1.1*\k*\x1});
+  \draw[vecteur, dzDeux] (P) -- ++(V1) node[above, inner sep=2pt] {$\dot\theta_1$}; \draw[vecteur, dzTrois] ($(P)+(V1)$) -- ++(V2) node[pos=0.6, above, inner sep=3pt] {$\dot\theta_2$}; \draw[vecteur, dzUn] (P) -- ($(P)+(V1)+(V2)$); \node[dzUn, below left, inner sep=1pt] at ($(P)+0.75*(V1)+0.75*(V2)$) {$\vv{v_P}$};
+  \fill (P) circle (1.6pt); \node[right, inner sep=4pt] at (P) {$P$}; \node[left, inner sep=6pt] at (O) {$O$}; \node[below right, inner sep=4pt] at (A) {$A$};
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+% Développante du cercle : bout M d'un fil tendu, déroulé du cercle de rayon R à partir de A
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait, fill=dzMatiere] (0,0) circle (0.8); \draw[rayon] plot[domain=0:255, samples=100] ({0.8*(cos(\x)+\x*pi/180*sin(\x))},{0.8*(sin(\x)-\x*pi/180*cos(\x))});
+  \draw[aide] (45:0.8) -- (1.010,0.121);
+  \draw[aide] (90:0.8) -- (1.257,0.800);
+  \draw[aide] (180:0.8) -- (-0.800,2.513);
+  \draw[aide] (225:0.8) -- (-2.787,1.656);
+  \draw[thick, dzTrois] (135:0.8) -- (0.767,1.899) node[pos=0.6, above, sloped, inner sep=2pt] {$\ell=R\,t$}; \draw[thick, dzTrois] (0.8,0) arc[start angle=0, end angle=135, radius=0.8]; \draw[fin] (0,0) -- (0.8,0) (0,0) -- (135:0.8) node[midway, below left, inner sep=1pt] {$R$}; \draw[->, fin] (0.32,0) arc[start angle=0, end angle=135, radius=0.32]; \node at (55:0.52) {$t$};
+  \node[point] at (0.767,1.899) {}; \node[right, inner sep=3pt] at (0.767,1.899) {$P$}; \node[point] at (135:0.8) {}; \node[above, inner sep=4pt] at (135:0.8) {$M$}; \node[point] at (0.8,0) {}; \node[below right, inner sep=2pt] at (0.8,0) {$A$};
+\end{tikzpicture}

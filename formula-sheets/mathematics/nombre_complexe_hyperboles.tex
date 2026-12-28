@@ -1,0 +1,9 @@
+% Carré égal à -5+12i : le cercle x2+y2 = 13, les hyperboles x2-y2 = -5 et xy = 6 se coupent en (2 ; 3) et (-2 ; -3)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\u}{0.5}
+  \draw[axe] (-2.5,0) -- (2.7,0) node[below] {$x$}; \draw[axe] (0,-2.4) -- (0,2.6) node[left] {$y$}; \draw[thin] (0,0) circle ({\u*sqrt(13)});
+  \begin{scope} \clip (-2.3,-2.3) rectangle (2.3,2.3); \foreach \s in {1,-1} {\draw[rayon, domain=-3.9:3.9, samples=60, smooth] plot ({\u*\x},{\s*\u*sqrt(\x*\x+5)}); \draw[rayon deux, domain=1.2:4.8, samples=60, smooth] plot ({\s*\u*\x},{\s*\u*6/\x});} \end{scope}
+  \foreach \s in {1,-1} {\node[point, dzTrois, inner sep=1.8pt] at ({\s*2*\u},{\s*3*\u}) {};} \node[dzTrois, right, inner sep=1pt] at (2*\u+0.42,3*\u) {$2+3\,\ii$}; \node[dzTrois, left, inner sep=1pt, xshift=0pt] at (-2*\u-0.42,-3*\u) {$-2-3\,\ii$}; \node[dzUn] at (-1.5,2.52) {$x^2-y^2=-5$}; \node[dzDeux] at (2.72,0.42) {$xy=6$};
+\end{tikzpicture}

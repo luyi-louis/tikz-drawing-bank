@@ -1,0 +1,27 @@
+% Courants d'une alimentation flyback en conduction continue, alpha = 0,4, même nombre de spires : le flux passe du primaire au secondaire sans saut
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{axis}[scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad,
+    width=4.8cm, height=1.4cm, xmin=0, xmax=2, ymin=0, ymax=2, xtick={0,0.4,1,1.4,2}, ytick={0,1,2}, minor x tick num=0, minor y tick num=4, name=a, xticklabels={}, ylabel={$i_1$ [A]}]
+    \addplot[dzUn, line width=1.3pt, forget plot] coordinates {(0,0.6) (0.4,1.4) (0.4,0) (1,0) (1,0.6) (1.4,1.4) (1.4,0) (2,0)};
+  \end{axis}
+  \begin{axis}[scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad,
+    width=4.8cm, height=1.4cm, xmin=0, xmax=2, ymin=0, ymax=2, xtick={0,0.4,1,1.4,2}, ytick={0,1,2}, minor x tick num=0, minor y tick num=4, at={(a.below south west)}, anchor=north west, yshift=-1.5mm, name=b, xticklabels={}, ylabel={$i_2$ [A]}]
+    \addplot[dzDeux, line width=1.2pt, forget plot] coordinates {(0,0) (0.4,0) (0.4,1.4) (1,0.6) (1,0) (1.4,0) (1.4,1.4) (2,0.6)};
+  \end{axis}
+  \begin{axis}[scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad,
+    width=4.8cm, height=1.4cm, xmin=0, xmax=2, ymin=0, ymax=2.5, xtick={0,0.4,1,1.4,2}, ytick={0,1,2}, minor x tick num=0, minor y tick num=4, at={(b.below south west)}, anchor=north west, yshift=-1.5mm, xticklabels={$0$,$\alpha$,$1$,$1{+}\alpha$,$2$}, xlabel={$t/T$ [--]}, ylabel={$u_K/e$ [--]}]
+    \addplot[dzTrois, line width=1.2pt, forget plot] coordinates {(0,0) (0.4,0) (0.4,1.667) (1,1.667) (1,0) (1.4,0) (1.4,1.667) (2,1.667)};
+  \end{axis}
+\end{tikzpicture}

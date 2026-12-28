@@ -1,0 +1,23 @@
+% Lame biréfringente entre un polariseur et un analyseur croisés ; axe rapide à l'angle alpha du polariseur ; E0 est l'éclairement après le polariseur
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe optique] (-1.2,0) -- (0,0);
+  \begin{scope}[shift={(0,0)}, x={(0.62cm,0.34cm)}, y={(0cm,1cm)}]
+    \filldraw[trait, fill=dzMatiere, fill opacity=0.75] (-1.2,-1.15) -- (1.2,-1.15) -- (1.2,1.15) -- (-1.2,1.15) -- cycle;
+    \draw[very thick, <->, dzTrois] (0,-1.05) -- (0,1.05); \node[below] at (0,-1.6) {polariseur};
+  \end{scope}
+  \draw[rayon, fleche=0.62] (0,0) -- (3.6,0); \node[above] at (1.35,0) {$\mathcal{E}_0$};
+  \begin{scope}[shift={(3.6,0)}, x={(0.62cm,0.34cm)}, y={(0cm,1cm)}]
+    \filldraw[trait, fill=dzMatiere, fill opacity=0.75] (-1.2,-1.15) -- (1.2,-1.15) -- (1.2,1.15) -- (-1.2,1.15) -- cycle;
+    \draw[aide] (0,-1.05) -- (0,1.05); \draw[thick, <->, dzDeux] (-0.742,-0.742) -- (0.742,0.742); \draw[thick, <->, dzDeux, dashed] (0.742,-0.742) -- (-0.742,0.742); \node[below] at (0,-1.6) {lame, épaisseur $e$};
+  \end{scope}
+  \draw[thin] (3.6,0.55) arc[start angle=90, end angle=65.2, radius=0.55]; \node[inner sep=0pt, font=\footnotesize] at (3.75,0.79) {$\alpha$};
+  \draw[thin, dzAide] (4.09,1.01) -- (4.62,1.38); \node[right] at (4.57,1.4) {axe rapide}; \draw[thin, dzAide] (3.11,0.51) -- (2.7,0.92); \node[left] at (2.75,0.94) {axe lent};
+  \draw[rayon, fleche=0.62] (3.6,0) -- (7.2,0);
+  \begin{scope}[shift={(7.2,0)}, x={(0.62cm,0.34cm)}, y={(0cm,1cm)}]
+    \filldraw[trait, fill=dzMatiere, fill opacity=0.75] (-1.2,-1.15) -- (1.2,-1.15) -- (1.2,1.15) -- (-1.2,1.15) -- cycle;
+    \draw[very thick, <->, dzTrois] (-1.05,0) -- (1.05,0); \node[below] at (0,-1.6) {analyseur};
+  \end{scope}
+  \draw[rayon, ->] (7.2,0) -- (9.0,0) node[right] {$\mathcal{E}$};
+\end{tikzpicture}

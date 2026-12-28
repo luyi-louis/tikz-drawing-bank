@@ -1,0 +1,11 @@
+% Angles associés à a : -a, pi - a, pi + a, pi/2 - a, pi/2 + a ; a = 25 degrés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\R}{1.8}\pgfmathsetmacro{\a}{25}
+  \draw[trait] (0,0) circle (\R); \draw[axe] (-2.3,0) -- (2.4,0); \draw[axe] (0,-2.2) -- (0,2.4);
+  \draw[aide] (\a:\R) -- (180-\a:\R) -- (180+\a:\R) -- (-\a:\R) -- cycle (90-\a:\R) -- (90+\a:\R);
+  \foreach \t/\k in {\a/dzUn, -\a/black, 180-\a/black, 180+\a/black, 90-\a/dzDeux, 90+\a/dzDeux} {\draw[thin, \k] (0,0) -- (\t:\R); \node[point, \k] at (\t:\R) {};}
+  \node[dzUn, right] at (\a:\R) {$a$}; \node[right] at (-\a:\R) {$-a$}; \node[left] at (180-\a:\R) {$\pi-a$}; \node[left] at (180+\a:\R) {$\pi+a$};
+  \node[dzDeux, above right] at (90-\a:\R) {$\frac{\pi}{2}-a$}; \node[dzDeux, above left] at (90+\a:\R) {$\frac{\pi}{2}+a$}; \draw[fin, dzUn] (0.6,0) arc (0:\a:0.6);
+\end{tikzpicture}

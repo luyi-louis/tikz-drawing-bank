@@ -1,0 +1,7 @@
+% Quitter le Soleil : parabole tangente à l'orbite de la Terre, au moins racine de 2 fois la vitesse de la Terre
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait, dzUn] (0,0) circle (1.2); \fill[dzDeux] (0,0) circle (3.4pt); \node[below, inner sep=5pt] at (0,0) {Soleil}; \draw[thick, dzTrois, dashed] plot[domain=0:118, samples=60] (\x:{2.4/(1+cos(\x))}); \fill (1.2,0) circle (2.4pt); \node[right, inner sep=5pt, yshift=-1.5mm] at (1.2,0) {Terre};
+  \draw[vecteur, dzUn] (1.2,0) -- ++(0,1.0) node[pos=0.55, left, inner sep=4pt, fill=white, fill opacity=0, text opacity=1, xshift=-2mm] {$\vv{v_T}$}; \draw[vecteur, dzTrois] (1.32,0) -- ++(0,1.414) node[right, inner sep=3pt] {$\sqrt2\,v_T$}; \node[dzTrois, right, inner sep=5pt] at (0,2.4) {libre};
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+% Chromatographie sur couche mince : rapport frontal, distance de la tache sur distance du front
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thick] (0,0) rectangle (1.7,4.2); \draw[aide] (0,0.6) -- (1.7,0.6); \draw[aide] (0,3.7) -- (1.7,3.7);
+  \fill (0.45,0.6) circle (1.2pt);
+  \fill (1.25,0.6) circle (1.2pt);
+  \draw[thick, fill=dzUn!30] (0.45,1.9) ellipse (1.6mm and 1.1mm); \draw[thick, fill=dzDeux!40] (1.25,3.0) ellipse (1.6mm and 1.1mm); \draw[thick, fill=dzUn!30] (1.25,1.9) ellipse (1.6mm and 1.1mm);
+  \draw[cote] (-0.3,0.6) -- (-0.3,1.9) node[midway, left] {$h$}; \draw[cote] (2.0,0.6) -- (2.0,3.7) node[midway, right] {$H$}; \draw[aide] (-0.3,1.9) -- (0.3,1.9); \draw[aide] (-0.3,0.6) -- (0,0.6) (1.7,0.6) -- (2.0,0.6) (1.7,3.7) -- (2.0,3.7); \node[right] at (2.05,3.75) {\footnotesize front de l'éluant}; \node[right] at (2.05,0.55) {\footnotesize ligne de dépôt}; \node[below] at (0.45,0) {\footnotesize A}; \node[below] at (1.25,0) {\footnotesize brut};
+\end{tikzpicture}

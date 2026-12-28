@@ -1,0 +1,15 @@
+% À 2f', droite, même taille
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe optique] (-1.85,0) -- (1.85,0);
+  \LentilleConvergente{(0,0)}{1.15}
+  \draw[thin] (-0.700,-.06) -- (-0.700,.06) (-0.700,0) node[above=2.5pt, inner sep=1pt] {$F$};
+  \draw[thin] (0.700,-.06) -- (0.700,.06) (0.700,0) node[above=2.5pt, inner sep=1pt] {$F'$};
+  \node[below left, inner sep=2pt] at (0,0) {$O$};
+  \useasboundingbox (-1.9,-1.35) rectangle (1.9,1.35);
+  \clip (-1.9,-1.35) rectangle (1.9,1.35);
+  \draw[vecteur, dzUn] (-1.400,0) -- (-1.400,0.500);
+  \draw[vecteur, dzDeux] (1.400,0) -- (1.400,0.500);
+\end{tikzpicture}

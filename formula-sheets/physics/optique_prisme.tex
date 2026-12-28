@@ -1,0 +1,23 @@
+% Prisme : A = 60 degrés, n = 1,5, i1 = 40 degrés ; r, r', i2 et D calculés par les lois de Snell-Descartes
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\n}{1.5}\pgfmathsetmacro{\A}{60}\pgfmathsetmacro{\ia}{40}\pgfmathsetmacro{\r}{asin(sin(\ia)/\n)}\pgfmathsetmacro{\rp}{\A-\r}\pgfmathsetmacro{\ib}{asin(\n*sin(\rp))}
+  \pgfmathsetmacro{\din}{-\A/2+\ia}\pgfmathsetmacro{\dm}{-\A/2+\r}\pgfmathsetmacro{\dex}{\A/2-\ib}
+  \coordinate (S) at (0,4.5); \coordinate (P) at ({-5.2*sin(\A/2)},{4.5-5.2*cos(\A/2)}); \coordinate (Q) at ({5.2*sin(\A/2)},{4.5-5.2*cos(\A/2)});
+  \draw[matiere] (S) -- (P) -- (Q) -- cycle;
+  \coordinate (I) at ($(S)!0.52!(P)$); \coordinate (I2) at ($(I)+(\dm:5)$); \coordinate (J) at (intersection of I--I2 and S--Q);
+  \draw[aide] ($(I)+(180-\A/2:1.5)$) -- ($(I)+(-\A/2:1.5)$); \draw[aide] ($(J)+(\A/2:1.7)$) -- ($(J)+(180+\A/2:1.4)$);
+  \draw[aide, dzUn] (I) -- ++(\din:6.6); \draw[aide, dzUn] (J) -- ++(\dm:2.0);
+  \coordinate (Ie) at ($(I)+(\din:5)$); \coordinate (Jb) at ($(J)+(180+\dex:5)$); \coordinate (K) at (intersection of I--Ie and J--Jb); \draw[aide, dzUn] (K) -- (J);
+  \draw[rayon, fleche] ($(I)+(180+\din:2.6)$) -- (I); \draw[rayon, fleche] (I) -- (J); \draw[rayon, fleche=0.7] (J) -- ++(\dex:3.2);
+  \draw[thin] ($(S)+(-90-\A/2:0.75)$) arc[start angle=-90-\A/2, end angle=-90+\A/2, radius=0.75]; \node at ($(S)+(0,-1.0)$) {$A$};
+  \draw[thin] ($(I)+(180-\A/2:0.95)$) arc[start angle=180-\A/2, end angle=180+\din, radius=0.95]; \node at ($(I)+(180-\A/2+\ia/2:1.25)$) {$i_1$};
+  \draw[thin] ($(I)+(-\A/2:0.8)$) arc[start angle=-\A/2, end angle=\dm, radius=0.8]; \node at ($(I)+({-\A/2+\r/2}:1.05)$) {$r$};
+  \draw[thin] ($(I)+(\dm:1.45)$) arc[start angle=\dm, end angle=\din, radius=1.45]; \node[inner sep=1pt] at ($(I)+({(\din+\dm)/2}:1.75)$) {$d_1$};
+  \draw[thin] ($(J)+(180+\dm:0.75)$) arc[start angle=180+\dm, end angle=180+\A/2, radius=0.75]; \node at ($(J)+({180+(\dm+\A/2)/2}:1.03)$) {$r'$};
+  \draw[thin] ($(J)+(\A/2:0.8)$) arc[start angle=\A/2, end angle=\dex, radius=0.8]; \node at ($(J)+(14:1.1)$) {$i_2$};
+  \draw[thin] ($(J)+(\dm:1.55)$) arc[start angle=\dm, end angle=\dex, radius=1.55]; \node at ($(J)+({(\dm+\dex)/2}:1.85)$) {$d_2$};
+  \draw[thin, ->] ($(K)+(\din:3.3)$) arc[start angle=\din, end angle=\dex, radius=3.3]; \node[right] at ($(K)+({(\din+\dex)/2+8}:3.3)$) {$D$};
+  \node[above left=0pt and 1pt] at (I) {$I$}; \node[above right=1pt and -1pt] at (J) {$J$}; \node at (0,0.55) {$n$};
+\end{tikzpicture}

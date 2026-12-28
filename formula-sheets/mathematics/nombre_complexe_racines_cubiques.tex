@@ -1,0 +1,9 @@
+% Solutions de z^3 = 8i : cercle de rayon 2, premier angle 30 degrés, puis tous les 120 degrés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\u}{0.98}\pgfmathsetmacro{\R}{2*\u}
+  \draw[thin, dzAide] (0,0) circle (\R); \draw[axe] (-2.3,0) -- (2.7,0) node[below] {$\operatorname{Re}$}; \draw[axe] (0,-2.4) -- (0,2.4) node[left] {$\operatorname{Im}$}; \draw[rayon] (30:\R) -- (150:\R) -- (270:\R) -- cycle;
+  \foreach \a in {30,150,270} {\draw[thin, dzUn] (0,0) -- (\a:\R); \node[point, dzUn, inner sep=1.6pt] at (\a:\R) {};} \draw[thin, ->] (0.8,0) arc (0:30:0.8); \node at (15:1.05) {$\frac{\pi}{6}$}; \draw[thin, ->] (30:0.38) arc (30:150:0.38); \node at (68:0.7) {$\frac{2\pi}{3}$};
+  \node[right] at (30:\R) {$\sqrt3+\ii$}; \node[above left, inner sep=1pt] at (150:\R+0.12) {$-\sqrt3+\ii$}; \node[below right, inner sep=2pt] at (270:\R) {$-2\,\ii$}; \node[below right, inner sep=2pt] at (\R,0) {$2$};
+\end{tikzpicture}

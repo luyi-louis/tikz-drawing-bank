@@ -1,0 +1,9 @@
+% Carré commutatif du changement de bases : M' = Q^-1 M P, de X' à Y' par les anciennes bases
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \node (X) at (0,2.1) {$X$}; \node (Y) at (3.2,2.1) {$Y$}; \node (A) at (0,0) {$X'$}; \node (B) at (3.2,0) {$Y'$};
+  \draw[transition, dzUn] (X) -- node[above] {$M$} (Y); \draw[transition, dzDeux] (A) -- node[below] {$M'=Q^{-1}MP$} (B);
+  \draw[transition, dzUn] (A) -- node[left] {$P$} (X); \draw[transition, dzUn] (Y) -- node[right] {$Q^{-1}$} (B);
+  \node at (0,2.55) {$\mathcal{B}$}; \node at (3.2,2.55) {$\mathcal{C}$}; \node at (0,-0.5) {$\mathcal{B}'$}; \node at (3.2,-0.5) {$\mathcal{C}'$};
+\end{tikzpicture}

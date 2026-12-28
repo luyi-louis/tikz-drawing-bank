@@ -1,0 +1,18 @@
+% Recouvrement axial de deux orbitales p : liaison sigma ; recouvrement latéral : liaison pi
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[aide] (-1.0,0) -- (2.4,0);
+  \draw[thick, fill=dzDeux!35, fill opacity=0.8, rotate around={180:(0,0)}] (0,0) .. controls (0.400,0.360) and (0.800,0.280) .. (0.800,0) .. controls (0.800,-0.280) and (0.400,-0.360) .. (0,0);
+  \draw[thick, fill=dzDeux!35, fill opacity=0.8, rotate around={0:(1.4,0)}] (1.4,0) .. controls (1.800,0.360) and (2.200,0.280) .. (2.200,0) .. controls (2.200,-0.280) and (1.800,-0.360) .. (1.4,0);
+  \draw[thick, fill=dzUn!25, fill opacity=0.8, rotate around={0:(0,0)}] (0,0) .. controls (0.400,0.360) and (0.800,0.280) .. (0.800,0) .. controls (0.800,-0.280) and (0.400,-0.360) .. (0,0);
+  \draw[thick, fill=dzUn!25, fill opacity=0.8, rotate around={180:(1.4,0)}] (1.4,0) .. controls (1.800,0.360) and (2.200,0.280) .. (2.200,0) .. controls (2.200,-0.280) and (1.800,-0.360) .. (1.4,0);
+  \fill (0,0) circle (1.4pt) (1.4,0) circle (1.4pt); \node[right] at (2.5,0) {$\sigma$, axial};
+  \draw[aide] (-1.0,-2.0) -- (2.4,-2.0);
+  \draw[thick, fill=dzUn!25, fill opacity=0.8, rotate around={90:(0.15,-2)}] (0.15,-2) .. controls (0.598,-1.597) and (1.046,-1.686) .. (1.046,-2) .. controls (1.046,-2.314) and (0.598,-2.403) .. (0.15,-2);
+  \draw[thick, fill=dzUn!25, fill opacity=0.8, rotate around={90:(1.0,-2)}] (1.0,-2) .. controls (1.448,-1.597) and (1.896,-1.686) .. (1.896,-2) .. controls (1.896,-2.314) and (1.448,-2.403) .. (1.0,-2);
+  \draw[thick, fill=dzDeux!35, fill opacity=0.8, rotate around={270:(0.15,-2)}] (0.15,-2) .. controls (0.598,-1.597) and (1.046,-1.686) .. (1.046,-2) .. controls (1.046,-2.314) and (0.598,-2.403) .. (0.15,-2);
+  \draw[thick, fill=dzDeux!35, fill opacity=0.8, rotate around={270:(1.0,-2)}] (1.0,-2) .. controls (1.448,-1.597) and (1.896,-1.686) .. (1.896,-2) .. controls (1.896,-2.314) and (1.448,-2.403) .. (1.0,-2);
+  \fill (0.15,-2) circle (1.4pt) (1.0,-2) circle (1.4pt); \node[right] at (2.5,-2.0) {$\pi$, latéral};
+\end{tikzpicture}

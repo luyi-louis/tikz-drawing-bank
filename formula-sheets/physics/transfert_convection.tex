@@ -1,0 +1,8 @@
+% Convection le long d'une paroi : couche limite où la température passe de Ts à Tf
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzMatiereDeux] (-0.5,0) rectangle (0,2.6); \draw[trait] (0,0) -- (0,2.6); \draw[aide] (1.1,0) -- (1.1,2.6); \draw[rayon trois] (-0.5,2.15) -- (0,2.1) .. controls (0.35,1.2) and (0.6,0.95) .. (1.1,0.9) -- (3.2,0.9); \node[above right=-1pt] at (0.02,2.1) {$T_s$}; \node[above] at (2.6,0.9) {$T_f$};
+  \draw[vecteur, dzDeux] (0.05,0.4) -- (0.95,0.4) node[right, text=black, xshift=2mm] {$\varphi=h\,(T_s-T_f)$}; \foreach \x/\l in {1.5/0.7,2.0/0.75,2.5/0.75} \draw[thick, dzUn, ->] (\x,1.6) -- ++(0,\l); \node[right] at (2.6,2.0) {fluide}; \draw[cote] (0,-0.2) -- (1.1,-0.2) node[midway, below] {$\delta$};
+\end{tikzpicture}

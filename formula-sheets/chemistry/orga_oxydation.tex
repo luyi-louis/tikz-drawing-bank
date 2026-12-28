@@ -1,0 +1,21 @@
+% Du carbone primaire à l'acide : oxydants et réducteurs, nombre d'oxydation du carbone fonctionnel
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \node[inner sep=0pt] at (0,0.000) {$\mathrm{RCH_3}$};
+  \node[inner sep=0pt] at (0,0.420) {\footnotesize $-\mathrm I\mathrm I\mathrm I$};
+  \node[inner sep=0pt] at (1.9,0.000) {$\mathrm{RCH_2OH}$};
+  \node[inner sep=0pt] at (1.9,0.420) {\footnotesize $-\mathrm I$};
+  \node[inner sep=0pt] at (5.3,0.000) {$\mathrm{RCHO}$};
+  \node[inner sep=0pt] at (5.3,0.420) {\footnotesize $+\mathrm I$};
+  \node[inner sep=0pt] at (8.75,0.000) {$\mathrm{RCOOH}$};
+  \node[inner sep=0pt] at (8.75,0.420) {\footnotesize $+\mathrm I\mathrm I\mathrm I$};
+  \node[inner sep=0pt] at (10.6,0.000) {$\mathrm{CO_2}$};
+  \node[inner sep=0pt] at (10.6,0.420) {\footnotesize $+\mathrm I\mathrm V$};
+  \draw[thick, ->, black] (2.7,0.075) -- (4.65,0.075) node[midway, above=2.2pt, inner sep=2pt, align=center, font=\footnotesize] {PCC, Swern};
+  \draw[thick, ->, black] (5.95,0.075) -- (7.95,0.075) node[midway, above=2.2pt, inner sep=2pt, align=center, font=\footnotesize] {$\mathrm{CrO_3}$, $\mathrm{MnO_4^-}$};
+  \draw[thick, ->, black] (4.65,-0.075) -- (2.7,-0.075) node[midway, below=2.2pt, inner sep=2pt, align=center, font=\footnotesize] {$\mathrm{NaBH_4}$};
+  \draw[thick, ->, black] (7.95,-0.075) -- (5.95,-0.075) node[midway, below=2.2pt, inner sep=2pt, align=center, font=\footnotesize] {DIBAL, ester};
+  \draw[thick, ->] (1.9,0.68) .. controls (3.3,1.45) and (7.3,1.45) .. (8.75,0.68) node[midway, above=2.2pt, inner sep=2pt] {\footnotesize réactif de Jones}; \draw[thick, ->] (8.75,-0.27) .. controls (7.3,-1.4) and (3.3,-1.4) .. (1.9,-0.27) node[midway, below=2.2pt, inner sep=2pt] {\footnotesize $\mathrm{LiAlH_4}$};
+\end{tikzpicture}

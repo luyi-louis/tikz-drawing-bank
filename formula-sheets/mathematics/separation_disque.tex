@@ -1,0 +1,19 @@
+% Laplace dans un disque, demi-cercles à +V0 et -V0 : les équipotentielles u/V0 sont des arcs de cercle passant par les deux points de saut
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[rayon trois, line width=0.9pt] (-1.75,0) arc[start angle=108.000, end angle=72.000, radius=5.6631];
+  \draw[rayon, line width=0.9pt] (-1.75,0) arc[start angle=-108.000, end angle=-72.000, radius=5.6631];
+  \node[fill=white, font=\scriptsize, inner sep=0.6pt] at (0,0.277) {$0{,}2$}; \node[fill=white, font=\scriptsize, inner sep=0.6pt] at (0,-0.277) {$-0{,}2$};
+  \draw[rayon trois, line width=0.9pt] (-1.75,0) arc[start angle=126.000, end angle=54.000, radius=2.9773];
+  \draw[rayon, line width=0.9pt] (-1.75,0) arc[start angle=-126.000, end angle=-54.000, radius=2.9773];
+  \node[fill=white, font=\scriptsize, inner sep=0.6pt] at (0,0.569) {$0{,}4$}; \node[fill=white, font=\scriptsize, inner sep=0.6pt] at (0,-0.569) {$-0{,}4$};
+  \draw[rayon trois, line width=0.9pt] (-1.75,0) arc[start angle=144.000, end angle=36.000, radius=2.1631];
+  \draw[rayon, line width=0.9pt] (-1.75,0) arc[start angle=-144.000, end angle=-36.000, radius=2.1631];
+  \node[fill=white, font=\scriptsize, inner sep=0.6pt] at (0,0.892) {$0{,}6$}; \node[fill=white, font=\scriptsize, inner sep=0.6pt] at (0,-0.892) {$-0{,}6$};
+  \draw[rayon trois, line width=0.9pt] (-1.75,0) arc[start angle=162.000, end angle=18.000, radius=1.8401];
+  \draw[rayon, line width=0.9pt] (-1.75,0) arc[start angle=-162.000, end angle=-18.000, radius=1.8401];
+  \node[fill=white, font=\scriptsize, inner sep=0.6pt] at (0,1.271) {$0{,}8$}; \node[fill=white, font=\scriptsize, inner sep=0.6pt] at (0,-1.271) {$-0{,}8$};
+  \draw[thin] (-1.75,0) -- (1.75,0); \draw[very thick, dzTrois] (1.75,0) arc[start angle=0, end angle=180, radius=1.75]; \draw[very thick, dzUn] (-1.75,0) arc[start angle=180, end angle=360, radius=1.75];
+  \node[above right] at (45:1.75) {$+V_0$}; \node[below right] at (-45:1.75) {$-V_0$}; \node[fill=white, font=\scriptsize, inner sep=0.6pt] at (0.75,0) {$0$}; \draw[thin, ->] (0,0) -- (205:1.75) node[pos=0.72, below, font=\footnotesize] {$R$};
+\end{tikzpicture}

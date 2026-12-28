@@ -1,0 +1,14 @@
+% Parties réelle et imaginaire de A = sqrt(P) exp(-i Phi), en fonction de Phi
+% Copyright 2021-2026 ℓouis ; refait avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+		\begin{tikzpicture}
+			\begin{axis}[graphetechnique, width=8.30cm, height=5.73cm, minor x tick num=3, minor y tick num=4,
+				xlabel={Phase $\Phi$ [rad]}, ylabel={Normalised field [--]}, label style={font=\fontsize{10.95}{13.6}\selectfont\bfseries}, tick label style={font=\fontsize{10.95}{13.6}\selectfont},
+				xmin=-1.5*pi, xmax=1.5*pi, ymin=-1.1, ymax=1.7, ytick={-1,-0.5,0,0.5,1,1.5}, yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1},
+				xtick={-1.5*pi, -pi, -0.5*pi, 0, 0.5*pi, pi, 1.5*pi}, xticklabels={$-\dfrac{3\pi}{2}$, $-\pi$, $-\dfrac{\pi}{2}$, $0$, $\dfrac{\pi}{2}$, $\pi$, $\dfrac{3\pi}{2}$},
+				legend columns=2, legend pos=north west, legend style={font=\fontsize{10.95}{13.6}\selectfont}, domain=-1.5*pi:1.5*pi, samples=181]
+				\addplot[courbea]{cos(deg(x))};
+				\addplot[courbeb]{-sin(deg(x))};
+				\legend{$\Re(A)/\sqrt{P}$, $\Im(A)/\sqrt{P}$}
+			\end{axis}
+		\end{tikzpicture}

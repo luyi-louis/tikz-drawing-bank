@@ -1,0 +1,7 @@
+% Tube de tourbillon étiré : la section diminue, la rotation s'accélère, le produit reste constant
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\def\ra#1{(0.95-0.62/(1+exp(-3.2*(#1-1.6))))} \fill[dzUn!14] plot[domain=0:3.3, samples=50] ({\ra{\x}},\x) -- plot[domain=3.3:0, samples=50] ({-\ra{\x}},\x) -- cycle; \draw[rayon] plot[domain=0:3.3, samples=50] ({\ra{\x}},\x) plot[domain=0:3.3, samples=50] ({-\ra{\x}},\x); \draw[trait, dzUn, fill=dzUn!30] (0,0.3) ellipse ({\ra{0.3}} and 0.22) (0,3) ellipse ({\ra{3}} and 0.09); \draw[axe optique] (0,-0.3) -- (0,3.9);
+  \draw[vecteur, dzTrois] (0,0.3) -- ++(0,0.5) node[right, inner sep=3pt] {$\vv{\Omega_1}$}; \draw[vecteur, dzTrois] (0,3) -- ++(0,1.15) node[right, inner sep=3pt] {$\vv{\Omega_2}$}; \draw[->, thick, dzDeux] ($(0,0.3)+(200:1.25 and 0.34)$) arc[start angle=200, end angle=320, x radius=1.25, y radius=0.34]; \node[right, inner sep=3pt] at (0.98,0.3) {$S_1$}; \node[right, inner sep=3pt] at (0.36,3) {$S_2$}; \draw[aide, ->] (1.7,1.1) -- (1.7,2.3) node[midway, right] {étirer};
+\end{tikzpicture}

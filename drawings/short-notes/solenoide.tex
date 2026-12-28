@@ -1,0 +1,27 @@
+% Solénoïde fini en coupe : angles alpha_1, alpha_2 et alpha sous lesquels M, à la cote z, voit les deux bords et la tranche dz' placée en z'
+% Copyright 2017-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\R}{1.25}\pgfmathsetmacro{\H}{5.25}\pgfmathsetmacro{\p}{.7}\pgfmathsetmacro{\zM}{-2.6}\pgfmathsetmacro{\zS}{-\H+10*\p}% rayon, demi-longueur, pas, cote de M, cote de la tranche
+    \pgfmathsetmacro{\aun}{atan2(\R,-\H-\zM)}\pgfmathsetmacro{\adeux}{atan2(\R,\H-\zM)}\pgfmathsetmacro{\a}{atan2(\R,\zS-\zM)}
+    % tranche dz'
+    \fill[dzMatiere] (\zS-\p/2,-2.0) rectangle (\zS+\p/2,2.0); \draw[thin, dashed, dzTrois] (\zS-\p/2,-2.35) -- (\zS-\p/2,2.0) (\zS+\p/2,-2.35) -- (\zS+\p/2,2.0);
+    \draw[cote, dzTrois] (\zS-\p/2,-2.3) -- (\zS+\p/2,-2.3) node[midway, below] {$dz'$};
+    % axe, lignes de visée depuis M
+    \draw[axe optique] (-6.0,0) -- (6.0,0); \draw[axe] (6.0,0) -- (6.6,0) node[right] {$z$};
+    \draw[thin, dashed, dzQuatre] (-\H,\R) -- (\zM,0) -- (\H,\R); \draw[thin, dzTrois] (\zM,0) -- (\zS,\R);
+    % spires : courant vers le lecteur en haut, vers le fond en bas
+    \draw[trait] (-\H,-\R) -- (-\H,\R) -- (\H,\R) -- (\H,-\R) -- cycle;
+    \foreach \k in {0,...,15} {
+        \draw[trait, fill=white] (-\H+\k*\p,\R) circle (.29); \fill (-\H+\k*\p,\R) circle (.09);
+        \draw[trait, fill=white] (-\H+\k*\p,-\R) circle (.29) ++(45:.29) -- ++(225:.58) (-\H+\k*\p,-\R) ++(135:.29) -- ++(-45:.58);}
+    % angles comptés depuis +z
+    \draw[thick, ->, dzQuatre] (\zM+.5,0) arc[start angle=0, end angle=\aun, radius=.5] node[pos=.6, above=0pt] {$\alpha_1$};
+    \draw[thick, ->, dzTrois] (\zM+1.9,0) arc[start angle=0, end angle=\a, radius=1.9]; \node[dzTrois, right=1pt] at ($(\zM,0)+(4.6:1.9)$) {$\alpha$};% entre l'axe et la ligne de visée de alpha_2
+    \draw[thick, ->, dzQuatre] (\zM+6.3,0) arc[start angle=0, end angle=\adeux, radius=6.3]; \node[dzQuatre, right=2pt] at ($(\zM,0)+(\adeux/2:6.3)$) {$\alpha_2$};
+    \node[point] at (\zM,0) {}; \node[below=2pt] at (\zM,0) {$M\left(z_M=z\right)$}; \node[point] at (0,0) {}; \node[below=2pt] at (0,0) {$O\left(z_O=0\right)$};
+    \draw[thin] (\zS,-.09) -- (\zS,.09); \node[dzTrois, below=2pt] at (\zS,0) {$z'$};
+    % cotes
+    \draw[thin, dzAide] (-\H,\R+.35) -- (-\H,2.75) (\H,\R+.35) -- (\H,2.75) (0,-.65) -- (0,-3.25) (\H,-\R-.35) -- (\H,-3.25) (-\H-.35,\R) -- (-6.3,\R) (-6.0,0) -- (-6.3,0);
+    \Cote{(-\H,2.65)}{(\H,2.65)}{$L$} \Cote[below]{(0,-3.15)}{(\H,-3.15)}{$L/2$} \Cote[left]{(-6.2,0)}{(-6.2,\R)}{$R$}
+\end{tikzpicture}

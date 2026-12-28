@@ -1,0 +1,10 @@
+% Pavé de côtés a, b, c : axes principaux en G, axes parallèles en un coin O
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}]
+  \pgfmathsetmacro{\a}{1.7}\pgfmathsetmacro{\b}{2.9}\pgfmathsetmacro{\c}{1.25}
+  \draw[trait, fill=dzMatiere] (\a,0,0) -- (\a,\b,0) -- (0,\b,0) -- (0,\b,\c) -- (0,0,\c) -- (\a,0,\c) -- cycle; \draw[trait] (\a,0,\c) -- (\a,\b,\c) -- (0,\b,\c) (\a,\b,\c) -- (\a,\b,0); \draw[aide] (0,0,0) -- (\a,0,0) (0,0,0) -- (0,\b,0) (0,0,0) -- (0,0,\c);
+  \draw[axe] (\a,0,0) -- (\a+1.0,0,0) node[left] {$x$}; \draw[axe] (0,\b,0) -- (0,\b+0.75,0) node[right] {$y$}; \draw[axe] (0,0,\c) -- (0,0,\c+0.75) node[above] {$z$}; \fill[dzTrois] (0,0,0) circle (1.9pt); \node[dzTrois, above right, inner sep=2pt] at (0,0,0) {$O$};
+  \fill[dzUn] (\a/2,\b/2,\c/2) circle (1.9pt); \node[dzUn, above left, inner sep=2pt] at (\a/2,\b/2,\c/2) {$G$}; \draw[thick, dzUn, ->] (\a/2,\b/2,\c/2) -- ++(0.75,0,0); \draw[thick, dzUn, ->] (\a/2,\b/2,\c/2) -- ++(0,0.75,0); \draw[thick, dzUn, ->] (\a/2,\b/2,\c/2) -- ++(0,0,0.6);
+  \node[above left, inner sep=2pt] at (\a/2,0,\c) {$a$}; \node[below, inner sep=4pt] at (\a,\b/2,0) {$b$}; \node[right, inner sep=3pt] at (\a-1.7,\b,\c/2) {$c$};
+\end{tikzpicture}

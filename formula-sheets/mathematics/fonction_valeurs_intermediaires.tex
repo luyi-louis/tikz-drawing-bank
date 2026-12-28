@@ -1,0 +1,15 @@
+% Théorème des valeurs intermédiaires : f(x) = y0 + 0,5 (x-0,9)(x-2,2)(x-3,3), trois solutions entre a et b
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\yo}{1.6}\pgfmathsetmacro{\a}{0.45}\pgfmathsetmacro{\b}{3.8}
+  \pgfmathdeclarefunction*{fvi}{1}{\pgfmathparse{\yo+0.5*(#1-0.9)*(#1-2.2)*(#1-3.3)}}
+  \pgfmathsetmacro{\fa}{fvi(\a)}\pgfmathsetmacro{\fb}{fvi(\b)}
+  \draw[axe] (-0.3,0) -- (4.3,0) node[below] {$x$}; \draw[axe] (0,-0.3) -- (0,3.2) node[left] {$y$};
+  \draw[aide] (\a,0) -- (\a,\fa) -- (0,\fa) (\b,0) -- (\b,\fb) -- (0,\fb);
+  \draw[thick, dzDeux] (0,\yo) -- (4.1,\yo); \foreach \x in {0.9,2.2,3.3} {\draw[aide] (\x,0) -- (\x,\yo);}
+  \draw[rayon] plot[domain=\a:\b, samples=60] (\x,{fvi(\x)});
+  \node[left] at (0,\fa) {$f(a)$}; \node[left] at (0,\fb) {$f(b)$}; \node[left, dzDeux] at (0,\yo) {$y_0$};
+  \node[below] at (\a,0) {$a$}; \node[below] at (\b,0) {$b$}; \node[below] at (0.95,0) {$x_1$}; \node[below] at (2.2,0) {$x_2$}; \node[below] at (3.3,0) {$x_3$};
+  \foreach \x in {0.9,2.2,3.3} {\node[point] at (\x,\yo) {};} \node[point] at (\a,\fa) {}; \node[point] at (\b,\fb) {};
+\end{tikzpicture}

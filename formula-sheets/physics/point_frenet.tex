@@ -1,0 +1,10 @@
+% Repère de Frenet sur un cercle de rayon R : vecteurs tangent et normal, composantes de l'accélération
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\R}{1.75}\pgfmathsetmacro{\t}{38}\coordinate (O) at (0,0); \coordinate (M) at (\t:\R);
+  \draw[axe] (-2.05,0) -- (2.7,0) node[below] {$x$}; \draw[axe] (0,-2.05) -- (0,2.4) node[left] {$y$}; \draw[trait] (O) circle (\R); \draw[aide] (\t+180:1.1) -- (M);
+  \draw[vecteur, dzDeux] (O) -- (0.8,0) node[below, inner sep=2pt] {$\vv{u_x}$}; \draw[vecteur, dzDeux] (O) -- (0,0.8) node[left, inner sep=2pt] {$\vv{u_y}$}; \node[below left, inner sep=2pt] at (O) {$O$};
+  \draw[vecteur, dzUn] (M) -- ++(\t+90:1) node[above, inner sep=2pt] {$\vv{u_t}$}; \draw[vecteur, dzUn] (M) -- ++(\t+180:0.95) node[pos=0.6, above left, inner sep=1pt] {$\vv{u_n}$}; \node[point] at (M) {}; \node[right, inner sep=4pt] at (M) {$M$};
+  \draw[cote] (O) -- (-70:\R) node[pos=0.6, right] {$R$}; \draw[->, thick, dzTrois] (200:\R+0.25) arc[start angle=200, end angle=235, radius=\R+0.25] node[midway, below left, inner sep=1pt] {$\vv v$};
+\end{tikzpicture}

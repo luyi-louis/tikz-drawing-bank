@@ -1,0 +1,11 @@
+% Indice de l'erbium (Larruquert et coll., 2011) : module, partie réelle, partie imaginaire
+% Copyright 2020-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+	\begin{semilogxaxis}[graphetechnique, width=15.00cm, height=9.87cm, xmin=0.0005, xmax=0.5, ymin=0, ymax=2.5, ytick distance=0.5, minor y tick num=4, y tick label style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1},
+		xlabel={Longueur d'onde $\lambda$ [$\mu$m]}, ylabel={Indice de réfraction [--]}, legend pos=north west, clip mode=individual]
+		\addplot[courbea] table[x=W, y=I]{drawings/refractive-index/data/Er.txt}; \addlegendentry{$|n|$}
+		\addplot[courbeb] table[x=W, y=n]{drawings/refractive-index/data/Er.txt}; \addlegendentry{$n_{\Re}$}
+		\addplot[courbec] table[x=W, y=k]{drawings/refractive-index/data/Er.txt}; \addlegendentry{$n_{\Im}$}
+	\end{semilogxaxis}
+\end{tikzpicture}

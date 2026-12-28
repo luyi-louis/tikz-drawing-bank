@@ -1,0 +1,27 @@
+% Transformée de Fourier d'une ouverture circulaire de rayon R : 2 J1(2 pi R rho)/(2 pi R rho), rho² = f_x² + f_y²
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, declare function={% 2 J1(u)/u, J1 par sa formule intégrale en 8 points, exacte à 1e-5 près jusqu'à u = 19
+    somb(\u)=(.098017*sin(.098017*deg(\u))+.290285*sin(.290285*deg(\u))+.471397*sin(.471397*deg(\u))+.634393*sin(.634393*deg(\u))
+    +.773010*sin(.773010*deg(\u))+.881921*sin(.881921*deg(\u))+.956940*sin(.956940*deg(\u))+.995185*sin(.995185*deg(\u)))/4/\u;}]
+    % carte de |T|/T(0,0), maillage polaire calculé sur un quart et retourné (recouvrement de 0,05) ; dessous, coupe f_y = 0
+    \pgfplotsset{carte/.style={view={0}{90}, scale only axis, height=4.45cm, axis lines=box, axis line style={black!93, line width=0.8pt}, axis on top, tick align=outside, tickwidth=1mm, minor tick length=0.6mm,
+        major tick style={black!67}, minor tick style={black!50}, label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67},
+        colormap={module}{gray(0cm)=(0); gray(1cm)=(1)}, point meta min=0, point meta max=1}}
+    \gdef\points{}\foreach \r in {0,.05,...,3} {\pgfmathsetmacro\f{abs(somb(6.2831853*max(\r,.01)))}\gdef\rang{}
+        \foreach \t in {-6,0,...,96} {\xdef\rang{\rang(\t,\r,\f)}}\xdef\points{\points\rang}}
+    \ifdefined\quartdecarte\else\newsavebox{\quartdecarte}\fi
+    \node[inner sep=0pt, outer sep=0pt, anchor=north east] at (4.45,4.45) {\global\setbox\quartdecarte=\hbox{\begin{tikzpicture}\pgfmathsetmacro\c{2.225*(1+.05/2)}
+        \begin{axis}[carte, width=\c cm, height=\c cm, hide axis, xmin=-.05, xmax=2, ymin=-.05, ymax=2]\edef\trace{\noexpand\addplot3[surf, shader=interp, mesh/cols=18, data cs=polar] coordinates {\points};}\trace\end{axis}\end{tikzpicture}}\copy\quartdecarte};
+    \foreach \x/\y/\sx/\sy in {0/4.45/-1/1, 4.45/0/1/-1, 0/0/-1/-1} \node[inner sep=0pt, outer sep=0pt, anchor=north east, xscale=\sx, yscale=\sy] at (\x,\y) {\copy\quartdecarte};
+    \begin{axis}[carte, width=4.45cm, tick pos=left, xmin=-2, xmax=2, ymin=-2, ymax=2, xtick={-2,-1,0,1,2}, ytick={-2,-1,0,1,2}, minor tick num=4, xticklabels={}, ylabel={$R\,f_y$ [--]}]\end{axis}
+    \begin{axis}[carte, at={(4.65cm,0)}, width=0.22cm, xmin=0, xmax=1, ymin=0, ymax=1, xtick=\empty, ytick={0,0.2,...,1}, yticklabels={{0,0},{0,2},{0,4},{0,6},{0,8},{1,0}}, minor y tick num=3,
+        ytick pos=right, yticklabel pos=right, ylabel={$|\tilde{T}|\,/\,\tilde{T}(0,0)$ [--]}]
+        \addplot3[surf, shader=interp, samples=2, samples y=2, domain=0:1, y domain=0:1] {y};
+    \end{axis}
+    \begin{axis}[graphetechnique,% nombre pair de points : x = 0 n'en est pas
+        scale only axis, at={(0,-3.3cm)}, width=4.45cm, height=2.8cm, xmin=-2, xmax=2, ymin=-0.4, ymax=1.2, ytick={-0.4,0,0.4,0.8,1.2}, minor y tick num=3, xtick={-2,-1,0,1,2}, minor x tick num=4,
+        xticklabel style={yshift=-0.6mm}, yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1, use comma}, xlabel={$R\,f_x$ [--]}, ylabel={$\tilde{T}\,/\,\tilde{T}(0,0)$ [--]}]
+        \addplot[black, solid, line width=1.0pt, domain=-2:2, samples=80, smooth] {somb(6.2831853*x)};
+    \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+% Deux moteurs en cascade : la chaleur rejetée par le premier alimente le second (cycle combiné)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \node[boite, fill=dzTrois!15, minimum height=6mm] (C) at (0,3.7) {source chaude}; \node[draw, thick, fill=dzMatiere, circle, minimum size=9mm] (A) at (0,2.45) {$\eta_1$}; \node[draw, thick, fill=dzMatiere, circle, minimum size=9mm] (B) at (0,1.15) {$\eta_2$}; \node[boite, fill=dzUn!12, minimum height=6mm] (F) at (0,-0.1) {source froide};
+  \draw[vecteur, dzTrois] (C) -- (A) node[midway, left, text=black] {$Q$}; \draw[vecteur, dzDeux] (A) -- (1.7,2.45) node[right, text=black] {$\eta_1Q$}; \draw[vecteur, dzTrois!50!dzUn] (A) -- (B) node[midway, left, text=black] {$(1-\eta_1)Q$}; \draw[vecteur, dzDeux] (B) -- (1.7,1.15) node[right, text=black] {$\eta_2(1-\eta_1)Q$}; \draw[vecteur, dzUn] (B) -- (F);
+\end{tikzpicture}

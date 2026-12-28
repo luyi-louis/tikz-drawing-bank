@@ -1,0 +1,7 @@
+% Coude à 90 degrés : volume de contrôle, pressions relatives et vitesses aux deux bouts, force du fluide sur le coude
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\e}{0.45}\fill[dzUn!14] (-2.3,-\e) -- (0,-\e) arc[start angle=-90, end angle=0, radius=1.35] -- (1.35,2.9) -- (0.45,2.9) -- (0.45,0.9) arc[start angle=0, end angle=-90, radius=0.45] -- (-2.3,\e) -- cycle; \draw[trait] (-2.3,-\e) -- (0,-\e) arc[start angle=-90, end angle=0, radius=1.35] -- (1.35,2.9) (0.45,2.9) -- (0.45,0.9) arc[start angle=0, end angle=-90, radius=0.45] -- (-2.3,\e); \draw[rayon trois, dashed] (-1.5,-\e) -- (-1.5,\e) (0.45,2.1) -- (1.35,2.1);
+  \draw[vecteur, dzUn] (-1.5,0) -- ++(0.95,0) node[above, inner sep=2pt] {$\vv{v_e}$}; \draw[vecteur, dzUn] (0.9,2.1) -- ++(0,0.95) node[above, inner sep=2pt] {$\vv{v_s}$}; \node[above, inner sep=3pt] at (-1.5,\e) {$p_e,\ S_e$}; \node[left, inner sep=3pt] at (0.45,2.1) {$p_s,\ S_s$}; \draw[vecteur, dzTrois] (0.95,-0.05) -- ++(-45:1.35) node[right, inner sep=3pt] {$\vv F$};
+\end{tikzpicture}

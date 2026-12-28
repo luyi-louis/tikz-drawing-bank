@@ -1,0 +1,10 @@
+% Orbite elliptique, e = 0,55 : demi-axes, foyers, paramètre, périastre P et apoastre A
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\a}{3}\pgfmathsetmacro{\e}{0.55}\pgfmathsetmacro{\b}{\a*sqrt(1-\e*\e)}\pgfmathsetmacro{\c}{\a*\e}\pgfmathsetmacro{\p}{\a*(1-\e*\e)}\pgfmathsetmacro{\t}{62}\pgfmathsetmacro{\r}{\p/(1+\e*cos(\t))}
+  \draw[trait] (0,0) ellipse (\a cm and \b cm); \draw[fin] (-\a,0) -- (\a,0); \draw[aide] (0,0) -- (0,\b) node[midway, left] {$b$}; \coordinate (S) at (\c,0); \coordinate (M) at ($(S)+(\t:\r)$);
+  \draw[rayon] (S) -- (M) node[midway, right, inner sep=3pt] {$r$}; \draw[->, fin] ($(S)+(0.6,0)$) arc[start angle=0, end angle=\t, radius=0.6]; \node at ($(S)+(\t/2:0.85)$) {$\theta$}; \draw[rayon deux] (S) -- ++(0,-\p) node[pos=0.55, left] {$p$};
+  \fill (S) circle (2.4pt); \node[below right, inner sep=3pt] at (S) {$O$}; \fill[dzAide] (-\c,0) circle (1.8pt); \node[above, inner sep=3pt] at (-\c,0) {$O'$}; \node[point] at (M) {}; \node[above right, inner sep=2pt] at (M) {$M$}; \node[point] at (\a,0) {}; \node[right] at (\a,0) {$P$}; \node[point] at (-\a,0) {}; \node[left] at (-\a,0) {$A$}; \node[below, inner sep=3pt] at (0,0) {$C$};
+  \draw[aide] (-\a,0) -- (-\a,-3.85) (\a,0) -- (\a,-3.85) (\c,-\p) -- (\c,-3.85) (0,-0.45) -- (0,-3.05); \Cote[below]{(-\a,-3.75)}{(\c,-3.75)}{$r_{max}$} \Cote[below]{(\c,-3.75)}{(\a,-3.75)}{$r_{min}$} \Cote[below]{(-\a,-2.95)}{(0,-2.95)}{$a$} \Cote[below]{(0,-2.95)}{(\c,-2.95)}{$a\,e$}
+\end{tikzpicture}

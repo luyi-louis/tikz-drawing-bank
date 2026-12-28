@@ -1,0 +1,18 @@
+% Lentille épaisse biconvexe : dioptres D1 et D2, sommets, centres de courbure, épaisseur au bord MN
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, scale=1.15]
+    % rayons de courbure, demi-hauteur, épaisseur au centre S1S2 ; flèches des deux dioptres, d'où MN = S1S2 - flèches
+    \def\Ra{4.3} \def\Rb{2.6} \def\h{1.8} \def\e{1.75}
+    \pgfmathsetmacro{\ta}{asin(\h/\Ra)} \pgfmathsetmacro{\tb}{asin(\h/\Rb)}
+    \coordinate (S1) at (0,0); \coordinate (S2) at (\e,0);
+    \coordinate (C1) at (\Ra,0); \coordinate (C2) at (\e-\Rb,0);
+    \coordinate (M) at ($(C1)+(180-\ta:\Ra)$); \coordinate (N) at ($(C2)+(\tb:\Rb)$);
+    \draw[matiere] (M) arc[start angle=180-\ta, end angle=180+\ta, radius=\Ra] -- (N |- 0,-\h) arc[start angle=-\tb, end angle=\tb, radius=\Rb] -- cycle;
+    \draw[axe optique, ->] (-2.1,0) -- (5.3,0);
+    \foreach \p in {M,N,S1,S2,C1,C2} \node[point] at (\p) {};
+    \node[above] at (M) {$\mathrm{M}$}; \node[above] at (N) {$\mathrm{N}$};
+    \node[below left] at (S1) {$\mathrm{S_1}$}; \node[below right] at (S2) {$\mathrm{S_2}$};
+    \node[below] at (C1) {$\mathrm{C_1}$}; \node[below] at (C2) {$\mathrm{C_2}$};
+    \node[left] at ($(C1)+(180-0.6*\ta:\Ra)$) {$\mathrm{D_1}$}; \node[right] at ($(C2)+(0.6*\tb:\Rb)$) {$\mathrm{D_2}$};
+\end{tikzpicture}

@@ -1,0 +1,15 @@
+% Orbitales frontières de la réaction de Diels-Alder : les lobes de même signe se recouvrent aux deux bouts
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thick] (0,1.9) -- (2.4,1.9); \draw[thick] (0.35,0) -- (2.05,0);
+  \draw[thick, fill=dzUn!30] (0,2.163) ellipse (0.142 and 0.241); \draw[thick, fill=white] (0,1.637) ellipse (0.142 and 0.241);
+  \draw[thick, fill=dzUn!30] (0.8,2.062) ellipse (0.088 and 0.149); \draw[thick, fill=white] (0.8,1.738) ellipse (0.088 and 0.149);
+  \draw[thick, fill=white] (1.6,2.062) ellipse (0.088 and 0.149); \draw[thick, fill=dzUn!30] (1.6,1.738) ellipse (0.088 and 0.149);
+  \draw[thick, fill=white] (2.4,2.163) ellipse (0.142 and 0.241); \draw[thick, fill=dzUn!30] (2.4,1.637) ellipse (0.142 and 0.241);
+  \draw[thick, fill=white] (0.35,0.286) ellipse (0.155 and 0.262); \draw[thick, fill=dzUn!30] (0.35,-0.286) ellipse (0.155 and 0.262);
+  \draw[thick, fill=dzUn!30] (2.05,0.286) ellipse (0.155 and 0.262); \draw[thick, fill=white] (2.05,-0.286) ellipse (0.155 and 0.262);
+  \draw[thick, dzTrois, dash pattern=on 2pt off 2pt] (0.04,1.32) -- (0.3,0.62) (2.36,1.32) -- (2.1,0.62);
+  \node[right] at (2.75,1.9) {\footnotesize HO du diène, $\psi_2$}; \node[right] at (2.75,0) {\footnotesize BV du diénophile, $\pi^*$};
+\end{tikzpicture}

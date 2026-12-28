@@ -1,0 +1,9 @@
+% Pile à combustible à membrane : hydrogène à l'anode, oxygène à la cathode, protons dans la membrane
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[gray!35] (1.2,0) rectangle (1.9,2.4); \fill[dzUn!18] (1.9,0) rectangle (3.1,2.4); \fill[gray!35] (3.1,0) rectangle (3.8,2.4); \draw[trait] (1.2,0) rectangle (3.8,2.4) (1.9,0) -- (1.9,2.4) (3.1,0) -- (3.1,2.4);
+  \draw[vecteur] (0,1.9) -- (1.1,1.9) node[midway, above, inner sep=2pt] {$\mathrm{H_2}$}; \draw[vecteur] (5,1.9) -- (3.9,1.9) node[midway, above, inner sep=2pt] {$\mathrm{O_2}$}; \draw[vecteur] (3.9,0.5) -- (5,0.5) node[midway, below, inner sep=2pt] {$\mathrm{H_2O}$}; \draw[vecteur, dzTrois] (2,1.2) -- (3,1.2) node[midway, above, inner sep=2pt] {$\mathrm{H^+}$}; \node[font=\footnotesize] at (1.4,-0.25) {anode, $-$}; \node[font=\footnotesize] at (3.7,-0.25) {cathode, $+$}; \node[font=\footnotesize] at (2.5,-0.62) {membrane};
+  \draw[trait] (1.55,2.4) -- (1.55,3.2) -- (2.1,3.2) (2.9,3.2) -- (3.45,3.2) -- (3.45,2.4); \draw[trait, fill=white] (2.1,3) rectangle (2.9,3.4); \draw[vecteur, dzUn] (1.35,2.55) -- (1.35,3.15) node[midway, left] {$\mathrm{e^-}$}; \draw[fleche courant] (3.65,2.55) -- (3.65,3.15) node[midway, right] {$I$};
+\end{tikzpicture}

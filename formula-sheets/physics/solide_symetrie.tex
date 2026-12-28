@@ -1,0 +1,7 @@
+% Plan de symétrie (xOy) : les points P et P' ont les mêmes x et y, et des z opposés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}]
+  \fill[dzMatiere] (-1.6,-1.6,0) -- (2.9,-1.6,0) -- (2.9,3.3,0) -- (-1.6,3.3,0) -- cycle; \draw[fin] (-1.6,-1.6,0) -- (2.9,-1.6,0) -- (2.9,3.3,0) -- (-1.6,3.3,0) -- cycle; \draw[axe] (0,0,0) -- (3.5,0,0) node[left] {$x$}; \draw[axe] (0,0,0) -- (0,3.9,0) node[right] {$y$}; \draw[axe] (0,0,0) -- (0,0,2.1) node[left] {$z$}; \node[above left, inner sep=2pt] at (0,0,0) {$A$};
+  \draw[aide] (0,0,0) -- (1.2,2.2,0); \draw[aide] (1.2,2.2,0) -- (1.2,2.2,-1.45); \draw[trait, dzUn] (1.2,2.2,0) -- (1.2,2.2,1.45) node[pos=0.55, right] {$z$}; \fill (1.2,2.2,0) circle[radius=1pt]; \begin{scope}[x={(1cm,0cm)}, y={(0cm,1cm)}, z={(0cm,0.9397cm)}] \coordinate (P) at ({-0.4226*1.2+0.9063*2.2},{-0.31*1.2-0.1445*2.2+0.9397*1.45}); \coordinate (Q) at ({-0.4226*1.2+0.9063*2.2},{-0.31*1.2-0.1445*2.2-0.9397*1.45}); \fill[dzUn] (P) circle (2.6pt); \fill[dzDeux] (Q) circle (2.6pt); \node[right, inner sep=5pt] at (P) {$P$}; \node[right, inner sep=5pt] at (Q) {$P'$}; \node[left, inner sep=5pt, dzDeux] at ($(Q)+(0,0.35)$) {$-z$}; \end{scope}
+\end{tikzpicture}

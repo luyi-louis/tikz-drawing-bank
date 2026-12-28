@@ -1,0 +1,24 @@
+% Diffusion de la quantité de mouvement : plaque lancée à U (profils à t, 4t, 16t) ; plaque oscillante, vitesse à quatre instants et enveloppe exp(-y/delta)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.8, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=1},
+    trig format plots=rad, scale only axis, xlabel style={yshift=1mm}, ylabel style={yshift=0.5mm}, width=5.2cm, height=4.2cm, xmin=0, xmax=1, ymin=0, ymax=8, xtick distance=0.2, ytick distance=2, minor x tick num=3, minor y tick num=3, xlabel={$v/U$ [--]}, ylabel={$y/\sqrt{\nu\,t_1}$ [--]}, legend pos=north east, title={plaque lancée à $t=0$}, title style={font=\small, yshift=-1mm}]
+    \addplot[dzUn, line width=1.3pt] coordinates {(1.000,0.000) (0.888,0.200) (0.777,0.400) (0.671,0.600) (0.572,0.800) (0.480,1.000) (0.396,1.200) (0.322,1.400) (0.258,1.600) (0.203,1.800) (0.157,2.000) (0.120,2.200) (0.090,2.400) (0.066,2.600) (0.048,2.800) (0.034,3.000) (0.024,3.200) (0.016,3.400) (0.011,3.600) (0.007,3.800) (0.005,4.000) (0.003,4.200) (0.002,4.400) (0.001,4.600) (0.001,4.800) (0.000,5.000) (0.000,5.200) (0.000,5.400) (0.000,5.600) (0.000,5.800) (0.000,6.000) (0.000,6.200) (0.000,6.400) (0.000,6.600) (0.000,6.800) (0.000,7.000) (0.000,7.200) (0.000,7.400) (0.000,7.600) (0.000,7.800) (0.000,8.000)}; \addlegendentry{$t=t_1$}
+    \addplot[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt] coordinates {(1.000,0.000) (0.944,0.200) (0.888,0.400) (0.832,0.600) (0.777,0.800) (0.724,1.000) (0.671,1.200) (0.621,1.400) (0.572,1.600) (0.525,1.800) (0.480,2.000) (0.437,2.200) (0.396,2.400) (0.358,2.600) (0.322,2.800) (0.289,3.000) (0.258,3.200) (0.229,3.400) (0.203,3.600) (0.179,3.800) (0.157,4.000) (0.138,4.200) (0.120,4.400) (0.104,4.600) (0.090,4.800) (0.077,5.000) (0.066,5.200) (0.056,5.400) (0.048,5.600) (0.040,5.800) (0.034,6.000) (0.028,6.200) (0.024,6.400) (0.020,6.600) (0.016,6.800) (0.013,7.000) (0.011,7.200) (0.009,7.400) (0.007,7.600) (0.006,7.800) (0.005,8.000)}; \addlegendentry{$t=4t_1$}
+    \addplot[dzTrois, dash pattern=on 2pt off 3pt, line width=1.3pt] coordinates {(1.000,0.000) (0.972,0.200) (0.944,0.400) (0.916,0.600) (0.888,0.800) (0.860,1.000) (0.832,1.200) (0.805,1.400) (0.777,1.600) (0.750,1.800) (0.724,2.000) (0.697,2.200) (0.671,2.400) (0.646,2.600) (0.621,2.800) (0.596,3.000) (0.572,3.200) (0.548,3.400) (0.525,3.600) (0.502,3.800) (0.480,4.000) (0.458,4.200) (0.437,4.400) (0.416,4.600) (0.396,4.800) (0.377,5.000) (0.358,5.200) (0.340,5.400) (0.322,5.600) (0.305,5.800) (0.289,6.000) (0.273,6.200) (0.258,6.400) (0.243,6.600) (0.229,6.800) (0.216,7.000) (0.203,7.200) (0.191,7.400) (0.179,7.600) (0.168,7.800) (0.157,8.000)}; \addlegendentry{$t=16t_1$}
+  \end{axis}
+  \begin{scope}[xshift=7.6cm]\begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.8, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=1},
+    trig format plots=rad, scale only axis, xlabel style={yshift=1mm}, ylabel style={yshift=0.5mm}, width=5.2cm, height=4.2cm, xmin=-1, xmax=1, ymin=0, ymax=8, xtick distance=0.5, ytick distance=2, minor x tick num=4, minor y tick num=3, xlabel={$v/U$ [--]}, ylabel={$y/\delta$ [--]}, legend pos=north east, title={plaque oscillante}, title style={font=\small, yshift=-1mm}]
+    \addplot[dzUn, line width=1.3pt, domain=0:8, samples=80] ({exp(-x)*cos(x)},{x}); \addlegendentry{$\omega t=0$}
+    \addplot[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt, domain=0:8, samples=80] ({exp(-x)*cos(1.5708-x)},{x}); \addlegendentry{$\omega t=\pi/2$}
+    \addplot[dzTrois, dash pattern=on 2pt off 3pt, line width=1.3pt, domain=0:8, samples=80] ({exp(-x)*cos(3.14159-x)},{x}); \addlegendentry{$\omega t=\pi$}
+    \addplot[black, thin, domain=0:8, samples=60] ({exp(-x)},{x}); \addlegendentry{enveloppe} \addplot[black, thin, domain=0:8, samples=60, forget plot] ({-exp(-x)},{x});
+  \end{axis}\end{scope}
+\end{tikzpicture}

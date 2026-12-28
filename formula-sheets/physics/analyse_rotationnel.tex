@@ -1,0 +1,7 @@
+% Rotationnel : champ des vitesses d'un solide en rotation, proportionnel à la distance à l'axe
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \foreach \u in {0,45,...,315} {\draw[vecteur, dzUn] (\u:0.95) -- ++({\u+90}:0.475); \draw[vecteur, dzUn] (\u:1.9) -- ++({\u+90}:0.95);}
+  \draw[aide] (0,0) circle (0.95) (0,0) circle (1.9); \VersNous[dzTrois]{(0,0)} \node[dzTrois, below, inner sep=5pt] at (0,0) {$\rot\vv{v}$}; \node[dzUn, right, inner sep=3pt] at (1.9,0.75) {$\vv{v}$};
+\end{tikzpicture}

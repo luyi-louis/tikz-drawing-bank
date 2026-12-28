@@ -1,0 +1,19 @@
+% Symétries du champ magnétique, fils vus en coupe : courants de même sens, plan de symétrie Pi ; courants opposés, plan d'antisymétrie Pi* ; champs calculés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[xshift=0cm]
+    \draw[thick, dash pattern=on 6pt off 3pt] (0,-0.7) -- (0,2.35) node[right, inner sep=2pt] {$\Pi$};
+    \draw[vecteur, dzUn] (-0.95,1.05) -- (-1.574,0.733); \node[point] at (-0.95,1.05) {}; \node[above right, inner sep=1.5pt] at (-0.95,1.05) {$M$};
+    \draw[vecteur, dzUn] (0.95,1.05) -- (0.326,1.367); \node[point] at (0.95,1.05) {}; \node[below right, inner sep=1.5pt] at (0.95,1.05) {$M'$};
+    \draw[vecteur, dzUn] (0,0.75) -- (-0.700,0.750); \node[point] at (0,0.75) {};
+    \VersNous{(-0.75,0)} \VersNous{(0.75,0)} \node[font=\small] at (0,-1.05) {$\vv{B}\perp\Pi$};
+  \end{scope}
+  \begin{scope}[xshift=3.35cm]
+    \draw[thick, dash pattern=on 6pt off 3pt] (0,-0.7) -- (0,2.35) node[right, inner sep=2pt] {$\Pi^*$};
+    \draw[vecteur, dzUn] (-0.95,1.05) -- (-1.604,1.300); \node[point] at (-0.95,1.05) {}; \node[above right, inner sep=1.5pt] at (-0.95,1.05) {$M$};
+    \draw[vecteur, dzUn] (0.95,1.05) -- (1.604,1.300); \node[point] at (0.95,1.05) {}; \node[above left, inner sep=1.5pt] at (0.95,1.05) {$M'$};
+    \draw[vecteur, dzUn] (0,0.75) -- (0.000,1.450); \node[point] at (0,0.75) {};
+    \VersNous{(-0.75,0)} \VersFond{(0.75,0)} \node[font=\small] at (0,-1.05) {$\vv{B}$ dans $\Pi^*$};
+  \end{scope}
+\end{tikzpicture}

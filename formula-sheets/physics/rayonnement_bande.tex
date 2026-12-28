@@ -1,0 +1,14 @@
+% Part de la puissance du corps noir émise en dessous de lambda, selon le produit lambda T : un quart sous le maximum, la moitié sous 4,11 mm K
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.50cm, height=3.40cm, xmin=0, xmax=20, ymin=0, ymax=1, xtick={0,5,...,20}, ytick={0,0.2,...,1}, minor x tick num=4, minor y tick num=3, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={$\lambda\,T$ [mm$\cdot$K]}, ylabel={$F(\lambda T)$ [--]}]
+    \addplot[black, line width=1.2pt] coordinates {(0,0) (0.25,0) (0.5,1.299e-09) (0.75,5.949e-06) (1,0.0003208) (1.25,0.003084) (1.5,0.01285) (1.75,0.03369) (2,0.06673) (2.25,0.1103) (2.5,0.1614) (2.75,0.2166) (3,0.2732) (3.25,0.3291) (3.5,0.3829) (3.75,0.4336) (4,0.4809) (4.25,0.5244) (4.5,0.5643) (4.75,0.6007) (5,0.6337) (5.25,0.6637) (5.5,0.6909) (5.75,0.7155) (6,0.7378) (6.25,0.758) (6.5,0.7763) (6.75,0.793) (7,0.8081) (7.25,0.8218) (7.5,0.8344) (7.75,0.8458) (8,0.8563) (8.25,0.8658) (8.5,0.8746) (8.75,0.8826) (9,0.89) (9.25,0.8968) (9.5,0.903) (9.75,0.9088) (10,0.9142) (10.25,0.9191) (10.5,0.9237) (10.75,0.9279) (11,0.9318) (11.25,0.9355) (11.5,0.9389) (11.75,0.9421) (12,0.9451) (12.25,0.9478) (12.5,0.9504) (12.75,0.9528) (13,0.9551) (13.25,0.9572) (13.5,0.9592) (13.75,0.9611) (14,0.9629) (14.25,0.9645) (14.5,0.9661) (14.75,0.9675) (15,0.9689) (15.25,0.9702) (15.5,0.9715) (15.75,0.9727) (16,0.9738) (16.25,0.9748) (16.5,0.9758) (16.75,0.9768) (17,0.9777) (17.25,0.9785) (17.5,0.9793) (17.75,0.9801) (18,0.9808) (18.25,0.9815) (18.5,0.9822) (18.75,0.9828) (19,0.9834) (19.25,0.984) (19.5,0.9845) (19.75,0.9851) (20,0.9856)};
+    \addplot[thin, dashed, dzTrois] coordinates {(2.898,0) (2.898,0.25) (0,0.25)}; \addplot[thin, dashed, dzUn] coordinates {(4.107,0) (4.107,0.5) (0,0.5)}; \node[right, font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:4.6,0.24) {maximum : 2,90}; \node[right, font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:4.9,0.49) {moitié : 4,11};
+  \end{axis}
+\end{tikzpicture}

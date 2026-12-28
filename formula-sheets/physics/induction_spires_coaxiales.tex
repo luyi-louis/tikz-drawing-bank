@@ -1,0 +1,8 @@
+% Petite spire au centre d'une grande : le champ de la grande y est presque uniforme
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[thick, dzDeux, postaction={decorate, decoration={markings, mark=at position 0.7 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}, mark=at position 0.85 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (0,0) ellipse[x radius=1.9, y radius=0.55]; \node[dzDeux] at (-1.75,-0.6) {$I$};
+  \foreach \x in {-0.9,0.9} \draw[vecteur, thick, dzUn] (\x,-0.35) -- (\x,0.95); \draw[trait, fill=dzMatiereDeux, fill opacity=0.8] (0,0) ellipse[x radius=0.42, y radius=0.13]; \draw[vecteur, thick, dzUn] (0,0) -- (0,1.25) node[right, inner sep=3pt] {$\vv B(O)$}; \draw[thick, dzUn] (0,-0.7) -- (0,-0.13);
+  \draw[fin, ->] (0,0) -- (0.42,0); \draw[fin] (0.2,-0.02) -- (0.62,-0.95) node[below, inner sep=2pt] {$a$}; \draw[fin, ->] (0,0) -- (-1.9,0) node[pos=0.72, above, inner sep=2pt] {$R$};
+\end{tikzpicture}

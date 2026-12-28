@@ -1,0 +1,8 @@
+% Milieu linéaire et invariant par translation, de réponse impulsionnelle h : champ d'entrée et champ de sortie
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \node[boite, minimum width=2.6cm, minimum height=1.5cm, font=\large] (h) at (0,0) {$h$};
+    \draw[thick, ->] ($(h.west)-(2.6,0)$) -- node[above] {$U(x_1,y_1)$} (h.west);
+    \draw[thick, ->] (h.east) -- ++(2.6,0) node[midway, above] {$U(x_2,y_2)$};
+\end{tikzpicture}

@@ -1,0 +1,9 @@
+% Carré de côté a + b : son aire vaut a^2 + 2ab + b^2
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \fill[dzUn!25] (0,0) rectangle (2.4,2.4); \fill[dzDeux!35] (2.4,2.4) rectangle (3.6,3.6); \fill[dzMatiere] (2.4,0) rectangle (3.6,2.4) (0,2.4) rectangle (2.4,3.6);
+  \draw[trait] (0,0) rectangle (3.6,3.6) (2.4,0) -- (2.4,3.6) (0,2.4) -- (3.6,2.4);
+  \node at (1.2,1.2) {$a^2$}; \node at (3,3) {$b^2$}; \node at (3,1.2) {$ab$}; \node at (1.2,3) {$ab$};
+  \Cote[below]{(0,-0.2)}{(2.4,-0.2)}{$a$} \Cote[below]{(2.4,-0.2)}{(3.6,-0.2)}{$b$} \Cote[left]{(-0.2,0)}{(-0.2,2.4)}{$a$} \Cote[left]{(-0.2,2.4)}{(-0.2,3.6)}{$b$}
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+% Cellule acousto-optique en incidence de Bragg : faisceau transmis et faisceau diffracté, angle double de Bragg
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \filldraw[matiere] (0,-1.4) rectangle (1.3,1.4); \draw[thin, dzAide] (0,-1.20) -- (1.3,-1.20); \draw[thin, dzAide] (0,-0.90) -- (1.3,-0.90); \draw[thin, dzAide] (0,-0.60) -- (1.3,-0.60); \draw[thin, dzAide] (0,-0.30) -- (1.3,-0.30); \draw[thin, dzAide] (0,0.00) -- (1.3,0.00); \draw[thin, dzAide] (0,0.30) -- (1.3,0.30); \draw[thin, dzAide] (0,0.60) -- (1.3,0.60); \draw[thin, dzAide] (0,0.90) -- (1.3,0.90); \draw[thin, dzAide] (0,1.20) -- (1.3,1.20); \filldraw[draw, thick, fill=gray!40] (0.2,-1.65) rectangle (1.1,-1.4); \node[below] at (0.65,-1.65) {transducteur, $F$};
+  \draw[rayon, fleche] (-1.227,-0.297) -- (0.650,0.000); \draw[rayon, ->] (0.650,0.000) -- (3.218,0.407) node[right] {$\nu$}; \draw[rayon deux, ->] (0.650,0.000) -- (3.218,-0.407) node[right] {$\nu-F$}; \draw[axe optique] (-1.3,0) -- (2.3,0);
+  \draw[thin] (2.230,0.250) arc[start angle=9, end angle=-9, radius=1.6]; \node[right, inner sep=2pt] at (2.3,0) {$2\theta_B$}; \draw[cote] (-0.25,0.6) -- (-0.25,0.9) node[midway, left] {$\Lambda$}; \draw[thick, ->] (0.65,0.75) -- (0.65,1.3) node[pos=0.6, right] {$v$};
+\end{tikzpicture}

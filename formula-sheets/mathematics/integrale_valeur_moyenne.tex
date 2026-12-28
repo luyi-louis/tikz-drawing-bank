@@ -1,0 +1,11 @@
+% Valeur moyenne : le rectangle de hauteur mu a l'aire de la surface sous la courbe ; f(x) = 0,6 + 0,2 x^2
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\a}{0.5}\pgfmathsetmacro{\b}{3.2}\pgfmathsetmacro{\m}{0.6+0.2*(\b*\b+\a*\b+\a*\a)/3}\pgfmathsetmacro{\c}{sqrt((\m-0.6)/0.2)}
+  \fill[dzUn!15] (\a,0) -- plot[domain=\a:\b, samples=40] (\x,{0.6+0.2*\x*\x}) -- (\b,0) -- cycle;
+  \draw[axe] (-0.3,0) -- (4,0) node[below] {$x$}; \draw[axe] (0,-0.3) -- (0,3.1) node[left] {$y$};
+  \draw[thick, dzDeux, dash pattern=on 7pt off 4pt] (\a,0) rectangle (\b,\m); \draw[aide] (0,\m) -- (\a,\m) (\c,0) -- (\c,\m);
+  \draw[rayon] plot[domain=0.05:3.35, samples=50] (\x,{0.6+0.2*\x*\x}) node[right] {$f$};
+  \draw[aide] (\b,\m) -- (\b,{0.6+0.2*\b*\b}); \node[point] at (\c,\m) {}; \node[left, dzDeux] at (0,\m) {$\mu$}; \node[below] at (\a,0) {$a$}; \node[below] at (\b,0) {$b$}; \node[below] at (\c,0) {$c$};
+\end{tikzpicture}

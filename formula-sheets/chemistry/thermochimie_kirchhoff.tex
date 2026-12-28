@@ -1,0 +1,8 @@
+% Cycle de Kirchhoff : passer de T0 à T en chauffant les réactifs ou les produits
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \node[boite] (a) at (0,1.9) {réactifs, $T$}; \node[boite] (b) at (3.5,1.9) {produits, $T$}; \node[boite] (c) at (0,0) {réactifs, $T_0$}; \node[boite] (d) at (3.5,0) {produits, $T_0$};
+  \draw[thick, dzTrois, ->] (a) -- (b) node[midway, above] {$\Delta_{\mathrm r}H^\circ(T)$}; \draw[thick, dzUn, ->] (c) -- (d) node[midway, below=2pt] {$\Delta_{\mathrm r}H^\circ(T_0)$}; \draw[thick, ->] (a) -- (c); \draw[thick, ->] (d) -- (b); \node at (1.75,0.95) {$\displaystyle\int_{T_0}^{T}\!\Delta_{\mathrm r}C_P^\circ\,\mathrm{d}T$};
+\end{tikzpicture}

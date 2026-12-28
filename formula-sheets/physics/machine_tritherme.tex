@@ -1,0 +1,8 @@
+% Réfrigérateur à absorption : trois sources, aucun travail ; sens réels des échanges
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \node[draw, thick, fill=dzMatiere, circle, minimum size=13mm] (M) at (0,0) {fluide}; \node[boite, fill=dzTrois!15, minimum height=9mm] (A) at (-1.45,1.75) {brûleur\\$T_m$}; \node[boite, fill=dzUn!12, minimum height=9mm] (B) at (1.45,1.75) {chambre froide\\$T_f$}; \node[boite, minimum height=9mm] (O) at (0,-1.75) {air ambiant $T_0$};
+  \draw[vecteur, dzTrois] (A) -- (M) node[pos=0.45, left=2pt, text=black] {$Q_m>0$}; \draw[vecteur, dzUn] (B) -- (M) node[pos=0.45, right=2pt, text=black] {$Q_f>0$}; \draw[vecteur, dzDeux] (M) -- (O) node[midway, right, text=black] {$Q_0<0$};
+\end{tikzpicture}

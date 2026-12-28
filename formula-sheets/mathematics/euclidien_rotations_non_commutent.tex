@@ -1,0 +1,30 @@
+% Deux quarts de tour d'une brique, autour de (Ox) et de (Oy), dans les deux ordres : positions finales différentes
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \filldraw[trait, fill=dzUn!25] (-0.833,-0.399) -- (0.033,-0.603) -- (0.033,-0.164) -- (-0.833,0.039) -- cycle;
+  \filldraw[trait, fill=dzDeux!35] (0.833,-0.039) -- (0.033,-0.603) -- (0.033,-0.164) -- (0.833,0.399) -- cycle;
+  \filldraw[trait, fill=white] (-0.033,0.603) -- (-0.833,0.039) -- (0.033,-0.164) -- (0.833,0.399) -- cycle;
+  \filldraw[trait, fill=dzUn!25] (4.408,-0.787) -- (4.408,0.126) -- (3.992,0.224) -- (3.992,-0.690) -- cycle;
+  \filldraw[trait, fill=dzDeux!35] (5.208,0.690) -- (4.408,0.126) -- (3.992,0.224) -- (4.792,0.787) -- cycle;
+  \filldraw[trait, fill=white] (5.208,-0.224) -- (4.408,-0.787) -- (4.408,0.126) -- (5.208,0.690) -- cycle;
+  \filldraw[trait, fill=dzUn!25] (9.658,0.858) -- (9.158,0.506) -- (8.742,0.604) -- (9.242,0.956) -- cycle;
+  \filldraw[trait, fill=dzDeux!35] (9.158,0.506) -- (9.158,-0.956) -- (8.742,-0.858) -- (8.742,0.604) -- cycle;
+  \filldraw[trait, fill=white] (9.658,0.858) -- (9.658,-0.604) -- (9.158,-0.956) -- (9.158,0.506) -- cycle;
+  \draw[thick, ->] (1.55,0.00) -- (3.05,0.00) node[midway, above, inner sep=3pt] {$\frac\pi2$} node[midway, below, inner sep=4pt] {autour de $(Ox)$};
+  \draw[thick, ->] (6.15,0.00) -- (7.65,0.00) node[midway, above, inner sep=3pt] {$\frac\pi2$} node[midway, below, inner sep=4pt] {autour de $(Oy)$};
+  \filldraw[trait, fill=dzUn!25] (-0.833,-3.299) -- (0.033,-3.503) -- (0.033,-3.064) -- (-0.833,-2.861) -- cycle;
+  \filldraw[trait, fill=dzDeux!35] (0.833,-2.939) -- (0.033,-3.503) -- (0.033,-3.064) -- (0.833,-2.501) -- cycle;
+  \filldraw[trait, fill=white] (-0.033,-2.297) -- (-0.833,-2.861) -- (0.033,-3.064) -- (0.833,-2.501) -- cycle;
+  \filldraw[trait, fill=dzUn!25] (4.287,-1.983) -- (5.153,-2.186) -- (4.913,-2.355) -- (4.047,-2.152) -- cycle;
+  \filldraw[trait, fill=dzDeux!35] (5.153,-2.186) -- (5.153,-3.648) -- (4.913,-3.817) -- (4.913,-2.355) -- cycle;
+  \filldraw[trait, fill=white] (4.047,-2.152) -- (4.047,-3.614) -- (4.913,-3.817) -- (4.913,-2.355) -- cycle;
+  \filldraw[trait, fill=dzUn!25] (10.013,-3.435) -- (10.013,-2.521) -- (9.773,-2.690) -- (9.773,-3.604) -- cycle;
+  \filldraw[trait, fill=dzDeux!35] (8.627,-2.196) -- (10.013,-2.521) -- (9.773,-2.690) -- (8.387,-2.365) -- cycle;
+  \filldraw[trait, fill=white] (8.387,-3.279) -- (9.773,-3.604) -- (9.773,-2.690) -- (8.387,-2.365) -- cycle;
+  \draw[thick, ->] (1.55,-2.90) -- (3.05,-2.90) node[midway, above, inner sep=3pt] {$\frac\pi2$} node[midway, below, inner sep=4pt] {autour de $(Oy)$};
+  \draw[thick, ->] (6.15,-2.90) -- (7.65,-2.90) node[midway, above, inner sep=3pt] {$\frac\pi2$} node[midway, below, inner sep=4pt] {autour de $(Ox)$};
+  \draw[axe] (-2.600,-1.600) -- (-3.050,-1.917) node[below left, inner sep=1pt] {$x$};
+  \draw[axe] (-2.600,-1.600) -- (-1.821,-1.783) node[right, inner sep=2pt] {$y$};
+  \draw[axe] (-2.600,-1.600) -- (-2.600,-0.778) node[above, inner sep=2pt] {$z$};
+\end{tikzpicture}

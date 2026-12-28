@@ -1,0 +1,9 @@
+% Bilan de puissances d'un moteur asynchrone, du réseau à l'arbre ; largeurs hors échelle
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiere] (0,0) -- (0,1.7) -- (7.9,1.7) -- (7.9,1.85) -- (8.45,1.17) -- (7.9,0.5) -- (7.9,0.65) -- (6.7,0.65) .. controls (6.4,0.65) and (6.3,0.4) .. (6.3,-0.45) -- (6.42,-0.45) -- (6.17,-0.75) -- (5.92,-0.45) -- (6.04,-0.45) .. controls (6.04,0.3) and (5.95,0.4) .. (5.6,0.4) -- (4.6,0.4) .. controls (4.3,0.4) and (4.2,0.2) .. (4.2,-0.45) -- (4.32,-0.45) -- (4.07,-0.75) -- (3.82,-0.45) -- (3.94,-0.45) .. controls (3.94,0.1) and (3.8,0.2) .. (3.5,0.2) -- (2.2,0.2) .. controls (1.9,0.2) and (1.8,0) .. (1.8,-0.45) -- (1.92,-0.45) -- (1.67,-0.75) -- (1.42,-0.45) -- (1.54,-0.45) .. controls (1.54,-0.1) and (1.4,0) .. (1.2,0) -- cycle;
+  \draw[aide] (2.3,0.2) -- (2.3,1.7) (4.75,0.4) -- (4.75,1.7); \node[align=center] at (0.95,0.88) {absorbée\\$\sqrt3\,U\,I\cos\varphi$}; \node[align=center] at (3.5,0.95) {transmise\\$P_{tr}=C\,\Omega_s$}; \node[align=center] at (5.6,1.05) {$P_m=C\,\Omega$}; \node[align=center] at (7.35,1.17) {utile\\$C_u\,\Omega$};
+  \node[below, align=center, dzTrois] at (1.67,-0.78) {stator : Joule, fer}; \node[below, align=center, dzTrois] at (4.07,-0.78) {Joule rotor\\$g\,P_{tr}$}; \node[below, align=center, dzTrois] at (6.17,-0.78) {frottements};
+\end{tikzpicture}

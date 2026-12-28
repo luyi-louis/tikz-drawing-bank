@@ -1,0 +1,23 @@
+% États de polarisation : champ le long de z à un instant donné, et ellipse vue par l'observateur qui reçoit l'onde
+% Copyright 2026 ℓouis ; écrit de zéro avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % E_x = a_x cos(phi), E_y = a_y cos(phi + delta), phi = omega t - k z ; delta = +90 degrés : circulaire droite pour l'observateur qui reçoit l'onde
+    \foreach \rang/\ax/\ay/\d/\nom in {0/1.1/.8/0/rectiligne, 1/1.05/1.05/90/circulaire droite, 2/1.25/.75/60/elliptique droite} {
+        \begin{scope}[shift={(0,-3.3*\rang)}, x={(0cm,0.970cm)}, y={(-0.469cm,-0.214cm)}, z={(0.883cm,-0.114cm)}]
+            \draw[axe] (0,0,-.3) -- (0,0,8.2) node[right] {$z$};
+            \draw[aide] plot[domain=0:360, samples=73, variable=\t] ({\ax*cos(\t)},{\ay*cos(\t+\d)},0) -- cycle;
+            \foreach \n in {0,...,30} {\pgfmathsetmacro{\z}{.25*\n}\draw[thin, dzUn!55] (0,0,\z) -- ({\ax*cos(-90*\z+30)},{\ay*cos(-90*\z+30+\d)},\z);}
+            \draw[rayon] plot[domain=0:7.5, samples=161, variable=\z] ({\ax*cos(-90*\z+30)},{\ay*cos(-90*\z+30+\d)},\z);
+            \draw[vecteur, dzTrois] (0,0,0) -- ({\ax*cos(30)},{\ay*cos(30+\d)},0);
+        \end{scope}
+        \begin{scope}[shift={(10.4,-3.3*\rang-.4)}, x={(0cm,1cm)}, y={(-1cm,0cm)}]% x vers le haut, y vers la gauche : z vient vers nous
+            \draw[axe] (-1.4,0) -- (1.6,0) node[right] {$x$};\draw[axe] (0,-1.4) -- (0,1.6) node[below] {$y$};
+            \ifnum\rang=0 \draw[rayon, <->] (-\ax,-\ay) -- (\ax,\ay);
+            \else \draw[rayon] plot[domain=0:360, samples=73, variable=\t] ({\ax*cos(\t)},{\ay*cos(\t+\d)}) -- cycle;
+                \draw[rayon, ->] plot[domain=60:112, samples=20, variable=\t] ({\ax*cos(\t)},{\ay*cos(\t+\d)});\fi
+            \draw[vecteur, dzTrois] (0,0) -- ({\ax*cos(30)},{\ay*cos(30+\d)});
+            \VersNous{(0,0)}
+        \end{scope}
+        \node[anchor=west, align=left] at (12.4,-3.3*\rang-.4) {\nom};}
+\end{tikzpicture}

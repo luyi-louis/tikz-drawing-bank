@@ -1,0 +1,8 @@
+% Deux écrans noirs entre deux plans noirs : T puissance quatre descend par marches égales, le flux est divisé par trois
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \foreach \x/\w in {0/0.25,1.35/0.1,2.7/0.1,4.05/0.25} \draw[trait, fill=dzMatiereDeux] (\x,0) rectangle (\x+\w,1.5); \foreach \x in {0.4,1.6,2.95} \draw[onde, dzTrois] (\x,1.0) -- (\x+0.85,1.0); \node[above] at (0.12,1.5) {$T_1$}; \node[above] at (4.17,1.5) {$T_2$}; \node[above] at (2.07,1.5) {écrans}; \node at (0.8,0.55) {$\varphi$}; \node at (2.05,0.55) {$\varphi$}; \node at (3.4,0.55) {$\varphi$};
+  \draw[axe] (-0.25,-2.1) -- (-0.25,-0.35) node[left] {$\sigma T^4$}; \draw[thin] (-0.25,-2.1) -- (4.5,-2.1); \foreach \x/\y in {0/-0.5,1.35/-0.95,2.7/-1.4,4.05/-1.85} { \draw[rayon trois] (\x-0.15,\y) -- (\x+0.4,\y); \draw[aide] (\x+0.12,0) -- (\x+0.12,\y); } \foreach \x/\y in {0.4/-0.5,1.75/-0.95,3.1/-1.4} { \draw[aide] (\x,\y) -- (\x+0.85,\y); \draw[thin, <->] (\x+0.55,\y) -- (\x+0.55,\y-0.45) node[midway, right=1pt] {$\varphi$}; \draw[aide] (\x+0.45,\y-0.45) -- (\x+0.85,\y-0.45); }
+\end{tikzpicture}

@@ -1,0 +1,28 @@
+% Intensité des modes de Hermite-Gauss HG_mn dans le plan du waist (d'après P. Besnard, « Physique des Lasers »)
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % |E|² = [H_m(u) H_n(v)]² exp(-u²-v²) rapporté à son maximum, où u = sqrt(2) x/w_o et v = sqrt(2) y/w_o
+    \def\N{40}\pgfmathtruncatemacro\Nc{\N+1}% pas par côté, soit 0,15 w_o
+    \pgfplotsset{carte/.style={view={0}{90}, scale only axis, width=2.35cm, height=2.35cm, xmin=-3, xmax=3, ymin=-3, ymax=3,
+        axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=outside, tickwidth=1mm, major tick style={black!67}, minor tick length=0.6mm, minor tick style={black!50}, tick pos=left,
+        xtick={-2,0,2}, ytick={-2,0,2}, minor x tick num=3, minor y tick num=3, label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67},
+        colormap={intensite}{gray(0cm)=(0); gray(1cm)=(1)}, point meta min=0, point meta max=1}}
+    % H_m(u)² exp(-u²) rapporté à son maximum, une fois par ordre et par pas ; la carte est le produit de deux ordres
+    \def\herm#1#2{\ifcase#1 1\or 2*#2\or 4*#2^2-2\or 8*#2^3-12*#2\fi}
+    \foreach \i in {0,...,\N} {\expandafter\xdef\csname pas\i\endcsname{\fpeval{-3+6*\i/\N}}
+        \foreach \m/\M in {0/1, 1/1.471518, 2/5.253440, 3/29.404209} {\edef\u{\fpeval{sqrt(2)*\csname pas\i\endcsname}}\expandafter\xdef\csname ordre\m-\i\endcsname{\fpeval{(\herm{\m}{(\u)})^2*exp(-(\u)^2)/\M}}}}
+    \foreach \m/\n/\col/\lig in {0/0/0/0, 1/0/1/0, 2/0/0/1, 1/1/1/1, 2/1/0/2, 3/1/1/2} {
+        \edef\noms{\ifnum\lig=2 xlabel={$x/\omega_o$ [–]}\else xticklabels={}\fi, \ifnum\col=0 ylabel={$y/\omega_o$ [–]}\else yticklabels={}\fi}
+        \gdef\points{}\foreach \j in {0,...,\N} {\gdef\rang{}
+            \foreach \i in {0,...,\N} {\xdef\rang{\rang(\csname pas\i\endcsname,\csname pas\j\endcsname,\fpeval{round(\csname ordre\m-\i\endcsname*\csname ordre\n-\j\endcsname,4)})}}\xdef\points{\points\rang}}
+        \edef\trace{\noexpand\begin{axis}[carte, at={(\col*2.55cm,-\lig*2.55cm)}, \noms]
+            \noexpand\addplot3[surf, shader=interp, mesh/cols=\Nc] coordinates {\points};
+            \noexpand\end{axis}}\trace
+        \node[anchor=north west, white, inner sep=3pt] at (\col*2.55cm,-\lig*2.55cm+2.35cm) {$\mathrm{HG}_{\m\n}$};}
+    % échelle commune
+    \begin{axis}[carte, at={(0,2.75cm)}, width=4.9cm, height=0.25cm, xmin=0, xmax=1, ymin=0, ymax=1, xtick={0,0.2,0.4,0.6,0.8,1}, xtick pos=top, xticklabel pos=top, ytick=\empty, minor y tick num=0, /pgf/number format/use comma,
+        xlabel={$|E|^2/\max|E|^2$ [–]}]
+        \addplot3[surf, shader=interp, samples=11, samples y=2, domain=0:1, y domain=0:1] {x};
+    \end{axis}
+\end{tikzpicture}

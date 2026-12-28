@@ -1,0 +1,29 @@
+% Dibromation d'un alcène : ion bromonium ponté, puis attaque du bromure par la face opposée
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thick, black] (0.000,0.000) -- (0.800,0.000);
+  \draw[thick, black] (0.000,0.000) -- (0.292,0.526);
+  \draw[thick, black] (0.800,0.000) -- (0.508,0.526);
+  \fill[black] (0.000,0.000) -- (-0.374,-0.304) -- (-0.449,-0.175) -- cycle;
+  \fill[black] (0.800,0.000) -- (1.249,-0.175) -- (1.174,-0.304) -- cycle;
+  \node[inner sep=0pt, text=black] at (0.400,0.720) {$\mathrm{Br}$};
+  \node[inner sep=0pt, text=black] at (-0.550,-0.320) {$\mathrm{R}$};
+  \node[inner sep=0pt, text=black] at (1.350,-0.320) {$\mathrm{R}$};
+  \node[font=\tiny, draw, circle, thin, inner sep=0.2pt, text=black, draw=black] at (0.720,1.000) {$+$};
+  \node[inner sep=0pt] at (0.400,-0.950) {$\mathrm{Br^-}$};
+  \draw[thick, dzTrois, ->] (0.300,-0.720) .. controls (0.152,-0.619) and (0.029,-0.272) .. (0.080,-0.100);
+  \draw[thick, dzTrois, ->] (0.090,0.300) .. controls (-0.150,0.420) and (-0.100,0.740) .. (0.200,0.740);
+  \draw[thick, ->, black] (1.750,0.100) -- (2.450,0.100);
+  \draw[thick, black] (3.150,0.100) -- (3.950,0.100);
+  \draw[thick, black] (3.950,0.100) -- (4.100,0.701);
+  \draw[thick, black] (3.150,0.100) -- (3.000,-0.501);
+  \fill[black] (3.150,0.100) -- (2.647,0.199) -- (2.697,0.340) -- cycle;
+  \fill[black] (3.950,0.100) -- (4.453,0.001) -- (4.403,-0.140) -- cycle;
+  \node[inner sep=0pt, text=black] at (4.150,0.900) {$\mathrm{Br}$};
+  \node[inner sep=0pt, text=black] at (2.950,-0.700) {$\mathrm{Br}$};
+  \node[inner sep=0pt, text=black] at (2.530,0.320) {$\mathrm{R}$};
+  \node[inner sep=0pt, text=black] at (4.570,-0.120) {$\mathrm{R}$};
+  \node[inner sep=0pt] at (3.550,-1.200) {\footnotesize addition anti};
+\end{tikzpicture}

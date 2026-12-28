@@ -1,0 +1,15 @@
+% Effet Raman, énergies : niveaux de vibration de la maille en trait plein, niveaux virtuels atteints par la pompe en tireté
+% Copyright 2020-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, transition/.append style={very thick, shorten >=0.8pt}]
+    \def\E{2.9} \def\V{0.85}% énergie du photon de pompe et du phonon, échelles différentes
+    \draw[niveau] (0,0) -- (4.3,0) node[right] {$f$};
+    \draw[niveau] (0,\V) -- (4.3,\V);
+    \draw[thick, dashed] (0,\E) -- (4.3,\E) node[right] {$e$};
+    \draw[thick, dashed] (0,\E+\V) -- (4.3,\E+\V);
+    \draw[transition] (0.35,0) -- (0.35,\E) node[midway, above, sloped] {pompe};
+    \draw[transition, dzUn] (1.15,\E) -- (1.15,\V) node[midway, above, sloped] {Stokes};
+    \draw[transition, dzDeux] (1.15,\V) -- (1.15,0) node[midway, right] {phonon};
+    \draw[transition, dzDeux] (3.05,\E) -- (3.05,\E+\V) node[midway, left] {phonon};
+    \draw[transition, dzTrois] (3.75,\E+\V) -- (3.75,0) node[pos=0.5, above, sloped] {anti-Stokes};
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+% Changement de référentiel : R' d'origine O', tourné et mobile par rapport à R, et composition des vitesses au point M
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\coordinate (O) at (0,0); \coordinate (P) at (3.2,0.5); \pgfmathsetmacro{\t}{24}\coordinate (M) at ($(P)+(\t+28:2.1)$);
+  \draw[axe] (O) -- (2.2,0) node[below] {$x$}; \draw[axe] (O) -- (0,2.2) node[left] {$y$}; \node[below left, inner sep=2pt] at (O) {$O$}; \node at (0.45,1.75) {$\mathcal R$};
+  \draw[axe, dzUn] (P) -- ++(\t:2.4) node[below right, inner sep=1pt] {$x'$}; \draw[axe, dzUn] (P) -- ++(\t+90:2.2) node[left] {$y'$}; \node[below, inner sep=4pt] at (P) {$O'$}; \node[dzUn] at ($(P)+(\t+75:1.85)$) {$\mathcal R'$};
+  \draw[aide] (P) -- ++(1.7,0); \draw[->, thick, dzUn] ($(P)+(1.3,0)$) arc[start angle=0, end angle=\t, radius=1.3] node[midway, right, inner sep=2pt] {$\vv\omega$}; \draw[aide] (O) -- (P) -- (M);
+  \coordinate (E) at ($(M)+(125:1.35)$); \coordinate (A) at ($(E)+(25:1.5)$); \coordinate (V) at ($(M)+(25:1.5)$); \draw[aide] (E) -- (A) -- (V);
+  \draw[vecteur, dzUn] (M) -- (V) node[right, inner sep=2pt] {$\vv{v_r}$}; \draw[vecteur, dzDeux] (M) -- (E) node[left, inner sep=2pt] {$\vv{v_e}$}; \draw[vecteur, dzTrois] (M) -- (A) node[above, inner sep=2pt] {$\vv{v_a}$}; \node[point] at (P) {}; \node[point] at (O) {}; \node[point] at (M) {}; \node[right, inner sep=5pt, yshift=-1.5mm] at (M) {$M$};
+\end{tikzpicture}

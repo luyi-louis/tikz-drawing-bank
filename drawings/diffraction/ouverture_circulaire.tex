@@ -1,0 +1,12 @@
+% Ouverture circulaire de rayon R dans un écran opaque (gris), coordonnées polaires r et theta
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\R}{1.5}\pgfmathsetmacro{\r}{1.1}\pgfmathsetmacro{\t}{48}
+    \draw[matiere, even odd rule] (-3.6,-2.2) rectangle (3.6,2.2) (0,0) circle[radius=\R];
+    \draw[axe] (-4,0) -- (4.3,0) node[right] {$x_1$};
+    \draw[axe] (0,-2.6) -- (0,2.9) node[left] {$y_1$};
+    \draw[vecteur, dzUn] (0,0) -- (\t:\r) node[pos=.62, above left=-1.5pt] {$r$};
+    \draw[thin, ->] (.62,0) arc[start angle=0, end angle=\t, radius=.62];\node at (\t/2:.86) {$\theta$};
+    \draw[<-] (-40:\R+.03) -- ++(-40:.6) node[below right=-2pt] {$R$};
+\end{tikzpicture}

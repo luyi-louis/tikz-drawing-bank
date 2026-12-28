@@ -1,0 +1,17 @@
+% Onde plane progressive à un instant donné : E, B et k en trièdre direct, longueur d'onde cotée
+% Copyright 2026 ℓouis ; écrit de zéro avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(0cm,0.970cm)}, y={(-0.469cm,-0.214cm)}, z={(0.883cm,-0.114cm)}]
+    \pgfmathsetmacro{\l}{4.8}\pgfmathsetmacro{\E}{1.6}\pgfmathsetmacro{\B}{1.5}% longueur d'onde, amplitudes dessinées ; E et B en phase
+    \draw[axe] (0,0,-.4) -- (0,0,10.6) node[right] {$z$};
+    \foreach \n in {0,...,32} {\pgfmathsetmacro{\z}{.3*\n}\pgfmathsetmacro{\c}{cos(360*\z/\l)}
+        \ifdim\c pt>.08pt \draw[fin, dzDeux, ->] (0,0,\z) -- (0,\B*\c,\z); \draw[fin, dzUn, ->] (0,0,\z) -- (\E*\c,0,\z);\fi
+        \ifdim\c pt<-.08pt \draw[fin, dzDeux, ->] (0,0,\z) -- (0,\B*\c,\z); \draw[fin, dzUn, ->] (0,0,\z) -- (\E*\c,0,\z);\fi}
+    \draw[rayon deux] plot[domain=0:9.6, samples=121, variable=\z] (0,{\B*cos(360*\z/\l)},\z);
+    \draw[rayon] plot[domain=0:9.6, samples=121, variable=\z] ({\E*cos(360*\z/\l)},0,\z);
+    \draw[vecteur, dzUn] (0,0,0) -- (\E,0,0) node[left] {$\vec E$};
+    \draw[vecteur, dzDeux] (0,0,0) -- (0,\B,0) node[below left=-2pt] {$\vec B$};
+    \draw[vecteur, dzTrois] (0,0,9.6) -- (0,0,10.5) node[above=2pt] {$\vec k$};
+    \draw[aide] (\E,0,0) -- (2.15,0,0) (\E,0,\l) -- (2.15,0,\l);
+    \draw[cote] (2.05,0,0) -- (2.05,0,\l) node[midway, above] {$\lambda$};
+\end{tikzpicture}

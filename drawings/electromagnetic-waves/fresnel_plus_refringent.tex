@@ -1,0 +1,20 @@
+% Coefficients de réflexion de Fresnel en fonction de l'angle d'incidence, n1 = 1 et n2 = 1,5 ; angle de Brewster
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % sin t = sin i / n ; r_perp = (cos i - n cos t)/(cos i + n cos t) ; r_par = (cos t - n cos i)/(cos t + n cos i)
+    \pgfmathsetmacro\n{1.5}\pgfmathsetmacro\iB{rad(atan(\n))}\pgfmathsetmacro\im{pi/2}
+    \begin{axis}[graphetechnique, xmin=0, xmax=1.6, ymin=-1.25, ymax=1.25, xtick={0,0.2,...,1.61}, ytick={-1,-0.5,0,0.5,1},
+        minor x tick num=3, minor y tick num=4, /pgf/number format/use comma, /pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1,
+        xlabel={Angle d'incidence $i$ [rad]}, ylabel={Coefficient de réflexion $r$ [–]},
+        legend style={at={(0.015,0.975)}, anchor=north west},
+        declare function={ct(\x)=sqrt(1-(sin(deg(\x))/\n)^2); rs(\x)=(cos(deg(\x))-\n*ct(\x))/(cos(deg(\x))+\n*ct(\x)); rp(\x)=(ct(\x)-\n*cos(deg(\x)))/(ct(\x)+\n*cos(deg(\x)));}]
+        \addplot[courbea, domain=0:\im, samples=121] {rs(x)};
+        \addplot[courbeb, domain=0:\im, samples=121] {rp(x)};
+        \legend{$r_\perp$,$r_\parallel$}
+        \draw[thin, dashed] (axis cs:\iB,-1.25) -- (axis cs:\iB,1.25) (axis cs:\im,-1.25) -- (axis cs:\im,1.25);
+        \node[anchor=east, fill=white, inner sep=2pt] at (axis cs:\iB-0.02,-0.75) {$i_B=\arctan\left(n_2/n_1\right)=0{,}98$ rad};
+        \node[anchor=east, fill=white, inner sep=2pt] at (axis cs:\im-0.02,-0.15) {$\pi/2=1{,}57$ rad};
+        \node[anchor=west, fill=white, inner sep=2pt] at (axis cs:0.42,1.0) {$n_1=1$ ; $n_2=1{,}5$};
+    \end{axis}
+\end{tikzpicture}

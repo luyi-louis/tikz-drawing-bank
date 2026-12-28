@@ -1,0 +1,21 @@
+% Comparateur à hystérésis inverseur, entrée sur la borne - ; cycle : bascule vers -Vsat quand Ve croît
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85}
+  \draw (0,0) node[op amp] (ali) {}; \node at ([xshift=1.5mm]ali.center) {$\infty$};
+  \coordinate (S) at ($(ali.out)+(0.25,0)$); \coordinate (s) at ($(S)+(0.4,0)$); \draw (ali.out) -- (s); \node[circ] at (S) {}; \node[ocirc] at (s) {};
+  \draw[fleche tension] (s |- 0,-1.2) -- ($(s)+(0,-0.13)$) node[midway, right] {$V_s$};
+  \coordinate (A) at ($(ali.+)+(-0.4,0)$); \coordinate (E) at ($(ali.-)+(-1.4,0)$);
+  \draw (E) node[ocirc] {} -- (ali.-) (ali.+) -- (A) -- ++(0,-1) coordinate (K) to[R, l_=$R_2$] (K -| S) -- (S) (K) to[R, l_=$R_1$] ++(0,-1.3) node[ground] {}; \node[circ] at (K) {};
+  \draw[fleche tension] (E |- 0,-1.2) -- ($(E)+(0,-0.13)$) node[midway, left] {$V_e$};
+
+  \begin{scope}[yshift=-5.1cm]
+    \draw[axe] (-2.4,0) -- (2.5,0) node[below] {$V_e$}; \draw[axe] (0,-1.55) -- (0,1.75) node[right] {$V_s$};
+    \draw[rayon, very thick, fleche=0.3] (2.2,-1.1) -- (-1.05,-1.1); \draw[rayon, very thick, fleche] (-1.05,-1.1) -- (-1.05,1.1); \draw[rayon, very thick] (-1.05,1.1) -- (-2.2,1.1);
+    \draw[rayon deux, very thick, fleche=0.4] (-1.05,1.1) -- (1.05,1.1); \draw[rayon deux, very thick, fleche] (1.05,1.1) -- (1.05,-1.1);
+    \node[above right] at (0,1.1) {$+V_{\mathrm{sat}}$}; \node[below right] at (0,-1.1) {$-V_{\mathrm{sat}}$};
+    \node[below right=0pt and 1pt] at (1.05,0) {$V_{\mathrm{seuil}}$}; \node[above left=0pt and 1pt] at (-1.05,0) {$-V_{\mathrm{seuil}}$};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,27 @@
+% Sphère de Bloch : vecteur de Bloch B de norme 1 et sa projection, axes u, v, w ; vue orthographique
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \def\R{2.9}\def\a{25}\def\e{15}% rayon ; azimut et hauteur du regard, en degrés
+    \def\th{42}\def\ph{62}% B : angle avec w, angle de sa projection avec u
+    \begin{scope}[x={({-\R*sin(\a)*1cm},{-\R*cos(\a)*sin(\e)*1cm})}, y={({\R*cos(\a)*1cm},{-\R*sin(\a)*sin(\e)*1cm})}, z={(0cm,{\R*cos(\e)*1cm})}]
+        \coordinate (O) at (0,0,0);
+        \coordinate (B) at ({sin(\th)*cos(\ph)},{sin(\th)*sin(\ph)},{cos(\th)});
+        \coordinate (P) at ({sin(\th)*cos(\ph)},{sin(\th)*sin(\ph)},0);
+        % équateur : devant en trait plein, derrière en tireté
+        \draw[thin, dashed] plot[domain=\a+90:\a+270, samples=61, variable=\t] ({cos(\t)},{sin(\t)},0);
+        \draw[trait] plot[domain=\a-90:\a+90, samples=61, variable=\t] ({cos(\t)},{sin(\t)},0);
+        % axes
+        \draw[axe] (O) -- (2.6,0,0) node[below left=-2pt] {$\hat{u}$};
+        \draw[axe] (O) -- (0,1.35,0) node[right] {$\hat{v}$};
+        \draw[axe] (O) -- (0,0,1.4) node[above] {$\hat{w}$};
+        \draw[aide] (O) -- (0,0,-1);
+        % vecteur de Bloch
+        \draw[aide, black] (O) -- (P) -- (B);
+        \draw[vecteur, dzUn] (O) -- (B) node[above right=-1pt] {$\vec{B}$};
+        % deux états propres
+        \node[point, inner sep=2.2pt] at (0,0,1) {}; \node[above right] at (0.0,0.02,1.06) {$\left(\rho_{11},\rho_{22}\right)=\left(o,1\right)$};
+        \node[point, inner sep=2.2pt] at (0,0,-1) {}; \node[below right] at (0.0,0.02,-1.06) {$\left(\rho_{11},\rho_{22}\right)=\left(1,o\right)$};
+    \end{scope}
+    \draw[trait] (0,0) circle (\R);
+\end{tikzpicture}

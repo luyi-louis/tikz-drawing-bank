@@ -1,0 +1,10 @@
+% Produit par i, opposé, conjugué : l'argument augmente de pi/2, de pi, change de signe
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\R}{1.15}\pgfmathsetmacro{\t}{32}
+  \draw[thin, dzAide] (0,0) circle (\R); \draw[axe] (-1.8,0) -- (2.2,0) node[below] {$\operatorname{Re}$}; \draw[axe] (0,-1.25) -- (0,1.45) node[left] {$\operatorname{Im}$};
+  \draw[vecteur, dzUn] (0,0) -- (\t:\R) node[above right, inner sep=2pt] {$z$}; \draw[vecteur, dzTrois] (0,0) -- (\t+90:\R) node[above left, inner sep=2pt] {$\ii\,z$}; \draw[vecteur] (0,0) -- (\t+180:\R) node[below left, inner sep=2pt] {$-z$}; \draw[vecteur, dzDeux] (0,0) -- (-\t:\R) node[below right, inner sep=2pt] {$\overline z$};
+  \draw[thin, dzUn, ->] (0.55,0) arc (0:\t:0.55); \node[dzUn] at (\t/2:0.82) {$\theta$}; \draw[thin, dzDeux, ->] (0.55,0) arc (0:-\t:0.55); \node[dzDeux] at (-\t/2-1:0.92) {$-\theta$};
+  \draw[thin] ($(0,0)+(\t:0.2)$) -- ++(\t+90:0.2) -- ++(\t+180:0.2);
+\end{tikzpicture}

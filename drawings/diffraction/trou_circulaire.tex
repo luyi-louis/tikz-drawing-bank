@@ -1,0 +1,17 @@
+% Diffraction par un trou circulaire de diamètre a : module du champ sur l'écran (E), tache centrale de largeur L et premier anneau
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, declare function={champ(\u)=(.130526*sin(.130526*deg(\u))+.382683*sin(.382683*deg(\u))+.608761*sin(.608761*deg(\u))
+    +.793353*sin(.793353*deg(\u))+.923880*sin(.923880*deg(\u))+.991445*sin(.991445*deg(\u)))/3/\u;}]
+    % champ(u) = 2.J1(u)/u, J1 par sa formule intégrale en 6 points ; u = 3,8317 au bord de la tache centrale (y = L/2), 7,0156 au bord du premier anneau (y = 0,9155 L)
+    \pgfmathsetmacro{\D}{6.4}\pgfmathsetmacro{\a}{1.5}\pgfmathsetmacro{\L}{2.3}\pgfmathsetmacro{\H}{2.8}\pgfmathsetmacro{\b}{.9155*\L}% distance, diamètre, tache centrale, demi-écran, bord de l'anneau
+    \draw[axe optique, ->] (-2.6,0) -- (\D+1.4,0);
+    \draw[thick, dzUn, fill=dzUn!12] plot[domain=-7.0156:7.0156, samples=100, variable=\u] ({\D-1.6*abs(champ(\u))},{\u/3.8317*\L/2}) -- cycle;
+    \draw[line width=2.4pt, line cap=butt] (0,\a/2) -- (0,\H) (0,-\a/2) -- (0,-\H) (\D,-\H) -- (\D,\H) node[below=2pt] at (\D,-\H) {(E)};
+    \draw[aide] (0,0) -- (\D,\L/2);\pgfmathsetmacro{\al}{atan(\L/2/\D)}\draw[thin] (3.9,0) arc[start angle=0, end angle=\al, radius=3.9];\node[right] at (\al/2:3.95) {$\alpha$};
+    \draw[cote] (.4,-\a/2) -- (.4,\a/2) node[pos=.82, right] {$a$};\draw[thin, dzAide] (.08,\a/2) -- (.55,\a/2) (.08,-\a/2) -- (.55,-\a/2);
+    \foreach \y in {-\b,-\L/2,\L/2,\b} \draw[thin, dzAide] (\D+.1,\y) -- (\D+2,\y);
+    \draw[cote] (\D+1.8,-\L/2) -- (\D+1.8,\L/2) node[midway, right] {$L$};
+    \foreach \s in {-1,1} \draw[cote] (\D+1.8,\s*\L/2) -- (\D+1.8,\s*\b) node[midway, right] {$0{,}42\,L$};
+    \node[dzUn, left] at (\D-1.65,-.35) {$|U|$};
+\end{tikzpicture}

@@ -1,0 +1,33 @@
+% Coupes de la surface des indices d'un cristal biaxe par les plans x = 0, y = 0 et z = 0, axes optiques dans le plan y = 0
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % tracé pour nx, ny, nz = 1 ; 1,5 ; 2 (unité 0,95 cm)
+    \pgfmathsetmacro\nx{0.95}\pgfmathsetmacro\ny{1.5*0.95}\pgfmathsetmacro\nz{2*0.95}
+    % axe optique : le cercle ny coupe l'ellipse (nz selon x, nx selon z), à l'angle V de l'axe z
+    \pgfmathsetmacro\V{acos(sqrt((1/\ny^2-1/\nz^2)/(1/\nx^2-1/\nz^2)))}
+    \def\repere#1#2#3{\draw[axe] (-2.2,0) -- (2.45,0) node[above=1pt] {$#1$}; \draw[axe] (0,-2.2) -- (0,2.45) node[above] {$#2$}; \node at (0,-2.65) {$#3=0$};}
+    % x = 0 : cercle nx ; ellipse nz selon y, ny selon z
+    \begin{scope}
+        \repere{y}{z}{x}
+        \draw[rayon] (0,0) ellipse [x radius=\nz, y radius=\ny]; \draw[rayon deux] (0,0) circle [radius=\nx];
+        \node[above right] at (0,\ny) {$n_y$}; \node[below right] at (0,\nx) {$n_x$};
+        \node[below right=1pt and -1pt] at (\nx,0) {$n_x$}; \node[below right=1pt and -1pt] at (\nz,0) {$n_z$};
+    \end{scope}
+    % y = 0 : cercle ny ; ellipse nz selon x, nx selon z
+    \begin{scope}[shift={(5.25,0)}]
+        \repere{x}{z}{y}
+        \foreach \s in {1,-1} \draw[thick, dzTrois, dash pattern=on 7pt off 2pt on 1pt off 2pt] (90-\s*\V:2.45) -- (270-\s*\V:2.45);
+        \draw[rayon] (0,0) circle [radius=\ny]; \draw[rayon deux] (0,0) ellipse [x radius=\nz, y radius=\nx];
+        \node[above right] at (0,\ny) {$n_y$}; \node[below right] at (0,\nx) {$n_x$};
+        \node[below left=1pt and -1pt] at (\ny,0) {$n_y$}; \node[below right=1pt and -1pt] at (\nz,0) {$n_z$};
+        \node[dzTrois, above] at (90-\V:2.5) {axe optique}; \node[dzTrois, above] at (90+\V:2.5) {axe optique};
+    \end{scope}
+    % z = 0 : cercle nz ; ellipse ny selon x, nx selon y
+    \begin{scope}[shift={(10.5,0)}]
+        \repere{x}{y}{z}
+        \draw[rayon] (0,0) circle [radius=\nz]; \draw[rayon deux] (0,0) ellipse [x radius=\ny, y radius=\nx];
+        \node[above right] at (0,\nz) {$n_z$}; \node[below right] at (0,\nx) {$n_x$};
+        \node[below left=1pt and -1pt] at (\ny,0) {$n_y$}; \node[below right=1pt and -1pt] at (\nz,0) {$n_z$};
+    \end{scope}
+\end{tikzpicture}

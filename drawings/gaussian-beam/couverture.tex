@@ -1,0 +1,20 @@
+% Page de titre : intensité instantanée d'un faisceau gaussien autour de son waist, fronts d'onde plans au centre puis courbés (d'après F. Sanchez, « Optique non-linéaire »)
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % longueurs en lambda ; I = (w_o/w)² exp(-2r²/w²) cos²(kz + kr²/2R - arctan(z/z_R)), avec kr²/2R = (r/w)² z/z_R
+    % I est paire en z et en r : un quart calculé, un pas au-delà des axes, tracé quatre fois
+    \def\wo{1.08}\def\dz{.0416667}\def\dr{.15}\def\Nz{126}\def\Nr{13}\def\s{1.0667cm}% waist, pas (douze par frange), nombres de pas, échelle
+    \pgfmathsetmacro\Z{\Nz*\dz}\pgfmathsetmacro\H{\Nr*\dr}\pgfmathsetmacro\zR{pi*\wo^2}\pgfmathtruncatemacro\Nc{\Nz+2}
+    \foreach \i in {-1,...,\Nz} {\edef\u{\fpeval{\i*\dz/\zR}}\expandafter\xdef\csname cz\i\endcsname{\fpeval{\i*\dz}}\expandafter\xdef\csname cu\i\endcsname{\u}
+        \expandafter\xdef\csname ca\i\endcsname{\fpeval{1/(1+(\u)^2)}}\expandafter\xdef\csname cp\i\endcsname{\fpeval{2*pi*\i*\dz-atan(\u)}}}
+    \gdef\points{}\foreach \j in {-1,...,\Nr} {\gdef\rang{}
+        \foreach \i in {-1,...,\Nz} {\edef\q{\fpeval{(\j*\dr/\wo)^2*\csname ca\i\endcsname}}% (r/w)²
+            \xdef\rang{\rang(\csname cz\i\endcsname,\fpeval{\j*\dr},\fpeval{round(\csname ca\i\endcsname*exp(-2*\q)*cos(\csname cp\i\endcsname+\q*(\csname cu\i\endcsname))^2,4)})}}\xdef\points{\points\rang}}
+    \foreach \sens/\X in {normal/-\dz, reverse/-\Z} {\foreach \sensr/\Y in {normal/-\dr, reverse/-\H} {
+        \edef\trace{\noexpand\begin{axis}[view={0}{90}, scale only axis, at={(\X*\s,\Y*\s)}, width=(\Z+\dz)*\s, height=(\H+\dr)*\s, xmin=-\dz, xmax=\Z, ymin=-\dr, ymax=\H, x dir=\sens, y dir=\sensr, axis lines=none,
+            colormap={intensite}{gray(0cm)=(0); gray(1cm)=(1)}, point meta min=0, point meta max=1]
+            \noexpand\addplot3[surf, shader=interp, mesh/cols=\Nc] coordinates {\points};
+        \noexpand\end{axis}}\trace}}
+    \draw[black!93, line width=0.4pt] (-\Z*\s,-\H*\s) rectangle (\Z*\s,\H*\s);
+\end{tikzpicture}

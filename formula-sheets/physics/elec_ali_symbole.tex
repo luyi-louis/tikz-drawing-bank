@@ -1,0 +1,12 @@
+% Amplificateur linéaire intégré : entrées non inverseuse et inverseuse, sortie, tension différentielle, alimentations
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85}
+  \draw (0,0) node[op amp, noinv input up] (ali) {}; \draw (ali.+) -- ++(-0.35,0) coordinate (P) node[ocirc] {}; \draw (ali.-) -- ++(-0.35,0) coordinate (M) node[ocirc] {}; \draw (ali.out) -- ++(0.35,0) coordinate (S) node[ocirc] {};
+  \node[left, align=right] at ($(P)+(-0.05,0.12)$) {non inverseuse, $V_+$}; \node[left, align=right] at ($(M)+(-0.05,-0.12)$) {inverseuse, $V_-$}; \node[above] at (S) {$V_s$};
+  \draw[fleche tension] ($(M)+(0.12,0.1)$) -- ($(P)+(0.12,-0.1)$) node[midway, left] {$\varepsilon$};
+  \draw[fleche courant] ($(P)+(0.15,0)$) -- ($(P)+(0.55,0)$) node[midway, above=1pt] {$i_+$}; \draw[fleche courant] ($(M)+(0.15,0)$) -- ($(M)+(0.55,0)$) node[midway, below=1pt] {$i_-$};
+  \draw (ali.up) -- ++(0,0.3) node[above] {$+V_{cc}$}; \draw (ali.down) -- ++(0,-0.3) node[below] {$-V_{cc}$};
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+% Circuit équivalent d'un moteur à flux constant : l'inertie est un condensateur J/K2, les frottements une résistance K2/f, la charge une source de courant
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw (0,2) to[R, l=$R$] (1.4,2) to[L, l=$L$] (2.6,2) -- (5.3,2) to[european current source] (5.3,0) -- (0,0) (3,2) to[C] (3,0) (4.1,2) to[R] (4.1,0);
+  \draw[fleche tension] (-0.12,0.15) -- (-0.12,1.85) node[midway, left] {$u$}; \draw[fleche courant] (0,2) -- (0.32,2) node[pos=0.4, above=1pt] {$i$}; \draw[fleche courant] (5.3,0.6) -- (5.3,0.15); \node[right] at (5.55,1) {$\dfrac{C_r}{K}$}; \node[left, inner sep=2pt] at (2.8,0.72) {$\dfrac{J}{K^2}$}; \node[right, inner sep=2pt] at (4.2,0.55) {$\dfrac{K^2}{f}$};
+  \draw[fleche tension] (1.75,0.15) -- (1.75,1.7) node[midway, left] {$e$}; \node[ocirc] at (0,2) {}; \node[ocirc] at (0,0) {}; \foreach \x in {3,4.1} {\node[circ] at (\x,2) {}; \node[circ] at (\x,0) {};}
+\end{tikzpicture}

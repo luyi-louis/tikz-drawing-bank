@@ -1,0 +1,18 @@
+% Niveaux d'énergie de l'hydrogène à l'échelle et séries de Lyman, Balmer et Paschen
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[very thick] (0,0.000) -- (4.0,0.000);
+  \draw[very thick] (0,3.450) -- (4.0,3.450);
+  \draw[very thick] (0,4.089) -- (4.0,4.089);
+  \draw[thick] (0,4.312) -- (4.0,4.312);
+  \draw[thick] (0,4.416) -- (4.0,4.416);
+  \draw[thick] (0,4.472) -- (4.0,4.472);
+  \node[left] at (0,0.000) {$1$}; \node[right] at (4.0,0.000) {$-13{,}6$};
+  \node[left] at (0,3.450) {$2$}; \node[right] at (4.0,3.450) {$-3{,}40$};
+  \node[left] at (0,4.089) {$3$}; \node[right] at (4.0,4.089) {$-1{,}51$};
+  \draw[thin, dashed] (0,4.6) -- (4.0,4.6); \node[left] at (0,4.62) {$\infty$}; \node[right] at (4.0,4.62) {$0$}; \node[above] at (4.35,4.8) {$E_n$ [eV]}; \node[above] at (-0.2,4.8) {$n$};
+  \draw[transition, dzTrois] (0.35,3.450) -- (0.35,0.000);  \draw[transition, dzTrois] (0.63,4.089) -- (0.63,0.000);  \draw[transition, dzTrois] (0.91,4.312) -- (0.91,0.000);  \draw[transition, dzTrois] (1.19,4.416) -- (1.19,0.000); \draw[transition, dzUn] (1.85,4.089) -- (1.85,3.450); \draw[transition, dzUn] (2.13,4.312) -- (2.13,3.450); \draw[transition, dzUn] (2.41,4.416) -- (2.41,3.450); \draw[transition, dzUn] (2.69,4.472) -- (2.69,3.450); \draw[transition, dzDeux] (3.20,4.312) -- (3.20,4.089); \draw[transition, dzDeux] (3.45,4.416) -- (3.45,4.089);
+  \node[text=dzTrois, fill=white, inner sep=1pt] at (0.8,1.4) {Lyman}; \node[text=dzUn, below] at (2.3,3.4) {Balmer}; \node[text=dzDeux, below] at (3.35,4.05) {\footnotesize Paschen};
+\end{tikzpicture}

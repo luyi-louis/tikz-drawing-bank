@@ -1,0 +1,19 @@
+% Théorème de Millman : trois sources à travers leurs impédances et deux courants imposés, au nœud A
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % angle du fil, numéro, côté des noms (1 : à gauche du fil vu du nœud, -1 : à droite), flèche du courant
+    \foreach \a/\k/\c/\de/\vers in {145/1/-1/1.55/0.75, 62/2/1/0.75/1.55, -48/4/1/0.75/1.55} {
+        \draw (0,0) -- (\a:1.6) to[R] (\a:2.7) to[european voltage source] (\a:4.1) coordinate (F\k);
+        \draw[fleche courant] (\a:\de) -- (\a:\vers);
+        \path (\a:1.15) ++(\a+90*\c:0.35) node[dzDeux] {$i_\k$};
+        \path (\a:2.15) ++(\a+90*\c:0.5) node {$Z_\k$};
+        \draw[fleche tension] ($(\a:3.95)+(\a+90*\c:0.5)$) -- ($(\a:2.85)+(\a+90*\c:0.5)$);
+        \path (\a:3.4) ++(\a+90*\c:0.85) node[dzUn] {$U_\k$};}
+    \draw (F1) -- ++(-0.4,0) node[ground] {} (F2) -- ++(0.4,0) node[ground] {} (F4) -- ++(0.4,0) node[ground] {};
+    \draw (0,0) -- (15:2) (0,0) -- (180:2);
+    \draw[fleche courant] (15:1.7) -- (15:0.8) node[midway, above] {$i_3$};
+    \draw[fleche courant] (180:1.7) -- (180:0.8) node[midway, below] {$i_5$};
+    \node[circ] at (0,0) {};
+    \node at (103:0.42) {$A$};
+\end{tikzpicture}

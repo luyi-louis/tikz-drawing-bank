@@ -1,0 +1,29 @@
+% Réseau par réflexion : rayons 1 et 2, plans d'onde incident (pi) et diffracté (pi'), différence de marche A2A4 - A1A3
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \def\angi{25}\def\angr{40}\def\pas{2.6}
+    \def\ReseauReflexion#1#2#3{% #1 premier trait, en bas ; #2 pas ; #3 nombre de traits ; traits réfléchissants, larges de 0,6 pas, face à gauche
+        \Hachures{($#1+(0,{-0.6*#2})$)}{($#1+(0,{(#3-0.4)*#2})$)}
+        \draw[thin] ($#1+(0,{-0.6*#2})$) -- ($#1+(0,{(#3-0.4)*#2})$);
+        \foreach \k in {1,...,#3} \draw[line width=2pt, line cap=butt] ($#1+(0,{(\k-1.3)*#2})$) -- ++(0,{0.6*#2});}
+    \coordinate (A1) at (0,0); \coordinate (A4) at (0,\pas);
+    \coordinate (A2) at ($(A4)+(180+\angi:{\pas*sin(\angi)})$); % projeté de A1 sur le rayon incident 1
+    \coordinate (A3) at ($(A1)+(180-\angr:{\pas*sin(\angr)})$); % projeté de A4 sur le rayon diffracté 2
+    \ReseauReflexion{(A1)}{\pas}{2}
+    \draw[aide] (-2.6,0) -- (0,0);
+    \draw[thick, dashed, dzDeux] ($(A1)!-0.3!(A2)$) node[right=7pt] {$(\pi)$} -- ($(A1)!1.13!(A2)$);
+    \draw[thick, dashed, dzTrois] ($(A3)!-0.25!(A4)$) -- ($(A3)!1.3!(A4)$) node[right=5pt] {$(\pi')$};
+    \foreach \p/\n in {A4/1, A1/2} {
+        \draw[trait, fleche=0.35] ($(\p)+(180+\angi:4.6)$) -- (\p);
+        \draw[rayon, ->] (\p) -- ++(180-\angr:4.2);
+        \node[above] at ($(\p)+(180+\angi:4)$) {$\n$};}
+    \draw[thin, ->] (180:1.6) arc[start angle=180, end angle=180+\angi, radius=1.6] node[pos=0.5, left] {$\theta_i$};
+    \draw[thin, ->] (180:1) arc[start angle=180, end angle=180-\angr, radius=1] node[pos=0.5, left] {$\theta_r$};
+    \foreach \p/\o/\n/\c in {A1/28/1/dzDeux, A2/62/2/dzDeux, A3/185/3/dzTrois, A4/-18/4/dzTrois} {
+        \fill[\c] (\p) circle (1.6pt); \node[\c] at ($(\p)+(\o:0.5)$) {$A_\n$};}
+    \node at (-4.7,-0.6) {$S_\infty$};
+    \node at (-3.6,{\pas+2.7}) {$M_\infty$};
+    \node at (-2.2,{\pas+0.45}) {$n_{\text{air}}$};
+    \draw[cote] (1.1,0) -- (1.1,\pas) node[midway, right] {$a$};
+\end{tikzpicture}

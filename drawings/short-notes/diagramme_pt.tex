@@ -1,0 +1,28 @@
+% Diagrammes d'équilibre (P, T) : à gauche un corps quelconque, à droite l'eau (fusion, vaporisation, sublimation calculées, IAPWS)
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\begin{scope}
+    \draw[axe] (0,0) -- (4.7,0) node[below left] {$T$}; \draw[axe] (0,0) -- (0,4.6) node[left] {$P$};
+    \draw[courbec] plot[smooth] coordinates {(0.28,0.04434) (0.3813,0.06086) (0.4827,0.08155) (0.584,0.107) (0.6853,0.1377) (0.7867,0.1742) (0.888,0.217) (0.9893,0.2665) (1.091,0.3233) (1.192,0.3877) (1.293,0.46) (1.395,0.5406) (1.496,0.6297) (1.597,0.7275) (1.699,0.8342) (1.8,0.95)};
+    \draw[courbea] plot[smooth] coordinates {(1.8,0.95) (1.896,1.043) (1.991,1.14) (2.087,1.242) (2.183,1.347) (2.278,1.456) (2.374,1.569) (2.47,1.686) (2.565,1.806) (2.661,1.929) (2.757,2.056) (2.852,2.185) (2.948,2.318) (3.043,2.453) (3.139,2.591) (3.235,2.731) (3.33,2.874) (3.426,3.019) (3.522,3.166) (3.617,3.315) (3.713,3.465) (3.809,3.618) (3.904,3.772) (4,3.928)};
+    \draw[courbeb] plot[smooth] coordinates {(1.8,0.95) (1.846,1.134) (1.892,1.331) (1.938,1.534) (1.985,1.74) (2.031,1.948) (2.077,2.159) (2.123,2.371) (2.169,2.585) (2.215,2.8) (2.262,3.016) (2.308,3.234) (2.354,3.452) (2.4,3.672)};
+    \fill (1.800,0.950) circle (1.6pt) node[left=3pt] {$T$} (4.000,3.928) circle (1.6pt) node[right=1pt] {$C$};
+    \node at (0.95,2.9) {S}; \node at (3.05,3.5) {L}; \node at (3.4,1.2) {V};
+    \node at (2.35,-1.55) {Diagramme d'équilibre d'un corps};
+\end{scope}
+\begin{scope}[xshift=6.65cm]
+\begin{axis}[graphetechnique, scale only axis, xlabel near ticks, ylabel near ticks, xlabel style={align=center}, width=7.28cm, height=4.5cm, ymode=log, xmin=150, xmax=700, ymin=1, ymax=1e9, xtick={200,300,...,700}, minor x tick num=4, ytick={1,1e2,1e4,1e6,1e8}, yticklabels={$1$,$10^2$,$10^4$,$10^6$,$10^8$}, minor ytick={10,1e3,1e5,1e7,1e9},
+    xlabel={Température $T$ [K]}, ylabel={Pression $P$ [Pa]}]
+    \addplot[courbec] coordinates {(205,0.3438) (208.6,0.5756) (212.2,0.9471) (215.8,1.533) (219.3,2.443) (222.9,3.835) (226.5,5.936) (230.1,9.064) (233.7,13.66) (237.3,20.34) (240.9,29.92) (244.5,43.53) (248,62.63) (251.6,89.2) (255.2,125.8) (258.8,175.6) (262.4,243) (266,333.4) (269.6,453.4) (273.2,611.7)};
+    \addplot[courbea] coordinates {(273.2,611.7) (282.7,1195) (292.3,2224) (301.9,3957) (311.5,6764) (321.1,1.115e+04) (330.7,1.778e+04) (340.3,2.752e+04) (349.9,4.145e+04) (359.5,6.089e+04) (369,8.742e+04) (378.6,1.229e+05) (388.2,1.696e+05) (397.8,2.298e+05) (407.4,3.064e+05) (417,4.025e+05) (426.6,5.214e+05) (436.2,6.67e+05) (445.7,8.431e+05) (455.3,1.054e+06) (464.9,1.305e+06) (474.5,1.6e+06) (484.1,1.944e+06) (493.7,2.343e+06) (503.3,2.804e+06) (512.9,3.33e+06) (522.5,3.929e+06) (532,4.608e+06) (541.6,5.373e+06) (551.2,6.231e+06) (560.8,7.191e+06) (570.4,8.259e+06) (580,9.445e+06) (589.6,1.076e+07) (599.2,1.221e+07) (608.7,1.381e+07) (618.3,1.558e+07) (627.9,1.752e+07) (637.5,1.967e+07) (647.1,2.206e+07)};
+    \addplot[courbeb] coordinates {(273.16,700) (273.16,1080) (273.16,1665) (273.16,2567) (273.16,3960) (273.16,6106) (273.16,9417) (273.16,1.452e+04) (273.16,2.24e+04) (273.16,3.454e+04) (273.16,5.327e+04) (273.15,8.215e+04) (273.15,1.267e+05) (273.15,1.954e+05) (273.14,3.013e+05) (273.13,4.647e+05) (273.11,7.166e+05) (273.08,1.105e+06) (273.03,1.704e+06) (272.96,2.628e+06) (272.86,4.053e+06) (272.69,6.251e+06) (272.43,9.64e+06) (272.02,1.487e+07) (271.38,2.293e+07) (270.34,3.536e+07) (268.65,5.453e+07) (265.83,8.409e+07) (260.98,1.297e+08) (252.32,2e+08)};
+    \draw[thin, dashed] (axis cs:150,611.657) -- (axis cs:273.16,611.657) -- (axis cs:273.16,1) (axis cs:150,22.064e6) -- (axis cs:647.096,22.064e6) -- (axis cs:647.096,1);
+    \fill (axis cs:273.16,611.657) circle (1.6pt) node[below right=0pt, fill=white, inner sep=1pt] {$T$} (axis cs:647.096,22.064e6) circle (1.6pt) node[above=1pt, fill=white, inner sep=1pt] {$C$};
+    \node[above, fill=white, inner sep=1pt, yshift=1pt] at (axis cs:202,611.657) {611 Pa}; \node[above, fill=white, inner sep=1pt, yshift=1pt] at (axis cs:202,22.064e6) {221 bar};
+    \node[right, fill=white, inner sep=1pt, xshift=1pt] at (axis cs:273.16,4) {273.16 K}; \node[left, fill=white, inner sep=1pt, xshift=-1pt] at (axis cs:647.096,4) {647.3 K};
+    \node[fill=white, inner sep=1pt] at (axis cs:215,2e5) {S}; \node[fill=white, inner sep=1pt] at (axis cs:335,1.2e6) {L}; \node[fill=white, inner sep=1pt] at (axis cs:470,1.5e3) {V};
+\end{axis}
+    \node at (3.64,-1.55) {Diagramme d'équilibre de l'eau};
+\end{scope}
+\end{tikzpicture}

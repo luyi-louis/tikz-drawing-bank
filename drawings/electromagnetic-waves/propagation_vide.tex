@@ -1,0 +1,29 @@
+% Onde plane progressive dans le vide : E, B et k forment un trièdre direct, E et B en phase, deux longueurs d'onde
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % projection orthographique, oeil à l'azimut az et à la hauteur el ; monde direct (k, -B, E), donc k = E x B
+    \pgfmathsetmacro\az{-52}\pgfmathsetmacro\el{24}
+    \pgfmathsetmacro\kx{-sin(\az)}\pgfmathsetmacro\ky{-sin(\el)*cos(\az)}
+    \pgfmathsetmacro\bx{-cos(\az)}\pgfmathsetmacro\by{sin(\el)*sin(\az)}\pgfmathsetmacro\ez{cos(\el)}
+    \pgfmathsetmacro\lam{5.6}\pgfmathsetmacro\A{1.5}
+    \begin{scope}[x={(\kx cm,\ky cm)}, y={(\bx cm,\by cm)}, z={(0cm,\ez cm)}]
+        % axes des champs, à l'origine
+        \draw[vecteur, dzTrois] (0,0,0) -- (0,0,2.9) node[right=2pt] {$\vec{E}$};
+        \draw[vecteur, dzUn] (0,0,0) -- (0,2.9,0) node[left=1pt] {$\vec{B}$};
+        % champs tous les douzièmes de longueur d'onde
+        \foreach \n in {1,...,23} {\pgfmathtruncatemacro\nul{mod(\n,6)}
+            \ifnum\nul=0\else
+                \pgfmathsetmacro\s{\n*\lam/12}\pgfmathsetmacro\v{\A*sin(30*\n)}
+                \draw[thin, dzUn, -{Stealth[length=1.7mm, width=1.2mm]}] (\s,0,0) -- (\s,\v,0);
+                \draw[thin, dzTrois, -{Stealth[length=1.7mm, width=1.2mm]}] (\s,0,0) -- (\s,0,\v);
+            \fi}
+        \draw[rayon] plot[domain=0:2, samples=121, variable=\t] ({\t*\lam},{\A*sin(360*\t)},0);
+        \draw[vecteur] (0,0,0) -- ({2.22*\lam},0,0) node[below right=-2pt] {$\vec{k}$};
+        \draw[rayon trois] plot[domain=0:2, samples=121, variable=\t] ({\t*\lam},0,{\A*sin(360*\t)});
+        \node[point] at (0,0,0) {}; \node[above left] at (0,0,0) {$O$};
+        % longueur d'onde, entre deux maxima de E
+        \draw[aide] ({\lam/4},0,\A) -- ({\lam/4},0,2.75) ({5*\lam/4},0,\A) -- ({5*\lam/4},0,2.75);
+        \draw[cote] ({\lam/4},0,2.65) -- ({5*\lam/4},0,2.65) node[midway, above right=-1pt] {$\lambda$};
+    \end{scope}
+\end{tikzpicture}

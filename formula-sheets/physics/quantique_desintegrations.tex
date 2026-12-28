@@ -1,0 +1,9 @@
+% Désintégrations dans le plan des noyaux : alpha recule de deux cases en N et en Z, bêta moins et bêta plus suivent une isobare
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thin, dzAide!60] (0,0) grid[step=0.62] (4.96,3.10); \draw[axe] (0,0) -- (5.35,0) node[below left=0pt and -8pt] {$N=A-Z$}; \draw[axe] (0,0) -- (0,3.5) node[left] {$Z$};
+  \fill[dzMatiereDeux] (1.86,1.86) rectangle ++(0.62,0.62); \draw[trait] (1.86,1.86) rectangle ++(0.62,0.62); \node at (2.17,2.17) {X}; \draw[vecteur, dzTrois] (1.95,1.95) -- (0.93,0.93) node[left=3pt, text=black, fill=white, inner sep=1pt] {$\alpha$};
+  \draw[vecteur, dzUn] (1.95,2.4) -- (1.55,2.79) node[above=2pt, text=black, fill=white, inner sep=1pt] {$\beta^-$}; \draw[vecteur, dzDeux] (2.4,1.95) -- (2.79,1.55) node[right=4pt, text=black, fill=white, inner sep=1pt] {$\beta^+$, capture}; \draw[thick, dzQuatre, ->] (2.5,2.3) arc[start angle=-60, end angle=200, radius=0.24]; \node[right, fill=white, inner sep=1pt] at (2.75,2.62) {$\gamma$};
+\end{tikzpicture}

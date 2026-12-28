@@ -1,0 +1,13 @@
+% Trou de serrure autour de la coupure sur les réels positifs : arg z = 0 au-dessus, 2 pi au-dessous ; pôle en -1
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \newcommand{\Pole}[2][dzTrois]{\draw[#1, very thick] #2 ++(-0.08,-0.08) -- ++(0.16,0.16) #2 ++(-0.08,0.08) -- ++(0.16,-0.16);}
+
+  \pgfmathsetmacro{\e}{asin(0.13/1.9)}\pgfmathsetmacro{\f}{asin(0.13/0.35)}
+  \draw[axe] (-2.2,0) -- (2.75,0); \draw[axe] (0,-2.1) -- (0,2.3); \draw[line width=2pt, dzDeux] (0,0) -- (2.45,0);
+  \draw[rayon, fleche=0.55] ({0.35*cos(\f)},0.13) -- ({1.9*cos(\e)},0.13); \draw[rayon, fleche=0.2, fleche=0.7] (\e:1.9) arc[start angle=\e, end angle={360-\e}, radius=1.9];
+  \draw[rayon, fleche=0.55] ({1.9*cos(\e)},-0.13) -- ({0.35*cos(\f)},-0.13); \draw[rayon] ({360-\f}:0.35) arc[start angle={360-\f}, end angle=\f, radius=0.35];
+  \Pole{(-1.1,0)} \node[anchor=north] at (-1.1,-0.08) {$-1$}; \node[font=\footnotesize, anchor=south] at (1.05,0.18) {$\arg z=0$}; \node[font=\footnotesize, anchor=north] at (1.05,-0.18) {$\arg z=2\pi$};
+\end{tikzpicture}

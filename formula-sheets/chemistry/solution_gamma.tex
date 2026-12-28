@@ -1,0 +1,11 @@
+% Règle du gamma pour les acides et les bases : l'acide du couple de plus petit pKa réagit avec la base du couple de plus grand pKa
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (0,-0.3) -- (0,3.6) node[above] {$\mathrm{p}K_a$};
+  \draw[thick] (-0.12,2.6) -- (0.12,2.6); \node[left=3pt] at (-0.1,2.6) {$\mathrm{HA_2}$}; \node[right=3pt] at (0.1,2.6) {$\mathrm{A_2^-}$};
+  \draw[thick] (-0.12,0.6) -- (0.12,0.6); \node[left=3pt] at (-0.1,0.6) {$\mathrm{HA_1}$}; \node[right=3pt] at (0.1,0.6) {$\mathrm{A_1^-}$};
+  \draw[thick, dzTrois, ->] (0.55,2.35) .. controls (0.2,1.7) and (-0.5,1.1) .. (-0.35,0.75) .. controls (-0.2,0.45) and (0.2,0.45) .. (0.3,0.8) .. controls (0.4,1.2) and (-0.2,1.7) .. (-0.6,2.3);
+  \draw[cote] (1.6,0.6) -- (1.6,2.6) node[midway, right] {$\Delta\mathrm{p}K_a$}; \node[align=left] at (0.6,-0.75) {$\mathrm{HA_1+A_2^-\rightleftharpoons A_1^-+HA_2}$};
+\end{tikzpicture}

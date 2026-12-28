@@ -1,0 +1,12 @@
+% Sens réels des échanges : moteur, réfrigérateur, pompe à chaleur
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thick, fill=dzTrois!15] (-0.6,2.6) rectangle (0.6,3.0); \node at (0,2.8) {$T_c$}; \draw[thick, fill=dzUn!12] (-0.6,0) rectangle (0.6,0.4); \node at (0,0.2) {$T_f$}; \draw[thick, fill=dzMatiere] (0,1.5) circle (0.4);
+  \draw[vecteur, dzTrois, ->] (0,2.6) -- (0,1.9) node[midway, right, text=black] {$Q_c$}; \draw[vecteur, dzUn, ->] (0,1.1) -- (0,0.4) node[midway, right, text=black] {$Q_f$}; \draw[vecteur, dzDeux, <-] (-0.95,1.5) -- (-0.42,1.5); \node[above, text=black] at (-0.72,1.52) {$W$}; \node[below, align=center] at (0,0) {moteur};
+  \draw[thick, fill=dzTrois!15] (1.5,2.6) rectangle (2.7,3.0); \node at (2.1,2.8) {$T_c$}; \draw[thick, fill=dzUn!12] (1.5,0) rectangle (2.7,0.4); \node at (2.1,0.2) {$T_f$}; \draw[thick, fill=dzMatiere] (2.1,1.5) circle (0.4);
+  \draw[vecteur, dzTrois, <-] (2.1,2.6) -- (2.1,1.9) node[midway, right, text=black] {$Q_c$}; \draw[vecteur, dzUn, <-] (2.1,1.1) -- (2.1,0.4) node[midway, right, text=black] {$Q_f$}; \draw[vecteur, dzDeux, ->] (1.1500000000000001,1.5) -- (1.6800000000000002,1.5); \node[above, text=black] at (1.3800000000000001,1.52) {$W$}; \node[below, align=center] at (2.1,0) {réfrigérateur};
+  \draw[thick, fill=dzTrois!15] (3.6,2.6) rectangle (4.8,3.0); \node at (4.2,2.8) {$T_c$}; \draw[thick, fill=dzUn!12] (3.6,0) rectangle (4.8,0.4); \node at (4.2,0.2) {$T_f$}; \draw[thick, fill=dzMatiere] (4.2,1.5) circle (0.4);
+  \draw[vecteur, dzTrois, <-] (4.2,2.6) -- (4.2,1.9) node[midway, right, text=black] {$Q_c$}; \draw[vecteur, dzUn, <-] (4.2,1.1) -- (4.2,0.4) node[midway, right, text=black] {$Q_f$}; \draw[vecteur, dzDeux, ->] (3.25,1.5) -- (3.7800000000000002,1.5); \node[above, text=black] at (3.4800000000000004,1.52) {$W$}; \node[below, align=center] at (4.2,0) {pompe\\à chaleur};
+\end{tikzpicture}

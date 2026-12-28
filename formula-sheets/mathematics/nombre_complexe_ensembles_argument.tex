@@ -1,0 +1,12 @@
+% Argument donné : demi-droite, cercle de diamètre [AB], arc de cercle
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \tikzset{lieu/.style={rayon, line width=1.4pt}, nom/.style={anchor=base}}
+  \begin{scope}[shift={(0,0)}] \coordinate (A) at (-0.9,-0.6); \draw[thin, dashed, dzAide] (A) -- +(1.8,0); \draw[lieu] (A) -- +(38:2.3); \draw[thin, ->] (A) ++(0.6,0) arc (0:38:0.6); \node at ($(A)+(19:0.85)$) {$\theta$}; \node[circle, draw=dzUn, thick, fill=white, inner sep=1.3pt] at (A) {}; \node[left] at (A) {$A$}; \node[nom] at (0,-1.75) {$\arg(z-a)=\theta$}; \end{scope}
+  \begin{scope}[shift={(4.3,0)}] \coordinate (A) at (-1,0); \coordinate (B) at (1,0); \draw[lieu] (0,0) circle (1); \draw[fin] (A) -- (B) -- (62:1) -- cycle; \coordinate (M) at (62:1); \draw[thin] ($(M)!0.15cm!(A)$) -- ($($(M)!0.15cm!(A)$)+($(M)!0.15cm!(B)$)-(M)$) -- ($(M)!0.15cm!(B)$);
+    \node[point] at (A) {}; \node[point] at (M) {}; \node[circle, draw=dzUn, thick, fill=white, inner sep=1.3pt] at (B) {}; \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above right, inner sep=1.5pt] at (M) {$M$}; \node[nom] at (0,-1.75) {$\frac{z-a}{z-b}\in\ii\,\R$}; \end{scope}
+  \begin{scope}[shift={(8.6,0)}] \pgfmathsetmacro{\w}{60}\pgfmathsetmacro{\s}{0.95/sin(\w)} \coordinate (I) at (0,{-0.72+0.95/tan(\w)}); \coordinate (A) at ($(I)+(270-\w:\s)$); \coordinate (B) at ($(I)+(270+\w:\s)$); \coordinate (M) at ($(I)+(68:\s)$); \draw[thin, dashed, dzAide] (A) arc (270-\w:270+\w:\s); \draw[lieu] (B) arc (\w-90:270-\w:\s); \draw[fin] (A) -- (B) (A) -- (M) -- (B); \draw pic[draw, thin, angle radius=4.5mm, ->] {angle=A--M--B}; \node at ($(M)+(262:0.68)$) {$\alpha$};
+    \foreach \p in {A,B} {\node[circle, draw=dzUn, thick, fill=white, inner sep=1.3pt] at (\p) {};} \node[point] at (M) {}; \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above right, inner sep=1.5pt] at (M) {$M$}; \node[nom] at (0,-1.75) {$\arg\frac{z-b}{z-a}=\alpha$};
+  \end{scope}
+\end{tikzpicture}

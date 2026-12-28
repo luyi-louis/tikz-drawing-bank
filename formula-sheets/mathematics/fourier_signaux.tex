@@ -1,0 +1,24 @@
+% Créneau, triangle et dent de scie (noir) et leurs trois premiers termes de Fourier non nuls (tirets), en fonction de t/T
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfplotsset{graphetechnique/.style={width=5.9cm, height=5.2cm, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    xlabel near ticks, ylabel near ticks, label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67},
+    /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.8, text opacity=1, font=\small}, legend cell align=left}}
+  \begin{axis}[graphetechnique, height=3.3cm, at={(0,0cm)}, xmin=-1, xmax=1, ymin=-1.5, ymax=1.5, xtick={-1,-0.5,0,0.5,1}, ytick={-1,0,1}, xticklabels={}, minor x tick num=4, minor y tick num=4,
+    xticklabel style={/pgf/number format/fixed, /pgf/number format/precision=1}, ylabel={$f/E$ [--]}]
+    \addplot[black, thick] coordinates {(-1,0) (-1,1) (-0.5,1) (-0.5,-1) (0,-1) (0,1) (0.5,1) (0.5,-1) (1,-1) (1,0)};
+    \addplot[dzDeux, thick, dash pattern=on 2pt off 2pt, domain=-1:1, samples=161] {4/pi*(sin(360*x)/1+sin(1080*x)/3+sin(1800*x)/5)};
+  \end{axis}
+  \begin{axis}[graphetechnique, height=3.3cm, at={(0,-2.35cm)}, xmin=-1, xmax=1, ymin=-1.5, ymax=1.5, xtick={-1,-0.5,0,0.5,1}, ytick={-1,0,1}, xticklabels={}, minor x tick num=4, minor y tick num=4,
+    xticklabel style={/pgf/number format/fixed, /pgf/number format/precision=1}, ylabel={$f/E$ [--]}]
+    \addplot[black, thick] coordinates {(-1,1) (-0.5,-1) (0,1) (0.5,-1) (1,1)};
+    \addplot[dzDeux, thick, dash pattern=on 2pt off 2pt, domain=-1:1, samples=161] {8/pi^2*(cos(360*x)/1+cos(1080*x)/9+cos(1800*x)/25)};
+  \end{axis}
+  \begin{axis}[graphetechnique, height=3.3cm, at={(0,-4.7cm)}, xmin=-1, xmax=1, ymin=-1.5, ymax=1.5, xtick={-1,-0.5,0,0.5,1}, ytick={-1,0,1}, xlabel={Temps réduit $t/T$ [--]}, minor x tick num=4, minor y tick num=4,
+    xticklabel style={/pgf/number format/fixed, /pgf/number format/precision=1}, ylabel={$f/E$ [--]}]
+    \addplot[black, thick] coordinates {(-1,0) (-0.5,1) (-0.5,-1) (0.5,1) (0.5,-1) (1,0)};
+    \addplot[dzDeux, thick, dash pattern=on 2pt off 2pt, domain=-1:1, samples=161] {2/pi*(sin(360*x)-sin(720*x)/2+sin(1080*x)/3)};
+  \end{axis}
+\end{tikzpicture}

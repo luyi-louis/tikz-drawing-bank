@@ -1,0 +1,26 @@
+% Coupe longitudinale d'un faisceau gaussien : bords à r = w(z), asymptotes, longueur de Rayleigh, fronts d'onde de rayon R(z) = z + z_R²/z
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+% même échelle sur les deux axes : les fronts d'onde coupent les bords à angle droit, à moins de 1° près
+\begin{tikzpicture}[dessin]
+    \def\wo{1}\def\zR{3}\def\Z{6.7}% waist, longueur de Rayleigh, demi-longueur tracée
+    \tikzset{declare function={w(\z)=\wo*sqrt(1+(\z/\zR)^2); R(\z)=\z+\zR^2/\z;}}
+    \pgfmathsetmacro{\t}{atan(\wo/\zR)}
+    \draw[axe optique, ->] (-\Z-.2,0) -- (\Z+.7,0) node[right] {$z$};
+    \draw[axe] (0,-2) -- (0,2.9) node[right] {$r$};
+    \draw[thin] (-\Z,-\Z*\wo/\zR) -- (\Z,\Z*\wo/\zR) (-\Z,\Z*\wo/\zR) -- (\Z,-\Z*\wo/\zR);
+    \draw[rayon trois, very thick] plot[domain=-\Z:\Z, samples=81, variable=\z] (\z,{w(\z)}) plot[domain=-\Z:\Z, samples=81, variable=\z] (\z,{-w(\z)});
+    % fronts d'onde : centre en z - R(z), arrêtés aux bords
+    \begin{scope}
+        \clip plot[domain=0:\Z, samples=41, variable=\z] (\z,{w(\z)}) -- plot[domain=\Z:0, samples=41, variable=\z] (\z,{-w(\z)}) -- cycle;
+        \foreach \z in {\zR,6} {\pgfmathsetmacro{\Rz}{R(\z)}\draw[thick, dashed, dzUn] (\z-\Rz,0) ++(-25:\Rz) arc[start angle=-25, end angle=25, radius=\Rz];}
+    \end{scope}
+    \draw[vecteur] (-.14,0) -- (-.14,\wo) node[pos=.55, left] {$\omega_o$};
+    \draw[vecteur] (\zR,0) -- (\zR,{sqrt(2)*\wo}) node[pos=.4, right=1pt] {$\sqrt{2}\,\omega_o$};
+    \foreach \p in {(0,0),(0,\wo),(\zR,0),(6,0)} \fill \p circle[radius=2pt];
+    \draw[thin, dzAide] (\zR,{sqrt(2)*\wo+.12}) -- (\zR,2.15);
+    \draw[cote] (0,2) -- (\zR,2);\node[anchor=south west] at (.05,2) {longueur de Rayleigh $z_R$};
+    \draw[thin, ->] (6.4,0) arc[start angle=0, end angle=\t, radius=6.4];\node at ({\t/2}:6.68) {$\theta$};
+    \node[anchor=north, align=center] at (0,-2) {$z=o$\\waist};
+    \draw[->] (5,-2.15) node[below] {$R(z)$} -- (5.93,-1.05);
+\end{tikzpicture}

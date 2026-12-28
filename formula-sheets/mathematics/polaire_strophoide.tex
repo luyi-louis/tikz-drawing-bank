@@ -1,0 +1,7 @@
+% Strophoïde rho = a cos(2 theta)/cos(theta) : tangentes au pôle theta = pi/4 et -pi/4, asymptote x = -a
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[x=1.55cm, y=1.1cm] \draw[axe] (-1.5,0) -- (1.6,0) node[below] {$x$}; \draw[axe] (0,-2.2) -- (0,2.4) node[left] {$y$}; \draw[aide, dzDeux, thick] (-1,-2.2) -- (-1,2.3) node[left, font=\footnotesize] {$x=-a$};
+    \draw[thick, dzTrois] (-0.85,-0.85) -- (0.85,0.85) node[above, font=\footnotesize] {$\theta=\frac{\pi}{4}$} (-0.85,0.85) -- (0.85,-0.85) node[below, font=\footnotesize] {$\theta=-\frac{\pi}{4}$}; \draw[rayon] plot[domain=-68:68, samples=140] ({cos(2*\x)},{cos(2*\x)*tan(\x)}); \node[point] at (1,0) {}; \node[above right, inner sep=2pt] at (1,0) {$a$}; \node[point] at (0,0) {}; \end{scope}
+\end{tikzpicture}

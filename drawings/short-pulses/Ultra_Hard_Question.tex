@@ -1,0 +1,33 @@
+% Combien de cycles compter ? Champ d'une impulsion à phase spectrale quintique, avec trois questions : seuil, lobes, bord
+% Copyright 2021-2026 ℓouis ; recalculé et refait en TikZ avec Claude (Opus 5.6), 2026-12-28 (figure d'après R. Trebino, Frequency-Resolved Optical Gating, 2000, fig. 2.11b, annotée par l'auteur)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % impulsion gaussienne de 10 fs à 800 nm (mi-hauteur en intensité) ; phase spectrale beta_5 z (omega - omega_o)^5 / 5!, beta_5 z = -85800 fs^5
+    % valeur : beta_n z = n! c / (2 pi)^n, où c (nu - nu_o)^n est la phase du livre, c = -7e6 rad fs^5
+    % champ E(t) = |A| cos(2 pi nu_o t - Phi), nu_o = 0,375 PHz ; phase constante ôtée : Phi(0) = 0
+    \pgfplotsset{impulsion/.style={graphetechnique, scale only axis, width=13cm, xmin=-100, xmax=50, xtick distance=25, minor x tick num=4,
+        label style={font=\fontsize{10.95}{13.6}\selectfont\bfseries, align=center}, tick label style={font=\fontsize{10.95}{13.6}\selectfont}, ylabel style={at={(axis description cs:-.085,.5)}, anchor=south}}}
+    \tikzset{question/.style={draw=dzDeux, thick, fill=white, align=center, inner sep=2.5pt, font=\fontsize{10.95}{13.6}\selectfont}}
+    \begin{axis}[impulsion, name=champ, height=7cm, ymin=-1.1, ymax=1.1, ytick={-1,-0.5,0,0.5,1}, minor y tick num=4, yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1}, xlabel={Time [fs]}, ylabel={Field [--]}]
+        % extrema du champ calculé, instant/valeur ; entre deux extrema, courbe de Bézier à tangentes horizontales (à moins de 0,05 mm du calcul)
+        \draw[black, line width=.8pt] (axis cs:-101.25,0.013) \foreach \t/\e [remember=\t as \ta (initially -101.25), remember=\e as \ea (initially 0.013)] in {
+            -99.98/-0.02, -98.68/0.021, -97.39/-0.017, -96.17/0.008, -95.29/0, -94.46/0.007, -93.26/-0.017, -91.97/0.024, -90.67/-0.024, -89.4/0.018, -88.21/-0.007, -87.38/0,
+            -86.5/-0.009, -85.28/0.021, -83.98/-0.028, -82.69/0.028, -81.4/-0.021, -80.2/0.009, -79.37/0, -78.49/0.01, -77.27/-0.024, -75.98/0.033, -74.68/-0.034, -73.39/0.027,
+            -72.17/-0.013, -71.24/0, -70.43/-0.009, -69.26/0.026, -67.97/-0.038, -66.67/0.042, -65.38/-0.036, -64.11/0.022, -63.04/-0.004, -62.3/0.004, -61.23/-0.024, -59.96/0.042,
+            -58.67/-0.052, -57.35/0.05, -56.05/-0.038, -54.83/0.016, -53.98/0, -53.12/0.015, -51.93/-0.04, -50.63/0.059, -49.34/-0.067, -48.02/0.062, -46.75/-0.043, -45.56/0.016,
+            -44.75/0, -43.82/0.024, -42.6/-0.055, -41.31/0.079, -39.99/-0.09, -38.7/0.083, -37.4/-0.061, -36.18/0.027, -35.3/0, -34.47/0.025, -33.25/-0.067, -31.96/0.103,
+            -30.66/-0.125, -29.35/0.128, -28.03/-0.11, -26.76/0.072, -25.59/-0.023, -24.8/0.002, -23.85/-0.048, -22.61/0.106, -21.29/-0.153, -20/0.181, -18.68/-0.182, -17.38/0.15,
+            -16.11/-0.088, -15.09/0.012, -14.33/-0.028, -13.21/0.139, -11.94/-0.276, -10.62/0.423, -9.3/-0.568, -7.98/0.703, -6.64/-0.818, -5.32/0.909, -4/-0.968, -2.66/0.997,
+            -1.34/-0.995, 0/0.964, 1.32/-0.909, 2.66/0.835, 3.98/-0.748, 5.32/0.653, 6.64/-0.555, 7.98/0.46, 9.3/-0.371, 10.62/0.29, 11.96/-0.22, 13.28/0.161,
+            14.62/-0.112, 15.94/0.074, 17.26/-0.045, 18.58/0.024, 19.85/-0.01, 20.97/0.001, 21.7/-0.001, 22.75/0.005, 24.02/-0.008, 25.34/0.008, 26.66/-0.008, 27.98/0.007,
+            29.3/-0.005, 30.62/0.004, 31.96/-0.003, 33.28/0.002, 34.59/-0.001, 35.89/0.001, 37.13/0, 38.09/0, 38.87/0, 40.04/0, 41.33/0, 42.65/0,
+            43.97/0, 45.29/0, 46.61/0, 47.92/0, 49.24/0, 50.56/0}
+            { .. controls (axis cs:{\ta+.3642*(\t-\ta)},\ea) and (axis cs:{\t-.3642*(\t-\ta)},\e) .. (axis cs:\t,\e)};
+        \draw[dzDeux, very thick, dashed] (axis cs:-21,0.12) -- (axis cs:23,0.12);
+        \draw[dzDeux, very thick] (axis cs:-29.8,0) ellipse[x radius=5.4, y radius=0.22];
+        \node[question] (seuil) at (axis cs:-70,0.78) {What threshold is to be\\taken into account?};\draw[rayon deux, ->] (seuil.south east) -- (axis cs:-17,0.14);
+        \node[question] (lobes) at (axis cs:-70,-0.78) {How many lobes have to be\\taken into account?};\draw[rayon deux, ->] (lobes.north east) -- (axis cs:-31.5,-0.23);
+        \node[question] (bord) at (axis cs:28,-0.78) {High enough to be\\taken into account?};\draw[rayon deux, ->] (bord.north) -- (axis cs:17.2,-0.07);
+    \end{axis}
+    \node[anchor=south, font=\fontsize{10.95}{13.6}\selectfont] at (champ.north) {10 fs, 800 nm input; $\beta_5\cdot z=-85\,800$ fs$^5$};
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+% Gabarit passe bas : zones interdites hachurées, bande passante jusqu'à omega_p, bande coupée à partir de omega_a
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x=4.9cm, y=4.6cm, interdit/.style={pattern=north east lines, pattern color=black!45}]
+    \fill[interdit] (0,0) rectangle (0.6,0.6);
+    \fill[interdit] (1,0.2) rectangle (2,1);
+    \draw[trait] (0,0.6) -| (0.6,0) (0,1) -| (1,0.2) -- (2,0.2);
+    \draw[axe] (0,0) -- (2.2,0) node[above left] {$\omega$};
+    \draw[axe] (0,0) -- (0,1.15) node[below right] {$G$};
+    \node[point, dzUn] at (0.6,0.6) {};
+    \node[point, dzTrois] at (1,0.2) {};
+    \node[above, dzUn] at (0.6,0.63) {$(\omega_p,G_{min})$};
+    \node[below, dzTrois] at (1.05,0.17) {$(\omega_a,G_{max})$};
+\end{tikzpicture}

@@ -1,0 +1,25 @@
+% Double pendule plan accroché en A : tiges AB et BC, angles alpha et beta comptés depuis la verticale
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\angA}{41}\pgfmathsetmacro{\angB}{64}% angles, en degrés
+    \pgfmathsetmacro{\La}{1.95}\pgfmathsetmacro{\Lb}{2.5}\pgfmathsetmacro{\rb}{0.21}% longueurs AB et BC, rayon des masses
+    \coordinate (A) at (0,0);
+    \coordinate (B) at ($(A)+(-90-\angA:\La)$);
+    \coordinate (C) at ($(B)+(-90+\angB:\Lb)$);
+    \pgfmathsetmacro{\yi}{-\La*cos(\angA)-\La*sin(\angA)/tan(\angB)}\coordinate (I) at (0,\yi);% BC coupe ici la verticale de A
+    % plafond et verticale
+    \Hachures{(2,0)}{(-2,0)}\draw[very thick] (-2,0) -- (2,0);
+    \draw[aide] (A) -- (0,-3.35);
+    % angles
+    \draw[thick, dzTrois] ($(A)+(-90:0.85)$) arc[start angle=-90, end angle=-90-\angA, radius=0.85];
+    \node[dzTrois] at ($(A)+(-90-0.5*\angA:1.13)$) {$\alpha$};
+    \draw[thick, dzTrois] ($(I)+(-90:0.62)$) arc[start angle=-90, end angle=-90+\angB, radius=0.62];
+    \node[dzTrois] at ($(I)+(-90+0.5*\angB:0.9)$) {$\beta$};
+    % tiges et masses
+    \draw[line width=1.6pt] (A) -- (B) -- (C);
+    \foreach \p in {A,B,C} \draw[thick, fill=dzMatiereDeux] (\p) circle[radius=\rb];
+    \node[above] at (0,0.3) {$A$};
+    \node[left] at ($(B)+(-0.25,0)$) {$B$};
+    \node[right] at ($(C)+(0.25,0)$) {$C$};
+\end{tikzpicture}

@@ -1,0 +1,18 @@
+% Module près de 0, coupé à 4 : pôle 1/z, le même mur partout ; singularité essentielle e^{1/z}, infini à droite, nul à gauche
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{scope}[shift={(0cm,0cm)}, x={(0.95cm,-0.28cm)}, y={(0.38cm,0.62cm)}, z={(0cm,0.55cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(0.95cm,-0.28cm)}, y={(0.38cm,0.62cm)}, z={(0cm,0.55cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, colormap={blanc}{color(0cm)=(white) color(1cm)=(white)}, faceted color=dzUn!65, line width=0.25pt, domain=0.13:1.2, y domain=0:6.28319, samples=13, samples y=45] ({x*cos(y)},{x*sin(y)},{min(4,1/x)});
+    \end{axis}
+    \node at (0,0,-1.6) {pôle, $\frac1z$};
+  \end{scope}
+  \begin{scope}[shift={(3.4cm,0cm)}, x={(0.95cm,-0.28cm)}, y={(0.38cm,0.62cm)}, z={(0cm,0.55cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(0.95cm,-0.28cm)}, y={(0.38cm,0.62cm)}, z={(0cm,0.55cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, colormap={blanc}{color(0cm)=(white) color(1cm)=(white)}, faceted color=dzUn!65, line width=0.25pt, domain=0.13:1.2, y domain=0:6.28319, samples=13, samples y=45] ({x*cos(y)},{x*sin(y)},{min(4,exp(min(3,cos(y)/x)))});
+    \end{axis}
+    \node at (0,0,-1.6) {essentielle, $\mathrm{e}^{1/z}$};
+  \end{scope}
+\end{tikzpicture}

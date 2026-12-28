@@ -1,0 +1,16 @@
+% Transistor en petits signaux : modèle en T
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw (0,1) coordinate (C) -- (0,0) to[european current source, name=G] (0,-1.9) coordinate (b) to[R, l_=$r_e$] (0,-3.6) -- (0,-4.4) coordinate (e) -- ++(0,-0.7) coordinate (E);
+    \draw (0,0) -- (1.9,0) to[R, l_=$r_o$] (1.9,-4.4) -- (e) (b) -- ++(-2.4,0) coordinate (B);
+    \foreach \p in {B,C,E} \node[ocirc] at (\p) {};
+    \foreach \p in {(0,0),(b),(e)} \node[circ] at \p {};
+    \node[left] at ($(C)-(0.05,0)$) {$C$}; \node[left] at ($(B)-(0.05,0)$) {$B$}; \node[left] at ($(E)-(0.05,0)$) {$E$};
+    \draw[fleche courant] (0,0.8) -- (0,0.15) node[midway, right] {$i_c$};
+    \draw[fleche courant] ($(B)+(0.4,0)$) -- ($(B)+(1.2,0)$) node[midway, below] {$i_b$};
+    \draw[fleche courant] (0,-3.55) -- (0,-4.2) node[midway, right] {$i_e$};
+    \draw[fleche courant] (-0.55,-0.45) -- (-0.55,-1.45) node[midway, left, align=right] {$\beta\cdot i_b=$\\$g_m\cdot v_{be}$};
+    \draw[fleche tension] (-2.4,-5.0) -- (-2.4,-2.1) node[midway, left] {$v_{be}$};
+    \draw[fleche tension] (2.4,-4.3) -- (2.4,-0.1) node[midway, right] {$v_{ce}$};
+\end{tikzpicture}

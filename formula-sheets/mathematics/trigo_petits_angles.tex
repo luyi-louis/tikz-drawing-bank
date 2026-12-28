@@ -1,0 +1,9 @@
+% sin x < x < tan x : demi-corde, arc, tangente sur le cercle unité ; x = 40 degrés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\R}{3.4}\pgfmathsetmacro{\a}{40}
+  \draw[fin] (0,0) -- (\R,0) (0,0) -- (\R,{\R*tan(\a)}); \draw[rayon] ({\R*cos(\a)},0) -- (\a:\R) node[midway, left] {$\sin x$};
+  \draw[rayon deux] (\R,0) arc (0:\a:\R); \node[dzDeux] at (\a*0.45:\R-0.22) {$x$}; \draw[rayon trois] (\R,0) -- (\R,{\R*tan(\a)}) node[midway, right] {$\tan x$};
+  \draw[fin] (0.7,0) arc (0:\a:0.7); \node at (\a/2:0.95) {$x$}; \node[below] at (0,0) {$O$}; \node[below] at (\R,0) {$1$};
+\end{tikzpicture}

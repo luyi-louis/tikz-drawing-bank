@@ -1,0 +1,19 @@
+% Coin d'air équivalent au Michelson : un rayon se réfléchit en M sur le premier miroir et plus haut sur le second
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\al}{20}\pgfmathsetmacro{\inc}{57}% angle du coin (exagéré), inclinaison du rayon incident sur l'horizontale
+    \pgfmathsetmacro{\x}{1.7}\pgfmathsetmacro{\e}{\x*tan(\al)}% position de M depuis l'arête, épaisseur e = x tan(alpha)
+    \pgfmathsetmacro{\t}{\x*sin(\al)/sin(\inc-\al)}% de M au second miroir, le long du rayon
+    \coordinate (M) at (\x,0); \coordinate (Q) at ($(M)+(\inc:\t)$);
+    \Miroir{(6.4,0)}{(0,0)} \Miroir{(\al:6.3)}{(0,0)}
+    \draw[thin] (5,0) arc[start angle=0, end angle=\al, radius=5]; \node at (0.5*\al:5.35) {$\alpha$};
+    % prolongement du rayon réfléchi en M, normale au second miroir
+    \draw[aide] (M) -- ++(180-\inc:2.6); \draw[aide] ($(Q)+(90+\al:0.8)$) -- ($(Q)+(-90+\al:0.8)$);
+    \draw[rayon, fleche] ($(M)+(180+\inc:2.3)$) -- (M); \draw[rayon, ->] (M) -- (Q);
+    \draw[rayon deux, ->] (M) -- ++(-\inc:2.6);
+    \draw[rayon trois, ->] (Q) -- ++(2*\al-\inc:4.1);
+    \draw[vecteur, <->, dzQuatre] (M) -- (\x,\e);
+    \node[point, dzUn, inner sep=2pt] at (M) {}; \node at (\x-0.7,-0.4) {$M$};
+    \node[dzQuatre, right] at (\x+0.45,-0.4) {$e\left(M=x\right)$};
+\end{tikzpicture}

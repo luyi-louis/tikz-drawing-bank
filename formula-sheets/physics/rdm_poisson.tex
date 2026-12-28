@@ -1,0 +1,8 @@
+% Effet de Poisson : la section carrée d'une barre tirée rétrécit quand la longueur augmente
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[aide] (0,0) rectangle (3.4,1.4); \draw[trait, fill=dzMatiere] (-0.35,0.12) rectangle (3.75,1.28); \draw[vecteur, dzTrois] (3.75,0.7) -- (4.5,0.7) node[above, inner sep=3pt] {$\sigma$}; \draw[vecteur, dzTrois] (-0.35,0.7) -- (-1.1,0.7);
+  \draw[vecteur, dzUn] (1.7,2.0) -- (1.7,1.4); \draw[vecteur, dzUn] (1.7,-0.6) -- (1.7,0); \node[dzUn, right] at (1.75,1.8) {$\varepsilon_t=-\nu\,\varepsilon$}; \draw[vecteur, dzUn] (2.6,0.7) -- (3.3,0.7); \node[dzUn, left, inner sep=2pt] at (2.6,0.7) {$\varepsilon$};
+\end{tikzpicture}

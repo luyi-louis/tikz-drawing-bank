@@ -1,0 +1,10 @@
+% Schéma équivalent en petits signaux d'un transistor, l'émetteur ou la source en commun
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw (0,1.8) node[ocirc] {} node[above] {B, G} -- (1,1.8) to[R, l=$r_\pi$] (1,0) (0,0) node[ocirc] {} -- (5,0) node[ocirc] {} (2.6,1.8) to[american controlled current source] (2.6,0) (2.6,1.8) -- (5,1.8) node[ocirc] {} node[above] {C, D} (4,1.8) to[R, l=$r_o$] (4,0);
+  \foreach \p in {(1,1.8),(1,0),(2.6,0),(4,0),(4,1.8)} \node[circ] at \p {}; \draw[fleche tension] (0,0.2) -- (0,1.6) node[midway, left] {$v$}; \node[right] at (2.85,0.9) {$g_m v$}; \draw[fleche courant] (4.75,1.8) -- (4.3,1.8) node[midway, below=1pt] {$i$}; \node[below] at (5,0) {E, S};
+\end{tikzpicture}

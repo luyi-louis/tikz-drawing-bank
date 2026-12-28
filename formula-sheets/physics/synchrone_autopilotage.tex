@@ -1,0 +1,9 @@
+% Autopilotage d'une machine synchrone : un capteur de position commande l'onduleur, les courants suivent le rotor
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \node[boite] (o) at (0,0) {onduleur}; \node[draw, thick, circle, fill=gray!15, minimum size=11mm, align=center, inner sep=1pt] (m) at (2.9,0) {MS\\$3\sim$}; \node[boite] (k) at (4.9,0) {capteur}; \node[boite] (c) at (0,-1.7) {commande des\\courants};
+  \draw[thick, ->] (-1.8,0.22) -- (o.west |- 0,0.22); \draw[thick] (-1.8,-0.22) -- (o.west |- 0,-0.22); \node[left] at (-1.8,0) {$U_0$}; \foreach \y in {-0.22,0,0.22} \draw[thick, dzDeux] (o.east |- 0,\y) -- (m.west |- 0,\y); \draw[line width=2.5pt, black!65] (m) -- (k);
+  \draw[thick, ->] (k) |- (c) node[pos=0.75, above] {position $\theta$}; \draw[thick, ->] (c) -- (o); \draw[thick, ->] (-2.1,-1.7) node[left] {$C^*$} -- (c); \draw[->, thick] ([shift={(m)}]130:0.72) arc[start angle=130, end angle=50, radius=0.72]; \node at (2.9,0.95) {$\Omega$};
+\end{tikzpicture}

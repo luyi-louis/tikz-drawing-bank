@@ -1,0 +1,11 @@
+% Sodium : le spin-orbite dédouble le niveau 3p, +1/2 et -1 fois la constante, d'où les deux raies jaunes ; écart agrandi, sans rapport avec la hauteur des raies
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[niveau] (0,2.4) -- (1.0,2.4); \node[above, font=\footnotesize] at (0.5,2.42) {$3p$}; \draw[niveau] (0,0) -- (1.0,0); \node[above, font=\footnotesize] at (0.5,0.02) {$3s$};
+  \draw[aide] (1.0,2.4) -- (1.7,2.75) (1.0,2.4) -- (1.7,1.7) (1.0,0) -- (1.7,0);
+  \draw[niveau, dzUn] (1.7,2.75) -- (4.3,2.75) node[right, text=black, font=\footnotesize] {$3\,{}^2P_{3/2}$}; \draw[niveau, dzUn] (1.7,1.7) -- (4.3,1.7) node[right, text=black, font=\footnotesize] {$3\,{}^2P_{1/2}$}; \draw[niveau, dzUn] (1.7,0) -- (4.3,0) node[right, text=black, font=\footnotesize] {$3\,{}^2S_{1/2}$};
+  \draw[transition, dzDeux] (2.2,2.75) -- (2.2,0.04) node[pos=0.72, right=1pt, text=black, font=\footnotesize] {$589{,}0$}; \draw[transition, dzDeux] (3.4,1.7) -- (3.4,0.04) node[pos=0.55, right=1pt, text=black, font=\footnotesize] {$589{,}6$ nm};
+  \draw[cote] (3.0,1.73) -- (3.0,2.72) node[midway, right=1pt, font=\footnotesize] {$2{,}13$ meV};
+\end{tikzpicture}

@@ -1,0 +1,9 @@
+% Hyperbole a = 1, b = 0,8 : asymptotes de pente b/a, foyers à c
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\a}{1}\pgfmathsetmacro{\b}{0.8}\pgfmathsetmacro{\c}{sqrt(\a*\a+\b*\b)}\pgfmathsetmacro{\m}{1.55}
+  \draw[axe] (-2.7,0) -- (2.9,0) node[below] {$x$}; \draw[axe] (0,-2) -- (0,2.2) node[left] {$y$}; \draw[aide] (-2.5,{-2.5*\b/\a}) -- (2.5,{2.5*\b/\a}) (-2.5,{2.5*\b/\a}) -- (2.5,{-2.5*\b/\a});
+  \foreach \e in {-1,1} {\draw[rayon] plot[domain=-\m:\m, samples=60] ({\e*\a*cosh(\x)},{\b*sinh(\x)}); \node[point] at (\e*\c,0) {};} \draw[aide] (\a,0) -- (\a,\b) -- (0,\b);
+  \node[below right, inner sep=2pt] at (\c,0) {$F$}; \node[below left, inner sep=2pt] at (-\c,0) {$F'$}; \node[below left, inner sep=1pt] at (\a,0) {$a$}; \node[left] at (0,\b) {$b$};
+\end{tikzpicture}

@@ -1,0 +1,9 @@
+% Parabole y^2 = 2px : MF = MH, rayon parallèle à l'axe réfléchi vers F ; p = 1,4
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\p}{1.4}\pgfmathsetmacro{\y}{1.9}\pgfmathsetmacro{\x}{\y*\y/(2*\p)}
+  \draw[axe] (-1.4,0) -- (3.4,0) node[below] {$x$}; \draw[axe] (0,-2.1) -- (0,2.5) node[left] {$y$}; \draw[trait] (-\p/2,-2.1) -- (-\p/2,2.4); \draw[trait] plot[domain=-2.1:2.4, samples=50] ({\x*\x/(2*\p)},{\x});
+  \draw[rayon] (-\p/2,\y) -- (\x,\y); \draw[rayon] (\x,\y) -- (\p/2,0); \draw[rayon deux, fleche] (3.3,\y) -- (\x,\y); \node[point] at (\x,\y) {}; \node[above left, inner sep=2pt] at (\x,\y) {$M$}; \node[left] at (-\p/2,\y) {$H$};
+  \node[point] at (\p/2,0) {}; \node[below] at (\p/2,0) {$F$}; \draw[cote] (-\p/2,-0.75) -- (\p/2,-0.75) node[pos=0.25, below] {$p$}; \draw[aide] (\p/2,-0.45) -- (\p/2,-0.8);
+\end{tikzpicture}

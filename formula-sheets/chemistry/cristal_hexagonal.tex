@@ -1,0 +1,60 @@
+% Hexagonal compact : prisme de trois mailles ; en magenta une maille à base losange ; en bleu les atomes de la couche B
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[aide] (1.539,0.110) -- (0.716,0.347);
+  \draw[aide] (0.441,0.380) -- (-0.953,0.321);
+  \draw[aide] (-1.210,0.238) -- (-1.557,0.006);
+  \draw[aide] (0.581,0.526) -- (0.581,2.940);
+  \draw[aide] (-1.093,0.455) -- (-1.093,2.869);
+  \fill[dzTrois, fill opacity=0.1] (-0.581,-0.386) -- (0.000,0.000) -- (1.674,0.071) -- (1.093,-0.315) -- cycle;
+  \fill[dzTrois, fill opacity=0.1] (1.674,2.765) -- (1.674,0.071) -- (0.000,0.000) -- (0.000,2.694) -- cycle;
+  \fill[dzTrois, fill opacity=0.1] (0.000,2.694) -- (0.000,0.000) -- (-0.581,-0.386) -- (-0.581,2.307) -- cycle;
+  \draw[thin, densely dashed, dzTrois] (-0.117,-0.077) -- (-0.464,-0.309);
+  \draw[thin, densely dashed, dzTrois] (0.140,0.006) -- (1.534,0.065);
+  \draw[thin, densely dashed, dzTrois] (0.000,0.140) -- (0.000,2.554);
+  \draw[thin, fill=gray!45] (0.581,0.386) circle (0.14cm);
+  \draw[thin, fill=gray!45] (-1.093,0.315) circle (0.14cm);
+  \draw[thin] (0.441,3.074) -- (-0.953,3.015);
+  \draw[thin, fill=gray!45] (0.581,3.080) circle (0.14cm);
+  \draw[thin, fill=gray!45] (-1.093,3.009) circle (0.14cm);
+  \draw[thin] (1.539,2.804) -- (0.716,3.041);
+  \draw[thin] (1.674,0.211) -- (1.674,2.625);
+  \draw[thin, fill=gray!45] (1.674,0.071) circle (0.14cm);
+  \draw[thin, fill=dzUn!45] (0.752,1.499) circle (0.14cm);
+  \draw[thin] (-1.210,2.931) -- (-1.557,2.700);
+  \draw[thin, fill=gray!45] (0.000,0.000) circle (0.14cm);
+  \draw[thin, fill=dzUn!45] (-0.922,1.428) circle (0.14cm);
+  \draw[thin] (1.210,-0.238) -- (1.557,-0.006);
+  \draw[thin] (-1.674,0.069) -- (-1.674,2.482);
+  \draw[thin, fill=gray!45] (-1.674,-0.071) circle (0.14cm);
+  \draw[thin, fill=gray!45] (1.674,2.765) circle (0.14cm);
+  \draw[thin] (-1.539,-0.110) -- (-0.716,-0.347);
+  \draw[thin, fill=gray!45] (0.000,2.694) circle (0.14cm);
+  \draw[thin] (1.210,2.456) -- (1.557,2.688);
+  \draw[thin, fill=gray!45] (-1.674,2.622) circle (0.14cm);
+  \draw[thin] (-0.441,-0.380) -- (0.953,-0.321);
+  \draw[thin] (-1.539,2.583) -- (-0.716,2.346);
+  \draw[thin] (1.093,-0.175) -- (1.093,2.239);
+  \draw[thin, fill=gray!45] (1.093,-0.315) circle (0.14cm);
+  \draw[thin, fill=dzUn!45] (0.170,1.113) circle (0.14cm);
+  \draw[thin] (-0.581,-0.246) -- (-0.581,2.167);
+  \draw[thin, fill=gray!45] (-0.581,-0.386) circle (0.14cm);
+  \draw[thin] (-0.441,2.313) -- (0.953,2.373);
+  \draw[thin, fill=gray!45] (1.093,2.379) circle (0.14cm);
+  \draw[thin, fill=gray!45] (-0.581,2.307) circle (0.14cm);
+  \fill[dzTrois, fill opacity=0.1] (1.093,2.379) -- (1.093,-0.315) -- (1.674,0.071) -- (1.674,2.765) -- cycle;
+  \fill[dzTrois, fill opacity=0.1] (1.093,2.379) -- (-0.581,2.307) -- (-0.581,-0.386) -- (1.093,-0.315) -- cycle;
+  \fill[dzTrois, fill opacity=0.1] (1.093,2.379) -- (1.674,2.765) -- (0.000,2.694) -- (-0.581,2.307) -- cycle;
+  \draw[thin, dzTrois] (1.557,-0.006) -- (1.210,-0.238);
+  \draw[thin, dzTrois] (-0.441,-0.380) -- (0.953,-0.321);
+  \draw[thin, dzTrois] (1.674,0.211) -- (1.674,2.625);
+  \draw[thin, dzTrois] (0.140,2.700) -- (1.534,2.759);
+  \draw[thin, dzTrois] (1.093,-0.175) -- (1.093,2.239);
+  \draw[thin, dzTrois] (1.557,2.688) -- (1.210,2.456);
+  \draw[thin, dzTrois] (-0.581,-0.246) -- (-0.581,2.167);
+  \draw[thin, dzTrois] (-0.117,2.616) -- (-0.464,2.385);
+  \draw[thin, dzTrois] (-0.441,2.313) -- (0.953,2.373);
+  \draw[cote] (-2.024,0.386) -- (-2.024,3.080) node[midway, left] {$c$}; \draw[cote] (-1.674,-0.391) -- (-0.581,-0.706) node[midway, below] {$a$};
+\end{tikzpicture}

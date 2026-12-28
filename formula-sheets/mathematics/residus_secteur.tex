@@ -1,0 +1,11 @@
+% Secteur d'angle pi/4 : sur le rayon oblique, e^{iz²} devient e^{-r²}
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \newcommand{\Pole}[2][dzTrois]{\draw[#1, very thick] #2 ++(-0.08,-0.08) -- ++(0.16,0.16) #2 ++(-0.08,0.08) -- ++(0.16,-0.16);}
+
+  \fill[dzUn!8] (0,0) -- (2.6,0) arc[start angle=0, end angle=45, radius=2.6] -- cycle; \draw[axe] (-0.3,0) -- (3.4,0); \draw[axe] (0,-0.3) -- (0,2.3);
+  \draw[rayon, fleche=0.6] (0,0) -- (2.6,0); \draw[rayon, fleche] (2.6,0) arc[start angle=0, end angle=45, radius=2.6]; \draw[rayon deux, fleche=0.5] (45:2.6) -- (0,0);
+  \draw[thin] (0.65,0) arc[start angle=0, end angle=45, radius=0.65]; \node at (22:0.95) {$\frac\pi4$}; \node[anchor=north] at (2.6,0) {$R$}; \node[anchor=north] at (1.4,-0.05) {$\mathrm{e}^{\mathrm{i}x^2}$}; \node[anchor=south east, inner sep=1pt] at (45:1.45) {$\mathrm{e}^{-r^2}$};
+\end{tikzpicture}

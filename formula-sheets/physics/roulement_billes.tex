@@ -1,0 +1,6 @@
+% Roulement à billes : deux bagues, neuf billes, charge portée par les billes du bas
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait, fill=dzMatiere, even odd rule] (0,0) circle (1.75) circle (1.36); \draw[trait, fill=dzMatiere, even odd rule] (0,0) circle (0.94) circle (0.6); \foreach \t in {0,40,...,320} {\draw[trait, fill=white] (\t-90:1.15) circle (0.21);} \foreach \t/\l in {-40/0.32,0/0.5,40/0.32} {\draw[thick, dzDeux, ->] (\t-90:1.92+\l) -- (\t-90:1.78);} \draw[vecteur, dzTrois] (0,0.45) -- (0,-0.5) node[pos=0.1, right, inner sep=3pt] {$P$};
+\end{tikzpicture}

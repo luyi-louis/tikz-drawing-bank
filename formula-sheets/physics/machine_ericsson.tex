@@ -1,0 +1,26 @@
+% Cycle d'Ericsson en diagramme (T,s), Tc/Tf = 2 : deux isothermes, deux isobares parallèles ; le régénérateur transmet la chaleur de 4-1 à 2-3
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.50cm, height=3.40cm, xmin=-0.2, xmax=1.2, ymin=0.5, ymax=2.5, xtick={-0.2,0.2,0.6,1}, ytick={0.5,1,...,2.5}, minor x tick num=3, minor y tick num=4, xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={$(s-s_2)/c_P$ [--]}, ylabel={$T/T_f$ [--]}]
+    \addplot[draw=none, fill=black!12] coordinates {(0.3139,1) (0.1569,1) (0,1) (0,1) (0.06899,1.071) (0.1335,1.143) (0.1942,1.214) (0.2513,1.286) (0.3054,1.357) (0.3567,1.429) (0.4055,1.5) (0.452,1.571) (0.4964,1.643) (0.539,1.714) (0.5798,1.786) (0.619,1.857) (0.6568,1.929) (0.6931,2) (0.6931,2) (0.8501,2) (1.007,2) (1.007,2) (0.9707,1.929) (0.9329,1.857) (0.8937,1.786) (0.8529,1.714) (0.8103,1.643) (0.7659,1.571) (0.7194,1.5) (0.6706,1.429) (0.6193,1.357) (0.5652,1.286) (0.508,1.214) (0.4474,1.143) (0.3829,1.071) (0.3139,1)} -- cycle;
+    \addplot[dzUn, line width=1.2pt] coordinates {(0.3139,1) (0.1569,1) (0,1)};
+    \addplot[black, line width=1.2pt] coordinates {(0,1) (0.06899,1.071) (0.1335,1.143) (0.1942,1.214) (0.2513,1.286) (0.3054,1.357) (0.3567,1.429) (0.4055,1.5) (0.452,1.571) (0.4964,1.643) (0.539,1.714) (0.5798,1.786) (0.619,1.857) (0.6568,1.929) (0.6931,2)};
+    \addplot[dzTrois, line width=1.2pt] coordinates {(0.6931,2) (0.8501,2) (1.007,2)};
+    \addplot[black, line width=1.2pt] coordinates {(1.007,2) (0.9707,1.929) (0.9329,1.857) (0.8937,1.786) (0.8529,1.714) (0.8103,1.643) (0.7659,1.571) (0.7194,1.5) (0.6706,1.429) (0.6193,1.357) (0.5652,1.286) (0.508,1.214) (0.4474,1.143) (0.3829,1.071) (0.3139,1)};
+    \draw[dzUn, line width=1.2pt, -{Stealth[length=2.4mm, width=1.8mm]}] (axis cs:0.3139,1) -- (axis cs:0.2276,1);
+    \draw[black, line width=1.2pt, -{Stealth[length=2.4mm, width=1.8mm]}] (axis cs:0.3567,1.429) -- (axis cs:0.3835,1.468);
+    \draw[dzTrois, line width=1.2pt, -{Stealth[length=2.4mm, width=1.8mm]}] (axis cs:0.6931,2) -- (axis cs:0.7795,2);
+    \draw[black, line width=1.2pt, -{Stealth[length=2.4mm, width=1.8mm]}] (axis cs:0.7659,1.571) -- (axis cs:0.7403,1.532);
+    \fill (axis cs:0.3139,1) circle (1.6pt) node[below right=-0.5pt] {$1$};
+    \fill (axis cs:0,1) circle (1.6pt) node[below left=-0.5pt] {$2$};
+    \fill (axis cs:0.6931,2) circle (1.6pt) node[above left=-0.5pt] {$3$};
+    \fill (axis cs:1.007,2) circle (1.6pt) node[above right=-0.5pt] {$4$};
+    \draw[thick, dzDeux, dashed, ->] (axis cs:0.56,1.36) -- (axis cs:0.36,1.36); \node[above, inner sep=1.5pt] at (axis cs:0.85,2.02) {$Q_c$}; \node[below, inner sep=2.5pt] at (axis cs:0.16,0.98) {$Q_f$};
+  \end{axis}
+\end{tikzpicture}

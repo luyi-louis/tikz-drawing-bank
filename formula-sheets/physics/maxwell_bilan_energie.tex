@@ -1,0 +1,6 @@
+% Bilan de Poynting : énergie du volume, flux sortant de Poynting, puissance cédée aux charges
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait, fill=dzMatiere] plot[domain=0:360, samples=90, smooth] ({1.65*cos(\x)+0.15*cos(2*\x)},{1.2*sin(\x)+0.1*sin(3*\x)}); \foreach \u in {25,95,150,215,300} \draw[vecteur, dzUn] ({1.75*cos(\u)},{1.25*sin(\u)}) -- ({2.55*cos(\u)},{2.0*sin(\u)}); \node[dzUn, right] at (2.3,0.95) {$\vv{\Pi}$}; \node at (0,0.55) {$E_{em}=\iiint u_{em}\,\mathrm{d}\tau$}; \draw[vecteur, dzTrois] (0,0.2) -- (0,-0.45) node[below, inner sep=2pt] {$\vv{j}\cdot\vv{E}$ (matière)}; \node at (-1.75,0.95) {$\Sigma$};
+\end{tikzpicture}

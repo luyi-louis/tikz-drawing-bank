@@ -1,0 +1,11 @@
+% Tore, R = 1,45 et r = 0,58 : courbure de Gauss positive dehors (blanc), négative dedans (orange)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[shift={(0cm,0cm)}, x={(-0.4226cm,-0.5580cm)}, y={(0.9063cm,-0.2602cm)}, z={(0cm,0.7880cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(-0.4226cm,-0.5580cm)}, y={(0.9063cm,-0.2602cm)}, z={(0cm,0.7880cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, colormap={signe}{color(0cm)=(dzDeux!40) color(1cm)=(white)}, point meta={ifthenelse(x^2+y^2>1.45^2+0.01,3,0)}, point meta min=0, point meta max=1, faceted color=dzUn!60, line width=0.25pt, domain=0:2*pi, y domain=0:2*pi, samples=17, samples y=41] ({(1.45+0.58*cos(x))*cos(y)},{(1.45+0.58*cos(x))*sin(y)},{0.58*sin(x)});
+    \end{axis}
+    \draw[axe] (0,0,0.2) -- (0,0,2.6) node[left] {$z$}; \node[font=\footnotesize, fill=white, inner sep=1.5pt] at ({2.03*cos(25)},{2.03*sin(25)},0.05) {$K>0$}; \draw[fin, dzDeux!80!black] ({0.87*cos(205)},{0.87*sin(205)},0.12) -- (0,2.35,1.4) node[right, font=\footnotesize, inner sep=2pt] {$K<0$};
+  \end{scope}
+\end{tikzpicture}

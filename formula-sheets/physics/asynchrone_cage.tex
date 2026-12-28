@@ -1,0 +1,21 @@
+% Rotor à cage d'écureuil : barres conductrices court-circuitées par deux anneaux
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[line width=1.6pt, dzDeux!80!black] (-1.380,0.000) -- (2.020,0.000);
+  \draw[line width=1.6pt, dzDeux!80!black] (-1.423,0.525) -- (1.977,0.525);
+  \draw[line width=1.6pt, dzDeux!80!black] (-1.540,0.909) -- (1.860,0.909);
+  \draw[line width=1.6pt, dzDeux!80!black] (-1.700,1.050) -- (1.700,1.050);
+  \draw[line width=0.7pt, dzDeux!45] (-1.860,0.909) -- (1.540,0.909);
+  \draw[line width=0.7pt, dzDeux!45] (-1.977,0.525) -- (1.423,0.525);
+  \draw[line width=0.7pt, dzDeux!45] (-2.020,0.000) -- (1.380,0.000);
+  \draw[line width=0.7pt, dzDeux!45] (-1.977,-0.525) -- (1.423,-0.525);
+  \draw[line width=0.7pt, dzDeux!45] (-1.860,-0.909) -- (1.540,-0.909);
+  \draw[line width=1.6pt, dzDeux!80!black] (-1.700,-1.050) -- (1.700,-1.050);
+  \draw[line width=1.6pt, dzDeux!80!black] (-1.540,-0.909) -- (1.860,-0.909);
+  \draw[line width=1.6pt, dzDeux!80!black] (-1.423,-0.525) -- (1.977,-0.525);
+
+  \draw[line width=2.2pt, dzDeux!80!black] (-1.7,0) ellipse (0.32 and 1.05); \draw[line width=2.2pt, dzDeux!80!black] (1.7,0) ellipse (0.32 and 1.05); \draw[line width=3pt, black!60] (2.05,0) -- (2.8,0); \draw[line width=3pt, black!60] (-2.8,0) -- (-1.75,0);
+  \draw[thin] (0,1.05) -- (0.4,1.5) node[above, inner sep=1.5pt] {barre}; \draw[thin] (1.75,-1.03) -- (2.2,-1.4) node[right, inner sep=1.5pt] {anneau}; \draw[->, thick] (2.45,-0.35) arc[start angle=-110, end angle=110, x radius=0.13, y radius=0.37]; \node at (2.75,0.5) {$\Omega$};
+\end{tikzpicture}

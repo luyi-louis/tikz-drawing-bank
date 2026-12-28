@@ -1,0 +1,21 @@
+% Petit volume de fluide, pressions sur deux faces
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzUn!25] (0,0) rectangle (1.6,1.3);
+  \draw[thick, dzTrois, ->] (-1.1,0.3) -- (-.04,0.3);
+  \draw[thick, dzTrois, ->] (2.35,0.3) -- (1.64,0.3);
+  \draw[thick, dzTrois, ->] (-1.1,0.65) -- (-.04,0.65);
+  \draw[thick, dzTrois, ->] (2.35,0.65) -- (1.64,0.65);
+  \draw[thick, dzTrois, ->] (-1.1,1.0) -- (-.04,1.0);
+  \draw[thick, dzTrois, ->] (2.35,1.0) -- (1.64,1.0);
+  \node[inner sep=2pt] at (-0.600,1.300) {$p(x)$};
+  \node[inner sep=2pt] at (2.350,1.300) {$p(x+\dd x)$};
+  \draw[axe] (-1.2,-.45) -- (3,-.45) node[below, inner sep=3pt] {$x$};
+  \draw[aide] (0.000,0.000) -- (0.000,-0.450);
+  \draw[aide] (1.600,0.000) -- (1.600,-0.450);
+  \node[below, inner sep=2pt] at (0.000,-0.500) {$x$};
+  \node[below, inner sep=2pt] at (1.600,-0.500) {$x+\dd x$};
+  \node[inner sep=2pt] at (0.800,0.650) {$\dd^3\tau$};
+\end{tikzpicture}

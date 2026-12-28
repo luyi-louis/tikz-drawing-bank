@@ -1,0 +1,22 @@
+% Formulation de Kirchhoff : source P_o, écran percé de l'ouverture Sigma, domaine D bordé par S, point P_2 exclu par la sphère S_epsilon
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+% D s'appuie sur l'écran et sur Sigma : c'est là que la normale sortante n va vers la source
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\R}{4.3}\pgfmathsetmacro{\a}{1.15}\pgfmathsetmacro{\r}{.62}% rayon de D, demi-ouverture, rayon epsilon
+    \coordinate (Po) at (-4.3,1.75);\coordinate (Pm) at (-.32,-.35);\coordinate (Pp) at (.32,-.35);\coordinate (P2) at (2.15,2.05);\coordinate (Lm) at (-3,-.35);\coordinate (Lp) at (3,-.35);
+    \fill[dzMatiere, even odd rule] (0,-\R) arc[start angle=-90, end angle=90, radius=\R] -- cycle (P2) circle[radius=\r];
+    \draw[rayon deux] (0,-\R) arc[start angle=-90, end angle=90, radius=\R] -- cycle;
+    \node[dzDeux, anchor=west] at (40:\R+.08) {$S$};\node at (2.6,-2.2) {$\mathcal{D}$};
+    \draw[thick, dzQuatre, fill=white] (P2) circle[radius=\r];\node[dzQuatre, anchor=south east] at ($(P2)+(140:\r)$) {$S_\epsilon$};
+    \draw[line width=2.4pt, line cap=butt] (0,\a) -- (0,\R+.5) (0,-\a) -- (0,-\R-.5);\node[anchor=east] at (-.1,.95) {$\Sigma$};
+    \draw[aide] (-3.1,-.35) -- (2.6,-.35);
+    \draw[rayon, fleche=.45] (Po) -- node[pos=.42, above=1pt] {$\vec r_{o1}$} (Pm);\draw[rayon, fleche=.4] (Pp) -- node[pos=.42, right=2pt] {$\vec r_{12}$} (P2);
+    \pic[draw, thin, angle radius=1.25cm, angle eccentricity=1.2, "$\theta$"] {angle=Po--Pm--Lm};
+    \pic[draw, thin, angle radius=.95cm, angle eccentricity=1.3, "$\theta'$"] {angle=Lp--Pp--P2};
+    \draw[vecteur, dzTrois] (0,.45) -- (-1.15,.45) node[above] {$\vec n$};
+    \foreach \p in {Po,Pm,Pp,P2} \fill (\p) circle[radius=2pt];
+    \node[above] at (Po) {$P_o$};\node[below=2pt] at (Pm) {$P_1^-$};\node[below=2pt] at (Pp) {$P_1^+$};\node[above=1pt] at (P2) {$P_2$};
+    \draw[thin, dzAide] ($(P2)+(0,-\r)$) -- ++(1.05,0) ($(P2)+(0,\r)$) -- ++(1.05,0);\draw[cote] ($(P2)+(.92,-\r)$) -- ++(0,2*\r) node[midway, right] {$2\varepsilon$};
+    \begin{scope}[shift={(-4.4,-3.2)}]\draw[axe] (0,0) -- (0,1.1) node[left] {$x_1$};\draw[axe] (0,0) -- (1.1,0) node[below] {$z_1$};\VersNous{(0,0)}\node[below left=1pt] at (0,0) {$y_1$};\end{scope}
+\end{tikzpicture}

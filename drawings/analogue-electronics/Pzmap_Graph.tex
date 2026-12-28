@@ -1,0 +1,17 @@
+% Pôles et zéro lus sur la capture d'écran : pôles -1.72 et -0.58, zéro -0.54, même échelle sur les deux axes
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}
+    \begin{axis}[graphetechnique, axis equal image,
+        width=15cm, height=10cm, xmin=-2, xmax=0, ymin=-0.5, ymax=0.5, xtick={-2,-1.5,...,0}, ytick={-0.4,-0.2,...,0.4}, minor x tick num=4, minor y tick num=1,
+        tick label style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1},
+        xlabel={Partie réelle [rad/s]}, ylabel={Partie imaginaire [rad/s]}, legend pos=north west]
+    \addplot[only marks, mark=x, mark size=4pt, mark options={line width=1.2pt}, oiBleu] coordinates {(-1.718,0) (-0.582,0)};
+    \addlegendentry{pôles}
+    \addplot[only marks, mark=o, mark size=3pt, mark options={line width=1.2pt}, oiVermillon] coordinates {(-0.537,0)};
+    \addlegendentry{zéro}
+    \node[anchor=south, font=\small, fill=white, inner sep=2pt] at (axis cs:-1.718,0.05) {$-1.72$};
+    \node[anchor=south east, font=\small, fill=white, inner sep=2pt] at (axis cs:-0.56,0.05) {$-0.58$};
+    \node[anchor=north west, font=\small, fill=white, inner sep=2pt] at (axis cs:-0.56,-0.05) {$-0.54$};
+    \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,7 @@
+% Loi de Tate : la goutte se détache quand son poids dépasse la force capillaire sur le bord du tube
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\fill[dzUn!14] (-0.38,0) rectangle (0.38,1.7); \draw[trait, dzUn, fill=dzUn!14] (-0.38,0) .. controls (-0.38,-0.4) and (-0.85,-0.6) .. (-0.85,-1.15) arc[start angle=180, end angle=360, radius=0.85] .. controls (0.85,-0.6) and (0.38,-0.4) .. (0.38,0); \draw[dzUn!14, line width=2pt] (-0.36,0) -- (0.36,0); \foreach \s in {-1,1} \draw[trait, fill=dzMatiereDeux] (\s*0.38,0) rectangle (\s*0.55,1.7);
+  \draw[vecteur, dzDeux] (-0.38,0) -- ++(0,0.95); \draw[vecteur, dzDeux] (0.38,0) -- ++(0,0.95); \node[dzDeux, right, inner sep=3pt] at (0.6,0.75) {$2\pi\,r\,\gamma$}; \draw[vecteur, dzTrois] (0,-1.15) -- ++(0,-1.35) node[right, inner sep=3pt] {$m\,\vv g$}; \fill (0,-1.15) circle (1.6pt); \draw[cote] (-0.38,1.95) -- (0.38,1.95) node[midway, above] {$2\,r$}; \node[right, inner sep=3pt] at (0.9,-1.0) {goutte};
+\end{tikzpicture}

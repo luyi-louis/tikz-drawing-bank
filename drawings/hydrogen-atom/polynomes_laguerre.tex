@@ -1,0 +1,15 @@
+% Polynômes de Laguerre L_n(x), n = 0 à 5, normés par L_n(0) = 1
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \begin{axis}[graphetechnique, scale only axis, width=6.47cm, height=4cm, xmin=-5, xmax=20, ymin=-10, ymax=20,
+        xtick={-5,0,...,20}, ytick={-10,-5,...,20}, minor x tick num=4, minor y tick num=4,
+        xlabel={$x$ [–]}, ylabel={$L_n(x)$ [–]}, domain=-5:20, samples=301, restrict y to domain=-60:60, legend image post style={xscale=.8}, legend style={at={(.995,.985)}, anchor=north east, font=\footnotesize, row sep=-3.5pt, inner xsep=2pt}]
+        \addplot[courbea] {1};                                                  \addlegendentry{$n=0$}
+        \addplot[courbeb] {1-x};                                                \addlegendentry{$n=1$}
+        \addplot[courbec] {(x^2-4*x+2)/2};                                      \addlegendentry{$n=2$}
+        \addplot[courbed] {(-x^3+9*x^2-18*x+6)/6};                              \addlegendentry{$n=3$}
+        \addplot[draw={rgb,255:red,230;green,159;blue,0}, dash pattern=on 9pt off 2pt on 2pt off 2pt on 2pt off 2pt, line width=1.2pt] {(x^4-16*x^3+72*x^2-96*x+24)/24};          \addlegendentry{$n=4$}
+        \addplot[draw={rgb,255:red,86;green,180;blue,233}, dash pattern=on 3.5pt off 1.5pt, line width=1.2pt] {(-x^5+25*x^4-200*x^3+600*x^2-600*x+120)/120};                      \addlegendentry{$n=5$}
+    \end{axis}
+\end{tikzpicture}

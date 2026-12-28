@@ -1,0 +1,9 @@
+% Points M tels que (z-i)/(z+1) soit imaginaire pur : cercle de diamètre [AB], B exclu
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\u}{2}\pgfmathsetmacro{\r}{\u*sqrt(0.5)}
+  \draw[axe] (-2.9,0) -- (1.6,0) node[below] {$\operatorname{Re}$}; \draw[axe] (0,-0.9) -- (0,2.9) node[left] {$\operatorname{Im}$}; \coordinate (A) at (0,\u); \coordinate (B) at (-\u,0); \coordinate (I) at (-\u/2,\u/2); \coordinate (M) at ($(I)+(165:\r)$);
+  \draw[rayon, line width=1.4pt] (I) circle (\r); \draw[aide] (A) -- (B); \draw[rayon deux] (A) -- (M) -- (B); \draw[thin] ($(M)!0.17cm!(A)$) -- ($($(M)!0.17cm!(A)$)+($(M)!0.17cm!(B)$)-(M)$) -- ($(M)!0.17cm!(B)$);
+  \node[point] at (A) {}; \node[point] at (M) {}; \node[point] at (I) {}; \node[circle, draw=dzUn, thick, fill=white, inner sep=1.4pt] at (B) {}; \node[above right, inner sep=2pt] at (A) {$A(\ii)$}; \node[below left, inner sep=3pt] at (B) {$B(-1)$}; \node[left] at (M) {$M$}; \node[above left, inner sep=2pt] at (I) {$\Omega$};
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+% Circuit d'un réfrigérateur ou d'une pompe à chaleur : compresseur, condenseur, détendeur, évaporateur
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \node[boite] (H) at (2.3,2.5) {condenseur}; \node[boite] (B) at (2.3,0) {évaporateur}; \node[boite] (G) at (0.55,1.25) {détendeur}; \node[boite] (R) at (4.05,1.25) {compresseur};
+  \draw[trait, fleche=0.27] (R) |- (H); \draw[trait, fleche=0.27] (H) -| (G); \draw[trait, fleche=0.27] (G) |- (B); \draw[trait, fleche=0.27] (B) -| (R); \draw[vecteur, dzTrois] (H.north) -- ++(0,0.65) node[midway, right, text=black] {vers $T_c$}; \draw[vecteur, dzUn] ($(B.south)-(0,0.65)$) -- (B.south) node[midway, right, text=black] {de $T_f$};  \draw[vecteur, dzDeux] ($(R.east)+(0.6,0)$) -- (R.east) node[midway, above, text=black] {$w$}; \node[above right] at (4.05,0.3) {$1$}; \node[below right] at (4.05,2.35) {$2$}; \node[below left] at (0.55,2.35) {$3$}; \node[above left] at (0.55,0.3) {$4$};
+\end{tikzpicture}

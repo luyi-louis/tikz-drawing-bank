@@ -1,0 +1,16 @@
+% Sinusoïde parasitée avant et après un passe bas du premier ordre, à sa pulsation de coupure
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % e = sin(x) + 0.2 sin(20 x), x = omega t ; passe bas 1/(1+i omega tau) avec omega tau = 1 :
+    % s = sin(x - 45°)/sqrt(2) + 0.2 sin(20 x - arctan 20)/sqrt(401)
+    \begin{axis}[graphetechnique, width=12.00cm, title={Passe bas du premier ordre, $\omega\cdot\tau=1$ ; parasite : amplitude $0.2$, pulsation $20\cdot\omega$}, title style={font=\small},
+        xmin=0, xmax=3, ymin=-1.5, ymax=2, xtick={0,0.5,...,3}, ytick={-1.5,-1,...,2}, minor x tick num=4, minor y tick num=4,
+        tick label style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1},
+        xlabel={Temps réduit $\omega\cdot t/(2\cdot\pi)$ [--]}, ylabel={Signal réduit [--]}, legend pos=north west, legend columns=2]
+    \addplot[oiVermillon, line width=0.7pt, domain=0:3, samples=1201] {sin(360*x)+0.2*sin(7200*x)};
+    \addlegendentry{signal original}
+    \addplot[oiBleu, dash pattern=on 7pt off 4pt, line width=1.6pt, domain=0:3, samples=601] {0.7071068*sin(360*x-45)+0.0099875*sin(7200*x-87.1376)};
+    \addlegendentry{signal filtré}
+    \end{axis}
+\end{tikzpicture}

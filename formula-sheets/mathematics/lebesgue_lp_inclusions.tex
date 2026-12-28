@@ -1,0 +1,19 @@
+% Inclusions : sur un segment, L^infini dans L² dans L¹ ; pour les suites, l'ordre inverse ; sur R, aucune
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{scope}
+    \draw[thick, fill=dzUn!8] (0,0) ellipse (1.5 and 1.05); \draw[thick, fill=dzUn!20] (0,-0.2) ellipse (1.1 and 0.7); \draw[thick, fill=dzUn!38] (0,-0.38) ellipse (0.7 and 0.38);
+    \node at (0,0.75) {$L^1$}; \node at (0,0.22) {$L^2$}; \node at (0,-0.38) {$L^\infty$}; \node[anchor=north] at (0,-1.1) {sur $[a\,;b]$};
+  \end{scope}
+  \begin{scope}[shift={(3.4,0)}]
+    \draw[thick, fill=dzDeux!8] (0,0) ellipse (1.5 and 1.05); \draw[thick, fill=dzDeux!20] (0,-0.2) ellipse (1.1 and 0.7); \draw[thick, fill=dzDeux!38] (0,-0.38) ellipse (0.7 and 0.38);
+    \node at (0,0.75) {$\ell^\infty$}; \node at (0,0.22) {$\ell^2$}; \node at (0,-0.38) {$\ell^1$}; \node[anchor=north] at (0,-1.1) {suites};
+  \end{scope}
+  \begin{scope}[shift={(1.7,-3)}]
+    \fill[dzUn!10] (-0.95,0) ellipse (1.85 and 0.95); \fill[dzDeux!10] (0.95,0) ellipse (1.85 and 0.95); \begin{scope}\clip (-0.95,0) ellipse (1.85 and 0.95); \fill[black!12] (0.95,0) ellipse (1.85 and 0.95);\end{scope}
+    \draw[thick] (-0.95,0) ellipse (1.85 and 0.95) (0.95,0) ellipse (1.85 and 0.95); \node[font=\footnotesize] at (0,0) {$\mathrm e^{-\abs x}$}; \node[font=\footnotesize] at (-1.75,0) {$\frac{\mathrm e^{-\abs x}}{\sqrt{\abs x}}$}; \node[font=\footnotesize] at (1.8,0) {$\frac{1}{1+\abs x}$};
+    \node at (-1.9,0.58) {$L^1$}; \node at (1.9,0.58) {$L^2$}; \node[anchor=north] at (0,-1) {sur $\mathbb R$};
+  \end{scope}
+\end{tikzpicture}

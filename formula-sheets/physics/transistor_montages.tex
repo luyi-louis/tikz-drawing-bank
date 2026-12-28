@@ -1,0 +1,11 @@
+% Trois montages d'un transistor, polarisation et condensateurs de liaison non dessinés : émetteur commun, collecteur commun, base commune
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \begin{scope} \draw (0,0) node[npn] (T) {} (T.B) -- ++(-0.35,0) node[ocirc] (e) {} node[left] {$v_e$} (T.C) to[R, l_=$R_C$] ++(0,1.2) node[vcc] {$V_{CC}$} (T.E) -- ++(0,-0.35) node[ground] {} (T.C) -- ++(0.7,0) node[ocirc] {} node[right] {$v_s$} (T.C) node[circ] {}; \node at (0.1,-2.2) {émetteur commun}; \end{scope}
+  \begin{scope}[shift={(4.4,0)}] \draw (0,0) node[npn] (T) {} (T.B) -- ++(-0.35,0) node[ocirc] {} node[left] {$v_e$} (T.C) -- ++(0,0.5) node[vcc] {$V_{CC}$} (T.E) to[R, l_=$R_E$] ++(0,-1.1) node[ground] {} (T.E) -- ++(0.7,0) node[ocirc] {} node[right] {$v_s$} (T.E) node[circ] {}; \node at (0.1,-2.2) {collecteur commun}; \end{scope}
+  \begin{scope}[shift={(8.8,0)}] \draw (0,0) node[npn] (T) {} (T.B) -- ++(-0.35,0) -- ++(0,-0.35) node[ground] {} (T.C) to[R, l_=$R_C$] ++(0,1.2) node[vcc] {$V_{CC}$} (T.E) -- ++(0,-0.35) node[ocirc] {} node[below] {$v_e$} (T.C) -- ++(0.7,0) node[ocirc] {} node[right] {$v_s$} (T.C) node[circ] {}; \node at (0.1,-2.2) {base commune}; \end{scope}
+\end{tikzpicture}

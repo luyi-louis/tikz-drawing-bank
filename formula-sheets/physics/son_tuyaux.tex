@@ -1,0 +1,12 @@
+% Trois premiers modes de la surpression : tuyau ouvert aux deux bouts, tuyau fermé à gauche et ouvert à droite
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\node at (1.8,0.75) {ouvert, ouvert}; \node at (9.3,0.75) {fermé, ouvert};
+  \begin{scope}[xshift=0cm, yshift=-0.0cm]\draw[trait] (0,0.32) -- (3.6,0.32) (0,-0.32) -- (3.6,-0.32);  \draw[rayon] plot[domain=0:3.6, samples=60] (\x,{0.27*sin(180*\x/3.6)}); \draw[rayon, dashed] plot[domain=0:3.6, samples=60] (\x,{-0.27*sin(180*\x/3.6)}); \node[right, inner sep=4pt] at (3.6,0) {$L=\frac{\lambda}{2}$};\end{scope}
+  \begin{scope}[xshift=0cm, yshift=-0.95cm]\draw[trait] (0,0.32) -- (3.6,0.32) (0,-0.32) -- (3.6,-0.32);  \draw[rayon] plot[domain=0:3.6, samples=60] (\x,{0.27*sin(360*\x/3.6)}); \draw[rayon, dashed] plot[domain=0:3.6, samples=60] (\x,{-0.27*sin(360*\x/3.6)}); \node[right, inner sep=4pt] at (3.6,0) {$L=\lambda$};\end{scope}
+  \begin{scope}[xshift=0cm, yshift=-1.9cm]\draw[trait] (0,0.32) -- (3.6,0.32) (0,-0.32) -- (3.6,-0.32);  \draw[rayon] plot[domain=0:3.6, samples=60] (\x,{0.27*sin(540*\x/3.6)}); \draw[rayon, dashed] plot[domain=0:3.6, samples=60] (\x,{-0.27*sin(540*\x/3.6)}); \node[right, inner sep=4pt] at (3.6,0) {$L=\frac{3\lambda}{2}$};\end{scope}
+  \begin{scope}[xshift=7.5cm, yshift=-0.0cm]\draw[trait] (0,0.32) -- (3.6,0.32) (0,-0.32) -- (3.6,-0.32); \draw[line width=2.6pt] (0,-0.36) -- (0,0.36); \draw[rayon] plot[domain=0:3.6, samples=60] (\x,{0.27*cos(90*\x/3.6)}); \draw[rayon, dashed] plot[domain=0:3.6, samples=60] (\x,{-0.27*cos(90*\x/3.6)}); \node[right, inner sep=4pt] at (3.6,0) {$L=\frac{\lambda}{4}$};\end{scope}
+  \begin{scope}[xshift=7.5cm, yshift=-0.95cm]\draw[trait] (0,0.32) -- (3.6,0.32) (0,-0.32) -- (3.6,-0.32); \draw[line width=2.6pt] (0,-0.36) -- (0,0.36); \draw[rayon] plot[domain=0:3.6, samples=60] (\x,{0.27*cos(270*\x/3.6)}); \draw[rayon, dashed] plot[domain=0:3.6, samples=60] (\x,{-0.27*cos(270*\x/3.6)}); \node[right, inner sep=4pt] at (3.6,0) {$L=\frac{3\lambda}{4}$};\end{scope}
+  \begin{scope}[xshift=7.5cm, yshift=-1.9cm]\draw[trait] (0,0.32) -- (3.6,0.32) (0,-0.32) -- (3.6,-0.32); \draw[line width=2.6pt] (0,-0.36) -- (0,0.36); \draw[rayon] plot[domain=0:3.6, samples=60] (\x,{0.27*cos(450*\x/3.6)}); \draw[rayon, dashed] plot[domain=0:3.6, samples=60] (\x,{-0.27*cos(450*\x/3.6)}); \node[right, inner sep=4pt] at (3.6,0) {$L=\frac{5\lambda}{4}$};\end{scope}
+\end{tikzpicture}

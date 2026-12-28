@@ -1,0 +1,7 @@
+% Fil résistif : E axial, B orthoradial, vecteur de Poynting entrant par la surface latérale
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \fill[dzMatiere] (0,-0.6) -- (4,-0.6) arc[start angle=-90, end angle=90, x radius=0.2, y radius=0.6] -- (0,0.6) arc[start angle=90, end angle=270, x radius=0.2, y radius=0.6]; \draw[trait] (0,0.6) -- (4,0.6) (0,-0.6) -- (4,-0.6) (0,0) ellipse[x radius=0.2, y radius=0.6]; \draw[trait, fill=dzMatiereDeux] (4,0) ellipse[x radius=0.2, y radius=0.6]; \foreach \x in {0.7,1.4,2.6,3.3} {\draw[vecteur, dzTrois] (\x,1.45) -- (\x,0.68); \draw[vecteur, dzTrois] (\x,-1.45) -- (\x,-0.68);} \node[dzTrois] at (3.72,1.2) {$\vv{\Pi}$};
+  \draw[vecteur, dzUn] (1.5,0) -- (2.75,0) node[above, inner sep=2pt, pos=0.6] {$\vv{E}$}; \draw[vecteur] (4.2,0) -- ++(0.8,0) node[above, inner sep=3pt] {$I$}; \VersNous[dzDeux]{(2.0,0.92)} \node[dzDeux, above, inner sep=4pt] at (2.0,0.92) {$\vv{B}$}; \VersFond[dzDeux]{(2.0,-0.92)} \Cote[below]{(0,-1.75)}{(4,-1.75)}{$\ell$} \draw[cote] (-0.45,0) -- (-0.45,0.6) node[midway, left] {$a$};
+\end{tikzpicture}

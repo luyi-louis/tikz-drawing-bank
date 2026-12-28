@@ -1,0 +1,13 @@
+% Moment cinétique orbital pour l = 2 : norme racine de 6 fois h barre, cinq projections possibles sur Oz
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[aide] (0,-1.911) arc[start angle=-90, end angle=90, radius=1.911];
+  \draw[axe] (0,-2.3) -- (0,2.5) node[left] {$L_z$};
+  \draw[aide] (0,-1.560) -- (1.103,-1.560); \draw[vecteur, dzUn] (0,0) -- (1.103,-1.560); \node[left] at (0,-1.560) {$-2\hbar$}; \node[right] at (1.103,-1.560) {$m_\ell=-2$};
+  \draw[aide] (0,-0.780) -- (1.744,-0.780); \draw[vecteur, dzUn] (0,0) -- (1.744,-0.780); \node[left] at (0,-0.780) {$-\hbar$}; \node[right] at (1.744,-0.780) {$m_\ell=-1$};
+  \draw[aide] (0,0.000) -- (1.911,0.000); \draw[vecteur, dzUn] (0,0) -- (1.911,0.000); \node[left] at (0,0.000) {$0$}; \node[right] at (1.911,0.000) {$m_\ell=0$};
+  \draw[aide] (0,0.780) -- (1.744,0.780); \draw[vecteur, dzUn] (0,0) -- (1.744,0.780); \node[left] at (0,0.780) {$\hbar$}; \node[right] at (1.744,0.780) {$m_\ell=1$};
+  \draw[aide] (0,1.560) -- (1.103,1.560); \draw[vecteur, dzUn] (0,0) -- (1.103,1.560); \node[left] at (0,1.560) {$2\hbar$}; \node[right] at (1.103,1.560) {$m_\ell=2$};
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+% Parallélépipède construit sur u, v, w : volume = aire de base fois hauteur h
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}]
+  \coordinate (O) at (0,0,0); \coordinate (U) at (2.4,0.2,0); \coordinate (V) at (0,3,0); \coordinate (W) at (0.2,0.8,2.2); \coordinate (UV) at (2.4,3.2,0); \coordinate (UW) at (2.6,1,2.2); \coordinate (VW) at (0.2,3.8,2.2); \coordinate (T) at (2.6,4,2.2);
+  \fill[dzMatiere] (O) -- (U) -- (UV) -- (V) -- cycle; \draw[fin] (U) -- (UV) -- (T) -- (UW) -- cycle (UV) -- (V) -- (VW) -- (T) (UW) -- (W) -- (VW); \draw[aide] (0.2,0.8,2.2) -- (0.2,0.8,0) node[pos=0.75, right] {$h$};
+  \draw[vecteur, dzUn] (O) -- (U) node[below, inner sep=3pt] {$\vv{u}$}; \draw[vecteur, dzDeux] (O) -- (V) node[pos=0.72, below, inner sep=2pt] {$\vv{v}$}; \draw[vecteur, dzTrois] (O) -- (W) node[above, inner sep=2pt] {$\vv{w}$};
+\end{tikzpicture}

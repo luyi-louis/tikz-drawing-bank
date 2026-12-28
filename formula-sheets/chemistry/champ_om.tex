@@ -1,0 +1,63 @@
+% Orbitales moléculaires d'un complexe octaédrique, liaisons sigma seules : Delta_o sépare t2g, non liante, et eg*, antiliante
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (-1.35,-2.7) -- (-1.35,3.3) node[left] {$E$};
+  \draw[very thick, black] (-0.993,0.150) -- (-0.787,0.150);
+  \draw[very thick, black] (-0.723,0.150) -- (-0.517,0.150);
+  \draw[very thick, black] (-0.453,0.150) -- (-0.247,0.150);
+  \draw[very thick, black] (-0.183,0.150) -- (0.023,0.150);
+  \draw[very thick, black] (0.087,0.150) -- (0.293,0.150);
+  \node[inner sep=0pt] at (-0.350,-0.120) {\footnotesize $3d$};
+  \draw[very thick, black] (-0.453,1.350) -- (-0.247,1.350);
+  \node[right, inner sep=1pt] at (-0.17,1.350) {\footnotesize $4s$};
+  \draw[very thick, black] (-0.723,2.050) -- (-0.517,2.050);
+  \draw[very thick, black] (-0.453,2.050) -- (-0.247,2.050);
+  \draw[very thick, black] (-0.183,2.050) -- (0.023,2.050);
+  \node[inner sep=0pt] at (-0.350,2.330) {\footnotesize $4p$};
+  \draw[very thick, dzTrois] (4.309,-1.300) -- (4.491,-1.300);
+  \draw[very thick, dzTrois] (4.549,-1.300) -- (4.731,-1.300);
+  \draw[very thick, dzTrois] (4.789,-1.300) -- (4.971,-1.300);
+  \draw[very thick, dzTrois] (5.029,-1.300) -- (5.211,-1.300);
+  \draw[very thick, dzTrois] (5.269,-1.300) -- (5.451,-1.300);
+  \draw[very thick, dzTrois] (5.509,-1.300) -- (5.691,-1.300);
+  \node[inner sep=0pt] at (5.000,-1.600) {\footnotesize $6$ doublets $\sigma$};
+  \draw[very thick, dzTrois] (2.236,-2.450) -- (2.464,-2.450);
+  \node[right, inner sep=1pt] at (2.600,-2.450) {\footnotesize $a_{1g}$};
+  \draw[very thick, dzTrois] (1.936,-2.000) -- (2.164,-2.000);
+  \draw[very thick, dzTrois] (2.236,-2.000) -- (2.464,-2.000);
+  \draw[very thick, dzTrois] (2.536,-2.000) -- (2.764,-2.000);
+  \node[right, inner sep=1pt] at (2.900,-2.000) {\footnotesize $t_{1u}$};
+  \draw[very thick, dzTrois] (2.086,-1.450) -- (2.314,-1.450);
+  \draw[very thick, dzTrois] (2.386,-1.450) -- (2.614,-1.450);
+  \node[right, inner sep=1pt] at (2.750,-1.450) {\footnotesize $e_g$};
+  \draw[very thick, dzUn] (1.936,0.150) -- (2.164,0.150);
+  \draw[very thick, dzUn] (2.236,0.150) -- (2.464,0.150);
+  \draw[very thick, dzUn] (2.536,0.150) -- (2.764,0.150);
+  \node[right, inner sep=1pt] at (2.900,0.150) {\footnotesize $t_{2g}$};
+  \draw[very thick, dzUn] (2.086,1.050) -- (2.314,1.050);
+  \draw[very thick, dzUn] (2.386,1.050) -- (2.614,1.050);
+  \node[right, inner sep=1pt] at (2.750,1.050) {\footnotesize $e_g^*$};
+  \draw[very thick, black] (2.236,2.350) -- (2.464,2.350);
+  \node[right, inner sep=1pt] at (2.600,2.350) {\footnotesize $a_{1g}^*$};
+  \draw[very thick, black] (1.936,2.850) -- (2.164,2.850);
+  \draw[very thick, black] (2.236,2.850) -- (2.464,2.850);
+  \draw[very thick, black] (2.536,2.850) -- (2.764,2.850);
+  \node[right, inner sep=1pt] at (2.900,2.850) {\footnotesize $t_{1u}^*$};
+  \draw[aide] (0.35,0.15) -- (1.85,0.15);
+  \draw[aide] (0.35,0.15) -- (2.0,1.05);
+  \draw[aide] (0.35,0.15) -- (2.0,-1.45);
+  \draw[aide] (0.24,1.35) -- (2.15,-2.45);
+  \draw[aide] (0.24,1.35) -- (2.15,2.35);
+  \draw[aide] (0.1,2.05) -- (1.85,-2.0);
+  \draw[aide] (0.1,2.05) -- (1.85,2.85);
+  \draw[aide] (4.25,-1.3) -- (3.2,1.0);
+  \draw[aide] (4.25,-1.3) -- (3.15,-1.45);
+  \draw[aide] (4.25,-1.3) -- (3.38,-1.97);
+  \draw[aide] (4.25,-1.3) -- (3.1,-2.42);
+  \draw[<->, thick, dzDeux!80!black] (1.75,0.15) -- (1.75,1.05) node[midway, left, inner sep=2pt] {$\Delta_o$};
+  \node[inner sep=0pt] at (-0.350,-3.000) {\footnotesize métal};
+  \node[inner sep=0pt] at (2.350,-3.000) {\footnotesize complexe};
+  \node[inner sep=0pt] at (5.000,-3.000) {\footnotesize ligands};
+\end{tikzpicture}

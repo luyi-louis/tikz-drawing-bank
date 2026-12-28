@@ -1,0 +1,8 @@
+% Impulsion sur une jonction, seconde corde quatre fois plus lourde par mètre : avant et après ; réfléchie -1/3, transmise 2/3 et deux fois plus étroite
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\A}{1.05}
+  \foreach \y/\n in {0/avant, -2.1/après} {\draw[aide] (0,\y-0.55) -- (0,\y+1.15); \node[left] at (-3.55,\y) {\n}; \draw[line width=2.4pt, dzDeux] (0,\y) -- (3.4,\y);} \draw[thick, dzUn] plot[domain=-3.4:0, samples=120] (\x,{\A*exp(-((\x+1.7)/0.38)^2)}); \draw[thick, dzUn] plot[domain=-3.4:0, samples=120] (\x,{-2.1-\A/3*exp(-((\x+1.9)/0.38)^2)}); \draw[line width=2.4pt, dzDeux, line cap=butt] plot[domain=0.001:3.4, samples=120] (\x,{-2.1+\A*2/3*exp(-((\x-0.95)/0.19)^2)}); \fill (0,0) circle (2pt) (0,-2.1) circle (2pt);
+  \draw[vecteur] (-1.2,0.75) -- (-0.45,0.75) node[above, midway, inner sep=2pt] {$c_1$}; \draw[vecteur] (-2.3,-2.65) -- (-3.0,-2.65) node[below, midway, inner sep=2pt] {$c_1$}; \draw[vecteur] (1.3,-1.6) -- (1.75,-1.6) node[above, midway, inner sep=2pt] {$c_2$}; \node[dzUn] at (-2.9,0.35) {$\mu_1$}; \node[dzDeux] at (2.6,0.4) {$\mu_2=4\,\mu_1$};
+\end{tikzpicture}

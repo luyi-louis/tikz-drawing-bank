@@ -1,0 +1,8 @@
+% Centre de courbure C, à la distance R de M sur la normale ; courbe y = 0,36 x^2 + 0,45
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe] (-1.6,0) -- (2.7,0) node[below] {$x$}; \draw[axe] (0,-0.3) -- (0,3.7) node[left] {$y$}; \draw[rayon] plot[domain=-1.5:2.45, samples=60] (\x,{0.36*\x*\x+0.45}); \draw[aide] (-0.444,2.814) ++(-110.63:2.470) arc[start angle=-110.63, end angle=4.37, radius=2.470];
+  \draw[thick, dzTrois] (0.950,0.775) -- (-0.444,2.814) node[pos=0.72, right, inner sep=4pt] {$R=\frac{1}{\abs\gamma}$}; \draw[aide] (0.950,0) node[below, black] {$x$} -- (0.950,0.775) (-0.444,0) node[below, black] {$x_C$} -- (-0.444,2.814) -- (0,2.814);
+  \draw[vecteur] (0.950,0.775) -- ++(34.37:0.95) node[below right, inner sep=1pt] {$\vv T$}; \draw[vecteur] (0.950,0.775) -- ++(124.37:0.95) node[right, inner sep=4pt] {$\vv N$}; \node[point] at (0.950,0.775) {}; \node[below right, inner sep=3pt] at (0.950,0.775) {$M$}; \node[point] at (-0.444,2.814) {}; \node[above left, inner sep=3pt] at (-0.444,2.814) {$C$};
+\end{tikzpicture}

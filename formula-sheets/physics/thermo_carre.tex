@@ -1,0 +1,8 @@
+% Carré thermodynamique : chaque potentiel entre ses deux variables naturelles
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait] (0,0) rectangle (2.4,2.4); \node at (1.2,2.65) {$F$}; \node at (2.65,1.2) {$G$}; \node at (1.2,-0.27) {$H$}; \node at (-0.27,1.2) {$U$};
+  \node[above left] at (0,2.4) {$V$}; \node[above right] at (2.4,2.4) {$T$}; \node[below left] at (0,0) {$S$}; \node[below right] at (2.4,0) {$P$}; \draw[rayon, ->] (0.08,0.08) -- (2.32,2.32); \draw[rayon deux, ->] (2.32,0.08) -- (0.08,2.32);
+\end{tikzpicture}

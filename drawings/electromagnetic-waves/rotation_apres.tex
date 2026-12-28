@@ -1,0 +1,26 @@
+% Orientation des champs après rotation de 90 degrés : H perpendiculaire au plan d'incidence, E dans ce plan
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, baseline={(0,0)}]
+    % z vers la droite, x vers le haut, y vers le lecteur ; n2/n1 = 1,5, Snell-Descartes
+    \pgfmathsetmacro\i{45}\pgfmathsetmacro\n{1.5}\pgfmathsetmacro\t{asin(sin(\i)/\n)}\pgfmathsetmacro\L{2.3}\pgfmathsetmacro\e{1.25}
+    \fill[dzMatiere!60] (-3.6,-3.4) rectangle (3.4,0);
+    \draw[axe] (-3.6,0) -- (3.6,0) node[right] {$z$};
+    \draw[axe] (0,-3.4) -- (0,3.1) node[above] {$x$};
+    \coordinate (I) at (90+\i:\L); \coordinate (R) at (90-\i:\L); \coordinate (T) at (-90+\t:\L+0.3);
+    \draw[rayon, fleche=0.6] (I) -- (0,0) node[pos=0.5, below left=-2pt] {$\overrightarrow{k_i}$};
+    \draw[rayon deux, fleche=0.5] (0,0) -- (R) node[pos=0.5, below right=-2pt] {$\overrightarrow{k_r}$};
+    \draw[rayon trois, fleche=0.7] (0,0) -- (T) node[pos=0.55, right=2pt] {$\overrightarrow{k_t}$};
+    \draw[thin, dzUn] (0,1) arc[start angle=90, end angle=90+\i, radius=1]; \node[dzUn] at (90+\i/2:1.25) {$i$};
+    \draw[thin, dzDeux] (0,1) arc[start angle=90, end angle=90-\i, radius=1]; \node[dzDeux] at (90-\i/2:1.25) {$r$};
+    \draw[thin, dzTrois] (0,-1.2) arc[start angle=-90, end angle=-90+\t, radius=1.2]; \node[dzTrois] at (-90+\t/2:1.45) {$t$};
+    \Milieu{(-3.2,0.4)}{$n_1$} \Milieu{(-3.2,-0.4)}{$n_2$}
+    % après rotation de 90 degrés autour de k : H_i et H_t vers le lecteur, H_r vers le fond ; E = H x k
+    \draw[vecteur, dzUn] (I) -- ++(\i:\e) node[above left=-3pt] {$\overrightarrow{E_{i\parallel}}$};
+    \draw[vecteur, dzDeux] (R) -- ++(-\i:\e) node[above right=-3pt] {$\overrightarrow{E_{r\parallel}}$};
+    \draw[vecteur, dzTrois] (T) -- ++(\t:\e) node[above=1pt] {$\overrightarrow{E_{t\parallel}}$};
+    \VersNous[dzUn]{(I)} \VersFond[dzDeux]{(R)} \VersNous[dzTrois]{(T)}
+    \node[dzUn, left=5pt] at (I) {$\overrightarrow{H_{i\parallel}}$};
+    \node[dzDeux, above=4pt] at (R) {$\overrightarrow{H_{r\parallel}}$};
+    \node[dzTrois, left=5pt] at (T) {$\overrightarrow{H_{t\parallel}}$};
+\end{tikzpicture}

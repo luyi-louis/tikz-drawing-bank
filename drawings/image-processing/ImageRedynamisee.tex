@@ -1,0 +1,24 @@
+% Histogrammes de l'image champs (1312 x 2000 pixels) avant et après Redynamiser : mêmes effectifs, niveau v déplacé en alpha v + beta, avec MIN_1 = 69 et MAX_1 = 213
+% Copyright 2020-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \def\champs{% effectifs des niveaux 69 à 213
+        1,2,20,78,214,416,638,890,1122,1354,1480,1592,1735,1936,2255,2694,3004,3493,4197,4734,5231,5609,
+        5540,5626,5495,5975,6129,6514,6547,6497,6189,5922,5736,5695,5619,5754,6097,5660,5338,5133,5175,4942,4971,4705,
+        4798,5178,5581,5821,6184,6280,6210,6451,7244,8855,11778,16483,23982,32628,39491,46206,55036,64929,74938,84087,93840,104005,
+        112191,115467,111962,106288,102243,100080,97408,93630,90537,84184,77959,72232,69210,62704,57970,54295,51849,52210,49898,42868,33415,26191,
+        19427,12558,8553,5924,4327,3315,2738,2163,1723,1605,1555,1442,1189,1009,1050,1138,1418,1607,1636,1305,933,563,
+        463,344,260,183,171,196,186,166,176,151,162,174,175,139,103,85,83,47,29,39,43,37,
+        39,54,52,78,124,155,96,30,15,6,7,3,1}
+    \gdef\dzAvant{}\gdef\dzApres{}
+    \foreach \n [count=\v from 69] in \champs {\xdef\dzAvant{\dzAvant(\v,\n)}\xdef\dzApres{\dzApres(\the\numexpr255*(\v-69)/144\relax,\n)}}
+    \edef\traces{\noexpand\addplot[const plot, shift={(axis direction cs:-0.5,0)}, fill=black!30, draw=black, line width=0.8pt, forget plot] coordinates {(69,0)\dzAvant(214,0)}\noexpand\closedcycle;\noexpand\addplot[ycomb, dzUn, line cap=butt, line width=1.1pt, forget plot] coordinates {\dzApres};}
+    \begin{axis}[graphetechnique, scale only axis, width=14cm, height=5.6cm, xmin=0, xmax=255, ymin=0, ymax=5, xtick={0,50,...,250}, minor x tick num=4, ytick={0,...,5}, minor y tick num=4,
+        title={histogrammes}, title style={font=\small\bfseries, yshift=-1.5mm}, xlabel={Niveau de gris [--]}, ylabel={Proportion de pixels [\%]}, y filter/.expression={y/26240}, x tick label as interval=false,
+        legend pos=north east, legend cell align=left, legend style={font=\small, fill opacity=0.8, text opacity=1, draw=black!20}, legend image post style={fill opacity=1}]
+        \traces
+        \addlegendimage{area legend, fill=black!30, draw=black, line width=0.8pt}\addlegendentry{image originale}
+        \addlegendimage{area legend, fill=dzUn, draw=dzUn}\addlegendentry{image redynamisée}
+        \addlegendimage{empty legend}\addlegendentry{$\alpha=1{,}77$, $\beta=-122{,}19$}
+    \end{axis}
+\end{tikzpicture}

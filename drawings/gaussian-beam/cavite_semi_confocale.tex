@@ -1,0 +1,12 @@
+% Cavité semi-confocale : miroir plan et miroir concave de rayon R à la distance R/2 ; milieu d'indice n
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \def\L{3.8}\def\h{1.35}\pgfmathsetmacro{\R}{2*\L}\pgfmathsetmacro{\a}{asin(\h/\R)}\pgfmathsetmacro{\s}{\R-sqrt(\R^2-.4^2)}% longueur, demi-hauteur, rayon, demi-ouverture, flèche à la hauteur .4
+    \fill[dzMatiere] (0,\h) -- (0,-\h) -- ($(\L-\R,0)+(-\a:\R)$) arc[start angle=-\a, end angle=\a, radius=\R] -- cycle;
+    \Miroir{(0,\h)}{(0,-\h)}\MiroirSpherique{(\L-\R,0)}{\R}{-\a}{\a}
+    \node at (.4,\h-.35) {$n$};
+    \Cote{(0,0)}{(\L,0)}{$R/2$}
+    \draw[->] (-.95,.95) node[above=-1pt] {$R_1=\infty$} to[out=-90, in=180] (-.05,.4);
+    \draw[->] (\L+.6,.95) node[above=-1pt] {$R$} to[out=-90, in=0] (\L-\s+.05,.4);
+\end{tikzpicture}

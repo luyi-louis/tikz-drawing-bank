@@ -1,0 +1,8 @@
+% Diffusion Compton à 60 degrés d'un photon de longueur d'onde 5 fois celle de Compton : flèches à l'échelle des quantités de mouvement
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[aide] (0,0) -- (2.4,0); \draw[vecteur, dzDeux] (-1.9,0) -- (-0.300,0) node[midway, above, text=black] {$\vv{p}$}; \fill[dzUn] (0,0) circle (2.4pt); \draw[vecteur, dzDeux] (0,0) -- (0.727,1.260) node[above right=-1pt, text=black] {$\vv{p}\,',\ \lambda'>\lambda$};
+  \draw[vecteur, dzUn] (0,0) -- (0.873,-1.260) node[right, text=black] {électron, $\vv{p_e}$}; \draw[thin, ->] (0.7,0) arc[start angle=0, end angle=60, radius=0.7]; \node at (30:0.95) {$\theta$}; \node[below] at (-1.1,-0.05) {$\lambda$}; \node[below left=0pt and -2pt] at (0,-0.05) {$e^-$};
+\end{tikzpicture}

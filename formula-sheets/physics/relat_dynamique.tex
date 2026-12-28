@@ -1,0 +1,6 @@
+% Force et accélération ne sont plus parallèles : beta = 0,8, force à 45 degrés de la vitesse, accélération a = (F_par/gamma^3, F_perp/gamma)/m
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[vecteur] (0,0) -- (2.9,0) node[below] {$\vv v$}; \draw[aide] (0,1.9) -- (1.9,1.9) -- (1.9,0); \draw[vecteur, dzDeux] (0,0) -- (1.9,1.9) node[above right, inner sep=1pt, text=black] {$\vv F$}; \draw[aide] (0,1.140) -- (0.410,1.140) -- (0.410,0); \draw[vecteur, dzUn] (0,0) -- (0.410,1.140) node[above, text=black] {$m\,\vv a$}; \fill (0,0) circle (2.2pt) node[below left, inner sep=2pt] {$m$}; \node[below] at (0.410,0) {$\frac{F_\parallel}{\gamma^3}$}; \node[left] at (0,1.140) {$\frac{F_\perp}{\gamma}$}; \node[below] at (1.9,0) {$F_\parallel$}; \node[left] at (0,1.9) {$F_\perp$};
+\end{tikzpicture}

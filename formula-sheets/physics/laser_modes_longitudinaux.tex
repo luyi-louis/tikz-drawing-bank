@@ -1,0 +1,19 @@
+% Modes longitudinaux d'une cavité de 30 cm sous une raie de gain gaussienne de 1,5 GHz : oscillent ceux dont le gain dépasse les pertes
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.8},
+    scale only axis, xlabel={Fréquence $\nu-\nu_0$ [GHz]}, ylabel={Gain / pertes [--]}, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    width=5.18cm, height=3.20cm, xmin=-1.5, xmax=1.5, ymin=0, ymax=2.5, xtick distance=1, ytick distance=0.5, minor x tick num=4, minor y tick num=4, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}]
+    \addplot[black, line width=1.2pt] coordinates {(-1.5,0.1250) (-1.475,0.1370) (-1.45,0.1499) (-1.425,0.1638) (-1.4,0.1787) (-1.375,0.1946) (-1.35,0.2117) (-1.325,0.2299) (-1.3,0.2492) (-1.275,0.2698) (-1.25,0.2916) (-1.225,0.3147) (-1.2,0.3392) (-1.175,0.3649) (-1.15,0.3920) (-1.125,0.4204) (-1.1,0.4503) (-1.075,0.4815) (-1.05,0.5141) (-1.025,0.5480) (-1,0.5833) (-0.975,0.6199) (-0.95,0.6577) (-0.925,0.6968) (-0.9,0.7371) (-0.875,0.7786) (-0.85,0.8211) (-0.825,0.8645) (-0.8,0.9089) (-0.775,0.9541) (-0.75,1.0000) (-0.725,1.0465) (-0.7,1.0935) (-0.675,1.1408) (-0.65,1.1883) (-0.625,1.2359) (-0.6,1.2834) (-0.575,1.3307) (-0.55,1.3777) (-0.525,1.4241) (-0.5,1.4697) (-0.475,1.5145) (-0.45,1.5583) (-0.425,1.6009) (-0.4,1.6421) (-0.375,1.6818) (-0.35,1.7198) (-0.325,1.7559) (-0.3,1.7901) (-0.275,1.8220) (-0.25,1.8517) (-0.225,1.8790) (-0.2,1.9038) (-0.175,1.9259) (-0.15,1.9453) (-0.125,1.9619) (-0.1,1.9755) (-0.075,1.9862) (-0.05,1.9938) (-0.025,1.9985) (0,2.0000) (0.025,1.9985) (0.05,1.9938) (0.075,1.9862) (0.1,1.9755) (0.125,1.9619) (0.15,1.9453) (0.175,1.9259) (0.2,1.9038) (0.225,1.8790) (0.25,1.8517) (0.275,1.8220) (0.3,1.7901) (0.325,1.7559) (0.35,1.7198) (0.375,1.6818) (0.4,1.6421) (0.425,1.6009) (0.45,1.5583) (0.475,1.5145) (0.5,1.4697) (0.525,1.4241) (0.55,1.3777) (0.575,1.3307) (0.6,1.2834) (0.625,1.2359) (0.65,1.1883) (0.675,1.1408) (0.7,1.0935) (0.725,1.0465) (0.75,1.0000) (0.775,0.9541) (0.8,0.9089) (0.825,0.8645) (0.85,0.8211) (0.875,0.7786) (0.9,0.7371) (0.925,0.6968) (0.95,0.6577) (0.975,0.6199) (1,0.5833) (1.025,0.5480) (1.05,0.5141) (1.075,0.4815) (1.1,0.4503) (1.125,0.4204) (1.15,0.3920) (1.175,0.3649) (1.2,0.3392) (1.225,0.3147) (1.25,0.2916) (1.275,0.2698) (1.3,0.2492) (1.325,0.2299) (1.35,0.2117) (1.375,0.1946) (1.4,0.1787) (1.425,0.1638) (1.45,0.1499) (1.475,0.1370) (1.5,0.1250)};
+    \draw[dzTrois, thick, dashed] (axis cs:-1.5,1) -- (axis cs:1.5,1); \node[anchor=south east, inner sep=1pt, text=dzTrois] at (axis cs:1.42,1.02) {pertes};
+    \draw[dzUn, line width=0.9pt] (axis cs:-1.0,0) -- (axis cs:-1.0,0.583);
+    \draw[dzDeux, line width=1.8pt] (axis cs:-0.5,0) -- (axis cs:-0.5,1.470);
+    \draw[dzDeux, line width=1.8pt] (axis cs:0.0,0) -- (axis cs:0.0,2.000);
+    \draw[dzDeux, line width=1.8pt] (axis cs:0.5,0) -- (axis cs:0.5,1.470);
+    \draw[dzUn, line width=0.9pt] (axis cs:1.0,0) -- (axis cs:1.0,0.583);
+  \end{axis}
+\end{tikzpicture}

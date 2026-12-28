@@ -1,0 +1,26 @@
+% Prisme au minimum de déviation : trajet symétrique
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[matiere] (0,1.6) -- (-1.270,-0.6) -- (1.270,-0.6) -- cycle;
+  \draw[aide] (-1.313,0.825) -- (-0.144,0.150);
+  \draw[aide] (1.313,0.825) -- (0.144,0.150);
+  \draw[aide] (-0.664,0.450) -- (1.896,1.311);
+  \draw[aide] (0.000,0.673) -- (0.664,0.450);
+  \draw[rayon, fleche=0.45] (-2.086,-0.028) -- (-0.664,0.450);
+  \draw[rayon, fleche=0.6] (-0.664,0.450) -- (0.664,0.450);
+  \draw[rayon, fleche=0.4] (0.664,0.450) -- (2.275,-0.092);
+  \draw[thin] (-0.200,1.254) arc[start angle=240.00, end angle=300.00, radius=0.4];
+  \node[inner sep=2pt] at (-0.000,1.000) {$A$};
+  \draw[thin] (-1.097,0.700) arc[start angle=150.00, end angle=198.59, radius=0.5];
+  \node[inner sep=2pt] at (-1.341,0.518) {$i$};
+  \draw[thin] (1.138,0.291) arc[start angle=-18.59, end angle=30.00, radius=0.5];
+  \node[inner sep=2pt] at (1.341,0.518) {$i$};
+  \draw[thin] (-0.352,0.270) arc[start angle=-30.00, end angle=0.00, radius=0.36];
+  \node[inner sep=2pt] at (-0.181,0.321) {$r$};
+  \draw[thin] (0.304,0.450) arc[start angle=180.00, end angle=210.00, radius=0.36];
+  \node[inner sep=2pt] at (0.181,0.321) {$r$};
+  \draw[thin] (1.659,0.115) arc[start angle=-18.59, end angle=18.59, radius=1.75];
+  \node[inner sep=2pt] at (2.050,0.673) {$D_m$};
+\end{tikzpicture}

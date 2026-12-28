@@ -1,0 +1,9 @@
+% États du champ dans le plan des phases : vide et état cohérent, disques d'incertitude égaux ; état comprimé, ellipse de même aire ; état à un nombre de quanta fixé, cercle
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (-2.75,0) -- (2.8,0) node[below left=1pt and -5pt] {$x$}; \draw[axe] (0,-1.75) -- (0,2.6) node[right] {$p$}; \draw[line width=2.5pt, dzAide!60] (0,0) circle (1.3); \draw[trait, fill=dzMatiere] (0,0) circle (0.42); \node[font=\footnotesize] at (0.68,-0.58) {vide};
+  \draw[thin] (0,0) -- (1.891,1.478); \draw[trait, dzUn, fill=dzUn!20] (1.891,1.478) circle (0.42); \fill (1.891,1.478) circle (1pt); \node[dzUn, above, font=\footnotesize] at (1.891,1.898) {cohérent}; \draw[thin] (1.65,0) arc[start angle=0, end angle=38, radius=1.65]; \node[font=\footnotesize] at (2.12,0.5) {$\arg\alpha$};
+  \draw[thin] (0,0) -- (-1.891,1.478); \draw[trait, dzDeux, fill=dzDeux!20, rotate around={142:(-1.891,1.478)}] (-1.891,1.478) ellipse (0.210 and 0.840); \fill (-1.891,1.478) circle (1pt); \node[dzDeux, font=\footnotesize] at (-1.75,2.42) {comprimé}; \node[dzAide!90!black, font=\footnotesize] at (-1.25,-1.3) {$\lvert n\rangle$};
+\end{tikzpicture}

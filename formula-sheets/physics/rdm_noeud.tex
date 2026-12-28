@@ -1,0 +1,10 @@
+% Nœud A isolé : réaction F/2, barre AC comprimée qui pousse, barre AD tendue qui tire ; à droite, les trois forces se ferment en triangle
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thin, dashed, dzAide] (0,0) -- (60:1.75) node[black, above, inner sep=2pt] {$C$}; \draw[thin, dashed, dzAide] (0,0) -- (1.75,0) node[black, right, inner sep=2pt] {$D$};
+  \draw[vecteur, dzTrois] (60:1.45) -- (60:0.12) node[pos=0.35, left, inner sep=4pt] {$\frac{F}{\sqrt3}$}; \draw[vecteur, dzUn] (0.1,0) -- (1.0,0) node[pos=0.75, below, inner sep=4pt] {$\frac{F}{2\sqrt3}$}; \draw[vecteur] (0,-1.2) -- (0,-0.1) node[pos=0.3, left, inner sep=4pt] {$\frac F2$};
+  \draw[trait, fill=white] (0,0) circle (2.4pt); \node[left, inner sep=5pt] at (0,0) {$A$};
+  \begin{scope}[xshift=3.7cm, yshift=-0.75cm] \draw[vecteur] (0,0) -- (0,1.200) node[midway, right, inner sep=3pt] {$\frac F2$}; \draw[vecteur, dzTrois] (0,1.200) -- (-0.693,0) node[midway, above left, inner sep=2pt] {$\frac F{\sqrt3}$}; \draw[vecteur, dzUn] (-0.693,0) -- (0,0) node[midway, below, inner sep=4pt] {$\frac F{2\sqrt3}$}; \draw[thin] (-0.413,0) arc[start angle=0, end angle=60, radius=0.28]; \end{scope}
+\end{tikzpicture}

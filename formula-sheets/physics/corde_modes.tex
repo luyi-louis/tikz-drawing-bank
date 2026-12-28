@@ -1,0 +1,10 @@
+% Quatre premiers modes d'une corde fixée aux deux bouts, aux deux instants extrêmes ; nœuds en magenta
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[yshift=-0.0cm] \draw[aide] (0,0) -- (5,0); \draw[thick, dzUn] plot[domain=0:5, samples=81, smooth] (\x,{0.46*sin(1*36*\x)}); \draw[thick, dzUn, dashed] plot[domain=0:5, samples=81, smooth] (\x,{-0.46*sin(1*36*\x)}); \foreach \j in {0,...,1} \fill[dzTrois] ({5*\j/1},0) circle (1.8pt); \draw[trait] (0,-0.35) -- (0,0.35) (5,-0.35) -- (5,0.35); \node[right] at (5.1,0) {$f_1$}; \end{scope}
+  \begin{scope}[yshift=-1.35cm] \draw[aide] (0,0) -- (5,0); \draw[thick, dzUn] plot[domain=0:5, samples=81, smooth] (\x,{0.46*sin(2*36*\x)}); \draw[thick, dzUn, dashed] plot[domain=0:5, samples=81, smooth] (\x,{-0.46*sin(2*36*\x)}); \foreach \j in {0,...,2} \fill[dzTrois] ({5*\j/2},0) circle (1.8pt); \draw[trait] (0,-0.35) -- (0,0.35) (5,-0.35) -- (5,0.35); \node[right] at (5.1,0) {$2f_1$}; \end{scope}
+  \begin{scope}[yshift=-2.7cm] \draw[aide] (0,0) -- (5,0); \draw[thick, dzUn] plot[domain=0:5, samples=81, smooth] (\x,{0.46*sin(3*36*\x)}); \draw[thick, dzUn, dashed] plot[domain=0:5, samples=81, smooth] (\x,{-0.46*sin(3*36*\x)}); \foreach \j in {0,...,3} \fill[dzTrois] ({5*\j/3},0) circle (1.8pt); \draw[trait] (0,-0.35) -- (0,0.35) (5,-0.35) -- (5,0.35); \node[right] at (5.1,0) {$3f_1$}; \end{scope}
+  \begin{scope}[yshift=-4.050000000000001cm] \draw[aide] (0,0) -- (5,0); \draw[thick, dzUn] plot[domain=0:5, samples=81, smooth] (\x,{0.46*sin(4*36*\x)}); \draw[thick, dzUn, dashed] plot[domain=0:5, samples=81, smooth] (\x,{-0.46*sin(4*36*\x)}); \foreach \j in {0,...,4} \fill[dzTrois] ({5*\j/4},0) circle (1.8pt); \draw[trait] (0,-0.35) -- (0,0.35) (5,-0.35) -- (5,0.35); \node[right] at (5.1,0) {$4f_1$}; \end{scope}
+  \Cote[below]{(0,-4.75)}{(5,-4.75)}{$L$}
+\end{tikzpicture}

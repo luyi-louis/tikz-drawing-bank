@@ -1,0 +1,11 @@
+% Autocollimation : objet dans le plan focal objet, rayons parallèles entre lentille et miroir, image renversée de même taille dans le plan de l'objet
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\f}{2.5}\pgfmathsetmacro{\h}{0.75}\pgfmathsetmacro{\m}{1.5}\pgfmathsetmacro{\p}{\h/\f}
+  \draw[axe optique] (-3.0,0) -- (2.1,0); \LentilleConvergente{(0,0)}{1.55} \Miroir{(\m,-1.4)}{(\m,1.4)}
+  \foreach \y in {1.0,0.35}{ \pgfmathsetmacro{\ym}{\y-\p*\m}\pgfmathsetmacro{\yr}{\y-2*\p*\m}
+    \draw[rayon, fleche] (-\f,\h) -- (0,\y); \draw[rayon, fleche] (0,\y) -- (\m,\ym); \draw[rayon deux, fleche] (\m,\ym) -- (0,\yr); \draw[rayon deux, fleche] (0,\yr) -- (-\f,-\h);}
+  \draw[vecteur, dzUn] (-\f,0) -- (-\f,\h); \draw[vecteur, dzDeux] (-\f,0) -- (-\f,-\h);
+  \node[above] at (-\f,\h) {$B$}; \node[below] at (-\f,-\h) {$B'$}; \node[above left=0pt and 0pt] at (-\f,0) {$F$}; \draw[cote] (-\f,-1.8) -- (0,-1.8) node[midway, below] {$f'$};
+\end{tikzpicture}

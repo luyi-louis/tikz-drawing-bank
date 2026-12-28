@@ -1,0 +1,17 @@
+% Champ d'une impulsion brève en fonction du temps, phase spectrale quadratique
+% Copyright 2021-2026 ℓouis ; recalculé et refait en TikZ avec Claude (Opus 5.6), 2026-12-28 (figure d'après R. Trebino, Frequency-Resolved Optical Gating, 2000, fig. 2.8a)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % impulsion gaussienne de 3 fs à 800 nm (mi-hauteur en intensité) ; phase spectrale beta_2 z (omega - omega_o)^2 / 2!, beta_2 z = +14.7 fs^2
+    % valeur : beta_n z = n! c / (2 pi)^n, où c (nu - nu_o)^n est la phase du livre, c = 290 rad fs^2
+    % soit une intensité de 13,9 fs à mi-hauteur et une phase Phi = -0,0325 t^2
+    % champ E(t) = |A| cos(2 pi nu_o t - Phi), nu_o = 0,375 PHz ; phase constante ôtée : Phi(0) = 0
+    \pgfplotsset{impulsion/.style={graphetechnique, scale only axis, width=5.55cm, xmin=-50, xmax=50, xtick distance=20, minor x tick num=3,
+        label style={font=\fontsize{10.95}{13.6}\selectfont\bfseries, align=center}, tick label style={font=\fontsize{10.95}{13.6}\selectfont}, ylabel style={at={(axis description cs:-.185,.5)}, anchor=south}}}
+    \begin{axis}[impulsion, name=champ, height=7.1cm, ymin=-1.1, ymax=1.1, ytick={-1,-0.5,0,0.5,1}, minor y tick num=4, yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1}, xlabel={Time [fs]}, ylabel={Field [--]}]
+        \addplot[black, line width=.7pt, no marks, domain=-50:50, samples=1001] {exp(-2*ln(2)*(x/13.9)^2)*cos(deg(2*pi*0.375*x+0.0325*x^2))};
+    \end{axis}
+    \node[anchor=south, align=center, font=\fontsize{10.95}{13.6}\selectfont] at (champ.north) {3 fs, 800 nm input\\$\beta_2\cdot z=+14.7$ fs$^2$};
+    \node[anchor=south west, font=\fontsize{10.95}{13.6}\selectfont\bfseries] at ([xshift=-1.85cm]champ.north west) {(a)};
+    \path ([xshift=-1.85cm]champ.west) ([xshift=.35cm]champ.east);% même encombrement pour les huit graphes : cadres alignés
+\end{tikzpicture}

@@ -1,0 +1,29 @@
+% Rayons issus d'un point de l'axe dans une fibre à gradient d'indice parabolique : rayons guidés et rayons perdus (d'après l'animation de G. Tulloue)
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28 ; trajectoires exactes d'après le corrigé du TD5 de COM101
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % n² = nco²(1 - 2 Delta (x/a)²), n cos(theta) constant le long du rayon : x = a sin(t)/s . sin(2 pi z/Lambda), Lambda = 2 pi a cos(t)/s, s = rac(2 Delta), t = angle sur l'axe
+    % la période baisse quand l'angle monte : les rayons ne se rejoignent pas tous. Guidé si sin(t) < s. Même échelle sur les deux axes, Delta exagéré : 0,18
+    \def\nco{1.5}\def\s{.6}\def\a{1}\def\b{1.9}\def\L{12.4}\def\r{2.1}
+    \fill[dzMatiere] (0,-\b) rectangle (\L,\b);\fill[dzMatiereDeux] (0,-\a) rectangle (\L,\a);
+    \draw[thin] (0,-\a) -- (\L,-\a) (0,\a) -- (\L,\a);\draw[trait] (0,-\b) -- (0,\b);
+    \foreach \e in {-1,1} \fill[black!65] (0,\e*\b) rectangle (\L,{\e*(\b+0.22)});% revêtement
+    \pgfmathsetmacro\ic{asin(\nco*\s)}% cône d'acceptance
+    \fill[gray!18] (0,0) -- (180-\ic:\r) arc[start angle=180-\ic, end angle=180+\ic, radius=\r] -- cycle;
+    \foreach \e in {-1,1} {
+        % rayons perdus : sortent du coeur en zs, puis droits dans la gaine, d'indice nco.rac(1 - s²)
+        \foreach \q in {1.03,1.07,1.105} {
+            \pgfmathsetmacro\t{asin(\q*\s)}\pgfmathsetmacro\La{2*pi*\a*cos(\t)/\s}\pgfmathsetmacro\zs{asin(1/\q)/360*\La}\pgfmathsetmacro\tg{acos(cos(\t)/sqrt(1-\s*\s))}
+            \draw[semithick, dzDeux] ({180-\e*asin(\nco*\q*\s)}:\r) -- (0,0) plot[domain=0:\zs, samples=30, variable=\z] ({\z},{\e*\q*\a*sin(360*\z/\La)}) -- ({\zs+(\b-\a)/tan(\tg)},{\e*\b});}
+        % rayons guidés
+        \foreach \q in {0.3,0.6,0.92} {\pgfmathsetmacro\t{asin(\q*\s)}\pgfmathsetmacro\La{2*pi*\a*cos(\t)/\s}
+            \draw[semithick, dzUn] ({180-\e*asin(\nco*\q*\s)}:\r) -- (0,0) plot[domain=0:\L, samples=125, variable=\z] ({\z},{\e*\q*\a*sin(360*\z/\La)});}
+        \draw[trait] (0,0) -- (180-\e*\ic:\r);}
+    \draw[semithick, dzUn, fleche=0.5] (-\r,0) -- (0,0);\draw[semithick, dzUn] (0,0) -- (\L,0);
+    \draw[axe] (\L,0) -- (\L+0.8,0) node[right] {$z$};
+    \node[point] at (0,0) {};
+    % repères
+    \node[anchor=south] at (-2.0,1.75) {$n_o$};
+    \node[anchor=west] at (\L+0.05,1.45) {$n_g$};\node[anchor=west] at (\L+0.05,0.5) {$n(r)$};
+    \draw[cote] (\L+0.3,-0.08) -- (\L+0.3,-\a) node[midway, right] {$a$};\draw[aide] (\L,-\a) -- (\L+0.45,-\a);
+\end{tikzpicture}

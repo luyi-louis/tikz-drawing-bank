@@ -1,0 +1,169 @@
+% Plan des z : pôles (croix, demi-plan supérieur ; conjugués non tracés) et suite Re(z^n), n = 0 à 12, rapportée à son maximum ; cercle unité ; fond rosé : instable
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \newcommand{\Pole}[1]{\draw[dzTrois, very thick] #1 ++(-0.09,-0.09) -- ++(0.18,0.18) #1 ++(-0.09,0.09) -- ++(0.18,-0.18);}
+  \fill[dzTrois!10] (-4.85,-2.2) rectangle (4.85,2.2); \fill[white] (0,0) circle (1.9); \draw[thick, dzUn] (0,0) circle (1.9);
+  \draw[axe] (-4.95,0) -- (5.15,0) node[below, xshift=-1mm] {$\operatorname{Re}z$}; \draw[axe] (0,-2.35) -- (0,2.6) node[left] {$\operatorname{Im}z$};
+  \draw[thin, dzAide] (-1.900,0.000) -- (-4.05,-2.55);
+  \draw[thin, fill=white] (-4.725,-3.450) rectangle (-3.375,-2.550); \draw[thin, black!40] (-4.725,-3.0) -- (-3.375,-3.0);
+  \draw[dzUn, semithick] (-4.625,-3.0) -- (-4.625,-2.600); \fill[dzUn] (-4.625,-2.600) circle (0.028);
+  \draw[dzUn, semithick] (-4.529,-3.0) -- (-4.529,-3.400); \fill[dzUn] (-4.529,-3.400) circle (0.028);
+  \draw[dzUn, semithick] (-4.433,-3.0) -- (-4.433,-2.600); \fill[dzUn] (-4.433,-2.600) circle (0.028);
+  \draw[dzUn, semithick] (-4.338,-3.0) -- (-4.338,-3.400); \fill[dzUn] (-4.338,-3.400) circle (0.028);
+  \draw[dzUn, semithick] (-4.242,-3.0) -- (-4.242,-2.600); \fill[dzUn] (-4.242,-2.600) circle (0.028);
+  \draw[dzUn, semithick] (-4.146,-3.0) -- (-4.146,-3.400); \fill[dzUn] (-4.146,-3.400) circle (0.028);
+  \draw[dzUn, semithick] (-4.050,-3.0) -- (-4.050,-2.600); \fill[dzUn] (-4.050,-2.600) circle (0.028);
+  \draw[dzUn, semithick] (-3.954,-3.0) -- (-3.954,-3.400); \fill[dzUn] (-3.954,-3.400) circle (0.028);
+  \draw[dzUn, semithick] (-3.858,-3.0) -- (-3.858,-2.600); \fill[dzUn] (-3.858,-2.600) circle (0.028);
+  \draw[dzUn, semithick] (-3.762,-3.0) -- (-3.762,-3.400); \fill[dzUn] (-3.762,-3.400) circle (0.028);
+  \draw[dzUn, semithick] (-3.667,-3.0) -- (-3.667,-2.600); \fill[dzUn] (-3.667,-2.600) circle (0.028);
+  \draw[dzUn, semithick] (-3.571,-3.0) -- (-3.571,-3.400); \fill[dzUn] (-3.571,-3.400) circle (0.028);
+  \draw[dzUn, semithick] (-3.475,-3.0) -- (-3.475,-2.600); \fill[dzUn] (-3.475,-2.600) circle (0.028);
+  \draw[thin, dzAide] (-1.330,0.000) -- (-2.43,-2.55);
+  \draw[thin, fill=white] (-3.105,-3.450) rectangle (-1.755,-2.550); \draw[thin, black!40] (-3.105,-3.0) -- (-1.755,-3.0);
+  \draw[dzUn, semithick] (-3.005,-3.0) -- (-3.005,-2.600); \fill[dzUn] (-3.005,-2.600) circle (0.028);
+  \draw[dzUn, semithick] (-2.909,-3.0) -- (-2.909,-3.280); \fill[dzUn] (-2.909,-3.280) circle (0.028);
+  \draw[dzUn, semithick] (-2.813,-3.0) -- (-2.813,-2.804); \fill[dzUn] (-2.813,-2.804) circle (0.028);
+  \draw[dzUn, semithick] (-2.717,-3.0) -- (-2.717,-3.137); \fill[dzUn] (-2.717,-3.137) circle (0.028);
+  \draw[dzUn, semithick] (-2.622,-3.0) -- (-2.622,-2.904); \fill[dzUn] (-2.622,-2.904) circle (0.028);
+  \draw[dzUn, semithick] (-2.526,-3.0) -- (-2.526,-3.067); \fill[dzUn] (-2.526,-3.067) circle (0.028);
+  \draw[dzUn, semithick] (-2.430,-3.0) -- (-2.430,-2.953); \fill[dzUn] (-2.430,-2.953) circle (0.028);
+  \draw[dzUn, semithick] (-2.334,-3.0) -- (-2.334,-3.033); \fill[dzUn] (-2.334,-3.033) circle (0.028);
+  \draw[dzUn, semithick] (-2.238,-3.0) -- (-2.238,-2.977); \fill[dzUn] (-2.238,-2.977) circle (0.028);
+  \draw[dzUn, semithick] (-2.142,-3.0) -- (-2.142,-3.016); \fill[dzUn] (-2.142,-3.016) circle (0.028);
+  \draw[dzUn, semithick] (-2.047,-3.0) -- (-2.047,-2.989); \fill[dzUn] (-2.047,-2.989) circle (0.028);
+  \draw[dzUn, semithick] (-1.951,-3.0) -- (-1.951,-3.008); \fill[dzUn] (-1.951,-3.008) circle (0.028);
+  \draw[dzUn, semithick] (-1.855,-3.0) -- (-1.855,-2.994); \fill[dzUn] (-1.855,-2.994) circle (0.028);
+  \draw[thin, dzAide] (0.000,0.000) -- (-0.81,-2.55);
+  \draw[thin, fill=white] (-1.485,-3.450) rectangle (-0.135,-2.550); \draw[thin, black!40] (-1.485,-3.0) -- (-0.135,-3.0);
+  \draw[dzUn, semithick] (-1.385,-3.0) -- (-1.385,-2.600); \fill[dzUn] (-1.385,-2.600) circle (0.028);
+  \draw[dzUn, semithick] (-1.289,-3.0) -- (-1.289,-3.000); \fill[dzUn] (-1.289,-3.000) circle (0.028);
+  \draw[dzUn, semithick] (-1.193,-3.0) -- (-1.193,-3.000); \fill[dzUn] (-1.193,-3.000) circle (0.028);
+  \draw[dzUn, semithick] (-1.097,-3.0) -- (-1.097,-3.000); \fill[dzUn] (-1.097,-3.000) circle (0.028);
+  \draw[dzUn, semithick] (-1.002,-3.0) -- (-1.002,-3.000); \fill[dzUn] (-1.002,-3.000) circle (0.028);
+  \draw[dzUn, semithick] (-0.906,-3.0) -- (-0.906,-3.000); \fill[dzUn] (-0.906,-3.000) circle (0.028);
+  \draw[dzUn, semithick] (-0.810,-3.0) -- (-0.810,-3.000); \fill[dzUn] (-0.810,-3.000) circle (0.028);
+  \draw[dzUn, semithick] (-0.714,-3.0) -- (-0.714,-3.000); \fill[dzUn] (-0.714,-3.000) circle (0.028);
+  \draw[dzUn, semithick] (-0.618,-3.0) -- (-0.618,-3.000); \fill[dzUn] (-0.618,-3.000) circle (0.028);
+  \draw[dzUn, semithick] (-0.522,-3.0) -- (-0.522,-3.000); \fill[dzUn] (-0.522,-3.000) circle (0.028);
+  \draw[dzUn, semithick] (-0.427,-3.0) -- (-0.427,-3.000); \fill[dzUn] (-0.427,-3.000) circle (0.028);
+  \draw[dzUn, semithick] (-0.331,-3.0) -- (-0.331,-3.000); \fill[dzUn] (-0.331,-3.000) circle (0.028);
+  \draw[dzUn, semithick] (-0.235,-3.0) -- (-0.235,-3.000); \fill[dzUn] (-0.235,-3.000) circle (0.028);
+  \draw[thin, dzAide] (1.330,0.000) -- (0.81,-2.55);
+  \draw[thin, fill=white] (0.135,-3.450) rectangle (1.485,-2.550); \draw[thin, black!40] (0.135,-3.0) -- (1.485,-3.0);
+  \draw[dzUn, semithick] (0.235,-3.0) -- (0.235,-2.600); \fill[dzUn] (0.235,-2.600) circle (0.028);
+  \draw[dzUn, semithick] (0.331,-3.0) -- (0.331,-2.720); \fill[dzUn] (0.331,-2.720) circle (0.028);
+  \draw[dzUn, semithick] (0.427,-3.0) -- (0.427,-2.804); \fill[dzUn] (0.427,-2.804) circle (0.028);
+  \draw[dzUn, semithick] (0.523,-3.0) -- (0.523,-2.863); \fill[dzUn] (0.523,-2.863) circle (0.028);
+  \draw[dzUn, semithick] (0.618,-3.0) -- (0.618,-2.904); \fill[dzUn] (0.618,-2.904) circle (0.028);
+  \draw[dzUn, semithick] (0.714,-3.0) -- (0.714,-2.933); \fill[dzUn] (0.714,-2.933) circle (0.028);
+  \draw[dzUn, semithick] (0.810,-3.0) -- (0.810,-2.953); \fill[dzUn] (0.810,-2.953) circle (0.028);
+  \draw[dzUn, semithick] (0.906,-3.0) -- (0.906,-2.967); \fill[dzUn] (0.906,-2.967) circle (0.028);
+  \draw[dzUn, semithick] (1.002,-3.0) -- (1.002,-2.977); \fill[dzUn] (1.002,-2.977) circle (0.028);
+  \draw[dzUn, semithick] (1.098,-3.0) -- (1.098,-2.984); \fill[dzUn] (1.098,-2.984) circle (0.028);
+  \draw[dzUn, semithick] (1.193,-3.0) -- (1.193,-2.989); \fill[dzUn] (1.193,-2.989) circle (0.028);
+  \draw[dzUn, semithick] (1.289,-3.0) -- (1.289,-2.992); \fill[dzUn] (1.289,-2.992) circle (0.028);
+  \draw[dzUn, semithick] (1.385,-3.0) -- (1.385,-2.994); \fill[dzUn] (1.385,-2.994) circle (0.028);
+  \draw[thin, dzAide] (1.900,0.000) -- (2.43,-2.55);
+  \draw[thin, fill=white] (1.755,-3.450) rectangle (3.105,-2.550); \draw[thin, black!40] (1.755,-3.0) -- (3.105,-3.0);
+  \draw[dzUn, semithick] (1.855,-3.0) -- (1.855,-2.600); \fill[dzUn] (1.855,-2.600) circle (0.028);
+  \draw[dzUn, semithick] (1.951,-3.0) -- (1.951,-2.600); \fill[dzUn] (1.951,-2.600) circle (0.028);
+  \draw[dzUn, semithick] (2.047,-3.0) -- (2.047,-2.600); \fill[dzUn] (2.047,-2.600) circle (0.028);
+  \draw[dzUn, semithick] (2.143,-3.0) -- (2.143,-2.600); \fill[dzUn] (2.143,-2.600) circle (0.028);
+  \draw[dzUn, semithick] (2.238,-3.0) -- (2.238,-2.600); \fill[dzUn] (2.238,-2.600) circle (0.028);
+  \draw[dzUn, semithick] (2.334,-3.0) -- (2.334,-2.600); \fill[dzUn] (2.334,-2.600) circle (0.028);
+  \draw[dzUn, semithick] (2.430,-3.0) -- (2.430,-2.600); \fill[dzUn] (2.430,-2.600) circle (0.028);
+  \draw[dzUn, semithick] (2.526,-3.0) -- (2.526,-2.600); \fill[dzUn] (2.526,-2.600) circle (0.028);
+  \draw[dzUn, semithick] (2.622,-3.0) -- (2.622,-2.600); \fill[dzUn] (2.622,-2.600) circle (0.028);
+  \draw[dzUn, semithick] (2.718,-3.0) -- (2.718,-2.600); \fill[dzUn] (2.718,-2.600) circle (0.028);
+  \draw[dzUn, semithick] (2.813,-3.0) -- (2.813,-2.600); \fill[dzUn] (2.813,-2.600) circle (0.028);
+  \draw[dzUn, semithick] (2.909,-3.0) -- (2.909,-2.600); \fill[dzUn] (2.909,-2.600) circle (0.028);
+  \draw[dzUn, semithick] (3.005,-3.0) -- (3.005,-2.600); \fill[dzUn] (3.005,-2.600) circle (0.028);
+  \draw[thin, dzAide] (2.242,0.000) -- (4.05,-2.55);
+  \draw[thin, fill=white] (3.375,-3.450) rectangle (4.725,-2.550); \draw[thin, black!40] (3.375,-3.0) -- (4.725,-3.0);
+  \draw[dzUn, semithick] (3.475,-3.0) -- (3.475,-2.945); \fill[dzUn] (3.475,-2.945) circle (0.028);
+  \draw[dzUn, semithick] (3.571,-3.0) -- (3.571,-2.935); \fill[dzUn] (3.571,-2.935) circle (0.028);
+  \draw[dzUn, semithick] (3.667,-3.0) -- (3.667,-2.924); \fill[dzUn] (3.667,-2.924) circle (0.028);
+  \draw[dzUn, semithick] (3.763,-3.0) -- (3.763,-2.910); \fill[dzUn] (3.763,-2.910) circle (0.028);
+  \draw[dzUn, semithick] (3.858,-3.0) -- (3.858,-2.894); \fill[dzUn] (3.858,-2.894) circle (0.028);
+  \draw[dzUn, semithick] (3.954,-3.0) -- (3.954,-2.874); \fill[dzUn] (3.954,-2.874) circle (0.028);
+  \draw[dzUn, semithick] (4.050,-3.0) -- (4.050,-2.852); \fill[dzUn] (4.050,-2.852) circle (0.028);
+  \draw[dzUn, semithick] (4.146,-3.0) -- (4.146,-2.825); \fill[dzUn] (4.146,-2.825) circle (0.028);
+  \draw[dzUn, semithick] (4.242,-3.0) -- (4.242,-2.794); \fill[dzUn] (4.242,-2.794) circle (0.028);
+  \draw[dzUn, semithick] (4.338,-3.0) -- (4.338,-2.757); \fill[dzUn] (4.338,-2.757) circle (0.028);
+  \draw[dzUn, semithick] (4.433,-3.0) -- (4.433,-2.713); \fill[dzUn] (4.433,-2.713) circle (0.028);
+  \draw[dzUn, semithick] (4.529,-3.0) -- (4.529,-2.661); \fill[dzUn] (4.529,-2.661) circle (0.028);
+  \draw[dzUn, semithick] (4.625,-3.0) -- (4.625,-2.600); \fill[dzUn] (4.625,-2.600) circle (0.028);
+  \draw[thin, dzAide] (-1.153,0.838) -- (-3.40,2.55);
+  \draw[thin, fill=white] (-4.075,2.550) rectangle (-2.725,3.450); \draw[thin, black!40] (-4.075,3.0) -- (-2.725,3.0);
+  \draw[dzUn, semithick] (-3.975,3.0) -- (-3.975,3.400); \fill[dzUn] (-3.975,3.400) circle (0.028);
+  \draw[dzUn, semithick] (-3.879,3.0) -- (-3.879,2.757); \fill[dzUn] (-3.879,2.757) circle (0.028);
+  \draw[dzUn, semithick] (-3.783,3.0) -- (-3.783,3.070); \fill[dzUn] (-3.783,3.070) circle (0.028);
+  \draw[dzUn, semithick] (-3.688,3.0) -- (-3.688,3.052); \fill[dzUn] (-3.688,3.052) circle (0.028);
+  \draw[dzUn, semithick] (-3.592,3.0) -- (-3.592,2.898); \fill[dzUn] (-3.592,2.898) circle (0.028);
+  \draw[dzUn, semithick] (-3.496,3.0) -- (-3.496,3.095); \fill[dzUn] (-3.496,3.095) circle (0.028);
+  \draw[dzUn, semithick] (-3.400,3.0) -- (-3.400,2.942); \fill[dzUn] (-3.400,2.942) circle (0.028);
+  \draw[dzUn, semithick] (-3.304,3.0) -- (-3.304,3.016); \fill[dzUn] (-3.304,3.016) circle (0.028);
+  \draw[dzUn, semithick] (-3.208,3.0) -- (-3.208,3.012); \fill[dzUn] (-3.208,3.012) circle (0.028);
+  \draw[dzUn, semithick] (-3.112,3.0) -- (-3.112,2.976); \fill[dzUn] (-3.112,2.976) circle (0.028);
+  \draw[dzUn, semithick] (-3.017,3.0) -- (-3.017,3.023); \fill[dzUn] (-3.017,3.023) circle (0.028);
+  \draw[dzUn, semithick] (-2.921,3.0) -- (-2.921,2.986); \fill[dzUn] (-2.921,2.986) circle (0.028);
+  \draw[dzUn, semithick] (-2.825,3.0) -- (-2.825,3.004); \fill[dzUn] (-2.825,3.004) circle (0.028);
+  \draw[thin, dzAide] (0.838,1.153) -- (-1.30,2.85);
+  \draw[thin, fill=white] (-1.975,2.850) rectangle (-0.625,3.750); \draw[thin, black!40] (-1.975,3.3) -- (-0.625,3.3);
+  \draw[dzUn, semithick] (-1.875,3.3) -- (-1.875,3.700); \fill[dzUn] (-1.875,3.700) circle (0.028);
+  \draw[dzUn, semithick] (-1.779,3.3) -- (-1.779,3.476); \fill[dzUn] (-1.779,3.476) circle (0.028);
+  \draw[dzUn, semithick] (-1.683,3.3) -- (-1.683,3.230); \fill[dzUn] (-1.683,3.230) circle (0.028);
+  \draw[dzUn, semithick] (-1.587,3.3) -- (-1.587,3.140); \fill[dzUn] (-1.587,3.140) circle (0.028);
+  \draw[dzUn, semithick] (-1.492,3.3) -- (-1.492,3.198); \fill[dzUn] (-1.492,3.198) circle (0.028);
+  \draw[dzUn, semithick] (-1.396,3.3) -- (-1.396,3.300); \fill[dzUn] (-1.396,3.300) circle (0.028);
+  \draw[dzUn, semithick] (-1.300,3.3) -- (-1.300,3.358); \fill[dzUn] (-1.300,3.358) circle (0.028);
+  \draw[dzUn, semithick] (-1.204,3.3) -- (-1.204,3.351); \fill[dzUn] (-1.204,3.351) circle (0.028);
+  \draw[dzUn, semithick] (-1.108,3.3) -- (-1.108,3.312); \fill[dzUn] (-1.108,3.312) circle (0.028);
+  \draw[dzUn, semithick] (-1.012,3.3) -- (-1.012,3.282); \fill[dzUn] (-1.012,3.282) circle (0.028);
+  \draw[dzUn, semithick] (-0.917,3.3) -- (-0.917,3.277); \fill[dzUn] (-0.917,3.277) circle (0.028);
+  \draw[dzUn, semithick] (-0.821,3.3) -- (-0.821,3.290); \fill[dzUn] (-0.821,3.290) circle (0.028);
+  \draw[dzUn, semithick] (-0.725,3.3) -- (-0.725,3.304); \fill[dzUn] (-0.725,3.304) circle (0.028);
+  \draw[thin, dzAide] (1.117,1.537) -- (1.30,2.85);
+  \draw[thin, fill=white] (0.625,2.850) rectangle (1.975,3.750); \draw[thin, black!40] (0.625,3.3) -- (1.975,3.3);
+  \draw[dzUn, semithick] (0.725,3.3) -- (0.725,3.700); \fill[dzUn] (0.725,3.700) circle (0.028);
+  \draw[dzUn, semithick] (0.821,3.3) -- (0.821,3.535); \fill[dzUn] (0.821,3.535) circle (0.028);
+  \draw[dzUn, semithick] (0.917,3.3) -- (0.917,3.176); \fill[dzUn] (0.917,3.176) circle (0.028);
+  \draw[dzUn, semithick] (1.012,3.3) -- (1.012,2.920); \fill[dzUn] (1.012,2.920) circle (0.028);
+  \draw[dzUn, semithick] (1.108,3.3) -- (1.108,2.976); \fill[dzUn] (1.108,2.976) circle (0.028);
+  \draw[dzUn, semithick] (1.204,3.3) -- (1.204,3.300); \fill[dzUn] (1.204,3.300) circle (0.028);
+  \draw[dzUn, semithick] (1.300,3.3) -- (1.300,3.624); \fill[dzUn] (1.300,3.624) circle (0.028);
+  \draw[dzUn, semithick] (1.396,3.3) -- (1.396,3.680); \fill[dzUn] (1.396,3.680) circle (0.028);
+  \draw[dzUn, semithick] (1.492,3.3) -- (1.492,3.424); \fill[dzUn] (1.492,3.424) circle (0.028);
+  \draw[dzUn, semithick] (1.588,3.3) -- (1.588,3.065); \fill[dzUn] (1.588,3.065) circle (0.028);
+  \draw[dzUn, semithick] (1.683,3.3) -- (1.683,2.900); \fill[dzUn] (1.683,2.900) circle (0.028);
+  \draw[dzUn, semithick] (1.779,3.3) -- (1.779,3.065); \fill[dzUn] (1.779,3.065) circle (0.028);
+  \draw[dzUn, semithick] (1.875,3.3) -- (1.875,3.424); \fill[dzUn] (1.875,3.424) circle (0.028);
+  \draw[thin, dzAide] (1.814,1.318) -- (3.40,2.55);
+  \draw[thin, fill=white] (2.725,2.550) rectangle (4.075,3.450); \draw[thin, black!40] (2.725,3.0) -- (4.075,3.0);
+  \draw[dzUn, semithick] (2.825,3.0) -- (2.825,3.076); \fill[dzUn] (2.825,3.076) circle (0.028);
+  \draw[dzUn, semithick] (2.921,3.0) -- (2.921,3.073); \fill[dzUn] (2.921,3.073) circle (0.028);
+  \draw[dzUn, semithick] (3.017,3.0) -- (3.017,3.033); \fill[dzUn] (3.017,3.033) circle (0.028);
+  \draw[dzUn, semithick] (3.112,3.0) -- (3.112,2.961); \fill[dzUn] (3.112,2.961) circle (0.028);
+  \draw[dzUn, semithick] (3.208,3.0) -- (3.208,2.880); \fill[dzUn] (3.208,2.880) circle (0.028);
+  \draw[dzUn, semithick] (3.304,3.0) -- (3.304,2.825); \fill[dzUn] (3.304,2.825) circle (0.028);
+  \draw[dzUn, semithick] (3.400,3.0) -- (3.400,2.833); \fill[dzUn] (3.400,2.833) circle (0.028);
+  \draw[dzUn, semithick] (3.496,3.0) -- (3.496,2.925); \fill[dzUn] (3.496,2.925) circle (0.028);
+  \draw[dzUn, semithick] (3.592,3.0) -- (3.592,3.089); \fill[dzUn] (3.592,3.089) circle (0.028);
+  \draw[dzUn, semithick] (3.688,3.0) -- (3.688,3.274); \fill[dzUn] (3.688,3.274) circle (0.028);
+  \draw[dzUn, semithick] (3.783,3.0) -- (3.783,3.400); \fill[dzUn] (3.783,3.400) circle (0.028);
+  \draw[dzUn, semithick] (3.879,3.0) -- (3.879,3.382); \fill[dzUn] (3.879,3.382) circle (0.028);
+  \draw[dzUn, semithick] (3.975,3.0) -- (3.975,3.172); \fill[dzUn] (3.975,3.172) circle (0.028);
+  \Pole{(-1.900,0.000)}
+  \Pole{(-1.330,0.000)}
+  \Pole{(0.000,0.000)}
+  \Pole{(1.330,0.000)}
+  \Pole{(1.900,0.000)}
+  \Pole{(2.242,0.000)}
+  \Pole{(-1.153,0.838)}
+  \Pole{(0.838,1.153)}
+  \Pole{(1.117,1.537)}
+  \Pole{(1.814,1.318)}
+  \node at (-0.75,0.4) {stable}; \node at (-3.6,1.2) {instable}; \node[dzUn, right, inner sep=2pt] at (18:1.95) {$\abs{z}=1$};
+\end{tikzpicture}

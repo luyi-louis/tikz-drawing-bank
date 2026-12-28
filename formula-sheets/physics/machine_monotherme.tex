@@ -1,0 +1,9 @@
+% Machine à une seule source : elle reçoit du travail et cède de la chaleur
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \node[draw, thick, fill=dzTrois!15, minimum width=14mm, minimum height=5.5mm] (s) at (0,1.7) {$T_0$};
+  \node[draw, thick, fill=dzMatiere, circle, minimum size=11mm] (m) at (0,0) {fluide};
+  \draw[vecteur, dzDeux] (-1.9,0) -- (m) node[midway, above, black] {$W\geq0$}; \draw[vecteur, dzTrois] (m) -- (s) node[midway, right, black] {$Q\leq0$};
+\end{tikzpicture}

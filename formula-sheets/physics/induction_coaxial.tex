@@ -1,0 +1,8 @@
+% Câble coaxial en coupe : champ entre les conducteurs, couronne d'épaisseur dr
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait, fill=dzMatiereDeux] (0,0) circle (1.75); \draw[trait, fill=white] (0,0) circle (1.6); \fill[dzUn!18, even odd rule] (0,0) circle (1.22) (0,0) circle (1.05); \draw[dzUn, thin] (0,0) circle (1.22) (0,0) circle (1.05); \draw[trait, fill=dzMatiereDeux] (0,0) circle (0.5);
+  \draw[rayon, postaction={decorate, decoration={markings, mark=at position 0.12 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}, mark=at position 0.62 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (0,0) circle (0.78); \VersNous{(0,0)} \VersFond{(1.675,0)} \VersFond{(-1.675,0)} \node[font=\small] at (0.02,-0.32) {$i$};
+  \draw[fin, ->] (130:0.13) -- (130:0.5); \draw[fin] (130:0.4) -- (130:2.1) node[left, inner sep=2pt] {$R_1$}; \draw[fin, ->] (215:2.35) node[left, inner sep=2pt] {$R_2$} -- (215:1.6); \draw[fin] (320:1.135) -- (320:2.2) node[right, inner sep=2pt] {$r$, $\mathrm{d}r$}; \draw[fin, dzUn] (50:0.78) -- (50:2.05) node[right, inner sep=2pt] {$\vv B$};
+\end{tikzpicture}

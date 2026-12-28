@@ -1,0 +1,12 @@
+% Objet A dans l'eau vu de l'air : image virtuelle A' plus proche de la surface, HA' = HA / 1,33 dans les conditions de Gauss
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\n}{1.333}\pgfmathsetmacro{\h}{2.0}\pgfmathsetmacro{\hp}{\h/\n}
+  \fill[dzMatiere] (-1.6,0) rectangle (2.6,-2.4); \draw[trait] (-1.6,0) -- (2.6,0); \draw[axe optique] (0,-2.4) -- (0,1.3);
+  \foreach \t in {18}{ \pgfmathsetmacro{\x}{\h*tan(\t)}
+    \draw[rayon, fleche] (0,-\h) -- (0,1.0); \draw[rayon, fleche] (0,-\h) -- (\x,0); \draw[rayon, fleche=0.7] (\x,0) -- ($(\x,0)!-0.95!(0,-\hp)$); \draw[aide, dzDeux] (0,-\hp) -- (\x,0);}
+  \node[point] at (0,-\h) {}; \node[left] at (0,-\h) {$A$}; \node[point, fill=dzDeux] at (0,-\hp) {}; \node[left] at (0,-\hp) {$A'$};
+  \node[above left] at (0,0) {$H$}; \node[anchor=west] at (1.25,1.25) {vers l'œil};
+  \Milieu{(2.2,0.35)}{$n_2$} \Milieu{(2.2,-0.45)}{$n_1$}
+\end{tikzpicture}

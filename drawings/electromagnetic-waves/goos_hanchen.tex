@@ -1,0 +1,26 @@
+% Effet Goos-Hänchen : onde évanescente, plans d'égale amplitude et décalage du rayon réfléchi en réflexion totale
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % n1/n2 = 1,5, angle limite 41,8 degrés, i = 42 degrés ; l = longueur d'onde dans le vide, à l'échelle
+    \pgfmathsetmacro\i{42}\pgfmathsetmacro\n{1.5}\pgfmathsetmacro\l{1.2}
+    \pgfmathsetmacro\d{\l/(2*pi*sqrt((\n*sin(\i))^2-1))}% profondeur de pénétration : 1,85 l
+    \pgfmathsetmacro\s{2*\d*tan(\i)}% décalage, polarisation perpendiculaire : 3,33 l
+    \pgfmathsetmacro\a{4*\d/3}% points de contrôle sur les rayons prolongés : la courbe descend à la profondeur d
+    \fill[dzMatiere!60] (-2.5,0) rectangle (\s+2.3,2.1);
+    \draw[axe] (-2.5,0) -- (\s+3,0) node[right] {$z$};
+    \draw[axe] (0,-\d-1.3) -- (0,2.5) node[above] {$x$};
+    \newcommand{\Trajet}{(0,0) .. controls ({\a*tan(\i)},-\a) and ({\s-\a*tan(\i)},-\a) .. (\s,0)}
+    \begin{scope}
+        \clip \Trajet -- cycle;
+        \foreach \q in {1,...,5} \draw[semithick, dzQuatre] (0,{-\q*\d/6}) -- (\s,{-\q*\d/6});
+    \end{scope}
+    \begin{scope}\clip (-1,0.2) rectangle (\s/2,-\d-0.2); \draw[rayon, fleche=0.35] \Trajet;\end{scope}
+    \begin{scope}\clip (\s/2,0.2) rectangle (\s+1,-\d-0.2); \draw[rayon deux, fleche=0.72] \Trajet;\end{scope}
+    \draw[rayon, fleche] (90+\i:2.6) -- (0,0) node[pos=0.5, below left=-2pt] {$\overrightarrow{k_i}$};
+    \draw[rayon deux, fleche] (\s,0) -- ++(90-\i:2.6) node[pos=0.5, below right=-2pt] {$\overrightarrow{k_r}$};
+    \draw[aide] (\s,0) -- (\s,-\d-0.85) (\s/2,-\d) -- (\s+0.85,-\d);
+    \draw[cote] (0,-\d-0.7) -- (\s,-\d-0.7) node[midway, below] {$\approx$ quelques $\lambda$};
+    \draw[cote] (\s+0.7,0) -- (\s+0.7,-\d) node[midway, right] {$\approx$ quelques $\lambda$};
+    \Milieu{(-2.1,0.45)}{$n_1$} \Milieu{(-2.1,-0.45)}{$n_2$}
+\end{tikzpicture}

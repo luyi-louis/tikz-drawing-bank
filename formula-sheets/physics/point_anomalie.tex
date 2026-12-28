@@ -1,0 +1,9 @@
+% Anomalies : angle E au centre, lu sur le cercle de rayon a, et angle theta au foyer ; e = 0,6
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\a}{2.35}\pgfmathsetmacro{\e}{0.6}\pgfmathsetmacro{\b}{\a*sqrt(1-\e*\e)}\pgfmathsetmacro{\E}{68}\coordinate (C) at (0,0); \coordinate (F) at (\a*\e,0); \coordinate (M) at ({\a*cos(\E)},{\b*sin(\E)}); \coordinate (Q) at (\E:\a); \coordinate (P) at (\a,0);
+  \draw[aide] (C) circle (\a); \draw[trait] plot[domain=0:360, samples=100, smooth cycle] ({\a*cos(\x)},{\b*sin(\x)}); \draw[thin] (-\a,0) -- (P); \draw[aide] (Q) -- ({\a*cos(\E)},0); \draw[thick, dzUn] (C) -- (Q); \draw[thick, dzDeux] (F) -- (M) node[midway, right, inner sep=3pt] {$r$};
+  \draw[->, thick, dzUn] (0.5,0) arc[start angle=0, end angle=\E, radius=0.5]; \node[dzUn] at (\E/2:0.8) {$E$}; \pgfmathsetmacro{\t}{atan2(\b*sin(\E),\a*cos(\E)-\a*\e)}\draw[->, thick, dzDeux] ($(F)+(0.38,0)$) arc[start angle=0, end angle=\t, radius=0.38]; \node[dzDeux] at ($(F)+(38:0.62)$) {$\theta$};
+  \fill (M) circle (2.2pt) (F) circle (2.4pt) (C) circle (1.4pt) (Q) circle (1.6pt) (P) circle (1.6pt); \node[right, inner sep=5pt, yshift=1.2mm] at (M) {$M$}; \node[below, inner sep=4pt] at (F) {$F$}; \node[below, inner sep=4pt] at (C) {$C$}; \node[right, inner sep=3pt] at (P) {$P$}; \draw[aide] (0,0) -- (-140:\a); \node[fill=white, inner sep=1pt] at (-140:1.25) {$a$};
+\end{tikzpicture}

@@ -1,0 +1,27 @@
+% Jonction PN en polarisation directe : porteurs injectés et leur recombinaison dans les zones P et N
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+% Populations : racine de u fois exp(-u), u étant l'énergie comptée depuis le bord de bande, en kT
+\begin{tikzpicture}[dessin, declare function={
+    baisse(\s) = \s<-0.5 ? 0 : (\s<0 ? 2*(\s+0.5)^2 : (\s<0.5 ? 1-2*(0.5-\s)^2 : 1));}]% \s : position rapportée à la largeur de la zone, de 0 (côté P) à 1 (côté N)
+    \pgfmathsetmacro{\EC}{4.7}\pgfmathsetmacro{\EV}{2.4}\pgfmathsetmacro{\B}{0.765}\pgfmathsetmacro{\W}{1.2}\pgfmathsetmacro{\xo}{3.1}
+    \newcommand{\Population}[5]{% #1 style, #2 abscisse, #3 bord de bande, #4 sens de l'énergie, #5 largeur
+        \draw[#1] (#2,#3) -- plot[domain=0:2.1, samples=50, variable=\s] ({#2+#5*\s*exp(-\s*\s)/0.4289},{#3+#4*0.3*\s*\s}) -- (#2,{#3+#4*0.3*4.41}) -- cycle;}
+    \tikzset{electrons/.style={rayon, fill=dzUn!20}, trous/.style={rayon deux, fill=dzDeux!25}}
+    \draw[axe] (0,0) -- (0,6.5) node[above] {Énergie};
+    \draw[axe] (0,0) -- (6.6,0) node[right] {$x$};
+    \foreach \E/\n in {\EC/E_C, \EV/E_V} {
+        \draw[trait] plot[domain=0:6.3, samples=127, variable=\x] (\x,{\E-\B*baisse((\x-\xo)/\W)});
+        \node[left] at (0,\E) {$\n$};}
+    \Population{electrons}{0.25}{\EC}{1}{0.2} \Population{electrons}{2.1}{\EC}{1}{0.5} \Population{electrons}{5.3}{\EC-\B}{1}{0.95}
+    \Population{trous}{0.25}{\EV}{-1}{0.95} \Population{trous}{4.1}{\EV-\B}{-1}{0.5} \Population{trous}{5.85}{\EV-\B}{-1}{0.2}
+    \draw[transition, <->] (0.95,\EV+0.2) to[bend left=22] (2.2,\EC-0.2);
+    \draw[transition, <->] (4.3,{\EV-\B+0.2}) to[bend right=22] (5.55,{\EC-\B-0.2});
+    \node at (3.3,3.05) {Recombinaison};
+    \node[dzUn] at (3.7,6.2) {population d'$e^-$}; \node[dzDeux] at (2.3,1.0) {population de $h^+$};
+    % zones de recombinaison, de part et d'autre de la zone de charge d'espace
+    \foreach \a/\b/\n in {0.7/{\xo-\W/2}/P, {\xo+\W/2}/5.5/N} {
+        \draw[aide] ({\a},0) -- ({\a},-0.65) ({\b},0) -- ({\b},-0.65);
+        \draw[cote] ({\a},-0.55) -- ({\b},-0.55) node[midway, below] {ZDR--$\n$};}
+    \node[above right] at (0,0) {$P$}; \node[above left] at (6.45,0) {$N$};
+\end{tikzpicture}

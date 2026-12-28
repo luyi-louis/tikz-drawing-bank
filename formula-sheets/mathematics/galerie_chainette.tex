@@ -1,0 +1,7 @@
+% Chaînette y = a ch(x/a), a = 0,95 : longueur s = a sh(x/a) depuis le bas ; la parabole de même sommet et de même courbure en tireté
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe] (-2.2,0) -- (2.7,0) node[below] {$x$}; \draw[axe] (0,-0.3) -- (0,3.9) node[left] {$y$}; \draw[aide] plot[domain=-2.1:2.1, samples=50] (\x,{0.95+\x*\x/1.9}); \draw[rayon] plot[domain=-1.92:1.92, samples=80] (\x,{0.475*(exp(\x/0.95)+exp(-\x/0.95))}); \draw[rayon trois, very thick] plot[domain=0:1.45, samples=40] (\x,{0.475*(exp(\x/0.95)+exp(-\x/0.95))}); \node[dzTrois] at (0.75,1.75) {$s$};
+  \draw[vecteur, dzDeux] (1.45,2.289) -- ++(65.48:1.0) node[right, inner sep=10pt] {$\vv F$}; \draw[vecteur, dzDeux] (0,0.95) -- (-0.95,0.95) node[below, inner sep=3pt] {$\vv{F_0}$}; \node[point] at (1.45,2.289) {}; \node[right, inner sep=5pt] at (1.45,2.239) {$M$}; \node[below right, inner sep=2pt] at (0,0.95) {$a$};
+\end{tikzpicture}

@@ -1,0 +1,24 @@
+% Figure de bruit d'un amplificateur indépendant de la phase, n_sp = 1, en fonction du gain et de l'écart-type du nombre de photons d'entrée ; calculé
+% Copyright 2021-2026 ℓouis ; tracé avec Claude (Opus 5.6), 2026-12-28 ; NF = 10 log[1 + (1 - 1/G)(1 + <n>)/Dn^2], <n> = P Dt/(h nu), Dt = 1 s, nu = 193,4 THz
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % nombres de photons en unités de 1e16, écarts-types en unités de 1e8 : le rapport <n>/Dn^2 garde sa valeur, le 1 de 1 + <n> est négligeable (1e-17)
+    \tikzset{declare function={figbruit(\G,\n,\d)=10*ln(1+(1-1/\G)*\n/(\d*\d))/ln(10);}}
+    \pgfplotsset{panneau/.style={graphetechnique, scale only axis, width=5.82cm, height=3.6cm, ymin=0, ymax=10, ytick distance=2, minor y tick num=3, samples=121, smooth}}
+    \tikzset{etiquette/.style={fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}}
+    \begin{axis}[panneau, name=a, xmin=1, xmax=10, xtick={2,4,6,8,10}, minor x tick num=3, xlabel={Gain $G$ [–]}, ylabel={Figure de bruit [dB]}]
+        \addplot[courbea, domain=1:10] {figbruit(x,7.803,1)};
+        \addplot[courbeb, domain=1:10] {figbruit(x,7.803,2.793)};
+        \addplot[courbec, domain=1:10] {figbruit(x,7.803,5)};
+        \node[etiquette, text=oiBleu, anchor=north east] at (axis cs:9.9,8.55) {$\Delta n_{in}=1\d10^{8}$};
+        \node[etiquette, text=oiVermillon, anchor=south east] at (axis cs:9.9,3.1) {$2{,}8\d10^{8}$ (état cohérent)};
+        \node[etiquette, text=oiVert, anchor=south east] at (axis cs:9.9,1.3) {$5\d10^{8}$};
+    \end{axis}
+    \begin{axis}[panneau, at={(a.south east)}, anchor=south west, xshift=16mm, xmin=1, xmax=5, xtick distance=1, minor x tick num=4, xlabel={Écart-type $\Delta n_{in}$ [$10^{8}$ photons]}, ylabel={Figure de bruit [dB]}]
+        \addplot[black, line width=1.2pt, domain=1:5] {figbruit(10,7.803,x)};\addlegendentry{10 mW}
+        \addplot[courbed, domain=1:5] {figbruit(10,3.902,x)};\addlegendentry{5 mW}
+        \addplot[only marks, mark=*, mark size=1.8pt, black] coordinates {(2.793,2.788) (1.975,2.788)};\addlegendentry{état cohérent}
+    \end{axis}
+    \node[anchor=south, font=\small] at ([yshift=1mm]a.north) {(a) 10 mW pendant 1 s};
+    \node[anchor=south, font=\small] at ([yshift=1mm]current axis.north) {(b) $G=10$, durée 1 s};
+\end{tikzpicture}

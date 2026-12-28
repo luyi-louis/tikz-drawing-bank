@@ -1,0 +1,8 @@
+% Section quelconque : élément dS à la distance y de l'axe Gz, à la distance r de G
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiere, scale=1.2] plot[smooth cycle] coordinates {(1.606,0.000) (1.479,0.323) (1.243,0.575) (0.950,0.744) (0.640,0.876) (0.327,1.017) (0.000,1.150) (-0.354,1.205) (-0.732,1.115) (-1.101,0.882) (-1.403,0.575) (-1.582,0.272) (-1.606,0.000) (-1.479,-0.272) (-1.243,-0.575) (-0.950,-0.882) (-0.640,-1.115) (-0.327,-1.205) (-0.000,-1.150) (0.354,-1.017) (0.732,-0.876) (1.101,-0.744) (1.403,-0.575) (1.582,-0.323)}; \draw[axe] (-2.3,0) -- (2.6,0) node[below, inner sep=3pt] {$z$}; \draw[axe] (0,-1.7) -- (0,2.0) node[left, inner sep=3pt] {$y$};
+  \draw[thin, fill=dzDeux!60] (0.60,0.51) rectangle (0.78,0.69); \node[right, inner sep=2pt] at (0.78,0.66) {$\dd S$}; \draw[thin, dzUn] (0,0) -- (0.69,0.60) node[midway, above left, inner sep=1pt] {$r$}; \draw[thin, dashed, dzAide] (0.69,0.51) -- (0.69,0) (1.28,0.60) -- (1.45,0.60); \draw[thin, <->, dzTrois] (1.4,0.0) -- (1.4,0.60); \node[dzTrois, right, inner sep=2pt] at (1.4,0.28) {$y$}; \fill (0,0) circle (1.4pt) node[below left, inner sep=2pt] {$G$};
+\end{tikzpicture}

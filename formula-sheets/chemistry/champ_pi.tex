@@ -1,0 +1,41 @@
+% Effet des orbitales pi du ligand sur Delta_o : un donneur relève t2g, un accepteur l'abaisse
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[very thick, black] (-0.299,0.700) -- (-0.041,0.700);
+  \draw[very thick, black] (0.041,0.700) -- (0.299,0.700);
+  \draw[very thick, dzUn] (-0.469,-0.450) -- (-0.211,-0.450);
+  \draw[very thick, dzUn] (-0.129,-0.450) -- (0.129,-0.450);
+  \draw[very thick, dzUn] (0.211,-0.450) -- (0.469,-0.450);
+  \draw[<->, thick, dzTrois] (0.680,-0.45) -- (0.680,0.7) node[midway, right, inner sep=2pt] {$\Delta_o$};
+  \node[inner sep=0pt] at (0.000,2.350) {\footnotesize donneur $\pi$};
+  \node[inner sep=0pt] at (0.000,-2.250) {\footnotesize $\mathrm{Cl^-}$, $\mathrm{F^-}$, $\mathrm{HO^-}$};
+  \draw[very thick, dzDeux] (-0.469,-1.500) -- (-0.211,-1.500);
+  \draw[very thick, dzDeux] (-0.129,-1.500) -- (0.129,-1.500);
+  \draw[very thick, dzDeux] (0.211,-1.500) -- (0.469,-1.500);
+  \node[right, inner sep=1pt] at (0.620,-1.500) {\footnotesize $\pi$, pleine};
+  \draw[very thick, black] (2.051,0.700) -- (2.309,0.700);
+  \draw[very thick, black] (2.391,0.700) -- (2.649,0.700);
+  \draw[very thick, dzUn] (1.881,-0.750) -- (2.139,-0.750);
+  \draw[very thick, dzUn] (2.221,-0.750) -- (2.479,-0.750);
+  \draw[very thick, dzUn] (2.561,-0.750) -- (2.819,-0.750);
+  \draw[<->, thick, dzTrois] (3.030,-0.75) -- (3.030,0.7) node[midway, right, inner sep=2pt] {$\Delta_o$};
+  \node[inner sep=0pt] at (2.350,2.350) {\footnotesize $\sigma$ seule};
+  \node[inner sep=0pt] at (2.350,-2.250) {\footnotesize $\mathrm{NH_3}$, en};
+  \draw[very thick, black] (4.401,0.700) -- (4.659,0.700);
+  \draw[very thick, black] (4.741,0.700) -- (4.999,0.700);
+  \draw[very thick, dzUn] (4.231,-1.100) -- (4.489,-1.100);
+  \draw[very thick, dzUn] (4.571,-1.100) -- (4.829,-1.100);
+  \draw[very thick, dzUn] (4.911,-1.100) -- (5.169,-1.100);
+  \draw[<->, thick, dzTrois] (5.380,-1.1) -- (5.380,0.7) node[midway, right, inner sep=2pt] {$\Delta_o$};
+  \node[inner sep=0pt] at (4.700,2.350) {\footnotesize accepteur $\pi$};
+  \node[inner sep=0pt] at (4.700,-2.250) {\footnotesize $\mathrm{CO}$, $\mathrm{CN^-}$, phen};
+  \draw[very thick, dzDeux] (4.231,1.750) -- (4.489,1.750);
+  \draw[very thick, dzDeux] (4.571,1.750) -- (4.829,1.750);
+  \draw[very thick, dzDeux] (4.911,1.750) -- (5.169,1.750);
+  \node[right, inner sep=1pt] at (5.320,1.750) {\footnotesize $\pi^*$, vide};
+  \draw[aide] (0.5,-0.45) -- (1.85,-0.75) (3.35,-0.75) -- (4.2,-1.1);
+  \node[left, inner sep=2pt] at (-0.600,0.700) {\footnotesize $e_g^*$};
+  \node[left, inner sep=2pt] at (-0.600,-0.450) {\footnotesize $t_{2g}$};
+\end{tikzpicture}

@@ -1,0 +1,9 @@
+% Mesure de la puissance d'une charge à trois fils par deux wattmètres, le fil 3 servant de référence commune
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thick, fill=gray!15] (4.5,-0.4) rectangle (5.5,2.4); \node[rotate=90] at (5,1) {charge}; \foreach \y/\n in {2/1,1/2,0/3} { \draw (0,\y) node[ocirc] {} node[left] {$\n$} -- (4.5,\y); }
+  \node[draw, thick, circle, fill=white, minimum size=7mm, inner sep=0pt] (A) at (1.3,2) {$W_1$}; \node[draw, thick, circle, fill=white, minimum size=7mm, inner sep=0pt] (B) at (2.6,1) {$W_2$}; \draw (A.south) -- (1.3,1.12) arc[start angle=90, end angle=-90, radius=0.12] -- (1.3,0) node[circ] {} (B.south) -- (2.6,0) node[circ] {};
+  \draw[fleche courant] (3.4,2) -- (3.9,2) node[midway, above=1pt] {$i_1$}; \draw[fleche courant] (3.4,1) -- (3.9,1) node[midway, above=1pt] {$i_2$}; \draw[fleche tension] (0.65,0.12) -- (0.65,1.88) node[pos=0.7, left] {$u_{13}$}; \draw[fleche tension] (3.2,0.1) -- (3.2,0.9) node[midway, right] {$u_{23}$};
+\end{tikzpicture}

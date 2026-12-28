@@ -1,0 +1,32 @@
+% Atome d'hydrogène : positions du noyau (r_n), de l'électron (r_e) et du barycentre (r_G), placé sur le segment qui les joint ; angles theta et phi du noyau
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-.4226cm,-.31cm)}, y={(.9063cm,-.1445cm)}, z={(0cm,.9397cm)}]
+    % noyau : distance, theta, phi ; électron : idem ; rapport des masses du dessin (1836 en réalité : G serait presque confondu avec le noyau, à r/1837 de lui)
+    \pgfmathsetmacro{\Rn}{4.0}\pgfmathsetmacro{\tn}{33}\pgfmathsetmacro{\fn}{50}
+    \pgfmathsetmacro{\Re}{6.4}\pgfmathsetmacro{\te}{58}\pgfmathsetmacro{\fe}{82}\pgfmathsetmacro{\rap}{2}
+    \pgfmathsetmacro{\xn}{\Rn*sin(\tn)*cos(\fn)}\pgfmathsetmacro{\yn}{\Rn*sin(\tn)*sin(\fn)}\pgfmathsetmacro{\zn}{\Rn*cos(\tn)}
+    \pgfmathsetmacro{\xe}{\Re*sin(\te)*cos(\fe)}\pgfmathsetmacro{\ye}{\Re*sin(\te)*sin(\fe)}\pgfmathsetmacro{\ze}{\Re*cos(\te)}
+    \pgfmathsetmacro{\xg}{(\rap*\xn+\xe)/(\rap+1)}\pgfmathsetmacro{\yg}{(\rap*\yn+\ye)/(\rap+1)}\pgfmathsetmacro{\zg}{(\rap*\zn+\ze)/(\rap+1)}
+    \SphereReperage{1.9}
+    \draw[axe] (0,0,0) -- (4.4,0,0) node[below left=-2pt] {$x$};
+    \draw[axe] (0,0,0) -- (0,6.9,0) node[right] {$y$};
+    \draw[axe] (0,0,0) -- (0,0,4.4) node[above] {$z$};
+    \coordinate (O) at (0,0,0); \coordinate (N) at (\xn,\yn,\zn); \coordinate (E) at (\xe,\ye,\ze); \coordinate (G) at (\xg,\yg,\zg);
+    % projections dans le plan (x, y)
+    \draw[aide] (N) -- (\xn,\yn,0) -- (O); \draw[aide] (E) -- (\xe,\ye,0) -- (O); \draw[aide, dzUn!70] (G) -- (\xg,\yg,0) -- (O);
+    % angles du noyau
+    \draw[thin, ->] plot[domain=0:\tn, samples=25, variable=\t] ({1.9*sin(\t)*cos(\fn)},{1.9*sin(\t)*sin(\fn)},{1.9*cos(\t)});
+    \node at ({1.45*sin(\tn*.6)*cos(\fn)},{1.45*sin(\tn*.6)*sin(\fn)},{1.45*cos(\tn*.6)}) {$\theta$};
+    \draw[thin, ->] plot[domain=0:\fn, samples=25, variable=\t] ({1.9*cos(\t)},{1.9*sin(\t)},0);
+    \node at ({1.35*cos(\fn*.42)},{1.35*sin(\fn*.42)},0) {$\varphi$};
+    % les deux corps et leur barycentre
+    \draw[aide] (N) -- (E);
+    \node[circle, draw, thick, fill=dzMatiereDeux, inner sep=0pt, minimum size=8mm] (n) at (N) {};
+    \node[circle, draw, thick, fill=dzMatiereDeux, inner sep=0pt, minimum size=4mm] (e) at (E) {};
+    \draw[vecteur] (O) -- (n) node[pos=.95, left=3pt, yshift=1.7mm] {$\vec r_n$};
+    \draw[vecteur] (O) -- (e) node[pos=.62, below right=1pt] {$\vec r_e$};
+    \draw[vecteur, dzUn] (O) -- (G) node[pos=.66, below right=0pt] {$\vec r_G$};
+    \node[point, dzUn] at (G) {}; \node[dzUn, above right=1pt] at (G) {$G$};
+    \node[above=1pt] at (n.north) {noyau}; \node[right=1pt] at (e.east) {électron};
+\end{tikzpicture}

@@ -1,0 +1,22 @@
+% Coordonnées sphériques (r, theta, psi) d'un point M et base locale (e_r, e_theta, e_psi) : theta depuis l'axe z, psi depuis l'axe x
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-.4226cm,-.31cm)}, y={(.9063cm,-.1445cm)}, z={(0cm,.9397cm)}]
+    \pgfmathsetmacro{\r}{2.3}\pgfmathsetmacro{\t}{42}\pgfmathsetmacro{\f}{58}% r, theta, psi de M
+    \pgfmathsetmacro{\mx}{\r*sin(\t)*cos(\f)}\pgfmathsetmacro{\my}{\r*sin(\t)*sin(\f)}\pgfmathsetmacro{\mz}{\r*cos(\t)}
+    \SphereReperage{\r}
+    % méridien psi = 0, avant de t = -21,9 à 158,1 degrés
+    \draw[thin, dzAide, draw opacity=.75] plot[domain=-21.9:158.1, samples=61, variable=\u] ({\r*sin(\u)},0,{\r*cos(\u)});
+    \draw[thin, dashed, dzAide, draw opacity=.75] plot[domain=158.1:338.1, samples=61, variable=\u] ({\r*sin(\u)},0,{\r*cos(\u)});
+    \draw[axe] (0,0,0) -- (4.5,0,0) node[below left=-2pt] {$x$}; \draw[axe] (0,0,0) -- (0,3.2,0) node[right=-1pt] {$y$}; \draw[axe] (0,0,0) -- (0,0,3.3) node[above=-1pt] {$z$};
+    % méridien et parallèle de M, projection sur le plan xOy
+    \draw[aide] plot[domain=0:90, samples=41, variable=\u] ({\r*sin(\u)*cos(\f)},{\r*sin(\u)*sin(\f)},{\r*cos(\u)}) -- (0,0,0) (\mx,\my,0) -- (\mx,\my,\mz);
+    \draw[aide] plot[domain=0:\f, samples=31, variable=\u] ({\r*sin(\t)*cos(\u)},{\r*sin(\t)*sin(\u)},\mz);
+    \draw[trait] (0,0,0) -- (\mx,\my,\mz) node[pos=.5, below right=-2pt] {$r$};
+    \draw[thin, ->] plot[domain=0:\t, samples=25, variable=\u] ({.8*sin(\u)*cos(\f)},{.8*sin(\u)*sin(\f)},{.8*cos(\u)}); \node at ({1.08*sin(\t/2)*cos(\f)},{1.08*sin(\t/2)*sin(\f)},{1.08*cos(\t/2)}) {$\theta$};
+    \draw[thin, ->] plot[domain=0:\f, samples=25, variable=\u] ({.75*cos(\u)},{.75*sin(\u)},0); \node at ({1.3*cos(\f/2)},{1.3*sin(\f/2)},0) {$\psi$};
+    \draw[vecteur, dzUn] (\mx,\my,\mz) -- ({(\r+.9)*sin(\t)*cos(\f)},{(\r+.9)*sin(\t)*sin(\f)},{(\r+.9)*cos(\t)}) node[above=-1pt] {$\overrightarrow{e_r}$};
+    \draw[vecteur, dzDeux] (\mx,\my,\mz) -- ({\mx+.9*cos(\t)*cos(\f)},{\my+.9*cos(\t)*sin(\f)},{\mz-.9*sin(\t)}) node[right=1pt] {$\overrightarrow{e_\theta}$};
+    \draw[vecteur, dzTrois] (\mx,\my,\mz) -- ({\mx-.9*sin(\f)},{\my+.9*cos(\f)},\mz) node[right=0pt] {$\overrightarrow{e_\psi}$};
+    \node[point] at (\mx,\my,\mz) {}; \node[xshift=4.3mm, yshift=-1.7mm] at (\mx,\my,\mz) {$M$}; \node[above left=-1pt] at (0,0,0) {$O$};
+\end{tikzpicture}

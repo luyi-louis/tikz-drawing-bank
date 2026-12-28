@@ -1,0 +1,20 @@
+% version corrigée : 100 (1 - sqrt(1 - q (1 + x))), q = 2 sqrt(2 Delta)/(a ko nc) = 6.0450e-4 ; nc 1,460, Delta 0,001, a 25 um, lambda 1,55 um, V = 6,617
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+% borne des modes guidés : 100 (1 - sqrt(1 - 2 Delta)) = 0,100 % à m+n = V/2 - 1 = 2,31
+\begin{tikzpicture}
+    \begin{axis}[graphetechnique, minor x tick num=4, minor y tick num=4,
+        xmin=0, xmax=6, ymin=0, ymax=0.25, xtick distance=1, ytick distance=0.05,
+        y tick label style={/pgf/number format/.cd, fixed, fixed zerofill, precision=2},
+        xlabel={Mode $m+n$ [--]}, ylabel={$(k_on_c-\beta_{mn})/(k_on_c)$ [\%]},
+        legend pos=north west]
+        \addplot[oiBleu, dash pattern=on 1.5pt off 3pt, line width=1.2pt, forget plot, domain=0:6, samples=61] {100*(1-sqrt(1-6.0450e-4*(1+x)))};
+        \addplot[oiBleu, only marks, mark=*, mark size=2.2pt] coordinates {(0,0.03023) (1,0.06047) (2,0.09072)};
+        \addlegendentry{guided modes}
+        \addplot[oiVermillon, only marks, mark=square*, mark size=2pt, mark options={fill=white, line width=0.9pt}] coordinates {(3,0.12098) (4,0.15124) (5,0.18152) (6,0.21180)};
+        \addlegendentry{not guided, $\beta_{mn}<k_on_g$}
+        \draw[black, dash pattern=on 4pt off 2pt, line width=0.6pt] (axis cs:0,0.10005) -- (axis cs:6,0.10005) (axis cs:2.31,0) -- (axis cs:2.31,0.10005);
+        \node[anchor=south east, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt, font=\small] at (axis cs:5.93,0.103) {$\beta=k_on_g$ : o.1o\,\%};
+        \node[anchor=west, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt, font=\small] at (axis cs:2.36,0.03) {$m+n=V/2-1=2.31$};
+    \end{axis}
+\end{tikzpicture}

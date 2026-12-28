@@ -1,0 +1,8 @@
+% Les quatre torseurs de la mécanique et ce qui les relie : inertie, dérivée, principe fondamental, comoments
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, b/.style={boite, minimum width=27mm, minimum height=14mm}]
+  \node[b] (V) at (0,0) {cinématique\\[3pt] $\vv\omega,\ \vv{v_A}$}; \node[b] (C) at (4.7,0) {cinétique\\[3pt] $m\,\vv{v_G},\ \vv{\sigma_A}$}; \node[b] (D) at (4.7,-2.7) {dynamique\\[3pt] $m\,\vv{a_G},\ \vv{\delta_A}$}; \node[b] (T) at (0,-2.7) {actions\\[3pt] $\vv R,\ \vv{\mathcal M_A}$};
+  \draw[vecteur] (V) -- (C) node[midway, above, inner sep=3pt] {$m,\ I_A$}; \draw[vecteur] (C) -- (D) node[midway, right, inner sep=4pt] {$\dfrac{\dd}{\dd t}$};
+  \draw[very thick, <->, dzTrois] (T) -- (D) node[midway, below, inner sep=3pt] {PFD}; \draw[very thick, dzUn] (V) -- (T) node[midway, left, inner sep=4pt] {$\mathcal P$}; \draw[thick, dzUn] (V.north) to[out=35, in=145] node[midway, above, inner sep=3pt] {$2\,E_c$} (C.north);
+\end{tikzpicture}

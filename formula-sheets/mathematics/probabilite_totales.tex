@@ -1,0 +1,16 @@
+% Probabilités totales : B découpé par un système complet A1 à A4 ; arbre pondéré, chemins menant à B en bleu
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}
+    \clip (0,0) rectangle (4.8,3); \fill[dzUn!25] (2.4,1.45) ellipse (1.95 and 0.95);
+  \end{scope}
+  \draw[trait] (0,0) rectangle (4.8,3); \draw[thin] (0.9,0) -- (0.9,3) (2.4,0) -- (2.4,3) (3.9,0) -- (3.9,3); \draw[trait, dzUn] (2.4,1.45) ellipse (1.95 and 0.95);
+  \foreach \x/\n in {0.45/1,1.65/2,3.15/3,4.35/4} {\node at (\x,2.72) {$A_\n$};} \node[font=\footnotesize] at (1.65,1.45) {$B\cap A_2$}; \node[font=\footnotesize] at (3.15,1.45) {$B\cap A_3$}; \node[anchor=south west] at (0,3) {$\Omega$}; \node[dzUn] at (3.2,0.27) {$B$};
+  \begin{scope}[shift={(6.6,1.5)}]
+    \coordinate (O) at (0,0); \node (A) at (2.4,1) {$A$}; \node (Ab) at (2.4,-1) {$\overline{A}$};
+    \node (B1) at (5.1,1.5) {$B$}; \node (B2) at (5.1,0.5) {$\overline{B}$}; \node (B3) at (5.1,-0.5) {$B$}; \node (B4) at (5.1,-1.5) {$\overline{B}$};
+    \draw[trait, dzUn] (O) -- (A) node[midway, above left=-1mm, black] {$\mathbb{P}(A)$}; \draw[trait, dzUn] (O) -- (Ab) node[midway, below left=-1mm, black] {$\mathbb{P}(\overline{A})$};
+    \draw[trait, dzUn] (A) -- (B1) node[midway, above, black] {$\mathbb{P}_A(B)$}; \draw[thin] (A) -- (B2); \draw[trait, dzUn] (Ab) -- (B3) node[midway, above, black] {$\mathbb{P}_{\overline{A}}(B)$}; \draw[thin] (Ab) -- (B4); \node[point] at (O) {};
+  \end{scope}
+\end{tikzpicture}

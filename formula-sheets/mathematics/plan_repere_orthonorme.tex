@@ -1,0 +1,9 @@
+% Repère orthonormé direct du plan et coordonnées de M
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe] (-0.4,0) -- (4.2,0) node[below] {$x$}; \draw[axe] (0,-0.4) -- (0,3.2) node[left] {$y$}; \draw[aide] (3.2,0) -- (3.2,2.4) -- (0,2.4);
+  \draw[vecteur, dzUn] (0,0) -- (1,0) node[midway, below] {$\vv{i}$}; \draw[vecteur, dzUn] (0,0) -- (0,1) node[midway, left] {$\vv{j}$};
+  \draw[rayon deux, ->] (0,0) -- (3.2,2.4); \node[point, label=above right:$M$] at (3.2,2.4) {}; \node[below] at (3.2,0) {$x_M$}; \node[left] at (0,2.4) {$y_M$};
+  \draw[->, fin] (0.55,0) arc (0:90:0.55); \node at (62:0.85) {$+\frac{\pi}{2}$}; \node[below left] at (0,0) {$O$};
+\end{tikzpicture}

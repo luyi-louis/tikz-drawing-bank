@@ -1,0 +1,8 @@
+% Trois cercles de Mohr pour les contraintes principales 60, 20 et -40 MPa : l'état d'une facette quelconque est dans la zone grise
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzMatiere] (0.37037037037037035,0) circle (1.8518518518518516); \fill[white] (1.4814814814814814,0) circle (0.7407407407407407) (-0.37037037037037035,0) circle (1.1111111111111112); \draw[rayon] (0.37037037037037035,0) circle (1.8518518518518516); \draw[rayon deux] (1.4814814814814814,0) circle (0.7407407407407407); \draw[rayon trois] (-0.37037037037037035,0) circle (1.1111111111111112);
+  \draw[axe] (-1.9259259259259258,0) -- (3.333333333333333,0) node[below, inner sep=3pt] {$\sigma_n$}; \draw[axe] (0.0,-2.148148148148148) -- (0.0,2.3703703703703702) node[left, inner sep=3pt] {$\tau$}; \node[above right, inner sep=2pt] at (2.2222222222222223,0) {$\sigma_1$}; \node[above left, inner sep=2pt] at (0.7407407407407407,0) {$\sigma_2$}; \node[above left, inner sep=2pt] at (-1.4814814814814814,0) {$\sigma_3$}; \fill (2.2222222222222223,0) circle (1.5pt) (0.7407407407407407,0) circle (1.5pt) (-1.4814814814814814,0) circle (1.5pt); \draw[aide] (0.37037037037037035,1.8518518518518516) -- (2.962962962962963,1.8518518518518516); \draw[cote] (2.888888888888889,0) -- (2.888888888888889,1.8518518518518516) node[midway, right, inner sep=2pt] {$\tau_{max}$};
+\end{tikzpicture}

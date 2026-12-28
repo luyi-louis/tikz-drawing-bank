@@ -1,0 +1,34 @@
+% Jonction PN en polarisation inverse : les minoritaires passent, la barrière et la zone de charge d'espace grandissent
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+% Bandes : potentiel parabolique de part et d'autre de la jonction, largeur en racine de la barrière ; tireté : équilibre
+\begin{tikzpicture}[dessin, scale=0.85, declare function={
+    baisse(\s) = \s<-0.5 ? 0 : (\s<0 ? 2*(\s+0.5)^2 : (\s<0.5 ? 1-2*(0.5-\s)^2 : 1));}]% \s : position rapportée à la largeur de la zone, de 0 (côté P) à 1 (côté N)
+    \pgfmathsetmacro{\EC}{6.2}\pgfmathsetmacro{\EV}{4.2}\pgfmathsetmacro{\Vo}{1.25}\pgfmathsetmacro{\Wo}{2.4}% q.Vo = 1.25, largeur 2.4 à l'équilibre
+    \pgfmathsetmacro{\B}{2*\Vo}\pgfmathsetmacro{\W}{\Wo*sqrt(2)}% Va = -Vo
+    \newcommand{\Population}[5]{% #1 style, #2 abscisse, #3 bord de bande, #4 sens de l'énergie, #5 largeur ; racine de u fois exp(-u)
+        \draw[#1] (#2,#3) -- plot[domain=0:2.1, samples=50, variable=\s] ({#2+#5*\s*exp(-\s*\s)/0.4289},{#3+#4*0.3*\s*\s}) -- (#2,{#3+#4*0.3*4.41}) -- cycle;}
+    \tikzset{electrons/.style={rayon, fill=dzUn!20}, trous/.style={rayon deux, fill=dzDeux!25}}
+    \draw[axe] (0,0) -- (0,7.9) node[above] {Énergie};
+    \draw[axe] (0,0) -- (11,0) node[right] {$x$};
+    \foreach \E/\n in {\EC/E_C, \EV/E_V} {
+        \draw[aide] plot[domain=0:10.2, samples=205, variable=\x] (\x,{\E-\Vo*baisse((\x-4.2)/\Wo)});
+        \draw[trait] plot[domain=0:10.2, samples=205, variable=\x] (\x,{\E-\B*baisse((\x-4.2)/\W)});
+        \node[left] at (0,\E) {$\n$};}
+    \Population{electrons}{0.35}{\EC}{1}{0.25} \Population{electrons}{9.1}{\EC-\B}{1}{0.95}
+    \Population{trous}{0.35}{\EV}{-1}{0.95} \Population{trous}{9.25}{\EV-\B}{-1}{0.25}
+    % porteurs minoritaires
+    \node[point, dzUn, inner sep=2pt] (e) at (2.0,\EC+0.75) {};
+    \draw[rayon, ->] (e) to[out=0, in=100] (5.7,{\EC-\B+0.7});
+    \node[dzUn, above right] at (e) {$e^-$ minoritaires};
+    \node[point, dzDeux, inner sep=2pt] (h) at (6.2,{\EV-\B-0.5}) {};
+    \draw[rayon deux, ->] (h) to[out=175, in=-75] (2.75,{\EV-0.65});
+    \node[dzDeux] at (4.3,0.6) {$h^+$ minoritaires};
+    % barrière
+    \draw[aide] (5.9,\EC) -- (10.6,\EC) (10.2,{\EC-\B}) -- (10.6,{\EC-\B});
+    \draw[cote, dzTrois] (10.45,{\EC-\B}) -- (10.45,\EC) node[midway, right, align=left] {$q\cdot(V_o-V_a)$\\$V_a<o$};
+    % zone de charge d'espace
+    \foreach \s in {-1,1} \draw[aide] ({4.2+\s*\W/2},{\EV-(1+\s)/2*\B}) -- ({4.2+\s*\W/2},-0.65);
+    \draw[cote] ({4.2-\W/2},-0.55) -- ({4.2+\W/2},-0.55) node[midway, below] {$W_{indirect}\xrightarrow[V_a\,\searrow]{}\infty$};
+    \node[above right] at (0,0) {$P$}; \node[above left] at (10.7,0) {$N$};
+\end{tikzpicture}

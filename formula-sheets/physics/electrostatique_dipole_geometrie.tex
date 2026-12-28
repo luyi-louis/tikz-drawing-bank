@@ -1,0 +1,11 @@
+% Dipôle NP de moment p, point M repéré par r et theta, potentiel par les distances NM et PM
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\r}{3}\pgfmathsetmacro{\t}{50}\coordinate (O) at (0,0); \coordinate (P) at (0,0.6); \coordinate (N) at (0,-0.6); \coordinate (M) at ({\r*sin(\t)},{\r*cos(\t)});
+  \draw[axe optique] (0,-1.1) -- (0,2.5) node[left] {$z$}; \draw[trait] (O) -- (M) node[pos=0.3, below right, inner sep=1pt] {$r$}; \draw[aide] (P) -- (M) (N) -- (M);
+  \draw[->, fin] (0,1.15) arc[start angle=90, end angle=90-\t, radius=1.15]; \node at ({1.4*sin(\t/2)},{1.4*cos(\t/2)}) {$\theta$};
+  \draw[vecteur, dzTrois] (-0.5,-0.55) -- (-0.5,0.55) node[midway, left] {$\vv{p}$};
+  \draw[trait, fill=dzMatiere] (P) circle (0.17) (N) circle (0.17); \node[font=\footnotesize] at (P) {$+$}; \node[font=\footnotesize] at (N) {$-$}; \node[right=2mm] at (N) {$N$, $-q$}; \node[above left=0.5mm and 1.5mm] at (P) {$P$, $+q$}; \node[left, inner sep=3pt] at (O) {$O$}; \node[point] at (O) {}; \node[point] at (M) {};
+  \draw[vecteur, dzUn] (M) -- ++({sin(\t)*0.95},{cos(\t)*0.95}) node[above, inner sep=2pt] {$\vv{u_r}$}; \draw[vecteur, dzDeux] (M) -- ++({cos(\t)*0.95},{-sin(\t)*0.95}) node[right, inner sep=2pt] {$\vv{u_\theta}$}; \node[above left, inner sep=2pt] at (M) {$M$};
+\end{tikzpicture}

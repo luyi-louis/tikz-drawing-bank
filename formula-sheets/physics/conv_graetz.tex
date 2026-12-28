@@ -1,0 +1,14 @@
+% Pont de Graetz : D1 et D4 conduisent quand v > 0, D2 et D3 quand v < 0
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8}
+  \coordinate (G) at (0.9,1.5); \coordinate (H) at (2.3,2.9); \coordinate (Q) at (3.7,1.5); \coordinate (B) at (2.3,0.1);
+  \draw (G) to[D] (H) (Q) to[D] (H) (B) to[D] (G) (B) to[D] (Q);
+  \node at (1.25,2.55) {$D_1$}; \node at (3.35,2.55) {$D_3$}; \node at (1.25,0.45) {$D_2$}; \node at (3.35,0.45) {$D_4$};
+  \draw (0,3.4) node[ocirc] {} -- (0.9,3.4) -- (G) (0,-0.5) node[ocirc] {} -- (4,-0.5) -- (4,1.5) -- (Q);
+  \draw[fleche tension] (0,-0.3) -- (0,3.2) node[midway, left] {$v$};
+  \draw (H) -- (2.3,3.4) -- (4.7,3.4) to[R, l_=$R$] (4.7,-0.05) -- (4.15,-0.05) arc[start angle=0, end angle=180, radius=0.15] -- (2.3,-0.05) -- (B);
+  \draw[fleche tension] (5.1,1) -- (5.1,2.4) node[midway, right] {$u$};
+\end{tikzpicture}

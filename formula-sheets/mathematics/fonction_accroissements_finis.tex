@@ -1,0 +1,20 @@
+% Égalité des accroissements finis : en c1 et c2, tangente parallèle à la corde
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  % f(x) = L(x) + k (x-a)(x-b)(x-m), L : corde ; f'(c) = pente de la corde : 3 c^2 - 2 (a+b+m) c + ab + m(a+b) = 0
+
+  \pgfmathsetmacro{\a}{0.5}\pgfmathsetmacro{\b}{4.2}\pgfmathsetmacro{\m}{2.6}\pgfmathsetmacro{\k}{0.27}\pgfmathsetmacro{\p}{0.42}\pgfmathsetmacro{\ya}{0.6}
+  \pgfmathsetmacro{\r}{sqrt((\a+\b+\m)^2-3*(\a*\b+\m*(\a+\b)))}
+  \pgfmathsetmacro{\cu}{((\a+\b+\m)-\r)/3}\pgfmathsetmacro{\cd}{((\a+\b+\m)+\r)/3}
+  \pgfmathdeclarefunction*{faf}{1}{\pgfmathparse{\ya+\p*(#1-\a)+\k*(#1-\a)*(#1-\b)*(#1-\m)}}
+  \pgfmathsetmacro{\fu}{faf(\cu)}\pgfmathsetmacro{\fd}{faf(\cd)}\pgfmathsetmacro{\yb}{faf(\b)}
+  \draw[axe] (-0.3,0) -- (4.8,0) node[below] {$x$}; \draw[axe] (0,-0.3) -- (0,3.1) node[left] {$y$};
+  \draw[aide] (\a,0) -- (\a,\ya) -- (0,\ya) (\b,0) -- (\b,\yb) -- (0,\yb) (\cu,0) -- (\cu,\fu) (\cd,0) -- (\cd,\fd);
+  \draw[rayon deux] ({\a-0.35},{\ya-0.35*\p}) -- ({\b+0.35},{\yb+0.35*\p});
+  \draw[rayon] plot[domain=\a:\b, samples=70] (\x,{faf(\x)});
+  \foreach \c/\f in {\cu/\fu, \cd/\fd} {\draw[rayon trois] ({\c-0.8},{\f-0.8*\p}) -- ({\c+0.8},{\f+0.8*\p}); \node[point] at (\c,\f) {};}
+  \node[point] at (\a,\ya) {}; \node[point] at (\b,\yb) {};
+  \node[below] at (\a,0) {$a$}; \node[below] at (\b,0) {$b$}; \node[below] at (\cu,0) {$c_1$}; \node[below] at (\cd,0) {$c_2$};
+  \node[left] at (0,\ya) {$f(a)$}; \node[left] at (0,\yb) {$f(b)$};
+\end{tikzpicture}

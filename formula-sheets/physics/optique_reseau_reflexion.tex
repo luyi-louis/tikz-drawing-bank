@@ -1,0 +1,11 @@
+% Réseau en réflexion : incidence i = 15 degrés et angle de diffraction 38 degrés, comptés du même côté de la normale
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\i}{15}\pgfmathsetmacro{\t}{38}
+  \Hachures{(0,1.75)}{(0,-1.4)} \foreach \y in {-1.05,-0.35,0.35,1.05} \draw[very thick] (0,\y-0.28) -- (0,\y+0.28); \draw[very thick] (0,1.5) -- (0,1.75);
+  \draw[axe optique] (-0.6,0) -- (3.9,0) node[below left] {normale};
+  \foreach \y/\c in {0.7/dzTrois,0/dzUn}{ \draw[thick, \c, fleche=0.45] (0,\y) ++(\i:3.5) -- (0,\y); \draw[thick, \c, fleche=0.75] (0,\y) -- ++(\t:2.7);}
+  \draw[thin] (0:2.4) arc[start angle=0, end angle=\i, radius=2.4]; \node at (\i/2:2.65) {$i$}; \draw[thin] (0:1.2) arc[start angle=0, end angle=\t, radius=1.2]; \node at (24:1.45) {$\theta$};
+  \node[below] at (0.1,-1.45) {réseau};
+\end{tikzpicture}

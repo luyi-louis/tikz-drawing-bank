@@ -1,0 +1,11 @@
+% Forces d'inertie sur un solide : véhicule qui accélère, plateau qui tourne
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}
+    \draw[trait] (-1.3,0) -- (1.5,0); \Hachures{(-1.3,0)}{(1.5,0)} \draw[trait, fill=dzMatiere] (-1.1,0.45) rectangle (1.2,0.6); \foreach \x in {-0.7,0.8} {\draw[trait, fill=white] (\x,0.24) circle (0.23);} \draw[trait, fill=dzUn!12] (-0.35,0.6) rectangle (0.35,1.7); \fill (0,1.15) circle (1.6pt); \node[below, inner sep=3pt] at (0,1.15) {$G$}; \draw[vecteur, dzTrois] (0,1.15) -- (-1.15,1.15) node[above, inner sep=3pt] {$-m\,\vv{a_e}$}; \draw[vecteur, dzUn] (0.35,2.05) -- (1.35,2.05) node[midway, above, inner sep=3pt] {$\vv{a_e}$};
+  \end{scope}
+  \begin{scope}[xshift=4.3cm, yshift=0.55cm]
+    \draw[trait, fill=dzMatiere] (0,0) ellipse (1.75 and 0.45); \draw[axe optique] (0,-0.75) -- (0,1.7); \draw[thick, ->] (-0.26,1.3) arc[start angle=200, end angle=490, x radius=0.28, y radius=0.11]; \node[left, inner sep=3pt] at (-0.3,1.3) {$\omega$}; \draw[trait, fill=dzUn!12] (0.75,0.02) rectangle (1.25,0.95); \draw[aide] (0,0.5) -- (1.0,0.5); \fill (0,0.5) circle (1.4pt) (1.0,0.5) circle (1.6pt); \node[above left, inner sep=2pt] at (0,0.5) {$H$}; \node[below, inner sep=3pt] at (1.0,0.48) {$G$}; \draw[vecteur, dzTrois] (1.0,0.5) -- (2.25,0.5) node[above, inner sep=4pt] {$m\,\omega^2\,\vv{HG}$};
+  \end{scope}
+\end{tikzpicture}

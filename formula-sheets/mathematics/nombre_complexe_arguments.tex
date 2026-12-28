@@ -1,0 +1,7 @@
+% Argument principal : compté depuis l'axe réel positif, entre -pi exclu et pi compris
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe] (-2.2,0) -- (2.4,0) node[below] {$\operatorname{Re}$}; \draw[axe] (0,-1.9) -- (0,2.1) node[left] {$\operatorname{Im}$}; \draw[vecteur, dzUn] (0,0) -- (125:1.75) node[left] {$z$}; \draw[vecteur, dzDeux] (0,0) -- (-140:1.9) node[left] {$z'$};
+  \draw[thick, dzUn, ->] (0.6,0) arc (0:125:0.6); \node[dzUn] at (45:1.05) {$\arg z>0$}; \draw[thick, dzDeux, ->] (0.85,0) arc (0:-140:0.85); \node[dzDeux] at (-52:1.45) {$\arg z'<0$}; \node[above] at (-1.95,0) {$\pi$};
+\end{tikzpicture}

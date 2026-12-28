@@ -1,0 +1,7 @@
+% Lagrange : on suit une particule ; Euler : on regarde les vitesses en des points fixes. Écoulement en coin, psi = k x y, calculé
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\begin{scope}\draw[fin, dzUn] plot[domain=0.4:3.6, samples=50] ({\x},{1.2/\x}); \foreach \x/\n/\p in {0.5/t_0/right, 1.0/t_1/above right, 2.0/t_2/above right} {\pgfmathsetmacro{\y}{1.2/\x} \draw[vecteur, dzTrois] (\x,\y) -- ++({0.42*\x},{-0.42*\y}); \fill (\x,\y) circle (2.2pt); \node[\p, inner sep=4pt] at (\x,\y) {$\n$};} \draw[trait] (0,2.8) -- (0,0) -- (3.8,0); \Hachures{(0,2.8)}{(0,0)} \Hachures{(0,0)}{(3.8,0)} \node at (1.9,-0.65) {Lagrange : une particule, $\vv{OM}(t)$};\end{scope}
+  \begin{scope}[xshift=6cm]\foreach \x in {0.35,1.05,1.75,2.45,3.15} \foreach \y in {0.3,0.95,1.6,2.25} {\fill[black!60] (\x,\y) circle (1.1pt); \draw[thick, ->, dzUn] (\x,\y) -- ++({0.2*\x},{-0.2*\y});} \draw[trait] (0,2.8) -- (0,0) -- (3.8,0); \Hachures{(0,2.8)}{(0,0)} \Hachures{(0,0)}{(3.8,0)} \node at (1.9,-0.65) {Euler : un champ, $\vv v(M,t)$};\end{scope}
+\end{tikzpicture}

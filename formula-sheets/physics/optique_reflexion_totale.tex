@@ -1,0 +1,17 @@
+% Réflexion totale : trois rayons issus de S dans un milieu d'indice 1,5, vers l'air ; angle limite 41,8 degrés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\n}{1.5}\pgfmathsetmacro{\h}{1.55}\pgfmathsetmacro{\il}{asin(1/\n)}
+  \pgfmathsetmacro{\ia}{20}\pgfmathsetmacro{\ra}{asin(\n*sin(\ia))}\pgfmathsetmacro{\ic}{58}
+  \pgfmathsetmacro{\xa}{\h*tan(\ia)}\pgfmathsetmacro{\xb}{\h*tan(\il)}\pgfmathsetmacro{\xc}{\h*tan(\ic)}
+  \fill[dzMatiere] (-0.7,0) rectangle (4.5,-1.95); \draw[trait] (-0.7,0) -- (4.5,0);
+  \draw[aide] (\xb,0.75) -- (\xb,-1.25);
+  \draw[rayon, fleche] (0,-\h) -- (\xa,0); \draw[rayon, fleche=0.7] (\xa,0) -- ++(90-\ra:1.5);
+  \draw[rayon deux, fleche] (0,-\h) -- (\xb,0); \draw[rayon deux, fleche=0.7] (\xb,0.035) -- (4.4,0.035);
+  \draw[rayon trois, fleche=0.35] (0,-\h) -- (\xc,0); \draw[rayon trois, fleche=0.6] (\xc,0) -- ++(-90+\ic:1.95);
+  \draw[thin] (\xb,-0.7) arc[start angle=-90, end angle=-90-\il, radius=0.7]; \node[anchor=west] at (\xb,-0.85) {$i_{\lim}$};
+  \node[point] at (0,-\h) {}; \node[left] at (0,-\h) {$S$};
+  \node[above] at (3.55,0.08) {réfraction rasante}; \node[anchor=north west] at (2.05,-1.4) {réflexion totale};
+  \Milieu{(-0.35,0.35)}{$n_2$} \Milieu{(-0.35,-0.4)}{$n_1$}
+\end{tikzpicture}

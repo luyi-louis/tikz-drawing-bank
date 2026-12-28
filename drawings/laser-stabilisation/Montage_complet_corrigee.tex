@@ -1,0 +1,40 @@
+% Stabilisation de puissance par vide comprimé : pompe à 532 nm (SHG), vide comprimé (OPA), injecté par le port libre du séparateur de la boucle.
+% Copyright 2020-2026 ℓouis ; repris avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, scale=0.45]
+    \def\v{-7.1}% axe du faisceau vert, décalé de 0,4 du rouge pour voir les deux entre DBS et cristaux ; miroirs à 45°
+    % 1064 nm
+    \draw[rayon trois, fleche=0.65] (0.5,-3) -- (0.5,-5) node[midway, right=2pt] {500 mW};
+    \draw[rayon trois, fleche=0.75] (0.5,-8) -- (0.5,-10.5);
+    \draw[rayon trois, fleche=0.4] (0.5,-10.5) -- (-11,-10.5) node[pos=0.36, above=1pt] {300 mW};
+    \draw[rayon trois] (0.5,-10.5) -- (0.5,-14);
+    \draw[rayon trois, fleche=0.7] (0.5,-17) -- (0.5,-20.5);
+    \draw[rayon trois, fleche=0.65] (0.5,-20.5) -- (0.5,-23.2) node[midway, left=2pt] {106 $\mu$W};
+    \draw[rayon trois, fleche=0.6] (0.5,-20.5) -- (6.5,-20.5) node[pos=0.62, above=1pt] {10 mW};
+    \draw[rayon trois, fleche=0.65] (-11,-20.5) -- (0.5,-20.5) node[pos=0.65, above=1pt] {squeezed};
+    % 532 nm
+    \draw[rayon quatre, fleche=0.35] (-11,-10.9) -- (\v,-10.9) -- (\v,-14);
+    \draw[rayon quatre, fleche] (\v,-17) -- (\v,-20.1);
+    \draw[rayon quatre, fleche] (\v,-20.1) -- (-11,-20.1) node[midway, above=1pt] {9.5 mW};
+    % séparateurs de faisceaux, dichroïques (DBS) ou non
+    \draw[very thick] (-1,-12) -- (2,-9) node[right=2pt] {BS};
+    \draw[very thick] (-1,-19) -- (2,-22) node[right=2pt] {BS};
+    \draw[very thick] (-9,-9) node[left=2pt] {DBS} -- (-6,-12);
+    \draw[very thick] (-9,-22) node[left=2pt] {DBS} -- (-6,-19);
+    % lame demi-onde, cube polariseur et arrêt du faisceau rejeté, sur chaque voie ; déphaseur
+    \foreach \x/\c in {0.5/rayon trois, \v/rayon quatre} {
+        \draw[trait] (\x-1.5,-13) -- (\x+1.5,-13) node[right=2pt] {$\lambda/2$};
+        \draw[trait, fill=dzMatiere] (\x-1.5,-17) rectangle (\x+1.5,-14); \draw[fin] (\x-1.5,-17) -- (\x+1.5,-14); \node[right=2pt] at (\x+1.5,-15.5) {PBS};
+        \draw[\c] (\x,-14) -- (\x,-17) (\x,-15.5) -- (\x-2.5,-15.5); \draw[very thick] (\x-2.5,-14.5) -- (\x-2.5,-16.5);}
+    \draw[trait] (-1,-18) -- (2,-18) node[right=2pt] {$\theta$};
+    % laser, modulateur, cristaux
+    \draw[trait, fill=gray!15] (-0.2,0) rectangle (1.2,-3) node[midway, rotate=-90] {LASER} (-0.2,-5) rectangle (1.2,-8) node[midway, rotate=-90] {MOD};
+    \draw[trait, fill=gray!15] (-14,-9.8) rectangle (-11,-11.6) node[midway] {SHG} (-14,-19.4) rectangle (-11,-21.2) node[midway] {OPA};
+    % photodiodes, boucle, analyseur
+    \draw[trait, fill=gray!15] (-1,-23.2) arc[start angle=180, end angle=360, radius=1.5] -- cycle; \node[right=3pt] at (2,-23.8) {PD};
+    \draw[trait, fill=gray!15] (6.5,-22) arc[start angle=-90, end angle=90, radius=1.5] -- cycle; \node[above=3pt] at (7,-19) {PD};
+    \draw[trait, ->] (0.5,-24.7) -- ++(0,-1) -- (-16,-25.7) -- (-16,-6.5) -- (-6.5,-6.5) (-4.5,-6.5) -- (-0.2,-6.5);
+    \draw[trait, fill=gray!15] (-6.5,-5.5) -- (-4.5,-6.5) -- (-6.5,-7.5) -- cycle; \node[above=2pt] at (-5.5,-5.6) {$H$};
+    \draw[trait] (8,-20.5) -- (10,-20.5);
+    \draw[trait, fill=gray!15] (10,-21.75) rectangle (15,-19.25) node[midway] {Analyseur};
+\end{tikzpicture}

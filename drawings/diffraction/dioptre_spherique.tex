@@ -1,0 +1,30 @@
+% Dioptre sphérique convergent : rayon AIA', angles et points de la relation de conjugaison
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, scale=.82]
+    \def\k{.82}% échelle du dessin : les étiquettes d'angle gardent leur distance en mm
+    % rayon réel : n = 1, n' = 2, réfraction exacte en I (Snell). Les angles sont grossis pour être lus : A' est le point où ce rayon coupe
+    % l'axe, à 2,8 R de S ; aux petits angles, n'/SA' - n/SA = (n'-n)/R donne 3,6 R
+    \pgfmathsetmacro\R{2.65}\pgfmathsetmacro\w{30}\pgfmathsetmacro\a{12}
+    \pgfmathsetmacro\i{\a+\w}\pgfmathsetmacro\r{asin(sin(\i)/2)}\pgfmathsetmacro\ap{\w-\r}
+    \pgfmathsetmacro\h{\R*sin(\w)}\pgfmathsetmacro\xh{\R-\R*cos(\w)}
+    \coordinate (S) at (0,0); \coordinate (C) at (\R,0); \coordinate (I) at (\xh,\h); \coordinate (H) at (\xh,0);
+    \coordinate (A) at ({\xh-\h/tan(\a)},0); \coordinate (Ap) at ({\xh+\h/tan(\ap)},0);
+    \coordinate (N) at ($(C)!1.75!(I)$);
+    \fill[dzMatiere] ($(C)+(120:\R)$) arc[start angle=120, end angle=240, radius=\R] -- (8.3,{-\R*sin(60)}) -- (8.3,{\R*sin(60)}) -- cycle;
+    \draw[axe optique, ->] ($(A)+(-0.7,0)$) -- (9,0);
+    \draw[very thick] ($(C)+(120:\R)$) arc[start angle=120, end angle=240, radius=\R];
+    \draw[aide] (C) -- (N) ($(I)+(90-\w:1.2)$) -- ($(I)+(270-\w:1)$);
+    \draw[thin, dashed] ($(I)+(0,0.8)$) -- ($(H)+(0,-0.4)$);
+    \draw[rayon, fleche=0.45] (A) -- (I); \draw[rayon, fleche] (I) -- (Ap);
+    \pic[draw, thin, ->, angle radius=22mm] {angle=S--A--I}; \node at ($(A)+(5:{24.8mm/\k})$) {$\alpha$};
+    \pic[draw, thin, <-, angle radius=11mm] {angle=I--C--S}; \node at ($(C)+(168:{13.8mm/\k})$) {$\omega$};
+    \pic[draw, thin, <-, angle radius=24mm] {angle=I--Ap--S}; \node at ($(Ap)+(175:{27.2mm/\k})$) {$\alpha'$};
+    \pic[draw, thin, ->, angle radius=8mm, angle eccentricity=1.28, "$i$"] {angle=N--I--A};
+    \pic[draw, thin, ->, angle radius=12mm, angle eccentricity=1.2, "$r$"] {angle=C--I--Ap};
+    \foreach \p in {A,S,H,C,Ap,I} \node[point] at (\p) {};
+    \node[below=2pt] at (A) {$A$}; \node[below left] at (S) {$S$}; \node[below right] at (H) {$H$}; \node[below=2pt] at (C) {$C$}; \node[below=2pt] at (Ap) {$A'$};
+    \node at ($(I)+(112:{5.5mm/\k})$) {$I$};
+    \Milieu{($(A)+(0.6,1.9)$)}{$n$} \Milieu{(7,1.9)}{$n'$}
+    \path (current bounding box.north) -- ++(0,.25);% marge sous un bandeau de tableau
+\end{tikzpicture}

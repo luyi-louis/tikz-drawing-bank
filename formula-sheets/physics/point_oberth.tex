@@ -1,0 +1,7 @@
+% Poussée tangentielle sur l'orbite basse, puis hyperbole jusqu'à la vitesse à l'infini (excentricité 1,55)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait, fill=dzMatiere] (0,0) circle (0.72); \draw[thick, dzUn] (0,0) circle (1.0); \draw[aide] (0.000,-2.818) -- (4.600,1.066); \draw[rayon trois] plot coordinates {(0.000,-1.000) (0.222,-0.990) (0.454,-0.960) (0.676,-0.913) (0.925,-0.839) (1.176,-0.746) (1.430,-0.636) (1.680,-0.512) (1.982,-0.347) (2.278,-0.171) (2.643,0.061) (2.984,0.289) (3.407,0.585) (4.172,1.146) (5.351,2.052)}; \fill (0,-1.0) circle (1.8pt); \draw[vecteur, dzUn] (0,-1.0) -- ++(1.0,0); \draw[vecteur, dzDeux] (1.0,-1.0) -- ++(0.597,0) node[pos=0.5, below, inner sep=4pt] {$\Delta v$}; \node[dzUn, below, inner sep=4pt] at (0.5,-1.0) {$v$}; \draw[cote] (0,0) -- (140:1.0); \node[inner sep=0pt] at (-0.24,0.49) {$r$}; \node[below, inner sep=2pt] at (0.1,-0.05) {$M$}; \fill (0,0) circle (1.4pt);
+  \draw[vecteur, dzTrois] (5.351,2.052) -- ++(0.726,0.613) node[above, inner sep=3pt] {$v_\infty$};
+\end{tikzpicture}

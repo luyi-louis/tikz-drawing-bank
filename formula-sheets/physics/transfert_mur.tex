@@ -1,0 +1,10 @@
+% Mur en deux couches, 15 cm de béton et 10 cm de laine de verre, entre l'air à 20 °C et l'air à 0 °C : profil de température et résistances en série
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzMatiereDeux] (1.0,0) rectangle (2.35,2.8); \fill[dzMatiere!40] (2.35,0) rectangle (3.25,2.8); \draw[trait] (1.0,0) -- (1.0,2.8) (2.35,0) -- (2.35,2.8) (3.25,0) -- (3.25,2.8);
+  \draw[rayon trois] (0,2.500) -- (0.55,2.500) .. controls (0.85,2.500) and (0.92,2.481) .. (1.0,2.401) -- (2.35,2.334) -- (3.25,0.430) .. controls (3.32,0.420) and (3.4,0.400) .. (3.7,0.400) -- (4.25,0.400);
+  \node[above] at (0.35,2.500) {$T_i$}; \node[above] at (3.95,0.400) {$T_e$}; \node at (1.67,1.2) {béton}; \node[rotate=90] at (2.6,0.72) {isolant};
+  \draw[trait] (0,-0.75) -- (4.3,-0.75); \foreach \x/\n in {0.55/$\frac1{h_iS}$,1.67/$\frac{e_1}{\lambda_1S}$,2.8/$\frac{e_2}{\lambda_2S}$,3.8/$\frac1{h_eS}$} { \draw[trait, fill=white] (\x-0.28,-0.87) rectangle (\x+0.28,-0.63); \node[below] at (\x,-0.9) {\n}; } \fill (0,-0.75) circle (1.4pt) (4.3,-0.75) circle (1.4pt); \node[above] at (0.05,-0.72) {$T_i$}; \node[above] at (4.3,-0.72) {$T_e$};
+\end{tikzpicture}

@@ -1,0 +1,39 @@
+% Trajectoires de X' = M X : noeud (-3, -1), col (-1, 1), foyer (-0,3 +- i), centre (+- i). Droites propres à 45 et 135 degrés :
+% dans ce repère tourné, q = K p^3 pour le noeud et p q = c pour le col
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, sens/.style={thin, dzUn, -{Stealth[length=2.4mm, width=1.8mm]}}]
+  \newcommand{\Repere}[3]{\draw[thin] (-1.4,-1.4) rectangle (1.4,1.4); \draw[thin, black!50] (-1.4,0) -- (1.4,0) (0,-1.4) -- (0,1.4);
+    \node[point] at (0,0) {}; \node[above] at (0,1.42) {\strut#1}; \node[below] at (0,-1.44) {\strut#2}; \node[below] at (0,-1.86) {\strut#3};}
+  \begin{scope}
+    \clip (-1.4,-1.4) rectangle (1.4,1.4);
+    \foreach \a/\b in {1/1, 1/-1, -1/1, -1/-1} \foreach \K/\m/\o in {0.35/1.8/0.95, 1.66/1.08/0.65, 11/0.57/0.4} {
+      \draw[thin, dzUn, rotate=45] plot[domain=0:\m, samples=14, smooth] ({\a*\x},{\b*\K*\x*\x*\x});
+      \draw[sens, rotate=45] ({\a*\o},{\b*\K*\o*\o*\o}) -- ({\a*0.93*\o},{\b*\K*0.804*\o*\o*\o});}
+    \foreach \t in {45,135,225,315} {\draw[rayon deux, -{Stealth[length=2.4mm, width=1.8mm]}] (\t:1.98) -- (\t:1.1); \draw[rayon deux] (\t:1.2) -- (0,0);}
+  \end{scope}
+  \Repere{nœud stable}{$\lambda_1<\lambda_2<0$}{réelles}
+  \begin{scope}[xshift=3.25cm]
+    \begin{scope}
+      \clip (-1.4,-1.4) rectangle (1.4,1.4);
+      \foreach \a/\b in {1/1, 1/-1, -1/1, -1/-1} \foreach \r in {0.3162,0.5916,0.866} {
+        \draw[thin, dzUn, rotate=45] plot[domain=\r:2, samples=12, smooth] ({\a*\x},{\b*\r*\r/\x}) plot[domain=\r:2, samples=12, smooth] ({\a*\r*\r/\x},{\b*\x});
+        \draw[sens, rotate=45] ({\a*0.96*\r},{\b*\r/0.96}) -- ({\a*1.12*\r},{\b*\r/1.12});}
+      \foreach \t in {45,225} {\draw[rayon deux, -{Stealth[length=2.4mm, width=1.8mm]}] (0,0) -- (\t:1.1); \draw[rayon deux] (\t:1) -- (\t:1.98);}
+      \foreach \t in {135,315} {\draw[rayon deux, -{Stealth[length=2.4mm, width=1.8mm]}] (\t:1.98) -- (\t:0.9); \draw[rayon deux] (\t:1) -- (0,0);}
+    \end{scope}
+    \Repere{col}{$\lambda_1<0<\lambda_2$}{réelles}
+  \end{scope}
+  \begin{scope}[xshift=6.5cm]
+    \begin{scope}
+      \clip (-1.4,-1.4) rectangle (1.4,1.4);
+      \foreach \f in {0,120,240} {\draw[thin, dzUn] plot[domain=-90:630, samples=61, smooth] ({\x+\f}:{1.25*exp(-0.005236*\x)});
+        \draw[sens] ({55+\f}:{1.25*exp(-0.005236*55)}) -- ({66+\f}:{1.25*exp(-0.005236*66)});}
+    \end{scope}
+    \Repere{foyer stable}{$\alpha\pm\mathrm{i}\omega$, $\alpha<0$}{conjuguées}
+  \end{scope}
+  \begin{scope}[xshift=9.75cm]
+    \foreach \a in {0.35,0.75,1.15} {\draw[thin, dzUn] (0,0) ellipse ({\a} and {0.75*\a}); \draw[sens] ({\a*cos(40)},{0.75*\a*sin(40)}) -- ({\a*cos(50)},{0.75*\a*sin(50)});}
+    \Repere{centre}{$\pm\mathrm{i}\omega$, $\omega\neq0$}{imaginaires pures}
+  \end{scope}
+\end{tikzpicture}

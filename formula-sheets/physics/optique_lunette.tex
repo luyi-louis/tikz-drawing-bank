@@ -1,0 +1,13 @@
+% Lunette de Kepler, système afocal : f1' = 6, f2' = 1,5, grossissement -4 ; faisceau incident incliné de 4 degrés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\fa}{5.6}\pgfmathsetmacro{\fb}{1.4}\pgfmathsetmacro{\a}{4}\pgfmathsetmacro{\L}{\fa+\fb}\pgfmathsetmacro{\yi}{-\fa*tan(\a)}\pgfmathsetmacro{\pe}{-\yi/\fb}\pgfmathsetmacro{\ap}{atan(\pe)}
+  \draw[axe optique] (-2.6,0) -- (\L+3.2,0); \LentilleConvergente{(0,0)}{1.35} \LentilleConvergente{(\L,0)}{1.35}
+  \foreach \y in {0.75,0,-0.75}{ \pgfmathsetmacro{\q}{\y+(\yi-\y)*\L/\fa}
+    \draw[rayon, fleche] (-2.4,{\y+2.4*tan(\a)}) -- (0,\y); \draw[rayon, fleche=0.45] (0,\y) -- (\L,\q); \draw[rayon, fleche=0.75] (\L,\q) -- ({\L+2.4},{\q+2.4*\pe});}
+  \draw[aide] (\fa,\yi) -- ({\L+3.1},{3.1*\pe}); \draw[vecteur, dzTrois] (\fa,0) -- (\fa,\yi);
+  \node[above] at (\fa,0.02) {$F_1'=F_2$}; \node[below] at (\fa,\yi) {$B_1$}; \node[above] at (0,1.4) {$L_1$, objectif}; \node[above] at (\L,1.4) {$L_2$, oculaire}; \node[above right=0pt and -1pt] at (0,0) {$O_1$}; \node[above left=0pt and -1pt] at (\L,0) {$O_2$};
+  \draw[thin] (180:2.0) arc[start angle=180, end angle=180-\a, radius=2.0]; \node[below] at (-2.0,0) {$\alpha$}; \draw[thin] (\L+2.75,0) arc[start angle=0, end angle=\ap, radius=2.75]; \node[right] at ($(\L,0)+(\ap/2:2.75)$) {$\alpha'$};
+  \draw[cote] (0,-1.65) -- (\fa,-1.65) node[midway, below] {$f_1'$}; \draw[cote] (\fa,-1.65) -- (\L,-1.65) node[midway, below] {$f_2'$};
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+% Filtres de Butterworth d'ordre 1 à 3 : gain, -10 log(1 + x^(2n))
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}    \begin{semilogxaxis}[graphetechnique,
+        xlabel={Pulsation réduite $\tilde{x}$ [--]}, xmin=0.1, xmax=10, ymin=-60, ymax=10, ytick={-60,-50,...,10}, minor y tick num=4,
+        ylabel={Gain $G_{dB}$ [dB]}, legend pos=south west]
+    \addplot[courbea, domain=0.1:10, samples=300] {-10*log10(1+x^2)};
+    \addlegendentry{ordre $n=1$}
+    \addplot[courbeb, domain=0.1:10, samples=300] {-10*log10(1+x^4)};
+    \addlegendentry{ordre $n=2$}
+    \addplot[courbec, domain=0.1:10, samples=300] {-10*log10(1+x^6)};
+    \addlegendentry{ordre $n=3$}
+    \end{semilogxaxis}
+\end{tikzpicture}

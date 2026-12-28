@@ -1,0 +1,8 @@
+% Surface entre deux isolants sans charge libre : E tangentiel conservé, D normal conservé ; tracé pour eps2 = 2,5 eps1
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\a}{30}\pgfmathsetmacro{\b}{atan(2.5*tan(\a))}\pgfmathsetmacro{\T}{1.0}\pgfmathsetmacro{\Na}{\T/tan(\a)}\pgfmathsetmacro{\Nb}{\T/tan(\b)} \fill[dzMatiere] (-1.9,0) rectangle (1.9,1.6); \draw[line width=1.2pt] (-1.9,0) -- (1.9,0); \draw[aide] (0,-1.9) -- (0,1.6);
+  \draw[vecteur, dzUn] (-\T,-\Na) -- (0,0) node[pos=0.3, left, inner sep=4pt] {$\vv{E_1}$}; \draw[vecteur, dzUn] (0,0) -- (\T,\Nb) node[right, inner sep=2pt] {$\vv{E_2}$}; \draw[aide] (\T,\Nb) -- (\T,0) (0,\Nb) -- (\T,\Nb); \draw[fin] (0,-0.75) arc[start angle=-90, end angle=-90-\a, radius=0.75]; \node at (-90-0.5*\a:1.0) {$\theta_1$}; \draw[fin] (0,0.42) arc[start angle=90, end angle=90-\b, radius=0.42]; \node[inner sep=1pt] at (0.32,0.9) {$\theta_2$};
+  \draw[vecteur, thick] (-1.0,0) -- ++(0,0.8) node[left, inner sep=2pt] {$\vv{n}$}; \node at (1.5,-0.9) {$\varepsilon_1$}; \node at (1.5,1.3) {$\varepsilon_2$};
+\end{tikzpicture}

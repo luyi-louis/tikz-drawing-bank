@@ -1,0 +1,10 @@
+% Quatre quadrants d'une machine à courant continu dans le plan vitesse, couple : moteur ou frein, dans les deux sens
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzUn!10] (0,0) rectangle (2.6,1.9); \fill[dzUn!10] (0,0) rectangle (-2.6,-1.9); \fill[dzDeux!15] (0,0) rectangle (-2.6,1.9); \fill[dzDeux!15] (0,0) rectangle (2.6,-1.9);
+  \draw[axe] (-2.75,0) -- (2.95,0) node[right] {$\Omega,\ E$}; \draw[axe] (0,-2.05) -- (0,2.25) node[above] {$C,\ I$};
+  \node[align=center] at (1.35,1) {\textbf{1} moteur\\marche avant\\$E>0,\ I>0$}; \node[align=center] at (-1.35,1) {\textbf{2} frein\\marche arrière\\$E<0,\ I>0$};
+  \node[align=center] at (-1.35,-1) {\textbf{3} moteur\\marche arrière\\$E<0,\ I<0$}; \node[align=center] at (1.35,-1) {\textbf{4} frein\\marche avant\\$E>0,\ I<0$};
+\end{tikzpicture}

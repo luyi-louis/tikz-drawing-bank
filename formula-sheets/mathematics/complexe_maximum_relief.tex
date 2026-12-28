@@ -1,0 +1,13 @@
+% Relief de |z² + 0,8 z| sur le disque unité : zéros en 0 et -0,8, maximum 1,8 sur le bord, en 1
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{scope}[shift={(0cm,0cm)}, x={(1.75cm,-0.1cm)}, y={(0.3cm,1.0cm)}, z={(0cm,0.75cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(1.75cm,-0.1cm)}, y={(0.3cm,1.0cm)}, z={(0cm,0.75cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, colormap={blanc}{color(0cm)=(white) color(1cm)=(white)}, faceted color=dzUn!65, line width=0.25pt, domain=0:1, y domain=0:6.28319, samples=11, samples y=41] ({x*cos(y)},{x*sin(y)},{x*sqrt((x*cos(y)+0.8)^2+(x*sin(y))^2)});
+      \addplot3[very thick, dzDeux, domain=0:6.28319, samples=61, samples y=0] ({cos(x)},{sin(x)},{sqrt((cos(x)+0.8)^2+sin(x)^2)});
+    \end{axis}
+    \fill (1,0,1.8) circle (1.8pt) node[right, inner sep=3pt] {maximum}; \foreach \x in {0,-0.8} \draw[thick, fill=white] (\x,0,0) circle (1.6pt); \draw[fin] (0.02,0,-0.12) -- (0.2,-0.9,-0.75); \draw[fin] (-0.76,0,-0.12) -- (0.02,-0.9,-0.75); \node[below, inner sep=2pt] at (0.1,-0.9,-0.75) {zéros};
+  \end{scope}
+\end{tikzpicture}

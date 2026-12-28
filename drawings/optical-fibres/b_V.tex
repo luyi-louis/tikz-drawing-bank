@@ -1,0 +1,84 @@
+% Constante de propagation normalisée b(V) des modes LP d'une fibre à saut d'indice, guidage faible
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % V où chaque mode LP_lm prend la valeur b : relation de dispersion, u et v tirés de V et b ; première ligne : coupures. nan : hors du cadre
+    \pgfplotstableread{
+        b V01 V11 V21 V02 V31 V12 V41 V22 V03 V51 V32 V61 V13 V42 V71
+        0 0 2.405 3.832 3.832 5.136 5.52 6.38 7.016 7.016 7.588 8.417 8.771 8.654 9.761 9.936
+        0.0001 0.604 2.406 3.832 3.908 5.136 5.522 6.381 7.016 7.067 7.589 8.418 8.772 8.656 9.762 9.937
+        0.001 0.69 2.413 3.836 3.947 5.139 5.534 6.384 7.022 7.101 7.593 8.424 8.777 8.672 9.768 9.942
+        0.003 0.749 2.424 3.843 3.982 5.147 5.553 6.393 7.036 7.135 7.603 8.436 8.787 8.697 9.781 9.954
+        0.006 0.795 2.44 3.854 4.016 5.159 5.578 6.406 7.055 7.171 7.617 8.455 8.803 8.728 9.8 9.971
+        0.01 0.836 2.458 3.869 4.05 5.174 5.606 6.423 7.08 7.21 7.636 8.48 8.824 8.765 9.826 9.994
+        0.02 0.905 2.498 3.904 4.118 5.213 5.67 6.466 7.14 7.292 7.684 8.541 8.878 8.847 9.891 10.054
+        0.04 0.996 2.569 3.975 4.225 5.29 5.782 6.554 7.255 7.43 7.783 8.663 8.988 8.996 10.022 nan
+        0.06 1.066 2.634 4.044 4.32 5.369 5.887 6.643 7.368 7.557 7.884 8.785 9.1 9.136 nan nan
+        0.08 1.127 2.697 4.115 4.409 5.45 5.989 6.735 7.481 7.68 7.987 8.909 9.216 9.275 nan nan
+        0.1 1.182 2.758 4.185 4.496 5.532 6.09 6.829 7.595 7.803 8.094 9.036 9.336 9.413 nan nan
+        0.12 1.234 2.819 4.257 4.581 5.616 6.192 6.926 7.71 7.925 8.204 9.164 9.459 9.553 nan nan
+        0.14 1.284 2.88 4.33 4.667 5.702 6.294 7.026 7.827 8.049 8.318 9.296 9.586 9.695 nan nan
+        0.16 1.333 2.942 4.405 4.753 5.791 6.398 7.129 7.947 8.175 8.435 9.432 9.717 9.839 nan nan
+        0.18 1.382 3.005 4.482 4.841 5.882 6.504 7.235 8.07 8.304 8.555 9.571 9.853 9.988 nan nan
+        0.2 1.43 3.068 4.561 4.93 5.976 6.613 7.344 8.196 8.436 8.681 9.714 9.993 10.14 nan nan
+        0.22 1.478 3.133 4.642 5.021 6.073 6.724 7.458 8.326 8.571 8.81 9.862 10.139 nan nan nan
+        0.24 1.526 3.2 4.725 5.114 6.174 6.839 7.575 8.46 8.711 8.944 10.015 nan nan nan nan
+        0.26 1.575 3.268 4.811 5.21 6.278 6.957 7.697 8.599 8.855 9.084 nan nan nan nan nan
+        0.28 1.625 3.338 4.901 5.309 6.386 7.079 7.824 8.743 9.003 9.229 nan nan nan nan nan
+        0.3 1.676 3.41 4.993 5.411 6.498 7.205 7.955 8.892 9.157 9.38 nan nan nan nan nan
+        0.32 1.728 3.485 5.089 5.516 6.615 7.336 8.092 9.046 9.318 9.537 nan nan nan nan nan
+        0.34 1.781 3.562 5.189 5.625 6.736 7.472 8.235 9.207 9.484 9.701 nan nan nan nan nan
+        0.36 1.836 3.643 5.293 5.739 6.863 7.614 8.384 9.375 9.657 9.872 nan nan nan nan nan
+        0.38 1.892 3.726 5.401 5.857 6.995 7.762 8.54 9.55 9.838 10.051 nan nan nan nan nan
+        0.4 1.951 3.813 5.514 5.981 7.134 7.916 8.704 9.734 10.027 nan nan nan nan nan nan
+        0.42 2.012 3.904 5.633 6.11 7.279 8.078 8.875 9.926 nan nan nan nan nan nan nan
+        0.44 2.075 4 5.758 6.245 7.432 8.248 9.056 10.128 nan nan nan nan nan nan nan
+        0.46 2.141 4.1 5.889 6.387 7.593 8.426 9.245 nan nan nan nan nan nan nan nan
+        0.48 2.211 4.205 6.027 6.537 7.763 8.614 9.446 nan nan nan nan nan nan nan nan
+        0.5 2.283 4.316 6.172 6.695 7.942 8.813 9.658 nan nan nan nan nan nan nan nan
+        0.52 2.36 4.433 6.327 6.862 8.132 9.023 9.883 nan nan nan nan nan nan nan nan
+        0.54 2.441 4.557 6.491 7.039 8.334 9.247 10.122 nan nan nan nan nan nan nan nan
+        0.56 2.527 4.689 6.665 7.227 8.549 9.485 nan nan nan nan nan nan nan nan nan
+        0.58 2.618 4.83 6.852 7.429 8.78 9.739 nan nan nan nan nan nan nan nan nan
+        0.6 2.715 4.981 7.052 7.645 9.026 10.012 nan nan nan nan nan nan nan nan nan
+        0.62 2.819 5.143 7.267 7.876 9.292 nan nan nan nan nan nan nan nan nan nan
+        0.64 2.932 5.318 7.499 8.127 9.579 nan nan nan nan nan nan nan nan nan nan
+        0.66 3.053 5.508 7.751 8.399 9.891 nan nan nan nan nan nan nan nan nan nan
+        0.68 3.185 5.714 8.026 8.695 10.231 nan nan nan nan nan nan nan nan nan nan
+        0.7 3.329 5.941 8.328 9.019 nan nan nan nan nan nan nan nan nan nan nan
+        0.72 3.488 6.191 8.66 9.378 nan nan nan nan nan nan nan nan nan nan nan
+        0.74 3.664 6.468 9.03 9.776 nan nan nan nan nan nan nan nan nan nan nan
+        0.76 3.862 6.779 9.445 10.222 nan nan nan nan nan nan nan nan nan nan nan
+        0.78 4.084 7.131 9.915 nan nan nan nan nan nan nan nan nan nan nan nan
+        0.8 4.339 7.533 10.453 nan nan nan nan nan nan nan nan nan nan nan nan
+        0.82 4.634 8.001 nan nan nan nan nan nan nan nan nan nan nan nan nan
+        0.84 4.982 8.552 nan nan nan nan nan nan nan nan nan nan nan nan nan
+        0.86 5.401 9.217 nan nan nan nan nan nan nan nan nan nan nan nan nan
+        0.88 5.92 10.041 nan nan nan nan nan nan nan nan nan nan nan nan nan
+        0.9 6.586 nan nan nan nan nan nan nan nan nan nan nan nan nan nan
+        0.92 7.488 nan nan nan nan nan nan nan nan nan nan nan nan nan nan
+        0.94 8.807 nan nan nan nan nan nan nan nan nan nan nan nan nan nan
+        0.96 11.017 nan nan nan nan nan nan nan nan nan nan nan nan nan nan
+    }\valeurs
+    \begin{scope}[x=1.08cm, y=7cm]
+        \fill[dzMatiere, fill opacity=0.6] (0,0) rectangle (2.405,1.1);
+        \draw[thin, dashed] (2.405,0) -- (2.405,1.1);
+    \end{scope}
+    \begin{axis}[graphetechnique, scale only axis, width=12.46cm, height=7.70cm, minor x tick num=3, minor y tick num=3, unbounded coords=jump,
+        xmin=0, xmax=10, ymin=0, ymax=1.1, xtick distance=2, ytick distance=0.2, yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1},
+        xlabel={Fréquence normalisée $V$ [--]}, ylabel={Constante de propagation normalisée $b$ [--]}]
+        \pgfplotsinvokeforeach{11,21,02,31,12,41,22,03,51,32,61,13,42,71} {\addplot[black, line width=0.9pt] table[x=V#1, y=b] {\valeurs};}
+        \addplot[dzUn, line width=1.6pt] table[x=V01, y=b] {\valeurs};
+        \draw[dzDeux, line width=1pt, dash pattern=on 4pt off 2pt] (axis cs:8.158,0) -- (axis cs:8.158,1.1);% fibre de la figure 4
+        \addplot[only marks, mark=*, mark size=2.3pt, dzDeux, mark options={draw=black, line width=0.4pt}] coordinates {(8.158,0.9312) (8.158,0.8261) (8.158,0.6890) (8.158,0.6424) (8.158,0.5226) (8.158,0.4295) (8.158,0.3293) (8.158,0.1940) (8.158,0.1573) (8.158,0.1117)};
+    \end{axis}
+    \begin{scope}[x=1.08cm, y=7cm]
+        \node[rotate=90, fill=lightgray!33, inner sep=1.5pt] at (1.25,0.65) {monomode};
+        \node[anchor=west, fill=white, inner sep=1.5pt] at (2.5,0.84) {$V_o=2.4o5$};
+        \node[dzUn, fill=white, inner sep=1.5pt] at (4.7,0.96) {$\mathrm{LP}_{o1}$ = fondamental};
+        \node[anchor=west, fill=white, inner sep=1.5pt] at (8.25,1.04) {$V=8.16$};
+        % noms des modes, à droite du cadre : ordonnée de la courbe à V = 10 / ordonnée du nom
+        \foreach \n/\y/\e in {o1/0.952/0.952, 11/0.879/0.879, 21/0.783/0.795, o2/0.750/0.742, 31/0.667/0.667, 12/0.599/0.599, 41/0.530/0.530, 22/0.427/0.452, o3/0.397/0.400, 51/0.374/0.348, 32/0.238/0.262, 61/0.201/0.207, 13/0.182/0.152, 42/0.037/0.067, 71/0.011/0.012} \draw[thin, dzAide] (10,\y) -- (10.2,\e) node[right=-1pt, black] {$\n$};
+        \node[anchor=west, inner xsep=0pt] at (10.12,1.05) {$\mathrm{LP}_{\ell m}$};
+    \end{scope}
+\end{tikzpicture}

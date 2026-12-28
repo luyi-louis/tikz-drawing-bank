@@ -1,0 +1,10 @@
+% Deux cercles de rayons R > R' : extérieurs, tangents extérieurement, sécants, tangents intérieurement, intérieurs
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\R}{0.85}\pgfmathsetmacro{\r}{0.5}
+  \foreach \x/\d/\t in {0/1.55/{$d>R+R'$}, 3.3/1.35/{$d=R+R'$}, 6.5/0.95/{sécants}, 9.2/0.35/{$d=|R-R'|$}, 11.6/0.15/{$d<|R-R'|$}} { \begin{scope}[shift={(\x,0)}]
+    \draw[rayon] (0,0) circle (\R); \draw[rayon deux] (\d,0) circle (\r); \node[point, dzUn, scale=0.7] at (0,0) {}; \node[point, dzDeux, scale=0.7] at (\d,0) {}; \node at (\d/2,-1.25) {\t}; \end{scope}}
+  \foreach \x/\d in {3.3/0.85,9.2/0.85} {\node[point, dzTrois] at (\x+\d,0) {};}
+  \pgfmathsetmacro{\h}{(0.95*0.95+\R*\R-\r*\r)/(2*0.95)}\pgfmathsetmacro{\k}{sqrt(\R*\R-\h*\h)} \draw[aide] (6.5+\h,-0.95) -- (6.5+\h,0.95); \foreach \e in {-1,1} {\node[point, dzTrois] at (6.5+\h,\e*\k) {};}
+\end{tikzpicture}

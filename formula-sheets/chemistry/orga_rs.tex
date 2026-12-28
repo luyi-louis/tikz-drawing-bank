@@ -1,0 +1,26 @@
+% Descripteurs R et S du bromochlorofluorométhane, vus à l'opposé de H : Br, Cl, F dans le sens horaire ou antihoraire
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thick, black] (0.000,0.000) -- (0.000,0.520);
+  \draw[thick, black] (0.000,0.000) -- (-0.485,-0.280);
+  \draw[thick, black] (0.000,0.000) -- (0.440,-0.254);
+  \node[inner sep=0pt, text=black] at (0.000,0.720) {$\mathrm{Br}$};
+  \node[inner sep=0pt, text=black] at (-0.624,-0.360) {$\mathrm{F}$};
+  \node[inner sep=0pt, text=black] at (0.624,-0.360) {$\mathrm{Cl}$};
+  \fill (0,0) circle (1.3pt);
+  \draw[thick, dzTrois, ->] (0.383,1.052) arc[start angle=70, end angle=-10, radius=1.12];
+  \node[inner sep=0pt] at (0.000,-1.150) {$R$, sens horaire};
+  \draw[thick, black] (3.100,0.000) -- (3.100,0.520);
+  \draw[thick, black] (3.100,0.000) -- (2.660,-0.254);
+  \draw[thick, black] (3.100,0.000) -- (3.585,-0.280);
+  \node[inner sep=0pt, text=black] at (3.100,0.720) {$\mathrm{Br}$};
+  \node[inner sep=0pt, text=black] at (2.476,-0.360) {$\mathrm{Cl}$};
+  \node[inner sep=0pt, text=black] at (3.724,-0.360) {$\mathrm{F}$};
+  \fill (3.1,0) circle (1.3pt);
+  \draw[thick, dzTrois, ->] (2.717,1.052) arc[start angle=110, end angle=190, radius=1.12];
+  \node[inner sep=0pt] at (3.100,-1.150) {$S$, antihoraire};
+  \draw[aide] (1.55,1.3) -- (1.55,-1.3);
+  \node[inner sep=0pt] at (1.550,-1.750) {\footnotesize $\mathrm{H}$, le dernier, derrière le plan};
+\end{tikzpicture}

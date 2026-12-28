@@ -1,0 +1,19 @@
+% Correcteur souhaité, sans échelle : gain nul à toute pulsation, avance de phase de 11 degrés autour de omega_m seulement
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \begin{scope}
+        \draw[axe] (-0.3,0) -- (5.6,0) node[below left=1pt and -4mm] {$\omega$ [rad/s]};
+        \draw[axe] (0,-0.9) -- (0,2.1) node[above] {$G_{dB}$ [dB]};
+        \node[below left] at (0,0) {$0$};
+        \draw[rayon, very thick] (0,0) -- (5.1,0);
+    \end{scope}
+    \begin{scope}[xshift=8.6cm]
+        \draw[axe] (-0.3,0) -- (5.6,0) node[below left=1pt and -4mm] {$\omega$ [rad/s]};
+        \draw[axe] (0,-0.9) -- (0,2.1) node[above] {$\varphi$ [\textdegree]};
+        \node[below left] at (0,0) {$0$};
+        \draw[aide] (0,1.3) node[left, black] {$11$} -- (2.2,1.3);
+        \draw[rayon, very thick, line join=miter] (0,0) -- (2.2,0) -- (2.2,1.3) -- (2.6,1.3) -- (2.6,0) -- (5.1,0);
+        \draw[thin] (2.4,0.1) -- (2.4,-0.1) node[below] {$\omega_m$};
+    \end{scope}
+\end{tikzpicture}

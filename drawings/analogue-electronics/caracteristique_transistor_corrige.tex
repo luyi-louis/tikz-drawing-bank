@@ -1,0 +1,19 @@
+% Caractéristique d'un transistor : i_C(V_CE) à droite, i_C(i_B) en haut à gauche, V_BE(i_B) en bas à gauche ; échelle non respectée
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x=5.2cm, y=2.9cm]
+    \pgfmathsetmacro{\VA}{-0.7}\pgfmathsetmacro{\Vs}{0.2}% tension d'Early et tension de saturation, échelle non respectée
+    \draw[axe] (0,0) -- (1.1,0) node[above left] {$V_{CE}$};\draw[axe] (0,0) -- (-1.1,0) node[below right] {$i_B$};
+    \draw[axe] (0,0) -- (0,1.1) node[below left] {$i_C$};\draw[axe] (0,0) -- (0,-0.75) node[above right] {$V_{BE}$};
+    \draw[thick, dzUn] (0,0) -- (-0.6,0.8) node[left] {$\beta\approx 1oo$};
+    \draw[thick, dzQuatre] (0,-0.3) -- (-1,-0.4);
+    % les droites du régime actif se coupent toutes en -V_A
+    \foreach \i in {0.2,0.5} {
+        \draw[thick, dzDeux] (0,0) -- (\Vs,\i);
+        \draw[thick, dashed, dzTrois] (\VA,0) -- (\Vs,\i);
+        \draw[thick, dzTrois] (\Vs,\i) -- (1,{\i*(1-\VA)/(\Vs-\VA)});}
+    \draw[thick, dashed, dzDeux] (\Vs,0) -- (\Vs,0.7);
+    \node[point, dzTrois] at (\VA,0) {};\node[above left, dzTrois] at (\VA,0.04) {$-V_A\approx -75~V$};
+    \node[point, dzQuatre] at (0,-0.3) {};\node[below left, dzQuatre] at (-0.03,-0.38) {$V_o\approx o.7~V$};
+    \node[below right, dzDeux] at (\Vs,-0.02) {$V_{CE,sat}\approx o.1~V$};
+\end{tikzpicture}

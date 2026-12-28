@@ -1,0 +1,7 @@
+% Même parabole x = 1,05 t, y = 0,62 t^2 : six points à pas égal en t, puis à pas égal en longueur s
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[shift={(0,0)}] \draw[trait] plot[domain=0:2.2, samples=50, variable=\u] ({1.05*\u},{0.62*\u*\u}); \foreach \p in {{(0.000,0.000)}, {(0.462,0.120)}, {(0.924,0.480)}, {(1.386,1.080)}, {(1.848,1.921)}, {(2.310,3.001)}} {\fill[dzDeux] \p circle (1.6pt);} \node[dzDeux, align=center, font=\footnotesize] at (1.05,-0.45) {$t_{k+1}-t_k$ constant}; \end{scope}
+  \begin{scope}[shift={(2.9,0)}] \draw[trait] plot[domain=0:2.2, samples=50, variable=\u] ({1.05*\u},{0.62*\u*\u}); \foreach \p in {{(0.000,0.000)}, {(0.720,0.292)}, {(1.250,0.878)}, {(1.663,1.555)}, {(2.008,2.268)}, {(2.310,3.001)}} {\fill[dzUn] \p circle (1.6pt);} \node[dzUn, align=center, font=\footnotesize] at (1.05,-0.45) {$s_{k+1}-s_k$ constant}; \end{scope}
+\end{tikzpicture}

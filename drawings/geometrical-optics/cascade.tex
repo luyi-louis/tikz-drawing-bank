@@ -1,0 +1,8 @@
+% Système optique vu comme n sous-systèmes en cascade, de l'objet A à l'image A'n
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \node (A) at (0,0) {A}; \node[boite] (S1) at (1.9,0) {$\mathrm{S_1}$}; \node[boite] (S2) at (4.1,0) {$\mathrm{S_2}$};
+    \node (P) at (6.1,0) {$\cdots$}; \node[boite] (Sn) at (8.1,0) {$\mathrm{S}_n$}; \node (Ap) at (10.1,0) {$\mathrm{A}'_n$};
+    \draw[transition] (A) -- (S1); \draw[transition] (S1) -- (S2); \draw[transition] (S2) -- (P); \draw[transition] (P) -- (Sn); \draw[transition] (Sn) -- (Ap);
+\end{tikzpicture}

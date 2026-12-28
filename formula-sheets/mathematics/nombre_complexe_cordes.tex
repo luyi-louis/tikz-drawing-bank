@@ -1,0 +1,9 @@
+% Heptagone régulier : cordes issues du sommet 1, distances d'un point M à tous les sommets
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\R}{1.85}\pgfmathsetmacro{\n}{7} \coordinate (M) at (100:0.62);
+  \draw[thin, dzAide] (0,0) circle (\R); \draw[fin] (0:\R) \foreach \k in {1,...,6} { -- ({360*\k/\n}:\R)} -- cycle; \foreach \k in {0,...,6} {\draw[thin, dzDeux] (M) -- ({360*\k/\n}:\R);}
+  \foreach \k in {1,...,6} {\draw[rayon] (0:\R) -- ({360*\k/\n}:\R);} \foreach \k in {0,...,6} {\node[point] at ({360*\k/\n}:\R) {};} \node[right] at (0:\R) {$1$}; \node[point, dzDeux, inner sep=1.7pt] at (M) {}; \node[dzDeux, fill=white, inner sep=1pt] at ($(M)+(0.02,0.36)$) {$M$};
+  \foreach \k/\t in {1/\omega, 2/\omega^2, 3/\omega^3, 4/\omega^4, 5/\omega^5, 6/\omega^6} {\node at ({360*\k/\n}:\R+0.32) {$\t$};}
+\end{tikzpicture}

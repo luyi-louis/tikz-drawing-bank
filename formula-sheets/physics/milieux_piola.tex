@@ -1,0 +1,8 @@
+% La même force F : rapportée à la section de départ S0, contrainte P ; à la section actuelle S, contrainte sigma
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiere] (0,-0.45) rectangle (1.8,0.45); \draw[trait, dzUn] (1.8,-0.45) -- (1.8,0.45); \node[dzUn, right, inner sep=3pt] at (1.8,0.3) {$S_0$}; \draw[cote] (0,-0.75) -- (1.8,-0.75) node[midway, below=-1pt] {$L_0$};
+  \begin{scope}[yshift=-2.2cm] \draw[trait, fill=dzMatiere] (0,-0.32) rectangle (3.6,0.32); \draw[vecteur, dzTrois] (0,0) -- (-0.8,0) node[above, inner sep=3pt] {$F$}; \draw[vecteur, dzTrois] (3.6,0) -- (4.4,0) node[above, inner sep=3pt] {$F$}; \draw[trait, dzUn] (3.6,-0.32) -- (3.6,0.32); \node[dzUn, above, inner sep=3pt] at (3.6,0.32) {$S$}; \draw[cote] (0,-0.62) -- (3.6,-0.62) node[midway, below=-1pt] {$\lambda\,L_0$}; \end{scope} \node[right, align=left] at (2.7,-0.35) {$P=\frac F{S_0}$ \quad $\sigma=\frac FS$};
+\end{tikzpicture}

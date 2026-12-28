@@ -1,0 +1,18 @@
+% Diffractogramme calculé d'une poudre de cuivre, raie K alpha du cuivre, 154,06 pm
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.82cm, height=3.60cm, xmin=30, xmax=110, ymin=0, ymax=120, xtick distance=20, ytick distance=40, minor x tick num=3, minor y tick num=3, xlabel={$2\theta$ [$^\circ$]}, ylabel={Intensité [u. a.]}, clip=false]
+    \addplot[dzUn, line width=0.9pt] coordinates {(40,0.45861) (41.32,1.2232) (42,2.7348) (42.12,3.2848) (42.52,7.0671) (42.82,16.259) (42.97,28.361) (43.07,43.685) (43.17,68.308) (43.25,90.851) (43.32,100.04) (43.39,90.852) (43.47,68.312) (43.57,43.691) (43.67,28.37) (43.82,16.271) (44,9.5295) (44.12,7.087) (44.52,3.3156) (45.32,1.2801) (46,0.78116) (48,0.58281) (48.45,0.72401) (49.25,1.6033) (49.65,3.2872) (49.95,7.4116) (50,8.7918) (50.1,12.852) (50.2,19.744) (50.3,30.821) (50.38,40.963) (50.45,45.098) (50.52,40.959) (50.6,30.813) (50.7,19.731) (50.8,12.834) (50.95,7.3849) (51.25,3.2438) (51.65,1.5361) (52,0.95601) (52.45,0.5993) (54,0.2183) (56,0.10516) (58,0.066106) (60,0.048163) (62,0.03922) (64,0.035622) (66,0.036937) (68,0.046188) (70,0.078203) (72,0.24703) (72.13,0.27778) (72.93,0.72993) (73.33,1.5612) (73.63,3.5828) (73.78,6.245) (73.88,9.6158) (73.98,15.033) (74,16.321) (74.06,19.992) (74.13,22.014) (74.2,19.992) (74.28,15.033) (74.38,9.6158) (74.48,6.245) (74.63,3.5828) (74.93,1.5612) (75.33,0.72994) (76,0.31511) (76.13,0.27784) (78,0.087058) (80,0.050177) (82,0.042971) (84,0.051385) (86,0.090575) (87.94,0.303) (88,0.32085) (88.74,0.79749) (89.14,1.7052) (89.44,3.9114) (89.59,6.816) (89.69,10.494) (89.79,16.403) (89.87,21.814) (89.94,24.02) (90,22.359) (90.01,21.814) (90.09,16.405) (90.19,10.496) (90.29,6.8189) (90.44,3.9155) (90.74,1.7121) (91.14,0.80855) (91.94,0.32632) (92,0.31126) (93.15,0.20198) (93.95,0.3054) (94,0.32313) (94.35,0.55733) (94.65,1.1931) (94.8,2.037) (94.9,3.1075) (95,4.8292) (95.08,6.4057) (95.15,7.048) (95.22,6.4033) (95.3,4.8242) (95.4,3.0991) (95.5,2.0251) (95.65,1.1761) (95.95,0.52931) (96,0.4761) (96.35,0.26078) (97.15,0.11069) (98,0.063782) (100,0.029831)};
+    \node[font=\footnotesize, above] at (axis cs:43.32,100) {111};
+    \node[font=\footnotesize, above right=-1pt] at (axis cs:50.45,45) {200};
+    \node[font=\footnotesize, above left=-1pt] at (axis cs:74.13,22) {220};
+    \node[font=\footnotesize, above] at (axis cs:89.94,24) {311};
+    \node[font=\footnotesize, above right=-1pt] at (axis cs:95.15,7) {222};
+  \end{axis}
+\end{tikzpicture}

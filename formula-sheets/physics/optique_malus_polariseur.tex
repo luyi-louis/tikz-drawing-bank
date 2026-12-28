@@ -1,0 +1,10 @@
+% Loi de Malus : seule la composante du champ le long de l'axe de l'analyseur passe, E0 cos theta
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\t}{40}\pgfmathsetmacro{\E}{1.8}
+  \draw[trait, fill=dzMatiere] (0,0) circle (2.0);
+  \draw[axe optique] (0,-2.2) -- (0,2.4) node[above] {$P$}; \draw[axe optique] (90-\t:-2.2) -- (90-\t:2.4) node[right] {$A$};
+  \draw[vecteur, dzUn] (0,0) -- (0,\E) node[pos=0.55, left] {$\vv{E_0}$}; \draw[vecteur, dzTrois] (0,0) -- (90-\t:{\E*cos(\t)}) node[pos=0.45, below right=-1pt and 1pt] {$E_0\cos\theta$}; \draw[aide] (0,\E) -- (90-\t:{\E*cos(\t)});
+  \draw[thin] (90:0.65) arc[start angle=90, end angle=90-\t, radius=0.65]; \node at (90-\t/2:0.9) {$\theta$};
+\end{tikzpicture}

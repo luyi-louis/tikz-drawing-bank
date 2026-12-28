@@ -1,0 +1,15 @@
+% Ailette de section S et de périmètre p : conduction le long de l'axe, pertes latérales ; température calculée pour L = 3 l
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \fill[dzTrois!30] (-0.45,0.7) rectangle (0,2.6); \draw[trait] (0,0.7) -- (0,2.6); \draw[trait, fill=dzMatiereDeux] (0,1.4) rectangle (4.2,1.9); \draw[vecteur, dzTrois] (0.15,1.65) -- (1.0,1.65); \foreach \x/\l in {0.7/0.5,1.5/0.4,2.3/0.3,3.1/0.25,3.9/0.22} { \draw[thick, dzDeux, ->] (\x,1.92) -- ++(0,\l); \draw[thick, dzDeux, ->] (\x,1.38) -- ++(0,-\l); }
+  \node[left] at (-0.45,1.65) {$T_1$}; \node[right] at (3.2,2.45) {air $T_0$, $h$}; \draw[cote] (0,0.55) -- (4.2,0.55) node[pos=0.8, fill=white, inner sep=1pt] {$L$};
+  \begin{axis}[graphetechnique, at={(0cm,-2.6cm)}, width=4.2cm, height=2.6cm, xmin=0, xmax=3, ymin=0, ymax=1, xtick={0,0.5,...,3}, ytick={0,0.2,...,1}, minor x tick num=4, minor y tick num=3, xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={$x/\ell$ [--]}, ylabel={$\frac{T-T_0}{T_1-T_0}$ [--]}]
+    \addplot[black, line width=1.2pt] coordinates {(0,1) (0.07692,0.9263) (0.1538,0.8582) (0.2308,0.7951) (0.3077,0.7367) (0.3846,0.6827) (0.4615,0.6327) (0.5385,0.5864) (0.6154,0.5437) (0.6923,0.5041) (0.7692,0.4676) (0.8462,0.4338) (0.9231,0.4025) (1,0.3737) (1.077,0.3471) (1.154,0.3225) (1.231,0.2998) (1.308,0.2789) (1.385,0.2597) (1.462,0.242) (1.538,0.2257) (1.615,0.2108) (1.692,0.1971) (1.769,0.1845) (1.846,0.1731) (1.923,0.1627) (2,0.1533) (2.077,0.1447) (2.154,0.1371) (2.231,0.1302) (2.308,0.1241) (2.385,0.1187) (2.462,0.1141) (2.538,0.1101) (2.615,0.1068) (2.692,0.1041) (2.769,0.102) (2.846,0.1005) (2.923,0.09962) (3,0.09933)};
+  \end{axis}
+\end{tikzpicture}

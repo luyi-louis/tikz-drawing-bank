@@ -1,0 +1,17 @@
+% Disques de Gerschgorin de M = (0 -2 0 ; 1 1 1 ; 1 0 5) et ses valeurs propres 4,905 et 0,547 +- 1,154 i
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    trig format plots=deg, scale only axis, xlabel={$\operatorname{Re}z$ [--]}, ylabel={$\operatorname{Im}z$ [--]}, xlabel style={yshift=1mm}, ylabel style={yshift=-2mm},
+    width=4.85cm, height=3.00cm, xmin=-2.5, xmax=6.5, ymin=-3, ymax=3, xtick distance=2, ytick={-2,0,2}, minor x tick num=3, minor y tick num=3]
+    \addplot[dzUn, line width=1.2pt, domain=0:360, samples=73] ({2*cos(x)},{2*sin(x)});
+    \addplot[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt, domain=0:360, samples=73] ({1+2*cos(x)},{2*sin(x)});
+    \addplot[dzQuatre, dash pattern=on 2pt off 3pt, line width=1.2pt, domain=0:360, samples=73] ({5+cos(x)},{sin(x)});
+    \addplot[only marks, mark=+, mark size=2pt, black] coordinates {(0,0) (1,0) (5,0)};
+    \addplot[only marks, mark=*, mark size=1.6pt, dzTrois] coordinates {(4.9055,0) (0.5473,1.1538) (0.5473,-1.1538)};
+    \node[font=\small, text=dzUn, fill=white, inner sep=1pt] at (axis cs:-1.75,2.2) {$1$}; \node[font=\small, text=dzDeux, fill=white, inner sep=1pt] at (axis cs:2.75,2.2) {$2$}; \node[font=\small, text=dzQuatre, fill=white, inner sep=1pt] at (axis cs:5.75,1.45) {$3$};
+  \end{axis}
+\end{tikzpicture}

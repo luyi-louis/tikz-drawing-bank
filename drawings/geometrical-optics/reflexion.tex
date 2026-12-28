@@ -1,0 +1,21 @@
+% Loi de la réflexion par le principe de Fermat : trajet CBA sur un miroir plan (axe y)
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % i = r = 32 degrés
+    \pgfmathsetmacro\i{32}\pgfmathsetmacro\yb{2.2}\pgfmathsetmacro\xa{\yb/tan(\i)}\pgfmathsetmacro\xc{5}\pgfmathsetmacro\yc{\yb+\xc*tan(\i)}
+    \coordinate (O) at (0,0); \coordinate (B) at (0,\yb); \coordinate (A) at (\xa,0); \coordinate (C) at (\xc,\yc);
+    \coordinate (Hc) at (\xc,\yb); \coordinate (Ha) at (\xa,\yb);
+    \draw[axe] (-1.2,0) -- (7,0) node[right] {$x$};
+    \draw[axe] (0,5.2) -- (0,6) node[left] {$y$};
+    \Miroir{(0,5.4)}{(0,-0.8)}
+    \draw[aide, ->] (B) -- (6.2,\yb); \draw[aide] (C) -- (Hc) (A) -- (Ha);
+    \draw[rayon, fleche] (C) -- (B); \draw[rayon, fleche] (B) -- (A);
+    \pic[draw, thin, angle radius=12mm, angle eccentricity=1.16, "$i$"] {angle=Hc--B--C};
+    \pic[draw, thin, angle radius=12mm, angle eccentricity=1.16, "$r$"] {angle=A--B--Hc};
+    \foreach \p in {O,A,B,C,Hc,Ha} \node[point] at (\p) {};
+    \node[below right] at (O) {O}; \node[left=3mm] at (B) {$\mathrm{B}(0,y_\mathrm{B})$};
+    \node[right=2pt] at (C) {$\mathrm{C}(x_\mathrm{C},y_\mathrm{C})$}; \node[below right=1pt and -4pt] at (Hc) {$\mathrm{H_C}(x_\mathrm{C},y_\mathrm{B})$};
+    \node[above=2pt] at (Ha) {$\mathrm{H_A}(x_\mathrm{A},y_\mathrm{B})$}; \node[below=2pt] at (A) {$\mathrm{A}(x_\mathrm{A},0)$};
+    \Milieu{(6.2,0.9)}{$n$}
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+% Green-Ostrogradski : volume V, surface fermée Sigma, vecteurs dS sortants, champ A
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait, fill=dzMatiere] plot[domain=0:360, samples=90, smooth] ({2.1*cos(\x)+0.18*cos(2*\x)},{1.35*sin(\x)+0.12*sin(3*\x)});
+  \foreach \u in {20,75,130,190,250,310} {\pgfmathsetmacro{\px}{2.1*cos(\u)+0.18*cos(2*\u)}\pgfmathsetmacro{\py}{1.35*sin(\u)+0.12*sin(3*\u)}\pgfmathsetmacro{\tx}{-2.1*sin(\u)-0.36*sin(2*\u)}\pgfmathsetmacro{\ty}{1.35*cos(\u)+0.36*cos(3*\u)}\pgfmathsetmacro{\n}{sqrt(\tx*\tx+\ty*\ty)}
+    \draw[vecteur, dzUn] (\px,\py) -- ({\px+0.75*\ty/\n},{\py-0.75*\tx/\n}); \draw[very thick] ({\px-0.16*\tx/\n},{\py-0.16*\ty/\n}) -- ({\px+0.16*\tx/\n},{\py+0.16*\ty/\n});}
+  \pgfmathsetmacro{\px}{2.1*cos(20)+0.18*cos(40)}\pgfmathsetmacro{\py}{1.35*sin(20)+0.12*sin(60)}
+  \draw[vecteur, dzDeux] (\px,\py) -- ++(0.95,-0.12) node[below, inner sep=3pt] {$\vv{A}$}; \node[dzUn, above left, inner sep=2pt] at (\px+0.75,\py+0.35) {$\vv{\mathrm{d}S}$};
+  \draw[trait, fill=white] (-0.75,-0.2) rectangle ++(0.36,0.36); \node[right, inner sep=3pt] at (-0.39,-0.02) {$\mathrm{d}\tau$}; \node at (0.9,-0.6) {$\mathcal{V}$}; \node at (-2.15,0.95) {$\Sigma$};
+\end{tikzpicture}

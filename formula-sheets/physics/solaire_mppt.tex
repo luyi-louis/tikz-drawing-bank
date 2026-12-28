@@ -1,0 +1,24 @@
+% Module photovoltaïque : courant et puissance selon la tension, droite de charge directe et droite vue à travers un hacheur, au maximum de puissance
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{axis}[scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad,
+    width=4.7cm, xmin=0, xmax=45, xtick={0,10,...,40}, minor x tick num=4, minor y tick num=4, height=2.7cm, name=a, xticklabels={}, ymin=0, ymax=20, ytick={0,5,...,20}, ylabel={$I$ [A]}, legend pos=north east, legend columns=2]
+    \addplot[dzUn, line width=1.3pt, forget plot] coordinates {(0,10) (24.83,9.997) (26.17,9.993) (26.91,9.989) (27.42,9.985) (27.82,9.981) (28.14,9.977) (28.4,9.973) (28.62,9.969) (28.83,9.965) (29.01,9.961) (29.18,9.957) (29.33,9.953) (29.47,9.949) (29.6,9.945) (29.71,9.941) (29.82,9.937) (29.93,9.933) (30.02,9.929) (30.12,9.925) (30.21,9.921) (30.29,9.917) (30.37,9.913) (30.45,9.909) (30.52,9.905) (30.59,9.901) (32.36,9.726) (33.52,9.478) (33.68,9.429) (34.47,9.131) (35.04,8.833) (35.46,8.56) (35.85,8.262) (36.19,7.965) (36.49,7.667) (36.77,7.369) (37.02,7.071) (37.26,6.774) (37.46,6.501) (37.67,6.203) (37.87,5.905) (38.06,5.608) (38.24,5.31) (38.42,5.012) (38.59,4.714) (38.75,4.417) (38.9,4.144) (39.05,3.846) (39.21,3.548) (39.35,3.25) (39.5,2.953) (39.64,2.655) (39.78,2.357) (39.9,2.084) (40.04,1.786) (40.17,1.489) (40.3,1.191) (40.43,0.8932) (40.55,0.5955) (40.68,0.2977) (40.8,0)};
+    \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt] coordinates {(0,0) (22.5,15)}; \addlegendentry{charge $R$}
+    \addplot[dzTrois, dash pattern=on 2pt off 2pt, line width=1.3pt] coordinates {(0,0) (45,12.73)}; \addlegendentry{$R_e$ réglée}
+    \node[point, dzDeux] at (axis cs:15.00,10.00) {}; \node[point, dzTrois] at (axis cs:33.52,9.48) {};
+  \end{axis}
+  \begin{axis}[scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad,
+    width=4.7cm, xmin=0, xmax=45, xtick={0,10,...,40}, minor x tick num=4, minor y tick num=4, height=2.7cm, at={(a.below south west)}, anchor=north west, yshift=-2mm, ymin=0, ymax=400, ytick={0,100,...,400}, xlabel={$V$ [V]}, ylabel={$P$ [W]}]
+    \addplot[dzUn, line width=1.3pt, forget plot] coordinates {(0,0) (24.83,248.3) (26.17,261.5) (26.91,268.8) (27.42,273.8) (27.82,277.6) (28.14,280.7) (28.4,283.3) (28.62,285.3) (28.83,287.2) (29.01,289) (29.18,290.5) (29.33,291.9) (29.47,293.2) (29.6,294.3) (29.71,295.3) (29.82,296.3) (29.93,297.3) (30.02,298.1) (30.12,298.9) (30.21,299.7) (30.29,300.4) (30.37,301.1) (30.45,301.7) (30.52,302.3) (30.59,302.9) (32.36,314.8) (33.52,317.7) (33.68,317.6) (34.47,314.7) (35.04,309.5) (35.46,303.5) (35.85,296.2) (36.19,288.2) (36.49,279.8) (36.77,270.9) (37.02,261.8) (37.26,252.4) (37.46,243.5) (37.67,233.7) (37.87,223.6) (38.06,213.4) (38.24,203.1) (38.42,192.6) (38.59,181.9) (38.75,171.1) (38.9,161.2) (39.05,150.2) (39.21,139.1) (39.35,127.9) (39.5,116.6) (39.64,105.2) (39.78,93.76) (39.9,83.17) (40.04,71.53) (40.17,59.8) (40.3,48) (40.43,36.11) (40.55,24.15) (40.68,12.11) (40.8,0)};
+    \node[point, dzDeux] at (axis cs:15.00,150.00) {}; \node[point, dzTrois] at (axis cs:33.52,317.69) {};
+  \end{axis}
+\end{tikzpicture}

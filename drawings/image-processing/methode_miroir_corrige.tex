@@ -1,0 +1,17 @@
+% Méthode miroir : l'image (5 x 5 pixels) est prolongée par symétrie au-delà de ses bords haut et gauche ; le filtre (3 x 3), centré sur le premier pixel, y trouve ses valeurs
+% Copyright 2020-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, scale=0.9, copiee/.style={fill=white, inner sep=2pt, align=center, text=black!65}]
+    % un pixel par unité ; coin supérieur gauche de l'image d'origine en (0,0)
+    \fill[dzMatiere] (0,0) rectangle (5,-5);
+    \fill[dzUn!15] (-1,1) rectangle (2,-2);
+    \draw[aide] (-5,0) grid (0,-5) (-5,5) grid (0,0) (0,5) grid (5,0);
+    \draw[fin] (0,0) grid (5,-5);
+    \draw[very thick, dzUn] (-1,1) grid (2,-2);
+    \draw[very thick] (0,0) rectangle (5,-5);% cadre de l'image, par-dessus le filtre
+    % pixel de rang (i, j) et ses images par les deux symétries : mêmes lettres
+    \foreach \x/\y/\nom in {0.5/0.5/a, 1.5/0.5/b, 0.5/1.5/c} \foreach \sx in {-1,1} \foreach \sy in {-1,1} \node at (\sx*\x,\sy*\y) {\nom};
+    \node[dzUn, fill=white, inner sep=2pt, anchor=west] at (2.08,0.5) {filtre};
+    \node[fill=dzMatiere, inner sep=2pt, align=center] at (3,-3) {image\\originale};
+    \foreach \x/\y in {-3/-3, -3/3, 3/3} \node[copiee] at (\x,\y) {image\\copiée};
+\end{tikzpicture}

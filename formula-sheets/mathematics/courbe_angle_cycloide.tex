@@ -1,0 +1,8 @@
+% Cycloïde en t = 100 degrés : la tangente fait l'angle phi = 90 - t/2 = 40 degrés avec (Ox), la normale passe par I
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[x=0.85cm, y=0.85cm] \draw[axe] (-0.4,0) -- (7.0,0) node[below] {$x$}; \draw[axe] (0,-0.3) -- (0,2.8) node[left] {$y$}; \draw[rayon] plot[domain=0:360, samples=100] ({\x*pi/180-sin(\x)},{1-cos(\x)}); \draw[aide] (1.7453,1) circle[radius=0.85cm];
+    \draw[aide] (0.761,1.174) -- ++(1.75,0) (0.761,1.174) -- (1.7453,0); \draw[vecteur, dzTrois] (0.761,1.174) -- ++(40.00:1.7) node[above, inner sep=2pt] {$\vv T$}; \draw[->, fin] (1.711,1.174) arc[start angle=0, end angle=40.00, x radius=0.8075cm, y radius=0.8075cm]; \node at ($(0.7605,1.1736)+(20.00:1.25)$) {$\varphi$};
+    \node[point] at (0.761,1.174) {}; \node[left, inner sep=4pt] at (0.761,1.174) {$M$}; \node[point] at (1.7453,0) {}; \node[below, inner sep=3pt] at (1.7453,0) {$I$}; \node[below, inner sep=3pt] at (6.283,0) {$2\pi R$}; \end{scope}
+\end{tikzpicture}

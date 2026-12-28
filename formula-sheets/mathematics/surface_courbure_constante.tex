@@ -1,0 +1,23 @@
+% Courbure de Gauss constante : sphère, cylindre, pseudosphère (demi-tractrice, a = 1,35, tournant autour de son asymptote)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[shift={(0cm,0cm)}, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!55, line width=0.25pt, domain=0:pi, y domain=0:2*pi, samples=13, samples y=25] ({1.2*sin(x)*cos(y)},{1.2*sin(x)*sin(y)},{1.2*cos(x)+0.75});
+    \end{axis}
+    \node[align=center] at (0,0,-1.45) {sphère\\$K=\frac{1}{R^2}$};
+  \end{scope}
+  \begin{scope}[shift={(4.3cm,0cm)}, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!55, line width=0.25pt, domain=-0.4:1.95, y domain=0:2*pi, samples=11, samples y=25] ({0.95*cos(y)},{0.95*sin(y)},{x});
+    \end{axis}
+    \node[align=center] at (0,0,-1.45) {plan, cylindre, cône\\$K=0$};
+  \end{scope}
+  \begin{scope}[shift={(8.6cm,0cm)}, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!55, line width=0.25pt, domain=0:2.6, y domain=0:2*pi, samples=17, samples y=29] ({1.35/cosh(x)*cos(y)},{1.35/cosh(x)*sin(y)},{1.35*(x-tanh(x))});
+    \end{axis}
+    \node[align=center] at (0,0,-1.45) {pseudosphère\\$K=-\frac{1}{a^2}$};
+  \end{scope}
+\end{tikzpicture}

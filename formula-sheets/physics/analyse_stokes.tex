@@ -1,0 +1,11 @@
+% Stokes : contour fermé Gamma orienté, surface S qui s'appuie dessus, dS dans le sens de la main droite, rotationnel de A
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait, fill=dzMatiere] (2.2,0) arc[start angle=0, end angle=-180, x radius=2.2, y radius=0.62] .. controls (-2.1,1.9) and (2.1,1.9) .. (2.2,0) -- cycle;
+  \draw[aide] (2.2,0) arc[start angle=0, end angle=180, x radius=2.2, y radius=0.62];
+  \draw[very thick, dzUn, postaction={decorate, decoration={markings, mark=at position 0.28 with {\arrow{Stealth[length=2.6mm, width=2mm]}}, mark=at position 0.75 with {\arrow{Stealth[length=2.6mm, width=2mm]}}}}] (-2.2,0) arc[start angle=180, end angle=360, x radius=2.2, y radius=0.62];
+  \draw[trait, fill=white] (0.32,0.62) -- (0.86,0.52) -- (1.02,0.84) -- (0.5,0.94) -- cycle; \coordinate (P) at (0.68,0.73);
+  \draw[vecteur] (P) -- ++(0.42,1.5) node[right] {$\vv{\mathrm{d}S}$}; \draw[vecteur, dzTrois] (P) -- ++(-0.5,1.35) node[left] {$\rot\vv{A}$};
+  \node at (-0.9,0.55) {$S$}; \node[dzUn, below left, inner sep=2pt] at (-1.75,-0.42) {$\Gamma$}; \draw[vecteur, dzUn] (0.6,-0.596) -- ++(0.95,0.075) node[below, inner sep=4pt] {$\vv{\mathrm{d}\ell}$}; \draw[vecteur, dzDeux] (0.6,-0.596) -- ++(1.0,0.75) node[right, inner sep=2pt] {$\vv{A}$};
+\end{tikzpicture}

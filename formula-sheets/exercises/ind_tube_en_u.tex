@@ -1,0 +1,16 @@
+% Tube en U, deux liquides
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzUn!25] (0,0.8) -- (0,0) -- (2.1,0) -- (2.1,1.990) -- (1.6,1.990) -- (1.6,0.5) -- (.5,0.5) -- (.5,0.8) -- cycle;
+  \fill[dzDeux!45] (0,0.8) rectangle (.5,2.2);
+  \draw[thin] (0.000,2.200) -- (0.500,2.200);
+  \draw[thin] (1.600,1.990) -- (2.100,1.990);
+  \draw[aide] (-0.600,0.800) -- (2.700,0.800);
+  \draw[trait] (0,2.5) -- (0,0) -- (2.1,0) -- (2.1,2.5) (.5,2.5) -- (.5,.5) -- (1.6,.5) -- (1.6,2.5);
+  \draw[cote] (-0.300,0.800) -- (-0.300,2.200) node[midway, left, inner sep=2pt] {$h_1$};
+  \draw[cote] (2.400,0.800) -- (2.400,1.990) node[midway, right, inner sep=2pt] {$h_2$};
+  \node[inner sep=2pt] at (0.250,1.500) {$\rho_1$};
+  \node[inner sep=2pt] at (1.850,1.300) {$\rho_2$};
+\end{tikzpicture}

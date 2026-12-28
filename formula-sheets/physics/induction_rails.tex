@@ -1,0 +1,8 @@
+% Rails de Laplace vus de dessus : champ vers le lecteur, sens positif direct, f.é.m. et force sur la tige
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european} \fill[dzMatiere] (0,0) rectangle (3,2.2); \draw[very thick] (4.4,0) -- (0,0) to[R, l=$R$] (0,2.2) -- (4.4,2.2); \draw[line width=2.6pt, black!65] (3,-0.2) -- (3,2.4); \foreach \x/\y in {0.75/0.6,0.75/1.6,1.6/0.6,1.6/1.6,3.8/0.5} {\VersNous[dzUn]{(\x,\y)}} \node[dzUn, right, inner sep=5pt] at (3.8,0.5) {$\vv{B}$};
+  \draw[vecteur] (3,1.75) -- ++(1.1,0) node[right, inner sep=2pt] {$\vv{v}$}; \draw[vecteur, dzTrois] (3,1.1) -- ++(0.95,0) node[right, inner sep=2pt] {$\vv{F_L}$}; \draw[fleche courant] (2.72,0.35) -- (2.72,1.1) node[midway, left, inner sep=2pt, black] {$i$}; \draw[->, fin] (1.17,1.1) ++(200:0.3) arc[start angle=200, end angle=520, radius=0.3]; \node[font=\small] at (1.17,1.1) {$+$}; \Cote[below]{(0,-0.45)}{(3,-0.45)}{$x$} \Cote[right]{(4.65,0)}{(4.65,2.2)}{$\ell$}
+\end{tikzpicture}

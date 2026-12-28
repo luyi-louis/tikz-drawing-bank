@@ -1,0 +1,19 @@
+% Distillation du mélange benzène et toluène : chaque marche est un étage théorique
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.82cm, height=3.60cm, height=4.0cm, xmin=0, xmax=1, ymin=80, ymax=115, xtick distance=0.2, ytick distance=10, minor x tick num=1, minor y tick num=4, xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={Fraction molaire en benzène [--]}, ylabel={Température [$^\circ\mathrm{C}$]}, legend pos=north east]
+    \addplot[dzUn, line width=1.2pt] coordinates {(1,80.1) (0.93766,81.372) (0.87783,82.644) (0.8204,83.916) (0.76524,85.188) (0.71223,86.459) (0.66126,87.731) (0.61223,89.003) (0.56505,90.275) (0.51963,91.547) (0.47587,92.819) (0.4337,94.091) (0.39304,95.363) (0.35382,96.635) (0.31596,97.906) (0.27941,99.178) (0.24411,100.45) (0.20998,101.72) (0.17699,102.99) (0.14507,104.27) (0.11418,105.54) (0.084275,106.81) (0.055303,108.08) (0.027224,109.35) (0,110.63)}; \addlegendentry{ébullition}
+    \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt] coordinates {(1,80.1) (0.97496,81.372) (0.94876,82.644) (0.92136,83.916) (0.89273,85.188) (0.86283,86.459) (0.83162,87.731) (0.79908,89.003) (0.76515,90.275) (0.7298,91.547) (0.69298,92.819) (0.65467,94.091) (0.61481,95.363) (0.57337,96.635) (0.53029,97.906) (0.48555,99.178) (0.43909,100.45) (0.39086,101.72) (0.34083,102.99) (0.28894,104.27) (0.23515,105.54) (0.17941,106.81) (0.12167,108.08) (0.061886,109.35) (0,110.63)}; \addlegendentry{rosée}
+    \draw[thick, dzTrois] (axis cs:0.1500,104.067) -- (axis cs:0.2972,104.067) -- (axis cs:0.2972,98.554);
+    \draw[thick, dzTrois] (axis cs:0.2972,98.554) -- (axis cs:0.5077,98.554) -- (axis cs:0.5077,91.889);
+    \draw[thick, dzTrois] (axis cs:0.5077,91.889) -- (axis cs:0.7201,91.889) -- (axis cs:0.7201,86.269);
+    \draw[thick, dzTrois] (axis cs:0.7201,86.269) -- (axis cs:0.8674,86.269) -- (axis cs:0.8674,82.871);
+    \draw[thick, dzTrois] (axis cs:0.8674,82.871) -- (axis cs:0.9439,82.871) -- (axis cs:0.9439,81.241);
+  \end{axis}
+\end{tikzpicture}

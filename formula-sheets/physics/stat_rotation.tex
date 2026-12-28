@@ -1,0 +1,14 @@
+% Populations des niveaux de rotation du monoxyde de carbone à 300 K et à 50 K
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.50cm, height=3.40cm, xmin=0, xmax=25, ymin=0, ymax=25, xtick={0,5,...,25}, ytick={0,5,...,25}, minor tick num=4, xlabel={Niveau $J$ [--]}, ylabel={Population [\%]}, legend pos=north east, legend image post style={xscale=1.6}]
+    \addplot[dzUn, only marks, mark=*, mark size=1.5pt] coordinates {(0,0.9234) (1,2.719) (2,4.367) (3,5.784) (4,6.905) (5,7.693) (6,8.135) (7,8.245) (8,8.058) (9,7.623) (10,7) (11,6.254) (12,5.442) (13,4.62) (14,3.829) (15,3.1) (16,2.453) (17,1.899) (18,1.438) (19,1.066) (20,0.7739) (21,0.5501) (22,0.383) (23,0.2612) (24,0.1746) (25,0.1144)}; \addlegendentry{$300$ K}
+    \addplot[dzDeux, only marks, mark=square*, mark size=1.4pt] coordinates {(0,5.455) (1,14.64) (2,19.54) (3,19.6) (4,16.16) (5,11.33) (6,6.872) (7,3.642) (8,1.696) (9,0.6972) (10,0.2536) (11,0.08178) (12,0.02342) (13,0.005964) (14,0.001351) (15,0.0002727)}; \addlegendentry{$50$ K}
+  \end{axis}
+\end{tikzpicture}

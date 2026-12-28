@@ -1,0 +1,11 @@
+% Tangente en M(t0), limite des sécantes, dirigée par le vecteur vitesse ; x = 0,45 + 1,55 t, y = 0,4 + 2,3 t - 0,78 t^2
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe] (-0.3,0) -- (4.6,0) node[below] {$x$}; \draw[axe] (0,-0.3) -- (0,3.4) node[left] {$y$};
+  \draw[rayon] plot[domain=0:2.4, samples=60, variable=\t] ({0.45+1.55*\t},{0.4+2.3*\t-0.78*\t*\t}) node[below, inner sep=4pt] {$\mathcal{C}$};
+  \draw[fin] (1.380,1.499) ++(221.35:1.5) -- ++(41.35:4.1) node[right, inner sep=2pt] {$\mathcal{T}$}; \draw[aide] (1.380,1.499) ++(131.35:1.1) -- ++(-48.65:2.4) node[below right, inner sep=1pt] {$\mathcal{N}$};
+  \draw[vecteur, dzTrois] (1.380,1.499) -- ++(41.35:1.25) node[above left, inner sep=2pt] {$\vv{M'}(t_0)$}; \draw[fin] (1.380,1.499) ++(41.35:0.2) -- ++(-48.65:0.2) -- ++(221.35:0.2);
+  \draw[thick, dzDeux] (1.380,1.499) -- (2.853,2.091); \node[point, dzDeux] at (2.853,2.091) {}; \node[above, inner sep=4pt, dzDeux] at (2.853,2.091) {$M(t)$};
+  \node[point] at (1.380,1.499) {}; \node[left, inner sep=5pt] at (1.380,1.619) {$M(t_0)$};
+\end{tikzpicture}

@@ -1,0 +1,24 @@
+% Réseau temporel dispersif : laser continu, modulations d'intensité (IM) et de phase (PM), propagation dispersive, détection
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, bloc/.style={draw, thick, fill=white, align=center, inner sep=3pt, minimum height=8mm}, nom/.style={align=center, font=\small\itshape}]
+    \newcommand{\bobine}[3]{% #1 abscisse, #2 longueur, #3 dispersion : fibre enroulée, trois tours
+        \foreach \x in {-.16,0,.16} \draw[thick] (#1+\x,.56) circle[radius=.56];
+        \node[above, align=center] at (#1,1.12) {#2\\$D=#3$};\node[below] at (#1,-.05) {DCF};}
+    % étages
+    \fill[dzMatiere!55] (1.2,-1.55) rectangle (3.15,4.3) (3.25,-1.55) rectangle (5.2,4.3) (5.3,-1.55) rectangle (11.85,4.3) (11.95,-1.55) rectangle (15.6,3.6);
+    % voie optique : 15 + 6,35 + 13 = 34,35 km ; 15 x 92 + 6,35 x 108 + 13 x 124 = 3678 ps/nm
+    \draw[very thick] (.4,0) -- (12.4,0);\draw[very thick] (12.15,0) |- (12.4,2.85);
+    \node[bloc, minimum width=9mm] (CW) at (.4,0) {CW};\node[above] at (CW.north) {1550 nm};
+    \node[bloc, minimum width=10mm] (IM) at (2.175,0) {IM};\node[bloc, minimum width=10mm] (PM) at (4.225,0) {PM};
+    \bobine{6.15}{15 km}{-92}\bobine{8.75}{6.35 km}{-108}\bobine{10.8}{13 km}{-124}
+    \draw[trait, fill=white] (6.98,-.55) -- (6.98,.55) -- (7.83,0) -- cycle;\node[below] at (7.35,-.55) {EDFA};
+    \node[nom] at (8.575,3.95) {dispersive propagation};\node[align=center] at (8.575,2.95) {34.3 km of dispersion-compensating\\fibre (DCF), $D$ in ps/(nm$\cdot$km)\\total: 3670 ps/nm};
+    % commande électrique : l'horloge 1 cadence l'horloge 2
+    \node[bloc] (G) at (2.175,1.75) {word\\generator\\1/32};\node[bloc] (H2) at (2.175,3.6) {clock 2\\6 GHz};\node[bloc] (H1) at (4.225,1.75) {clock 1\\24 GHz};
+    \draw[trait, ->] (H1) |- (H2);\draw[trait] (H2) -- (G) -- (IM) (H1) -- (PM);
+    \node[nom] at (2.175,-1) {intensity\\modulation};\node[nom] at (4.225,-1) {phase\\modulation};
+    % détection
+    \node[bloc, anchor=west, minimum width=30mm] at (12.4,2.85) {optical spectrum\\analyser};\node[bloc, anchor=west, minimum width=30mm] (P) at (12.4,0) {photodiode\\70 GHz};\node[bloc, anchor=west, minimum width=30mm] (O) at (12.4,1.42) {oscilloscope\\50 GHz};
+    \draw[trait] (P) -- (O);\node[nom] at (13.775,-1) {time and spectral\\detection};
+\end{tikzpicture}

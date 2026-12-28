@@ -1,0 +1,27 @@
+% Plan de Gamma = X + iY : cercles où la partie imaginaire b de l'impédance réduite z est constante
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x=4.2cm, y=4.2cm]
+    % centre (1, 1/b), rayon 1/|b| : plein dans l'abaque (Re(z) > 0), tireté au-dehors ; les centres sont sur la droite X = 1
+    \begin{scope}
+        \clip (-1.2,-1.12) rectangle (1.7,1.12);
+        \draw[aide] (1,-1.12) -- (1,1.12);
+        \foreach \b in {0.5,1,2} \foreach \s in {1,-1} {
+            \draw[thin, dashed, dzDeux] (1,\s/\b) circle[radius=1/\b];
+            \pgfmathsetmacro\A{270-2*atan(\b)}                          % r = 0 : angle au centre 270 - 2 atan(b)
+            \draw[rayon deux] ($(1,\s/\b)+(\s*\A:1/\b)$) arc[start angle=\s*\A, end angle=\s*270, radius=1/\b];}
+    \end{scope}
+    \draw[trait, dashed] (0,0) circle[radius=1];
+    \draw[axe] (-1.25,0) -- (1.8,0) node[right] {$X$};
+    \draw[axe] (0,-1.12) -- (0,1.22) node[left] {$Y$};
+    \draw[rayon deux] (-1,0) -- (1,0);
+    % étiquettes posées sur les arcs, au point z = \r + i\b, entre l'axe Y et l'arc voisin
+    \node[fill=white, inner sep=2pt] at (-0.5,0) {$\mathrm{Im}(z)=0$};
+    \foreach \r/\b/\t in {0.21/0.5/{0<\mathrm{Im}(z)<1}, 1.5/1/{\mathrm{Im}(z)=1}, 1/2/{\mathrm{Im}(z)>1},
+        0.24/-0.5/{-1<\mathrm{Im}(z)<0}, 1.5/-1/{\mathrm{Im}(z)=-1}, 1/-2/{\mathrm{Im}(z)<-1}}
+        \node[fill=white, inner sep=1.2pt] at ({(\r*\r+\b*\b-1)/((\r+1)^2+\b*\b)},{2*\b/((\r+1)^2+\b*\b)}) {$\t$};
+    % point commun à tous les cercles
+    \node[point] (I) at (1,0) {};
+    \draw[fin, <-] (I) -- (1.34,1.05) node[above, inner sep=2pt] {$\mathrm{Im}(z)=\pm\infty$};
+    \node[below left] at (-1,0) {$-1$}; \node[below left] at (0,0) {$0$}; \node[below right] at (1,0) {$1$};
+\end{tikzpicture}

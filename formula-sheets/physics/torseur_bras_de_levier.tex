@@ -1,0 +1,10 @@
+% Force F appliquée en A : moment en B, égal à la force fois la distance d de B à la droite d'action
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\a}{28}\coordinate (A) at (0,0); \coordinate (B) at (2.5,-1.1); \coordinate (H) at ($(A)!(B)!(\a:1)$);
+  \draw[aide] (\a+180:1.6) -- (\a:3.4); \draw[vecteur, dzUn] (A) -- (\a:1.7) node[above left, inner sep=2pt] {$\vv F$};
+  \draw[cote] (B) -- (H) node[midway, right, inner sep=3pt] {$d$}; \draw[thin] ($(H)!0.22cm!(A)$) -- ++(\a-90:0.22) -- ($(H)!0.22cm!(B)$); \draw[thin, dashed] (A) -- (B);
+  \fill (A) circle (1.7pt) (B) circle (1.7pt); \node[above left, inner sep=3pt] at (A) {$A$}; \node[below, inner sep=5pt] at (B) {$B$};
+  \draw[thick, dzDeux, ->] ($(B)+(205:0.62)$) arc[start angle=205, end angle=-55, radius=0.62]; \node[dzDeux, right, inner sep=2pt] at ($(B)+(-22:0.72)$) {$F\,d$};
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+% Ondes incidentes et réfléchies aux deux accès d'un quadripôle
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \node[draw, thick, fill=gray!15, minimum width=1.4cm, minimum height=1.3cm] at (2.4,0) {$S$}; \draw[thick] (0,0.35) -- (1.7,0.35) (0,-0.35) -- (1.7,-0.35) (3.1,0.35) -- (4.8,0.35) (3.1,-0.35) -- (4.8,-0.35);
+  \draw[rayon, ->] (0.3,0.7) -- (1.3,0.7) node[midway, above] {$a_1$}; \draw[rayon deux, ->] (1.3,-0.7) -- (0.3,-0.7) node[midway, below] {$b_1$}; \draw[rayon, ->] (4.5,0.7) -- (3.5,0.7) node[midway, above] {$a_2$}; \draw[rayon deux, ->] (3.5,-0.7) -- (4.5,-0.7) node[midway, below] {$b_2$};
+\end{tikzpicture}

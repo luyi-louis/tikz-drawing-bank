@@ -1,0 +1,42 @@
+% Entrée d'un rayon dans une fibre à saut d'indice : rayon guidé (i < i_c) et rayon perdu dans la gaine (i > i_c)
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % indices exagérés pour que les angles se voient : n_o = 1, n_c = 1,5, n_g = 1,3 ; tous les angles viennent de Snell-Descartes
+    \def\no{1}\def\nc{1.5}\def\ng{1.3}\def\a{1.4}\def\b{2.8}\def\L{11}% a = d/2, b = D/2
+    \pgfmathsetmacro\ic{asin(sqrt(\nc^2-\ng^2)/\no)}
+    \def\i{56}\pgfmathsetmacro\iu{asin(\no*sin(\i)/\nc)}\pgfmathsetmacro\id{90-\iu}\pgfmathsetmacro\ig{asin(\nc*sin(\id)/\ng)}% rayon perdu, i > i_c
+    \def\k{38}\pgfmathsetmacro\ku{asin(\no*sin(\k)/\nc)}% rayon guidé
+    \pgfmathsetmacro\xJ{\a/tan(\iu)}\pgfmathsetmacro\xK{\a/tan(\ku)}
+    % matière ; le trait de droite est une coupure, la fibre continue
+    \def\coupure{(\L,\b) .. controls ++(0.45,-0.9) and ++(-0.45,0.9) .. (\L,0) .. controls ++(0.45,-0.9) and ++(-0.45,0.9) .. (\L,-\b)}
+    \fill[dzMatiere] (0,\b) -- \coupure -- (0,-\b) -- cycle;
+    \begin{scope}\clip (0,\b) -- \coupure -- (0,-\b) -- cycle;\fill[dzMatiereDeux] (0,-\a) rectangle (\L+1,\a);\draw[trait] (0,\a) -- (\L+1,\a) (0,-\a) -- (\L+1,-\a);\end{scope}
+    \draw[trait] (\L,\b) -- (0,\b) -- (0,-\b) -- (\L,-\b);\draw[thin] \coupure;
+    % cône d'acceptance, demi-angle i_c
+    \fill[gray!18] (0,0) -- (180-\ic:2.6) arc[start angle=180-\ic, end angle=180+\ic, radius=2.6] -- cycle;
+    \draw[thin] (0,0) -- (180-\ic:2.6) (0,0) -- (180+\ic:2.6);
+    \draw[axe optique, ->] (-3.1,0) -- (\L+0.9,0) node[right] {$z$};
+    % rayon guidé : réflexions totales sur l'interface coeur/gaine
+    \begin{scope}\clip (-3,\b) -- \coupure -- (-3,-\b) -- cycle;
+        \draw[rayon, fleche] (180-\k:2.6) -- (0,0);\draw[rayon, fleche] (0,0) -- (\xK,-\a);
+        \draw[rayon, fleche] (\xK,-\a) -- (3*\xK,\a);\draw[rayon] (3*\xK,\a) -- (5*\xK,-\a);\end{scope}
+    \foreach \x/\s in {\xK/-1, 3*\xK/1} \draw[aide] ({\x},\s*\a-0.7) -- ({\x},\s*\a+0.7);
+    % rayon perdu : réfraction en I, puis en J vers la gaine ; en trait fin, la part réfléchie en J
+    \draw[rayon deux, fleche] (180+\i:3) -- (0,0);\draw[rayon deux, fleche=0.6] (0,0) -- (\xJ,\a);
+    \draw[rayon deux, ->] (\xJ,\a) -- ++(90-\ig:3.4);
+    \draw[thin, dzDeux, ->] (\xJ,\a) -- ++(-\iu:2.4);
+    \draw[aide, black!70] (\xJ,\a-1.15) -- (\xJ,\a+1.15);
+    \node[point] at (0,0) {}; \node at (-0.22,0.72) {$I$};
+    \node[point] at (\xJ,\a) {}; \node[above left=0pt] at (\xJ,\a) {$J$};
+    % angles, tous comptés depuis la normale
+    \draw[thin, ->] (180:1.7) arc[start angle=180, end angle=180-\ic, radius=1.7]; \node at (162:1.98) {$i_c$};
+    \draw[thin, ->] (180:1.15) arc[start angle=180, end angle=180+\i, radius=1.15]; \node at (180+0.36*\i:1.4) {$i$};
+    \draw[thin, ->] (0:0.95) arc[start angle=0, end angle=\iu, radius=0.95]; \node at (0.5*\iu:1.22) {$i_1$};
+    \draw[thin, ->] ($(\xJ,\a)+(-90:0.62)$) arc[start angle=-90, end angle=-90-\id, radius=0.62]; \node at ($(\xJ,\a)+(-90-0.42*\id:0.88)$) {$i_2$};
+    \draw[thin, ->] ($(\xJ,\a)+(90:0.75)$) arc[start angle=90, end angle=90-\ig, radius=0.75]; \node at ($(\xJ,\a)+(50:0.98)$) {$i_g$};
+    % milieux et cotes
+    \node at (-1.5,2.45) {$n_o$}; \node at (7.6,2.1) {$n_g$}; \node at (9.6,0.45) {$n_c$};
+    \draw[cote] (6.9,0) -- (6.9,-\a) node[midway, right] {$d/2$};
+    \draw[cote] (8.3,0) -- (8.3,-\b) node[pos=0.75, right] {$D/2$};
+\end{tikzpicture}

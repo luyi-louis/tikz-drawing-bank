@@ -1,0 +1,23 @@
+% Filamentation : intensité d'un faisceau gaussien au-dessus de la puissance critique, w = w_o sqrt(1 - (z/z_f)^2), puis filament de rayon constant
+% Copyright 2020-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+% Puissance conservée : I = I_max (w_f/w)^2 exp(-2 r^2/w^2), en décibels sous le maximum ; blanc : 0 dB, noir : -30 dB et moins, un niveau tous les 0,5 dB
+\begin{tikzpicture}[dessin, declare function={
+        rayon(\t) = 1.7*cos(\t);  % z = z_f sin(t)
+        contour(\t,\niv) = rayon(\t)*sqrt(max(0,(\niv+20*log10(0.16/rayon(\t)))/8.686));}]  % rayon où I est à \niv dB sous le maximum
+    \pgfmathsetmacro{\ti}{acos(0.16/1.7)}\pgfmathsetmacro{\zi}{5*sin(\ti)}% le faisceau atteint le rayon du filament, w_f = 0,16
+    \fill[black] (0,-2.3) rectangle (8.6,2.3);
+    \foreach \niv in {30,29.5,...,0.5} {
+        \pgfmathtruncatemacro{\I}{100*(1-(\niv-0.5)/30)}\pgfmathsetmacro{\R}{contour(\ti,\niv)}
+        \fill[white!\I!black] plot[domain=0:\ti, samples=50, variable=\t] ({5*sin(\t)},{contour(\t,\niv)}) -- (8.6,\R) -- (8.6,-\R) -- plot[domain=\ti:0, samples=50, variable=\t] ({5*sin(\t)},{-contour(\t,\niv)}) -- cycle;
+        \fill[white!\I!black] (10.6,{2.3-4.6*\niv/30}) rectangle ++(0.4,{4.6/60+0.01});}
+    \foreach \s in {1,-1} \draw[rayon deux] plot[domain=0:\ti, samples=50, variable=\t] ({5*sin(\t)},{\s*rayon(\t)}) -- (8.6,{\s*0.16});
+    \node[dzDeux, anchor=south west] at (3.3,1.35) {rayon à $1/e^2$};
+    \draw[trait] (0,-2.3) rectangle (8.6,2.3) (10.6,-2.3) rectangle (11,2.3);
+    \draw[axe optique] (-0.8,0) -- (0,0); \draw[axe optique, dzDeux] (0,0) -- (8.6,0); \draw[axe optique, ->] (8.6,0) -- (9.4,0) node[right] {$z$};
+    \foreach \niv in {0,10,20,30} \draw[thin] (11,{2.3-4.6*\niv/30}) -- ++(0.1,0) node[right] {$\ifnum\niv=0 0\else-\niv\fi$};
+    \node[rotate=90] at (12.25,0) {intensité $I/I_\mathrm{max}$ [dB]};
+    \draw[aide] (0,-2.3) -- (0,-2.85) (\zi,-2.3) -- (\zi,-2.85) (8.6,-2.3) -- (8.6,-2.85);
+    \draw[cote] (0,-2.7) -- (\zi,-2.7) node[midway, below] {auto-focalisation};
+    \draw[cote] (\zi,-2.7) -- (8.6,-2.7) node[midway, below] {ionisation};
+\end{tikzpicture}

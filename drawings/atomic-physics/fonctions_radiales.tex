@@ -1,0 +1,25 @@
+% Fonctions d'onde radiales de l'hydrogène, n = 1 à 3 : R_nl en trait plein, |R_nl|^2 en tirets, en unités du rayon de Bohr ; case barrée : l > n - 1
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfplotsset{petit/.style={graphetechnique, scale only axis, width=3.9cm, height=2.41cm, xmin=0, minor x tick num=4, scaled ticks=false, title style={yshift=-1.5mm, font=\small}, trig format plots=rad, clip=true,
+        label style={font=\small}, xlabel={$r/a_o$ [–]}, xlabel style={yshift=1mm}, ylabel style={yshift=-1mm},
+        yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, use comma, precision=#1}, samples=121}}
+    % #1 colonne, #2 ligne, #3 options, #4 nom, #5 R en fonction de x
+    \newcommand{\Radiale}[5]{\begin{axis}[at={({(#1-1)*5.35cm},{-#2*4.3cm})}, title={\textbf{#1#4}\quad $n=#1$, $\ell=#2$}, #3]
+        \addplot[black!60, thin, domain=0:30, samples=2] {0};
+        \addplot[courbeb] {(#5)^2};
+        \addplot[courbea] {#5};
+    \end{axis}}
+    \newcommand{\Vide}[2]{\begin{scope}[shift={({(#1-1)*5.35cm},{-#2*4.3cm})}]\draw[fin, dzAide] (0,0) rectangle (3.9,2.41) (0,0) -- (3.9,2.41) (0,2.41) -- (3.9,0);\end{scope}}
+    \Radiale{1}{0}{petit=0, xmax=10, xtick={0,2,...,10}, minor x tick num=3, domain=0:10, ymin=0, ymax=4, ytick={0,1,...,4}, minor y tick num=4}{s}{2*exp(-x)}
+    \Radiale{2}{0}{petit=1, xmax=15, xtick={0,5,...,15}, domain=0:15, ymin=-0.2, ymax=0.8, ytick={-0.2,0,...,0.8}, minor y tick num=3}{s}{(1-x/2)*exp(-x/2)/sqrt(2)}
+    \Radiale{3}{0}{petit=1, xmax=25, xtick={0,5,...,25}, domain=0:25, ymin=-0.1, ymax=0.4, ytick={-0.1,0,...,0.4}, minor y tick num=4}{s}{2/sqrt(27)*(1-2*x/3+2*x^2/27)*exp(-x/3)}
+    \Radiale{2}{1}{petit=2, xmax=15, xtick={0,5,...,15}, domain=0:15, ymin=0, ymax=0.2, ytick={0,0.05,...,0.2}, minor y tick num=4}{p}{x*exp(-x/2)/sqrt(24)}
+    \Radiale{3}{1}{petit=2, xmax=25, xtick={0,5,...,25}, domain=0:25, ymin=-0.05, ymax=0.1, ytick={-0.05,0,...,0.1}, minor y tick num=4}{p}{8/(27*sqrt(6))*x*(1-x/6)*exp(-x/3)}
+    \Radiale{3}{2}{petit=2, xmax=25, xtick={0,5,...,25}, domain=0:25, ymin=0, ymax=0.06, ytick={0,0.02,...,0.06}, minor y tick num=3}{d}{4/(81*sqrt(30))*x^2*exp(-x/3)}
+    \Vide{1}{1}\Vide{1}{2}\Vide{2}{2}
+    % légende, au-dessus
+    \draw[courbea] (1.6,3.45) -- ++(1,0) node[right, black] {$R_{n\ell}\cdot a_o{}^{3/2}$ [–]};
+    \draw[courbeb] (7.4,3.45) -- ++(1,0) node[right, black] {$\left|R_{n\ell}\right|^2\cdot a_o{}^3$ [–]};
+\end{tikzpicture}

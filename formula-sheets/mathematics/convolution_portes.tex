@@ -1,0 +1,22 @@
+% Convolution de deux portes de largeur T : à gauche la porte fixe et la porte glissante, décalée de t = 0,6 T ; à droite le résultat, triangle de hauteur T, et le point correspondant 0,4
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    title style={font=\small, yshift=-1.8mm}, /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\small, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, at={(0cm,0cm)}, width=4.4cm, height=2.8cm, xmin=-1.5, xmax=1.5, ymin=0, ymax=1.6, xtick={-1,0,1}, ytick={0,0.5,1}, minor x tick num=4, minor y tick num=4, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={$s/T$ [--]}, ylabel={Portes [--]}, legend pos=north west, legend columns=2, ]
+    \fill[dzUn!18] (axis cs:0.1,0) rectangle (axis cs:0.5,1);
+    \addplot[black, thick] coordinates {(-1.5,0)(-0.5,0)(-0.5,1)(0.5,1)(0.5,0)(1.5,0)};
+    \addplot[dzDeux, thick, dash pattern=on 7pt off 3pt] coordinates {(-1.5,0)(0.1,0)(0.1,1)(1.1,1)(1.1,0)(1.5,0)};
+    \legend{$f(s)$,$g(t-s)$}
+    \draw[thick, ->] (axis cs:0.8,0.55) -- (axis cs:1.35,0.55);
+    \node[font=\small, fill=dzUn!18, inner sep=1pt] at (axis cs:0.3,0.3) {aire};
+  \end{axis}
+  \begin{axis}[graphetechnique, at={(6.1cm,0cm)}, width=4.4cm, height=2.8cm, xmin=-1.5, xmax=1.5, ymin=0, ymax=1.6, xtick={-1,0,1}, ytick={0,0.5,1}, minor x tick num=4, minor y tick num=4, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={Décalage $t/T$ [--]}, ylabel={$(f*g)/T$ [--]}, ]
+    \addplot[dzUn, thick] coordinates {(-1.5,0)(-1,0)(0,1)(1,0)(1.5,0)};
+    \draw[thin, dashed] (axis cs:0.6,0) -- (axis cs:0.6,0.4) -- (axis cs:-1.5,0.4); \fill (axis cs:0.6,0.4) circle (1.8pt);
+    \node[font=\small, fill=white, inner sep=1.2pt, anchor=east] at (axis cs:1.46,0.78) {$t=0{,}6\,T$};
+  \end{axis}
+\end{tikzpicture}

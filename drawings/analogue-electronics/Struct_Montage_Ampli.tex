@@ -1,0 +1,14 @@
+% Amplificateur vu comme un quadripôle : résistance d'entrée, générateur commandé et résistance de sortie, entre générateur et charge
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw (0,-2.6) to[european voltage source, name=G] (0,0) to[R, l=$R_g$] (3.6,0) to[R, l=$R_{in}$] (3.6,-2.6);
+    \draw (6.4,-2.6) to[european voltage source, name=A] (6.4,0) to[R, l=$R_{out}$] (10,0) to[R, l_=$R_L$] (10,-2.6) -- (0,-2.6);
+    \foreach \p in {(3.6,-2.6),(6.4,-2.6)} \node[circ] at \p {};
+    \draw[fleche courant] (2.6,0) -- (3.4,0) node[midway, above] {$i_{in}$};
+    \draw[fleche courant] (7.4,0) -- (6.6,0) node[midway, above] {$i_{out}$};
+    \draw[fleche tension] (-0.65,-2.0) -- (-0.65,-0.6) node[midway, left] {$v_g$};
+    \draw[fleche tension] (2.9,-2.3) -- (2.9,-0.3) node[midway, left] {$v_{in}$};
+    \draw[fleche tension] (7.05,-2.0) -- (7.05,-0.6) node[midway, right] {$A_{V_o}\cdot v_{in}$};
+    \draw[fleche tension] (10.7,-2.3) -- (10.7,-0.3) node[midway, right] {$v_{out}$};
+\end{tikzpicture}

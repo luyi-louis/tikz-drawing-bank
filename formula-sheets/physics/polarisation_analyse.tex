@@ -1,0 +1,11 @@
+% Analyser une lumière inconnue : un polariseur tournant, puis une lame quart d'onde devant lui
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \tikzset{b/.style={boite, minimum width=2.3cm, minimum height=9mm, font=\small}, r/.style={b, fill=white}, l/.style={font=\small, fill=white, inner sep=1.5pt}}
+  \node[b, minimum width=5.4cm] (P) at (6.2,0) {faire tourner un polariseur};
+  \node[r] (R) at (1.1,-2.0) {rectiligne}; \node[b, minimum width=4.6cm] (A) at (4.9,-3.9) {lame quart d'onde,\\axes sur le maximum}; \node[b, minimum width=4.0cm] (B) at (10.9,-3.9) {lame quart d'onde,\\axes quelconques};
+  \draw[thick, ->] (P.south -| 4.9,0) -- (A) node[l, pos=0.42] {maximum, minimum non nul}; \draw[thick, ->] (P.west) -| (R) node[l, pos=0.78] {extinction}; \draw[thick, ->] (P.east) -| (B) node[l, pos=0.62] {rien ne change};
+  \node[r] (E) at (3.4,-6.4) {elliptique}; \node[r] (F) at (6.4,-6.4) {partiellement\\polarisée}; \node[r] (C) at (9.4,-6.4) {circulaire}; \node[r] (N) at (12.4,-6.4) {naturelle};
+  \draw[thick, ->] (A.south -| 3.4,0) -- (E) node[l, midway] {extinction}; \draw[thick, ->] (A.south -| 6.4,0) -- (F) node[l, midway] {non}; \draw[thick, ->] (B.south -| 9.4,0) -- (C) node[l, midway] {extinction}; \draw[thick, ->] (B.south -| 12.4,0) -- (N) node[l, midway] {non};
+\end{tikzpicture}

@@ -1,0 +1,15 @@
+% Trajectoire du point de fonctionnement d'un interrupteur dans le plan tension, courant : commutation dure sur bobine, commutation douce
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{axis}[scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad,
+    width=5.82cm, height=3.60cm, xmin=0, xmax=1.4, ymin=0, ymax=1.4, xtick={0,0.2,...,1.4}, ytick={0,0.2,...,1.4}, minor x tick num=3, minor y tick num=3, xlabel={$u/E$ [--]}, ylabel={$i/I$ [--]}, xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}]
+    \addplot[dzTrois, line width=1.4pt, forget plot] coordinates {(0,1) (1,1) (1,0)};
+    \addplot[dzUn, dash pattern=on 7pt off 3pt, line width=1.3pt, forget plot] coordinates {(0,1) (0.03333,0.7733) (0.06667,0.6149) (0.1,0.4985) (0.1333,0.4097) (0.1667,0.3401) (0.2,0.2844) (0.2333,0.2391) (0.2667,0.2017) (0.3,0.1704) (0.3333,0.1441) (0.3667,0.1219) (0.4,0.1029) (0.4333,0.08659) (0.4667,0.07262) (0.5,0.06061) (0.5333,0.05026) (0.5667,0.04135) (0.6,0.03368) (0.6333,0.02711) (0.6667,0.02151) (0.7,0.01674) (0.7333,0.01274) (0.7667,0.0094) (0.8,0.006667) (0.8333,0.004474) (0.8667,0.002771) (0.9,0.001509) (0.9333,0.0006504) (0.9667,0.0001578) (1,0)};
+    \node[point] at (axis cs:0,1) {}; \node[point] at (axis cs:1,0) {}; \node[dzTrois, font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:0.6,1.15) {dure}; \node[dzUn, font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:0.5,0.25) {douce}; \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:0.22,0.85) {fermé}; \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:1.2,0.12) {ouvert};
+  \end{axis}
+\end{tikzpicture}

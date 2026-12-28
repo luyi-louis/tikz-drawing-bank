@@ -1,0 +1,11 @@
+% Caractéristique u(i) du montage, R0 = R1/2 : pente -R0 en régime linéaire, R1 aux saturations
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\v}{2.1}\pgfmathsetmacro{\um}{\v/3}\pgfmathsetmacro{\im}{2*\v/3}
+  \draw[axe] (-2.6,0) -- (2.8,0) node[below] {$i$}; \draw[axe] (0,-1.5) -- (0,1.7) node[right] {$u$};
+  \draw[aide] (-\im,0) -- (-\im,\um) -- (0,\um) (\im,0) -- (\im,-\um) -- (0,-\um);
+  \draw[rayon, very thick] (-\im,\um) -- (\im,-\um); \draw[rayon deux, very thick] (-\im,\um) -- (-2.5,\v-2.5) (\im,-\um) -- (2.5,2.5-\v);
+  \node[right] at (0,\um) {$U_{\max}$}; \node[left] at (0,-\um) {$-U_{\max}$}; \node[below] at (-\im,0) {$-I_{\max}$}; \node[above] at (\im,0) {$I_{\max}$};
+  \node[dzUn] at (1.6,1.05) {pente $-R_0$}; \node[dzDeux, align=center] at (-1.75,1.15) {$V_s=+V_{\mathrm{sat}}$}; \node[dzDeux, align=center] at (1.75,-1.15) {$V_s=-V_{\mathrm{sat}}$};
+\end{tikzpicture}

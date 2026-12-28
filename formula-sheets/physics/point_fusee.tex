@@ -1,0 +1,15 @@
+% Fusée : les gaz partent vers le bas à la vitesse u par rapport à elle, la poussée est opposée
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}
+    \clip (-0.75,-2.45) rectangle (0.75,-0.75);
+    \fill[dzDeux!22] (-0.2,-0.98) .. controls (-0.5,-1.5) and (-0.35,-2.0) .. (-0.55,-2.45) -- (0.55,-2.45) .. controls (0.35,-2.0) and (0.5,-1.5) .. (0.2,-0.98) -- cycle;
+  \end{scope}
+  \draw[trait, fill=dzMatiere] (-0.35,-0.75) -- (-0.35,1.3) .. controls (-0.33,1.8) and (-0.12,2.15) .. (0,2.3) .. controls (0.12,2.15) and (0.33,1.8) .. (0.35,1.3) -- (0.35,-0.75) -- cycle;
+  \draw[trait, fill=dzMatiereDeux] (-0.35,-0.1) -- (-0.75,-0.75) -- (-0.35,-0.75) -- cycle (0.35,-0.1) -- (0.75,-0.75) -- (0.35,-0.75) -- cycle; \draw[trait, fill=dzMatiereDeux] (-0.16,-0.75) -- (-0.26,-1.02) -- (0.26,-1.02) -- (0.16,-0.75) -- cycle;
+  \draw[thin] (-0.35,0.35) -- (0.35,0.35); \node at (0,0.0) {$m$};
+  \draw[vecteur, dzDeux] (0,-1.15) -- (0,-2.35) node[right, inner sep=16pt, pos=0.75] {$\vv u$, débit $D_m$};
+  \draw[vecteur, dzTrois] (1.35,0.35) -- (1.35,1.75) node[right, inner sep=3pt, pos=0.6] {poussée $-D_m\,\vv u$}; \draw[vecteur, dzUn] (1.35,0.35) -- (1.35,-0.4) node[right, inner sep=3pt, pos=0.6] {$m\,\vv g$}; \fill (1.35,0.35) circle (1.4pt); \draw[aide] (0.35,0.35) -- (1.35,0.35);
+  \draw[vecteur] (-1.05,0.35) -- (-1.05,1.45) node[left, inner sep=3pt, pos=0.6] {$\vv v$};
+\end{tikzpicture}

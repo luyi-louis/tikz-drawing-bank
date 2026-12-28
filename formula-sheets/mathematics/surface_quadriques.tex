@@ -1,0 +1,61 @@
+% Les neuf quadriques non dégénérées, demi-axes différents : à centre, paraboloïdes, cylindres
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[shift={(0.0cm,-0.0cm)}, x={(-0.5162cm,-0.3116cm)}, y={(0.7372cm,-0.2182cm)}, z={(0cm,0.8157cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(-0.5162cm,-0.3116cm)}, y={(0.7372cm,-0.2182cm)}, z={(0cm,0.8157cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!70, line width=0.25pt, domain=0:pi, y domain=0:2*pi, samples=13, samples y=25] ({1.3*sin(x)*cos(y)},{1.0*sin(x)*sin(y)},{0.8*cos(x)});
+    \end{axis}
+    \node[align=center] at (0,0,-2.3) {ellipsoïde};
+  \end{scope}
+  \begin{scope}[shift={(4.6cm,-0.0cm)}, x={(-0.5162cm,-0.3116cm)}, y={(0.7372cm,-0.2182cm)}, z={(0cm,0.8157cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(-0.5162cm,-0.3116cm)}, y={(0.7372cm,-0.2182cm)}, z={(0cm,0.8157cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!70, line width=0.25pt, domain=-1.25:1.25, y domain=0:2*pi, samples=13, samples y=25] ({0.6*cosh(x)*cos(y)},{0.5*cosh(x)*sin(y)},{0.75*sinh(x)});
+    \end{axis}
+    \node[align=center] at (0,0,-2.3) {hyperboloïde à une nappe};
+  \end{scope}
+  \begin{scope}[shift={(9.2cm,-0.0cm)}, x={(-0.5162cm,-0.3116cm)}, y={(0.7372cm,-0.2182cm)}, z={(0cm,0.8157cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(-0.5162cm,-0.3116cm)}, y={(0.7372cm,-0.2182cm)}, z={(0cm,0.8157cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!70, line width=0.25pt, domain=0:1.55, y domain=0:2*pi, samples=9, samples y=25] ({0.55*sinh(x)*cos(y)},{0.45*sinh(x)*sin(y)},{-0.55*cosh(x)});
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!70, line width=0.25pt, domain=0:1.55, y domain=0:2*pi, samples=9, samples y=25] ({0.55*sinh(x)*cos(y)},{0.45*sinh(x)*sin(y)},{0.55*cosh(x)});
+    \end{axis}
+    \node[align=center] at (0,0,-2.3) {hyperboloïde à deux nappes};
+  \end{scope}
+  \begin{scope}[shift={(0.0cm,-4.4cm)}, x={(-0.5162cm,-0.3116cm)}, y={(0.7372cm,-0.2182cm)}, z={(0cm,0.8157cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(-0.5162cm,-0.3116cm)}, y={(0.7372cm,-0.2182cm)}, z={(0cm,0.8157cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!70, line width=0.25pt, domain=-1.3:1.3, y domain=0:2*pi, samples=13, samples y=25] ({0.75*x*cos(y)},{0.65*x*sin(y)},{x});
+    \end{axis}
+    \node[align=center] at (0,0,-2.3) {cône};
+  \end{scope}
+  \begin{scope}[shift={(4.6cm,-4.4cm)}, x={(-0.5162cm,-0.3116cm)}, y={(0.7372cm,-0.2182cm)}, z={(0cm,0.8157cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(-0.5162cm,-0.3116cm)}, y={(0.7372cm,-0.2182cm)}, z={(0cm,0.8157cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!70, line width=0.25pt, domain=0:1.1, y domain=0:2*pi, samples=10, samples y=25] ({1.05*x*cos(y)},{0.9*x*sin(y)},{1.6*x*x-0.9});
+    \end{axis}
+    \node[align=center] at (0,0,-2.3) {paraboloïde elliptique};
+  \end{scope}
+  \begin{scope}[shift={(9.2cm,-4.4cm)}, x={(-0.5162cm,-0.3116cm)}, y={(0.7372cm,-0.2182cm)}, z={(0cm,0.8157cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(-0.5162cm,-0.3116cm)}, y={(0.7372cm,-0.2182cm)}, z={(0cm,0.8157cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!70, line width=0.25pt, domain=-1.15:1.15, y domain=-1.15:1.15, samples=15, samples y=15] ({x},{y},{0.62*(x*x-y*y)});
+    \end{axis}
+    \node[align=center] at (0,0,-2.3) {paraboloïde hyperbolique};
+  \end{scope}
+  \begin{scope}[shift={(0.0cm,-8.8cm)}, x={(-0.5162cm,-0.3116cm)}, y={(0.7372cm,-0.2182cm)}, z={(0cm,0.8157cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(-0.5162cm,-0.3116cm)}, y={(0.7372cm,-0.2182cm)}, z={(0cm,0.8157cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!70, line width=0.25pt, domain=-1.1:1.1, y domain=0:2*pi, samples=9, samples y=25] ({0.95*cos(y)},{0.75*sin(y)},{x});
+    \end{axis}
+    \node[align=center] at (0,0,-2.3) {cylindre elliptique};
+  \end{scope}
+  \begin{scope}[shift={(4.6cm,-8.8cm)}, x={(-0.5162cm,-0.3116cm)}, y={(0.7372cm,-0.2182cm)}, z={(0cm,0.8157cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(-0.5162cm,-0.3116cm)}, y={(0.7372cm,-0.2182cm)}, z={(0cm,0.8157cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!70, line width=0.25pt, domain=-1.0:1.0, y domain=-1.45:1.45, samples=9, samples y=13] ({0.5*sinh(y)},{-0.45*cosh(y)},{x});
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!70, line width=0.25pt, domain=-1.0:1.0, y domain=-1.45:1.45, samples=9, samples y=13] ({0.5*sinh(y)},{0.45*cosh(y)},{x});
+    \end{axis}
+    \node[align=center] at (0,0,-2.3) {cylindre hyperbolique};
+  \end{scope}
+  \begin{scope}[shift={(9.2cm,-8.8cm)}, x={(-0.5162cm,-0.3116cm)}, y={(0.7372cm,-0.2182cm)}, z={(0cm,0.8157cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(-0.5162cm,-0.3116cm)}, y={(0.7372cm,-0.2182cm)}, z={(0cm,0.8157cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!70, line width=0.25pt, domain=-1.2:1.2, y domain=-1.25:1.25, samples=9, samples y=17] ({y},{x},{1.0*y*y-0.8});
+    \end{axis}
+    \node[align=center] at (0,0,-2.3) {cylindre parabolique};
+  \end{scope}
+\end{tikzpicture}

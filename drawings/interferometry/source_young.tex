@@ -1,0 +1,19 @@
+% Deux sources ponctuelles côte à côte, à la distance D de l'écran : franges rectilignes
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\ecran}{3.4}\pgfmathsetmacro{\demi}{1.3}% D, a/2
+    \coordinate (S1) at (0,\demi); \coordinate (S2) at (0,-\demi); \coordinate (M) at (\ecran,0.55);
+    \draw[aide, black, ->] (-2.3,0) -- (\ecran+0.8,0) node[right] {$z$};
+    \foreach \bas/\haut in {-2.6/-\demi-0.14, -\demi+0.14/\demi-0.14, \demi+0.14/2.4} \draw[very thick] (0,\bas) -- (0,\haut);
+    \draw[trait, ->] (\ecran,-2.6) -- (\ecran,2.4) node[right] {$x$};
+    \node[point, inner sep=1.8pt] at (\ecran,0) {};
+    \draw[rayon, fleche] (S1) -- (M) node[midway, above=2pt, black] {$\ell_1$};
+    \draw[rayon, fleche] (S2) -- (M) node[midway, below right=1pt, black] {$\ell_2$};
+    \node[point, dzUn] at (S1) {}; \node[left] at (-0.1,\demi) {$S_1\left(\frac{a}{2},o,-D\right)$};
+    \node[point, dzUn] at (S2) {}; \node[left] at (-0.1,-\demi) {$S_2\left(-\frac{a}{2},o,-D\right)$};
+    \node[point, dzUn, label={[black]above right:$M\left(x,y,o\right)$}] at (M) {};
+    \Cote[pos=0.4, right]{(0.5,-\demi)}{(0.5,\demi)}{$a$}
+    \Cote{(0,-2.25)}{(\ecran,-2.25)}{$D$}
+    \Milieu{(1.8,2.1)}{$n$}
+\end{tikzpicture}

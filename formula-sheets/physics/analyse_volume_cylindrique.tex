@@ -1,0 +1,15 @@
+% Coordonnées cylindriques : base locale au point M, volume élémentaire de côtés dr, r dtheta, dz
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-0.5917cm,-0.4340cm)}, y={(1.2688cm,-0.2023cm)}, z={(0cm,1.3156cm)}]
+  \pgfmathsetmacro{\r}{2.3}\pgfmathsetmacro{\q}{0.75}\pgfmathsetmacro{\t}{48}\pgfmathsetmacro{\e}{22}\pgfmathsetmacro{\z}{1.5}\pgfmathsetmacro{\d}{0.8}\pgfmathsetmacro{\s}{\r+\q}
+  \draw[axe] (0,0,0) -- (2.9,0,0) node[left] {$x$}; \draw[axe] (0,0,0) -- (0,3.3,0) node[right] {$y$}; \draw[axe] (0,0,0) -- (0,0,3.0) node[left] {$z$}; \node[above left, inner sep=2pt] at (0,0,0) {$O$};
+  \draw[aide] (0,0,0) -- ({\r*cos(\t)},{\r*sin(\t)},0) -- ({\r*cos(\t)},{\r*sin(\t)},\z) (0,0,0) -- ({\r*cos(\t+\e)},{\r*sin(\t+\e)},0) -- ({\r*cos(\t+\e)},{\r*sin(\t+\e)},\z); \draw[aide] plot[domain=0:90, samples=40] ({\r*cos(\x)},{\r*sin(\x)},0); \draw[aide] (0,0,\z) -- ({\r*cos(\t)},{\r*sin(\t)},\z);
+  \draw[->, fin] plot[domain=0:\t, samples=20] ({0.9*cos(\x)},{0.9*sin(\x)},0); \node at ({1.25*cos(\t/2)},{1.25*sin(\t/2)},0) {$\theta$}; \draw[->, fin] plot[domain=\t:\t+\e, samples=20] ({1.45*cos(\x)},{1.45*sin(\x)},0); \node at ({1.85*cos(\t+0.42*\e)},{1.85*sin(\t+0.42*\e)},0) {$\mathrm{d}\theta$}; \node[above, inner sep=1pt] at ({0.55*\r*cos(\t)},{0.55*\r*sin(\t)},\z) {$r$}; \node[left] at (0,0,\z) {$z$};
+  \draw[trait, fill=dzMatiere] plot[domain=\t:\t+\e, samples=15] ({\s*cos(\x)},{\s*sin(\x)},\z) -- plot[domain=\t+\e:\t, samples=15] ({\s*cos(\x)},{\s*sin(\x)},\z+\d) -- cycle;
+  \draw[trait, fill=dzMatiereDeux] ({\r*cos(\t)},{\r*sin(\t)},\z) -- ({\s*cos(\t)},{\s*sin(\t)},\z) -- ({\s*cos(\t)},{\s*sin(\t)},\z+\d) -- ({\r*cos(\t)},{\r*sin(\t)},\z+\d) -- cycle;
+  \draw[trait, fill=white] plot[domain=\t:\t+\e, samples=15] ({\s*cos(\x)},{\s*sin(\x)},\z+\d) -- plot[domain=\t+\e:\t, samples=15] ({\r*cos(\x)},{\r*sin(\x)},\z+\d) -- cycle;
+  \node[below right, inner sep=2pt] at ({\s*cos(\t+0.5*\e)},{\s*sin(\t+0.5*\e)},\z) {$r\,\mathrm{d}\theta$}; \node[right, inner sep=3pt] at ({\s*cos(\t+\e)},{\s*sin(\t+\e)},\z+0.72*\d) {$\mathrm{d}z$}; \node[above right, inner sep=1pt] at ({(\r+0.5*\q)*cos(\t+\e)},{(\r+0.5*\q)*sin(\t+\e)},\z+\d) {$\mathrm{d}r$};
+  \draw[vecteur, dzUn] ({\r*cos(\t)},{\r*sin(\t)},\z) -- ({(\r+1.35)*cos(\t)},{(\r+1.35)*sin(\t)},\z) node[below, inner sep=2pt] {$\vv{u_r}$}; \draw[vecteur, dzTrois] ({\r*cos(\t)},{\r*sin(\t)},\z) -- ({\r*cos(\t)},{\r*sin(\t)},\z+1.35) node[above, inner sep=1pt] {$\vv{u_z}$}; \draw[vecteur, dzDeux] ({\r*cos(\t)},{\r*sin(\t)},\z) -- ({\r*cos(\t)-1.75*sin(\t)},{\r*sin(\t)+1.75*cos(\t)},\z) node[right, inner sep=2pt] {$\vv{u_\theta}$};
+  \node[point] at ({\r*cos(\t)},{\r*sin(\t)},\z) {}; \node[below left, inner sep=2pt] at ({\r*cos(\t)},{\r*sin(\t)},\z) {$M$};
+\end{tikzpicture}

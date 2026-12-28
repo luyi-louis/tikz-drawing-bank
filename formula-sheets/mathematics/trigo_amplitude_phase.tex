@@ -1,0 +1,10 @@
+% Construction de Fresnel : A1 à l'angle phi1, A2 à l'angle phi2, somme C à l'angle phi
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\A}{2.7}\pgfmathsetmacro{\p}{12}\pgfmathsetmacro{\B}{2.1}\pgfmathsetmacro{\q}{70}
+  \pgfmathsetmacro{\X}{\A*cos(\p)+\B*cos(\q)}\pgfmathsetmacro{\Y}{\A*sin(\p)+\B*sin(\q)}\pgfmathsetmacro{\f}{atan2(\Y,\X)}
+  \draw[axe] (-0.3,0) -- (4.3,0); \draw[axe] (0,-0.3) -- (0,3); \draw[vecteur, dzUn] (0,0) -- (\p:\A) node[pos=0.72, below right, inner sep=1.5pt] {$A_1$};
+  \draw[vecteur, dzDeux] (\p:\A) -- (\X,\Y) node[midway, right] {$A_2$}; \draw[vecteur, dzTrois] (0,0) -- (\X,\Y) node[midway, above left, inner sep=1pt] {$C$};
+  \draw[aide] (\p:\A) -- ++(1.3,0); \draw[fin] (\p:\A) ++(0.55,0) arc (0:\q:0.55); \node at ($(\p:\A)+(\q/2:0.85)$) {$\varphi_2$}; \draw[fin] (1.15,0) arc (0:\f:1.15); \node at (\f*0.62:0.9) {$\varphi$};
+\end{tikzpicture}

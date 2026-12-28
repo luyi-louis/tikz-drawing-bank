@@ -1,0 +1,16 @@
+% Hélice circulaire de rayon a et de pas h = 2 pi b, trièdre en un point ; un tour déroulé donne un triangle rectangle
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-0.4226cm,-0.2801cm)}, y={(0.9063cm,-0.1306cm)}, z={(0cm,0.9511cm)}]
+  \begin{scope} \fill[dzMatiere, opacity=0.6] plot[domain=-65:115, samples=30] ({cos(\x)},{sin(\x)},0) -- plot[domain=115:-65, samples=30] ({cos(\x)},{sin(\x)},3.1) -- cycle; \draw[fin] plot[domain=0:360, samples=50] ({cos(\x)},{sin(\x)},3.1); \draw[fin] plot[domain=-65:115, samples=30] ({cos(\x)},{sin(\x)},0); \draw[aide] plot[domain=115:295, samples=30] ({cos(\x)},{sin(\x)},0);
+    \draw[aide] (0,0,0) -- (0,0,3.1); \draw[axe] (0,0,3.1) -- (0,0,3.8) node[left] {$z$}; \draw[fin] (0,0,3.1) -- ({cos(-60)},{sin(-60)},3.1) node[midway, below, inner sep=2pt] {$a$};
+    \draw[fin] ({cos(-65)},{sin(-65)},0) -- ({cos(-65)},{sin(-65)},3.1);
+    \draw[fin] ({cos(115)},{sin(115)},0) -- ({cos(115)},{sin(115)},3.1);
+    \draw[rayon] plot[domain=-65:115, samples=30] ({cos(\x)},{sin(\x)},{1.55*(\x--65)/360});
+    \draw[aide, dzUn!60] plot[domain=115:295, samples=30] ({cos(\x)},{sin(\x)},{1.55*(\x--65)/360});
+    \draw[rayon] plot[domain=295:475, samples=30] ({cos(\x)},{sin(\x)},{1.55*(\x--65)/360});
+    \draw[aide, dzUn!60] plot[domain=475:655, samples=30] ({cos(\x)},{sin(\x)},{1.55*(\x--65)/360});
+    \draw[cote] ({1.0*cos(115)-0.12},{sin(115)+0.7},0.775) -- ({1.0*cos(115)-0.12},{sin(115)+0.7},2.325) node[midway, right] {$h=2\pi b$};
+    \draw[vecteur, dzUn] (0.342,0.940,2.131) -- (-0.433,1.222,2.335) node[above, inner sep=2pt] {$\vv T$}; \draw[vecteur, dzDeux] (0.342,0.940,2.131) -- (0.051,0.141,2.131) node[left, inner sep=2pt] {$\vv N$}; \draw[vecteur, dzTrois] (0.342,0.940,2.131) -- (0.533,0.870,2.957) node[left, inner sep=2pt] {$\vv B$}; \node[point] at (0.342,0.940,2.131) {}; \end{scope}
+  \begin{scope}[shift={(4.1cm,0.45cm)}, x={(1cm,0cm)}, y={(0cm,1cm)}] \draw[trait, fill=dzMatiere] (0,0) -- (6.283,0) -- (6.283,1.55) -- cycle; \draw[rayon] (0,0) -- (6.283,1.55) node[midway, above, sloped] {un tour : $2\pi\sqrt{a^2+b^2}$}; \node[below] at (3.14,0) {$2\pi a$}; \node[right] at (6.283,0.775) {$2\pi b$}; \draw[->, fin] (1.3,0) arc[start angle=0, end angle=13.86, radius=1.3]; \node at (1.55,0.17) {$\alpha$}; \node[font=\footnotesize] at (3.14,-1.0) {cylindre déroulé}; \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,34 @@
+% Deux rayons réfléchis par deux plans voisins
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thin] (-2.300,0.000) -- (2.300,0.000);
+  \node[point] at (-2.10,0) {};
+  \node[point] at (-1.40,0) {};
+  \node[point] at (-0.70,0) {};
+  \node[point] at (0.00,0) {};
+  \node[point] at (0.70,0) {};
+  \node[point] at (1.40,0) {};
+  \node[point] at (2.10,0) {};
+  \draw[thin] (-2.300,-1.000) -- (2.300,-1.000);
+  \node[point] at (-2.10,-1.0) {};
+  \node[point] at (-1.40,-1.0) {};
+  \node[point] at (-0.70,-1.0) {};
+  \node[point] at (0.00,-1.0) {};
+  \node[point] at (0.70,-1.0) {};
+  \node[point] at (1.40,-1.0) {};
+  \node[point] at (2.10,-1.0) {};
+  \draw[rayon, fleche=0.55] (-1.678,0.892) -- (0.000,0.000);
+  \draw[rayon, fleche=0.55] (0.000,0.000) -- (1.678,0.892);
+  \draw[rayon deux, fleche=0.4] (-2.296,0.221) -- (0.000,-1.000);
+  \draw[rayon deux, fleche=0.65] (0.000,-1.000) -- (2.296,0.221);
+  \draw[aide] (0.000,0.000) -- (-0.415,-0.780);
+  \draw[aide] (0.000,0.000) -- (0.415,-0.780);
+  \draw[line width=1.8pt, dzTrois] (-0.415,-0.780) -- (0.000,-1.000) -- (0.415,-0.780);
+  \draw[thin] (-0.662,0.352) arc[start angle=152.00, end angle=180.00, radius=0.75];
+  \node[inner sep=2pt] at (-0.922,0.230) {$\theta$};
+  \draw[thin] (0.750,0.000) arc[start angle=0.00, end angle=28.00, radius=0.75];
+  \node[inner sep=2pt] at (0.922,0.230) {$\theta$};
+  \draw[cote] (2.050,-1.000) -- (2.050,0.000) node[midway, right, inner sep=2pt] {$d$};
+\end{tikzpicture}

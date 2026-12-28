@@ -1,0 +1,20 @@
+% Oscillations de Rabi à la résonance et hors résonance, atome au départ dans le niveau 2
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+% version corrigée : |c_1|^2 = (omega_R/Omega)^2 sin^2(Omega t/2), Omega^2 = delta^2 + omega_R^2, atome dans le niveau 2 à t = 0
+\begin{axis}[graphetechnique, width=12.00cm, height=8.02cm, xmin=0, xmax=12, ymin=0, ymax=1.4, xtick={0,2,...,12}, ytick={0,0.2,...,1.41}, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1},
+    minor x tick num=3, minor y tick num=3, xlabel={Temps réduit $\omega_Rt$ [rad]}, ylabel={Probabilité $\left|c_1\left(t\right)\right|^2$ [--]},
+    legend style={at={(0.985,0.975)}, anchor=north east}, legend columns=2]
+    \addplot[courbea, domain=0:12, samples=241] {sin(deg(x/2))^2};
+    \addlegendentry{$\delta=0$}
+    \addplot[courbeb, domain=0:12, samples=241] {0.5*sin(deg(x/sqrt(2)))^2};
+    \addlegendentry{$\delta=\omega_R$}
+    \draw[oiBleu, line width=0.8pt] (axis cs:3.1416,0) -- (axis cs:3.1416,1);
+    \draw[oiVermillon, line width=0.8pt] (axis cs:2.2214,0) -- (axis cs:2.2214,0.5);
+    \node[font=\small, text=oiBleu, fill=white, inner sep=0.8pt, anchor=west] at (axis cs:3.22,0.50) {$\pi\big/\omega_R$};
+    \node[font=\small, text=oiVermillon, fill=white, inner sep=0.8pt, anchor=east] at (axis cs:2.12,0.10) {$\pi\big/\Omega$};
+    \draw[<->, oiBleu, line width=0.6pt] (axis cs:0,1.05) -- node[above, font=\small, text height=1.5ex, text depth=0.4ex, fill=white, inner sep=0.8pt, yshift=0.6pt] {émission} (axis cs:3.1416,1.05);
+    \draw[<->, oiBleu, line width=0.6pt] (axis cs:3.1416,1.05) -- node[above, font=\small, text height=1.5ex, text depth=0.4ex, fill=white, inner sep=0.8pt, yshift=0.6pt] {absorption} (axis cs:6.2832,1.05);
+\end{axis}
+\end{tikzpicture}

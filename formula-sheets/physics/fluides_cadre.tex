@@ -1,0 +1,6 @@
+% Cadre à barre mobile : la lame de savon, à deux faces, tire la barre avec 2 gamma l
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\fill[dzUn!14] (0,0) rectangle (2.6,2); \draw[very thick] (3.7,2) -- (0,2) -- (0,0) -- (3.7,0); \draw[line width=2.4pt, dzMatiereDeux!80!black] (2.6,-0.25) -- (2.6,2.25); \foreach \y in {0.3,0.65,1.35,1.7} {\draw[thick, dzUn, ->] (2.5,\y) -- ++(-0.75,0);} \draw[vecteur, dzTrois] (2.65,1) -- ++(1.35,0) node[above, inner sep=4pt] {$F=2\,\gamma\,\ell$}; \node at (0.85,1) {lame d'eau}; \draw[cote] (-0.35,0) -- (-0.35,2) node[midway, left] {$\ell$}; \node[dzUn, above, inner sep=2pt] at (2.05,2.05) {$\gamma$}; \draw[aide, ->] (2.6,-0.5) -- ++(0.8,0) node[right, inner sep=2pt] {$\dd x$};
+\end{tikzpicture}

@@ -1,0 +1,28 @@
+% Déflexion d'un électron par un champ magnétique uniforme, entrant dans la page : droite, arc de cercle, droite
+% Copyright 2026 ℓouis ; écrit en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\L}{4.4}\pgfmathsetmacro{\Ray}{\L/.6}% longueur de la zone, rayon de la trajectoire R = m v/(e B)
+    \pgfmathsetmacro{\fs}{asin(\L/\Ray)}\pgfmathsetmacro{\ys}{\Ray*(cos(\fs)-1)}\pgfmathsetmacro{\fm}{20}% angle et ordonnée de sortie ; angle du point étudié
+    \pgfmathsetmacro{\V}{1.25}% norme de la vitesse, la même partout
+    \def\Electron#1{\node[draw, thick, circle, fill=white, inner sep=0pt, minimum size=4mm] at #1 {$-$};}
+    \draw[fin, dashed, fill=dzUn!6] (0,-2.55) rectangle (\L,1.25);
+    \foreach \x in {.55,1.65,2.75,3.85} {\VersFond[dzUn]{(\x,.8)}\VersFond[dzUn]{(\x,-2.05)}}
+    \VersFond[dzUn]{(.55,-.65)}\VersFond[dzUn]{(1.65,-.65)}
+    \node[dzUn, above] at (\L/2,1.25) {$\vec{B}$};
+    % trajectoire
+    \draw[trait] (-2.9,0) -- (0,0) arc[start angle=90, end angle=90-\fs, radius=\Ray] -- ++(-\fs:2.4);
+    \coordinate (A) at (-2.4,0); \coordinate (I) at ({\Ray*sin(\fm)},{\Ray*(cos(\fm)-1)}); \coordinate (S) at ($(\L,\ys)+(-\fs:.75)$);
+    \draw[vecteur, dzDeux] (A) -- ++(0:\V) node[pos=.8, above=1pt] {$\vec{\upsilon}=\upsilon_x\,\hat{x}$};
+    \draw[vecteur, dzDeux] (I) -- ++(-\fm:\V) node[pos=.6, above right=-2pt] {$\vec{\upsilon}$};
+    \draw[vecteur, dzDeux] (S) -- ++(-\fs:\V) node[pos=.6, above right=-2pt] {$\vec{\upsilon}$};
+    \draw[vecteur, dzTrois] (I) -- ++(-\fm-90:1.2) node[pos=.75, left=1pt] {$\vec{F}_{mag}$};
+    \draw[fin] (I) ++(-\fm:.36) -- ++(-\fm-90:.36) -- ++(-\fm-180:.36);
+    \Electron{(A)}\Electron{(I)}\Electron{(S)}
+    \node[below=5pt] at (A) {$q=-e$};
+    % repère
+    \begin{scope}[shift={(-2.6,-2.45)}]
+        \draw[axe] (0,0) -- (.95,0) node[right] {$\hat{x}$}; \draw[axe] (0,0) -- (0,.95) node[above] {$\hat{y}$};
+        \VersNous{(0,0)}\node[below left=1pt] at (0,0) {$\hat{z}$};
+    \end{scope}
+\end{tikzpicture}

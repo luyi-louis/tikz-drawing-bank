@@ -1,0 +1,15 @@
+% Trois attractions entre dipôles : Keesom, Debye, London ; en tirets, dipôle qui n'existe que par l'autre ou un instant
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thick,  fill=dzMatiere] (0,0) ellipse (.62 and .34); \node at (-0.33,0) {\footnotesize $\delta-$}; \node at (0.33,0) {\footnotesize $\delta+$}; \draw[vecteur, dzUn] (-0.35,0.55) -- (0.35,0.55);
+  \draw[thick,  fill=dzMatiere] (1.75,0) ellipse (.62 and .34); \node at (1.42,0) {\footnotesize $\delta-$}; \node at (2.08,0) {\footnotesize $\delta+$}; \draw[vecteur, dzUn] (1.4,0.55) -- (2.1,0.55);
+  \node[below, align=center] at (0.87,-.45) {Keesom\\permanent, permanent};
+  \draw[thick,  fill=dzMatiere] (4.3,0) ellipse (.62 and .34); \node at (3.9699999999999998,0) {\footnotesize $\delta-$}; \node at (4.63,0) {\footnotesize $\delta+$}; \draw[vecteur, dzUn] (3.9499999999999997,0.55) -- (4.6499999999999995,0.55);
+  \draw[thick, densely dashed, fill=dzMatiere] (6.05,0) ellipse (.62 and .34); \node at (5.72,0) {\footnotesize $\delta-$}; \node at (6.38,0) {\footnotesize $\delta+$}; \draw[vecteur, dzUn] (5.7,0.55) -- (6.3999999999999995,0.55);
+  \node[below, align=center] at (5.17,-.45) {Debye\\permanent, induit};
+  \draw[thick, densely dashed, fill=dzMatiere] (8.6,0) ellipse (.62 and .34); \node at (8.27,0) {\footnotesize $\delta-$}; \node at (8.93,0) {\footnotesize $\delta+$}; \draw[vecteur, dzUn] (8.25,0.55) -- (8.95,0.55);
+  \draw[thick, densely dashed, fill=dzMatiere] (10.35,0) ellipse (.62 and .34); \node at (10.02,0) {\footnotesize $\delta-$}; \node at (10.68,0) {\footnotesize $\delta+$}; \draw[vecteur, dzUn] (10.0,0.55) -- (10.7,0.55);
+  \node[below, align=center] at (9.47,-.45) {London\\instantané, induit};
+\end{tikzpicture}

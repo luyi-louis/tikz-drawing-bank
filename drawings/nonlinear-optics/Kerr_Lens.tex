@@ -1,0 +1,46 @@
+% Lentille de Kerr : milieu d'indice n_0 + n_2 P(r,t), qui focalise la partie intense de l'impulsion ; le diaphragme arrête la partie peu intense, non focalisée
+% Copyright 2022-2026 ℓouis ; dessin neuf en TikZ avec Claude (Opus 5.6), 2026-12-28, d'après la physique
+% SPDX-License-Identifier: Apache-2.0
+% rayons calculés, diffraction négligée, échelle transversale dilatée : dans le milieu w = w_o cos(g z), g proportionnel à la racine de l'intensité ; pente multipliée par n_0 à la sortie, puis droite.
+% impulsion de sortie : P(t) T(P), T = 1 - exp(-2 a^2 / w^2) part transmise par le trou de rayon a, w rayon du faisceau au diaphragme.
+\begin{tikzpicture}[dessin, banc]
+    \def\wo{.62}\def\no{1.5}\def\zE{3.8}\def\Lm{2}\def\Dd{2}\def\R{1.2}\def\gL{.6}\def\a{.24}\def\Df{.85}% rayon du faisceau, indice, entrée, longueur du milieu, distance au diaphragme, rayon du milieu, g L au maximum, rayon du trou, longueur tracée après le diaphragme
+    \pgfmathsetmacro{\zS}{\zE+\Lm}\pgfmathsetmacro{\zD}{\zS+\Dd}\pgfmathsetmacro{\zF}{\zD+\Df}\pgfmathsetmacro{\zO}{\zE-1.4}\pgfmathsetmacro{\del}{atan(.4)}
+    \pgfmathsetmacro{\wS}{\wo*cos(deg(\gL))}\pgfmathsetmacro{\pS}{-\no*\wo*\gL/\Lm*sin(deg(\gL))}% rayon et pente à la sortie
+    \pgfmathsetmacro{\wD}{\wS+\pS*\Dd}\pgfmathsetmacro{\wF}{\wS+\pS*(\Dd+\Df)}\pgfmathsetmacro{\bS}{asin(.46*\pS/sqrt(1.16))}
+    \tikzset{declare function={w(\z)=\wo*cos(deg(\gL*(\z-\zE)/\Lm)); b(\z)=asin(-.46*\wo*\gL/\Lm*sin(deg(\gL*(\z-\zE)/\Lm))/sqrt(1.16));
+        wdia(\i)=\wo*(cos(deg(\gL*sqrt(\i)))-\no*\Dd/\Lm*\gL*sqrt(\i)*sin(deg(\gL*sqrt(\i)))); trou(\i)=1-exp(-2*(\a/wdia(\i))^2); puls(\t)=exp(-\t*\t/2);}}
+    % contour apparent d'une surface de révolution, comme dans « allure_faisceau » : points d'angles b - del et 180 - b - del ; #1 cote, #2 rayon, #3 b
+    \def\Haut#1#2#3{({#2*cos(#3-\del)},{#2*sin(#3-\del)},#1)}\def\Bas#1#2#3{({#2*cos(180-#3-\del)},{#2*sin(180-#3-\del)},#1)}
+    \def\Cercle#1#2{plot[domain=0:360, samples=73, variable=\t] ({#2*cos(\t)},{#2*sin(\t)},#1) -- cycle}
+    % faisceau incident
+    \fill[dzUn!15] \Cercle{\zO}{\wo};\fill[dzUn!15] \Haut{\zO}{\wo}{0} -- \Haut{\zE}{\wo}{0} -- \Bas{\zE}{\wo}{0} -- \Bas{\zO}{\wo}{0} -- cycle;
+    \draw[rayon] \Haut{\zO}{\wo}{0} -- \Haut{\zE}{\wo}{0} \Bas{\zO}{\wo}{0} -- \Bas{\zE}{\wo}{0};
+    \draw[rayon] plot[domain=-\del:180-\del, samples=61, variable=\t] ({\wo*cos(\t)},{\wo*sin(\t)},\zO);% on voit les faces tournées vers la sortie : ici, l'arête cachée est en tirets, comme celle du milieu
+    \draw[aide, dzUn!70] plot[domain=180-\del:360-\del, samples=61, variable=\t] ({\wo*cos(\t)},{\wo*sin(\t)},\zO);
+    % milieu : corps, arête d'entrée cachée
+    \fill[dzMatiereDeux, fill opacity=.45] plot[domain=-\del:180-\del, samples=61, variable=\t] ({\R*cos(\t)},{\R*sin(\t)},\zE) -- plot[domain=180-\del:360-\del, samples=61, variable=\t] ({\R*cos(\t)},{\R*sin(\t)},\zS) -- cycle;
+    \draw[aide] plot[domain=180-\del:360-\del, samples=61, variable=\t] ({\R*cos(\t)},{\R*sin(\t)},\zE);
+    \draw[trait] \Haut{\zS}{\R}{0} -- \Haut{\zE}{\R}{0} plot[domain=-\del:180-\del, samples=61, variable=\t] ({\R*cos(\t)},{\R*sin(\t)},\zE) -- \Bas{\zS}{\R}{0};
+    % faisceau intense, focalisé
+    \fill[dzUn!25, fill opacity=.8] plot[domain=\zE:\zS, samples=31, variable=\z] ({w(\z)*cos(b(\z)-\del)},{w(\z)*sin(b(\z)-\del)},\z) -- \Haut{\zD}{\wD}{\bS} -- \Bas{\zD}{\wD}{\bS} -- plot[domain=\zS:\zE, samples=31, variable=\z] ({w(\z)*cos(180-b(\z)-\del)},{w(\z)*sin(180-b(\z)-\del)},\z) -- cycle;
+    \draw[rayon] plot[domain=\zE:\zS, samples=31, variable=\z] ({w(\z)*cos(b(\z)-\del)},{w(\z)*sin(b(\z)-\del)},\z) -- \Haut{\zD}{\wD}{\bS} plot[domain=\zE:\zS, samples=31, variable=\z] ({w(\z)*cos(180-b(\z)-\del)},{w(\z)*sin(180-b(\z)-\del)},\z) -- \Bas{\zD}{\wD}{\bS};
+    \draw[thin, dzUn] \Cercle{\zE}{\wo};
+    \draw[trait] \Cercle{\zS}{\R};\draw[thin, dzUn] \Cercle{\zS}{\wS};
+    % lumière peu intense, non déviée
+    \draw[thick, dashed, dzDeux] \Haut{\zE}{\wo}{0} -- \Haut{\zD}{\wo}{0} \Bas{\zE}{\wo}{0} -- \Bas{\zD}{\wo}{0} \Cercle{\zS}{\wo};
+    \BancDiaphragme{\zD}{1.05}{\a}
+    \draw[thick, dashed, dzDeux] \Cercle{\zD}{\wo};
+    \fill[dzUn!25] \Haut{\zD}{\wD}{\bS} -- \Haut{\zF}{\wF}{\bS} -- \Bas{\zF}{\wF}{\bS} -- \Bas{\zD}{\wD}{\bS} -- cycle;
+    \draw[rayon] \Haut{\zD}{\wD}{\bS} -- \Haut{\zF}{\wF}{\bS} \Bas{\zD}{\wD}{\bS} -- \Bas{\zF}{\wF}{\bS};
+    % impulsions, à maximum égal ; écart-type de l'impulsion incidente : 0,3
+    \draw[axe] (0,0,-.1) -- (0,0,1.95) node[above=1pt] {$t$};\draw[axe] (0,0,\zF+.2) -- (0,0,\zF+2.25) node[above=1pt] {$t$};
+    \draw[rayon] plot[domain=-2.9:2.9, samples=61, variable=\t] ({1.1*puls(\t)},0,{.9+.3*\t});
+    \draw[aide, dzUn!60] plot[domain=-2.9:2.9, samples=61, variable=\t] ({1.1*puls(\t)},0,{\zF+1.15+.3*\t});
+    \draw[rayon] plot[domain=-2.9:2.9, samples=61, variable=\t] ({1.1*puls(\t)*trou(puls(\t))/trou(1)},0,{\zF+1.15+.3*\t});
+    % noms
+    \node[anchor=south, align=center] at (1.42,0,\zE+\Lm/2+.15) {milieu non linéaire,\\lentille de Kerr\\$\Delta n=n_2\cdot\wp(r,t)$};
+    \node[anchor=north, align=center] at (-.15,0,.8) {faisceau\\incident};\node[anchor=north, align=center] at (-.15,0,\zF+1.2) {impulsion\\intense};
+    \node[anchor=south] at (1.6,0,\zD+.35) {diaphragme};
+    \node[anchor=north] (peu) at (-1.6,0,\zS+.45) {lumière peu intense};\draw[thin, ->] ([xshift=6pt]peu.north) -- (-.7,0,\zS+1);
+\end{tikzpicture}

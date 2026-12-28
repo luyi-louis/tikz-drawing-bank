@@ -1,0 +1,27 @@
+% Analyseur de polarisation, version 1 : six lames séparatrices en ligne, un polariseur par voie, puis une lame quart d'onde (S_3) ou demi-onde (S_2)
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, voie/.style={thick, #1, rounded corners=9pt}]
+    % lame séparatrice à 45° et lame d'onde : gris ; polariseur : blanc, hachuré
+    \newcommand{\Separatrice}[2]{\Lame{#1}{0.09}{1.25}{#2}}% #1 centre, #2 angle : -45 pour /, 45 pour \
+    \newcommand{\Polariseur}[2]{\draw[trait, fill=white, rotate around={#2:#1}] ($#1-(0.09,0.5)$) rectangle ($#1+(0.09,0.5)$);
+        \draw[thin, pattern=north east lines, rotate around={#2:#1}] ($#1-(0.09,0.5)$) rectangle ($#1+(0.09,0.5)$);}
+    \newcommand{\Detecteur}[4]{\draw[very thick, line cap=butt, line join=miter, shift={#2}, rotate=#3] (0.55,0.55) -- (-0.55,0.55) -- (-0.55,-0.55) -- (0.55,-0.55);
+        \node[minimum size=1.1cm, inner sep=0pt] (#1) at #2 {#4};}% #3 direction du faisceau reçu
+    % une voie par paramètre
+    \draw[voie=dzQuatre] (-0.8,-0.85) rectangle (2.7,5.75);
+    \draw[voie=dzTrois] (3,-0.85) rectangle (8.15,5.75);
+    \draw[voie=dzDeux] (8.45,-0.85) rectangle (13.6,5.75);
+    \node[dzQuatre] at (0.95,5.2) {$\mathcal{S}_1$}; \node[dzTrois] at (4.9,5.2) {$\mathcal{S}_3$}; \node[dzDeux] at (10.35,5.2) {$\mathcal{S}_2$};
+    % faisceau incident, puis six renvois
+    \foreach \a/\b in {-1.9/0, 0/1.9, 1.9/3.75, 3.75/6.05, 6.05/9.2, 9.2/11.5} \draw[thick, ->] (\a,0) -- (\b,0);
+    \foreach \x/\n/\m in {0/x/$x$, 1.9/y/$y$, 3.75/d/$d$, 6.05/g/$g$, 9.2/q/{$\pi/4$}, 11.5/t/{$3\pi/4$}} {
+        \Separatrice{(\x,0)}{-45} \draw[thick, ->] (\x,0) -- (\x,2.36); \Polariseur{(\x,2.45)}{90} \Detecteur{\n}{(\x,4.55)}{90}{\m}}
+    \foreach \x/\l in {3.75/4, 6.05/4, 9.2/2, 11.5/2} {\Lame{(\x,3.15)}{0.24}{1}{90}\node[right] at (\x+0.5,3.15) {$\lambda/\l$};}
+    % angle de la polarisation sortie du polariseur, compté depuis un axe de la lame
+    \foreach \x/\a/\b in {3.75/4/lent, 6.05/4/rapide, 9.2/8/lent, 11.5/8/rapide} \node[right, align=left] at (\x+0.08,1.6) {$\pi/\a$\\axe \b};
+    % légende
+    \Separatrice{(0.35,-1.6)}{-45} \node[right] at (0.85,-1.6) {lame séparatrice};
+    \Polariseur{(5.2,-1.6)}{90} \node[right] at (5.8,-1.6) {polariseur};
+    \Lame{(9.2,-1.6)}{0.24}{1}{90} \node[right] at (9.8,-1.6) {lame d'onde};
+\end{tikzpicture}

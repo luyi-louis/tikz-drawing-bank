@@ -1,0 +1,34 @@
+% Microscope et oeil : objet AB, image intermédiaire au foyer de l'oculaire, image finale sur la rétine ; pupille au foyer image de l'objectif, pupille de sortie sur l'oeil
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % A en z = 0 ; focales fo (objectif), fe (oculaire), fr (oeil) ; positions et hauteurs par la relation de conjugaison
+    \pgfmathsetmacro{\fo}{1.3}\pgfmathsetmacro{\lo}{1.85}\pgfmathsetmacro{\fe}{1.75}\pgfmathsetmacro{\fr}{2.1}
+    \pgfmathsetmacro{\q}{1/(1/\fo-1/\lo)}\pgfmathsetmacro{\zp}{\lo+\fo}\pgfmathsetmacro{\zi}{\lo+\q}\pgfmathsetmacro{\ze}{\zi+\fe}\pgfmathsetmacro{\d}{1/(1/\fe-1/(\ze-\zp))}\pgfmathsetmacro{\zs}{\ze+\d}\pgfmathsetmacro{\zr}{\zs+\fr}
+    \pgfmathsetmacro{\ho}{1.5}\pgfmathsetmacro{\rp}{\ho*(\q-\fo)/\q}\pgfmathsetmacro{\hs}{\ho*\fe/\q}% faisceau issu de A
+    \pgfmathsetmacro{\hB}{.27}\pgfmathsetmacro{\hi}{-\hB*\q/\lo}\pgfmathsetmacro{\hr}{-\hi/\fe*\fr}% B, B_int, B''
+    \pgfmathsetmacro{\ya}{-\hB*(\ze-\zp)/\fo}\pgfmathsetmacro{\yb}{-\hB*(\ze-\lo)/\lo}\pgfmathsetmacro{\yc}{\yb-\hi/\fe*\d}% hauteurs sur l'oculaire, puis sur la pupille de sortie
+    \draw[axe optique] (-.7,0) -- (\zr+.6,0);
+    \foreach \s in {-1,1} \draw[rayon trois] (0,0) -- (\lo,\s*\ho) -- (\zi,0) -- (\ze,-\s*\hs) -- (\zs,-\s*\hs) -- (\zr,0);
+    \draw[rayon] (0,\hB) -- (\lo,\hB) -- (\zp,0) -- (\ze,\ya) -- (\zs,0) -- (\zr,\hr);\draw[rayon] (0,\hB) -- (\lo,0) -- (\ze,\yb) -- (\zs,\yc) -- (\zr,\hr);
+    % plans, lentilles, pupilles
+    \draw[trait] (0,-1.9) -- (0,1.9);\draw[trait] (\zr,-1.9) -- (\zr,1.9);\draw[aide] (\zi,-1.9) -- (\zi,1.9);
+    \LentilleConvergente{(\lo,0)}{1.8}\LentilleConvergente{(\ze,0)}{2.1}
+    \foreach \s in {-1,1} {\draw[very thick] (\zp,\s*\rp) -- (\zp,\s*1.9) (\zp-.15,\s*\rp) -- (\zp+.15,\s*\rp);\draw[very thick, dzAide] (\zs,\s*\hs) -- (\zs,\s*1.6) (\zs-.15,\s*\hs) -- (\zs+.15,\s*\hs);}
+    \LentilleConvergente{(\zs,0)}{1.15}
+    % points
+    \foreach \x/\y in {0/0, 0/\hB, \lo-\fo/0, \zp/0, \zi/0, \zi/\hi, \ze+\fe/0, \zr/0, \zr/\hr} \fill (\x,\y) circle[radius=1.6pt];
+    \node[below left] at (0,0) {$A$};\node[above left] at (0,\hB) {$B$};\draw[thin, dzAide] (\lo-\fo,0) -- (\lo-\fo+.12,-1.05);\node at (\lo-\fo+.2,-1.3) {$F_\mathrm{obj}$};\node[above=2pt] at (\zp+.12,0) {$F'_\mathrm{obj}$};
+    \node[above=6pt, fill=white, inner sep=1pt] at (\zi,0) {$F_\mathrm{oc}$};\node[below right=-1pt] at (\zi+.1,-.12) {$A_\mathrm{int}$};\node[below left=0pt] at (\zi,\hi) {$B_\mathrm{int}$};\node[above=2pt, inner sep=1pt] at (\ze+\fe,0) {$F'_\mathrm{oc}$};\node[below right] at (\zr,0) {$A''$};\node[above right=-1pt] at (\zr,\hr) {$B''$};
+    % angles
+    \pgfmathsetmacro{\al}{atan(\ho/\lo)}\pgfmathsetmacro{\ai}{atan(\ho/\q)}
+    \draw[thin, dzTrois] (1.05,0) arc[start angle=0, end angle=\al, radius=1.05];\node[dzTrois] at (.62*\al:1.27) {$\alpha$};
+    \draw[thin, dzTrois] (\zi-1.7,0) arc[start angle=180, end angle=180-\ai, radius=1.7];\node[dzTrois, anchor=east] at (\zi-1.75,.2) {$\alpha_\mathrm{int}$};
+    \pgfmathsetmacro{\as}{atan(-\hi/\fe)}\draw[thin, dzUn] (\zs-1.35,0) arc[start angle=180, end angle=180+\as, radius=1.35];\node[dzUn] at (\zs-1.58,-.27) {$\alpha'$};
+    % noms et cotes
+    \node[above, align=center] at (0,1.9) {object plane\\(front plane)};\node[below] at (\lo,-1.8) {objective};\node[above] at (\zp,1.9) {pupil};\node[below] at (\ze,-2.1) {ocular};\node[above, align=center] at (\zs,1.6) {exit\\pupil};\node[above] at (\zr,1.9) {retina};
+    \draw[cote] (0,-2.5) -- (\lo,-2.5) node[midway, below] {$\ell_0$};\draw[cote] (\zp,-2.5) -- (\zi,-2.5) node[midway, below] {$\ell$};
+    \draw[aide] (0,-1.9) -- (0,-2.6) (\lo,-2.25) -- (\lo,-2.6) (\zp,-1.9) -- (\zp,-2.6) (\zi,-1.9) -- (\zi,-2.6);
+    \draw[thin, decorate, decoration={brace, mirror, amplitude=6pt}] (-.5,-3.1) -- (\ze+.5,-3.1) node[midway, below=7pt] {microscope};
+    \draw[thin, decorate, decoration={brace, mirror, amplitude=6pt}] (\zs-.5,-3.1) -- (\zr+.5,-3.1) node[midway, below=7pt] {eye};
+\end{tikzpicture}

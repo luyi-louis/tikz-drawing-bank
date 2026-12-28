@@ -1,0 +1,13 @@
+% Pôles de l'intégrale de 1/(a+b cos theta) pour a/b = 1,25 : -0,5 dans le cercle unité, -2 dehors
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \newcommand{\Pole}[2][dzTrois]{\draw[#1, very thick] #2 ++(-0.08,-0.08) -- ++(0.16,0.16) #2 ++(-0.08,0.08) -- ++(0.16,-0.16);}
+
+  \begin{scope}[scale=1.15]
+    \draw[axe] (-2.5,0) -- (1.55,0); \draw[axe] (0,-1.25) -- (0,1.5);
+    \draw[rayon, fleche=0.12, fleche=0.62] (1,0) arc[start angle=0, end angle=360, radius=1]; \Pole{(-0.5,0)} \Pole[black]{(-2,0)}
+    \node[anchor=north] at (-0.5,-0.08) {$z_1$}; \node[anchor=north] at (-2,-0.08) {$z_2$}; \node[anchor=north west, inner sep=2pt] at (1,0) {$1$}; \node[anchor=south west, inner sep=1pt] at (0.62,0.78) {$z=\mathrm{e}^{\mathrm{i}\theta}$};
+  \end{scope}
+\end{tikzpicture}

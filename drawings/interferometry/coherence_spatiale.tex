@@ -1,0 +1,29 @@
+% Trous de Young éclairés par une source étendue de largeur L : chemins issus du point S de la source
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\dist}{4}\pgfmathsetmacro{\ecran}{4.2}\pgfmathsetmacro{\demi}{1.4}\pgfmathsetmacro{\source}{1}% d, D, a/2, L/2
+    \coordinate (S) at (-\dist,0.65); \coordinate (M) at (\ecran,0.6);
+    \coordinate (S1) at (0,\demi); \coordinate (S2) at (0,-\demi);
+    % axe optique, source étendue, écran percé, écran d'observation
+    \draw[aide, black, ->] (-\dist-1.2,0) -- (\ecran+0.9,0) node[right] {$z$};
+    \fill[dzMatiereDeux] (-\dist-0.18,-\source) rectangle (-\dist,\source); \draw[trait] (-\dist,-\source) -- (-\dist,\source);
+    \foreach \bas/\haut in {-2.95/-\demi-0.14, -\demi+0.14/\demi-0.14, \demi+0.14/2.7} \draw[very thick] (0,\bas) -- (0,\haut);
+    \draw[trait, ->] (\ecran,-2.95) -- (\ecran,2.7) node[right] {$x$};
+    \node[point, inner sep=1.8pt] at (\ecran,0) {};
+    % deux chemins de S à M
+    \draw[rayon, fleche] (S) -- (S1) node[pos=0.83, above=2pt, black] {$\ell_1$}; \draw[rayon, fleche] (S1) -- (M);
+    \draw[rayon, fleche] (S) -- (S2) node[midway, below left=1pt, black] {$\ell_2$}; \draw[rayon, fleche] (S2) -- (M);
+    \node[point, dzUn] at (S1) {}; \node[above right] at (0.05,\demi) {$S_1\left(\frac{a}{2},o,-D\right)$};
+    \node[point, dzUn] at (S2) {}; \node[below right] at (0.05,-\demi) {$S_2\left(-\frac{a}{2},o,-D\right)$};
+    \node[point, dzUn, label={[black]right:$M\left(x,o,o\right)$}] at (M) {};
+    \node[point, dzUn] at (S) {}; \node[above right] at (-\dist-0.1,\source+0.1) {$S\left(\ell,o,-d-D\right)$};
+    % distances
+    \draw[aide] (-\dist-0.18,\source) -- ++(-0.7,0) (-\dist-0.18,-\source) -- ++(-0.7,0);
+    \Cote[pos=0.35, left]{(-\dist-0.75,-\source)}{(-\dist-0.75,\source)}{$L$}
+    \Cote[pos=0.4, right]{(0.6,-\demi)}{(0.6,\demi)}{$a$}
+    \draw[aide] (-\dist,-\source) -- (-\dist,-2.75);
+    \Cote{(-\dist,-2.6)}{(0,-2.6)}{$d$}
+    \Cote{(0,-2.6)}{(\ecran,-2.6)}{$D$}
+    \Milieu{(-\dist-0.6,2.3)}{$n$}
+\end{tikzpicture}

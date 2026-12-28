@@ -1,0 +1,36 @@
+% Substitution sur un dérivé d'acide : addition du nucléophile, intermédiaire tétraédrique, élimination du groupe partant
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thick, black] (-0.468,-0.270) -- (0.000,0.000);
+  \draw[thick, black] (-0.050,0.000) -- (-0.050,0.520);
+  \draw[thick, black] (0.050,0.000) -- (0.050,0.520);
+  \draw[thick, black] (0.000,0.000) -- (0.468,-0.270);
+  \node[inner sep=0pt, text=black] at (-0.606,-0.350) {$\mathrm{R}$};
+  \node[inner sep=0pt, text=black] at (0.000,0.720) {$\mathrm{O}$};
+  \node[inner sep=0pt, text=black] at (0.606,-0.350) {$\mathrm{X}$};
+  \node[inner sep=0pt] at (0.950,0.600) {$\mathrm{Nu^-}$};
+  \draw[thick, dzTrois, ->] (0.720,0.500) .. controls (0.647,0.324) and (0.311,0.088) .. (0.120,0.080);
+  \draw[thick, dzTrois, ->] (0.100,0.400) .. controls (0.210,0.457) and (0.277,0.670) .. (0.220,0.780);
+  \draw[thick, ->, black] (1.350,0.000) -- (2.250,0.000) node[midway, above=2.2pt, inner sep=2pt, align=center, font=\footnotesize] {addition};
+  \draw[thick, black] (2.725,0.000) -- (3.300,0.000);
+  \draw[thick, black] (3.300,0.000) -- (3.300,0.550);
+  \draw[thick, black] (3.300,0.000) -- (3.875,0.000);
+  \draw[thick, black] (3.300,0.000) -- (3.300,-0.550);
+  \node[inner sep=0pt, text=black] at (2.580,0.000) {$\mathrm{R}$};
+  \node[inner sep=0pt, text=black] at (3.300,0.750) {$\mathrm{O}$};
+  \node[inner sep=0pt, text=black] at (4.020,0.000) {$\mathrm{X}$};
+  \node[inner sep=0pt, text=black] at (3.300,-0.750) {$\mathrm{Nu}$};
+  \node[font=\tiny, draw, circle, thin, inner sep=0.2pt, text=black, draw=black] at (3.580,0.920) {$-$};
+  \draw[thick, dzTrois, ->] (3.100,0.720) .. controls (3.038,0.608) and (3.094,0.372) .. (3.200,0.300);
+  \draw[thick, dzTrois, ->] (3.620,-0.100) .. controls (3.671,-0.239) and (3.911,-0.351) .. (4.050,-0.300);
+  \draw[thick, ->, black] (4.600,0.000) -- (5.650,0.000) node[midway, above=2.2pt, inner sep=2pt, align=center, font=\footnotesize] {élimination} node[midway, below, inner sep=2pt, align=center, font=\footnotesize] {$-\mathrm{X^-}$};
+  \draw[thick, black] (6.282,-0.270) -- (6.750,0.000);
+  \draw[thick, black] (6.700,0.000) -- (6.700,0.520);
+  \draw[thick, black] (6.800,0.000) -- (6.800,0.520);
+  \draw[thick, black] (6.750,0.000) -- (7.213,-0.267);
+  \node[inner sep=0pt, text=black] at (6.144,-0.350) {$\mathrm{R}$};
+  \node[inner sep=0pt, text=black] at (6.750,0.720) {$\mathrm{O}$};
+  \node[inner sep=0pt, text=black] at (7.446,-0.350) {$\mathrm{Nu}$};
+\end{tikzpicture}

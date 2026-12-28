@@ -1,0 +1,19 @@
+% Valeurs propres dans le plan complexe : axe réel pour une matrice hermitienne ou symétrique réelle, axe imaginaire pour une anti-hermitienne, cercle unité pour une unitaire
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe] (-2.500,0.000) -- (2.700,0.000) node[below, inner sep=4pt] {$\operatorname{Re}\lambda$};
+  \draw[axe] (0.000,-2.000) -- (0.000,2.250) node[right, inner sep=4pt] {$\operatorname{Im}\lambda$};
+  \draw[line width=1.6pt, dzUn] (-2.300,0.000) -- (2.300,0.000);
+  \draw[line width=1.6pt, dzDeux] (0.000,-1.850) -- (0.000,1.850);
+  \draw[line width=1.6pt, dzTrois] (0,0) circle (1.35cm);
+  \node[point] at (1.350,0.000) {};
+  \node[point] at (-1.350,0.000) {};
+  \node[point] at (0.000,0.000) {};
+  \node[below right, inner sep=3pt] at (1.350,0.000) {$1$};
+  \node[below left, inner sep=3pt] at (-1.350,0.000) {$-1$};
+  \node[below left, inner sep=3pt] at (0.000,0.000) {$0$};
+  \node[dzUn, right, inner sep=0pt] at (1.550,0.550) {hermitienne};
+  \node[dzDeux, right, inner sep=0pt] at (0.120,-1.750) {anti-hermitienne};
+  \node[dzTrois, above left, inner sep=2pt] at (-1.013,1.013) {unitaire};
+\end{tikzpicture}

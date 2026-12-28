@@ -1,0 +1,10 @@
+% Loi des noeuds : i1 et i2 arrivent, i3 et i4 repartent
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85}
+  \foreach \a/\n/\s in {150/1/1, 215/2/1, 20/3/-1, 310/4/-1} {
+    \draw[thick] (0,0) -- (\a:1.5); \ifnum\s=1 \draw[fleche courant] (\a:1.4) -- (\a:0.65); \else \draw[fleche courant] (\a:0.45) -- (\a:1.2); \fi \node at (\a:1.75) {$i_\n$};}
+  \node[circ] at (0,0) {};
+\end{tikzpicture}

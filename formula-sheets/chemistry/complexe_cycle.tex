@@ -1,0 +1,26 @@
+% Cycle de l'hydrogénation d'un alcène par le complexe de Wilkinson, L = triphénylphosphine
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \node[align=center, inner sep=2pt, font=\footnotesize] (N90) at (0.000,1.950) {$\mathrm{RhClL_2}$\\ $14$ e$^-$};
+  \node[align=center, inner sep=2pt, font=\footnotesize] (N0) at (2.633,0.000) {$\mathrm{RhH_2ClL_2}$\\ $16$ e$^-$};
+  \node[align=center, inner sep=2pt, font=\footnotesize] (N270) at (-0.000,-1.950) {$\mathrm{RhH_2ClL_2}$(alcène)$$\\ $18$ e$^-$};
+  \node[align=center, inner sep=2pt, font=\footnotesize] (N180) at (-2.633,0.000) {$\mathrm{RhH(alkyle)ClL_2}$\\ $16$ e$^-$};
+  \draw[very thick, ->, dzUn] (0.770,1.865) arc[start angle=73, end angle=17, x radius=2.633, y radius=1.95];
+  \draw[very thick, ->, dzUn] (2.517,-0.570) arc[start angle=343, end angle=304, x radius=2.633, y radius=1.95];
+  \draw[very thick, ->, dzUn] (-1.472,-1.617) arc[start angle=236, end angle=197, x radius=2.633, y radius=1.95];
+  \draw[very thick, ->, dzUn] (-2.517,0.570) arc[start angle=163, end angle=107, x radius=2.633, y radius=1.95];
+  \draw[thick, ->] (2.75,1.95) .. controls (2.2,1.75) .. (2.12,1.35);
+  \node[right, inner sep=1pt] at (2.800,2.000) {$\mathrm{H_2}$};
+  \draw[thick, ->] (2.85,-1.9) .. controls (2.3,-1.75) .. (2.12,-1.4);
+  \node[right, inner sep=1pt] at (2.900,-1.950) {\footnotesize alcène};
+  \draw[thick, ->] (-2.12,1.35) .. controls (-2.2,1.75) .. (-2.75,1.95);
+  \node[left, inner sep=1pt] at (-2.800,2.000) {\footnotesize alcane};
+  \node[inner sep=0pt] at (0.950,0.850) {\footnotesize addition};
+  \node[inner sep=0pt] at (0.950,0.500) {\footnotesize oxydante};
+  \node[inner sep=0pt] at (0.950,-0.750) {\footnotesize coordination};
+  \node[inner sep=0pt] at (-0.950,-0.750) {\footnotesize insertion};
+  \node[inner sep=0pt] at (-0.900,0.850) {\footnotesize élimination};
+  \node[inner sep=0pt] at (-0.900,0.500) {\footnotesize réductrice};
+\end{tikzpicture}

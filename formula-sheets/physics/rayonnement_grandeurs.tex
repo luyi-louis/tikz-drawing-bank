@@ -1,0 +1,11 @@
+% Élément de surface qui rayonne dans un petit angle solide, à l'angle theta de sa normale, vers une surface qu'il éclaire
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfmathsetmacro{\t}{40}\pgfmathsetmacro{\dl}{9}\pgfmathsetmacro{\L}{3.0}\pgfmathsetmacro{\w}{\L*tan(\dl)}
+  \draw[trait, fill=dzMatiereDeux] (-0.75,-0.3) -- (0.45,-0.3) -- (0.75,0.3) -- (-0.45,0.3) -- cycle; \coordinate (B) at (90-\t:\L);
+  \fill[dzDeux!25] (0,0) -- ($(B)+(180-\t:\w)$) -- ($(B)+(-\t:\w)$) -- cycle; \draw[rayon deux] (0,0) -- ($(B)+(180-\t:\w)$) (0,0) -- ($(B)+(-\t:\w)$); \draw[aide] (0,0) -- (B); \draw[trait, fill=dzMatiere] (B) ellipse[x radius=\w, y radius=0.17, rotate=-\t];
+  \draw[vecteur, dzUn] (0,0) -- (0,2.1) node[left, text=black] {$\overrightarrow{n}$}; \draw[thin, ->] (0,1.25) arc[start angle=90, end angle={90-\t}, radius=1.25]; \node at (90-0.36*\t:1.5) {$\theta$}; \fill (0,0) circle (1.2pt);
+  \node[below] at (0,-0.3) {$\mathrm dS$ : $I$, $L$, $M$}; \node[right] at ($(B)+(-\t:\w)+(0.05,0.05)$) {$E$}; \draw[thin] ($(90-\t:1.7)+(-\t:0.12)$) -- ++(0.75,-0.25) node[right] {$\mathrm d\Omega$, $\mathrm d\Phi$};
+\end{tikzpicture}

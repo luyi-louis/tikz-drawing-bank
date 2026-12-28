@@ -1,0 +1,17 @@
+% Dosage calculé de 10 mL d'acide phosphorique à 0,1 mol/L par la soude à 0,1 mol/L
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.82cm, height=3.60cm, xmin=0, xmax=35, ymin=0, ymax=14, xtick distance=10, ytick distance=2, minor tick num=1, xlabel={Volume de soude [mL]}, ylabel={pH [--]}]
+    \addplot[black, line width=1.2pt] coordinates {(0,1.6326) (0.5,1.6974) (1,1.7619) (1.5,1.826) (2,1.8899) (2.5,1.9539) (3,2.0181) (3.5,2.083) (4,2.1489) (4.5,2.2163) (5,2.286) (5.5,2.3587) (6,2.4355) (6.5,2.518) (7,2.6085) (7.5,2.7101) (8,2.8285) (8.5,2.974) (9,3.1697) (9.5,3.4884) (9.6,3.5881) (9.75,3.7936) (9.88,4.0961) (9.95,4.3893) (9.98,4.5691) (10,4.7039) (10.02,4.8387) (10.05,5.0187) (10.12,5.3123) (10.25,5.6158) (10.4,5.8225) (10.5,5.923) (11,6.2462) (11.5,6.4469) (12,6.598) (12.5,6.7229) (13,6.8321) (13.5,6.9312) (14,7.0239) (14.5,7.1129) (15,7.2) (15.5,7.2871) (16,7.3761) (16.5,7.4688) (17,7.5679) (17.5,7.677) (18,7.8019) (18.5,7.9531) (19,8.1537) (19.5,8.4767) (19.6,8.5771) (19.75,8.7831) (19.88,9.0837) (19.95,9.3683) (19.98,9.5378) (20,9.663) (20.02,9.7879) (20.05,9.9568) (20.12,10.239) (20.25,10.535) (20.4,10.736) (20.5,10.833) (21,11.137) (21.5,11.317) (22,11.446) (22.5,11.546) (23,11.629) (23.5,11.699) (24,11.76) (24.5,11.814) (25,11.862) (25.5,11.906) (26,11.945) (26.5,11.982) (27,12.016) (27.5,12.047) (28,12.076) (28.5,12.103) (29,12.129) (29.5,12.153) (30,12.175) (30.5,12.197) (31,12.217) (31.5,12.236) (32,12.255) (32.5,12.272) (33,12.288) (33.5,12.304) (34,12.319) (34.5,12.334) (35,12.347)};
+    \fill[dzUn] (axis cs:5,2.29) circle (1.6pt) node[font=\footnotesize, above=1mm, fill=white, inner sep=1pt, xshift=0mm] {$\mathrm{p}K_{a1}$};
+    \fill[dzUn] (axis cs:15,7.20) circle (1.6pt) node[font=\footnotesize, above=1mm, fill=white, inner sep=1pt, xshift=0mm] {$\mathrm{p}K_{a2}$};
+    \fill[dzTrois] (axis cs:10,4.70) circle (1.6pt) node[font=\footnotesize, right, fill=white, inner sep=1pt, xshift=1mm] {eq. 1};
+    \fill[dzTrois] (axis cs:20,9.66) circle (1.6pt) node[font=\footnotesize, right, fill=white, inner sep=1pt, xshift=1mm] {eq. 2};
+  \end{axis}
+\end{tikzpicture}

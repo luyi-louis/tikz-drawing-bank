@@ -1,0 +1,18 @@
+% Répartition des porteurs en énergie, dopage N, dopage P, intrinsèque : n = gC.F et p = gV.(1-F), avec g en racine de l'énergie
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, declare function={etats(\u,\n) = 9*sqrt(\u)/(1+exp(\u+\n));}]% u : énergie comptée depuis le bord de bande, n : écart du bord au niveau de Fermi, en kT
+    \pgfmathsetmacro{\EV}{2.3}\pgfmathsetmacro{\EC}{3.7}% kT = 0.42 : trois dixièmes du gap, très exagéré, pour voir les deux populations
+    \pgfmathsetmacro{\kT}{0.42}
+    \foreach \x/\titre/\nom/\EF in {0/{type $n$}/{E_{\mathcal{F},n}}/3.42, 5.8/{type $p$}/{E_{\mathcal{F},p}}/2.58, 11.6/{intrinsèque ($i$)}/{E_{\mathcal{F},i}}/3.0} {
+        \begin{scope}[shift={(\x,0)}]
+            \pgfmathsetmacro{\nC}{(\EC-\EF)/\kT}\pgfmathsetmacro{\nV}{(\EF-\EV)/\kT}
+            \draw[axe] (0,0) -- (3,0) node[below left] {\textcolor{dzUn}{$n$}, \textcolor{dzDeux}{$p$}};
+            \draw[rayon, fill=dzUn!12] (0,\EC) -- plot[domain=0:2.25, samples=80, variable=\s] ({etats(\s*\s,\nC)},{\EC+\kT*\s*\s}) -- (0,{\EC+\kT*5.0625});
+            \draw[rayon deux, fill=dzDeux!15] (0,\EV) -- plot[domain=0:2.25, samples=80, variable=\s] ({etats(\s*\s,\nV)},{\EV-\kT*\s*\s}) -- (0,{\EV-\kT*5.0625});
+            \draw[axe] (0,0) -- (0,6.1) node[above] {$E$};
+            \draw[rayon trois, dotted, very thick] (-0.8,\EF) -- (2.3,\EF) node[right] {$\nom$};
+            \node[left] at (0,\EC) {$E_C$}; \node[left] at (0,\EV) {$E_V$};
+            \node at (1.7,5.6) {\titre};
+        \end{scope}}
+\end{tikzpicture}

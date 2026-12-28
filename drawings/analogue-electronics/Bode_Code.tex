@@ -1,0 +1,16 @@
+% Session Octave : définition de H = 1/(1+s), puis tracé des diagrammes de Bode
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \def\inv{>\kern0pt>\ }\def\tiret{-\kern0pt}   % invite d'Octave ; \kern0pt : pas de ligature
+    \node[draw, thin, inner sep=8pt, align=left, font=\small\ttfamily] {%
+        \inv num=1;\\
+        \inv den=[1 1];\\
+        \inv H=tf(num, den)\\[1.5ex]
+        Transfer function \textquotesingle H\textquotesingle\ from input \textquotesingle u1\textquotesingle\ to output ...\\[1.5ex]
+        ~~~~~~~~1\\
+        ~y1:~~\tiret\tiret\tiret\tiret\tiret\\
+        ~~~~~~s + 1\\[1.5ex]
+        Continuous-time model.\\
+        \inv bode(H)};
+\end{tikzpicture}

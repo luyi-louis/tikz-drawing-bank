@@ -1,0 +1,15 @@
+% Pôles du filtre de Butterworth d'ordre 2, epsilon = 1 ; en tireté, le cercle unité
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}    \begin{axis}[graphetechnique, axis equal image, width=7.6cm, height=7.6cm, xmin=-2, xmax=2, ymin=-1.5, ymax=2.5, xtick={-2,-1,...,2}, ytick={-1,0,...,2}, minor tick num=4,
+        xlabel={Partie réelle $\Re(\tilde{s})$ [--]}, ylabel={Partie imaginaire $\Im(\tilde{s})$ [--]}, legend pos=north west]
+    \draw[black!60, dashed, line width=0.8pt] (axis cs:0,0) circle[radius=1];
+    \draw[black!93, line width=0.6pt] (axis cs:-2,0) -- (axis cs:2,0) (axis cs:0,-1.5) -- (axis cs:0,2.5);
+    \addplot[only marks, mark=x, mark size=4pt, mark options={line width=1.4pt}, oiBleu] coordinates {(-0.7071,0.7071) (-0.7071,-0.7071)};
+    \addlegendentry{pôles de $H$}
+    \addplot[only marks, mark=square, mark size=3pt, mark options={line width=1.2pt}, oiVermillon] coordinates {(0.7071,0.7071) (0.7071,-0.7071)};
+    \addlegendentry{pôles de $H^*$}
+    \addlegendimage{black!60, dashed, line width=0.8pt}
+    \addlegendentry{cercle unité}
+    \end{axis}
+\end{tikzpicture}

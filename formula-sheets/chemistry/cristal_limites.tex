@@ -1,0 +1,15 @@
+% Cas limites des structures ioniques : les anions, bleus, se touchent et touchent encore le cation, magenta
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{scope} \clip (0.0000,0) rectangle (2.9698,2.1000); \draw[thin, fill=dzUn!25] (0.0000,0.0000) circle (1.0500); \draw[thin, fill=dzUn!25] (2.9698,0.0000) circle (1.0500); \draw[thin, fill=dzUn!25] (0.0000,2.1000) circle (1.0500); \draw[thin, fill=dzUn!25] (2.9698,2.1000) circle (1.0500); \draw[thin, fill=dzTrois!55] (1.4849,1.0500) circle (0.7687); \end{scope}
+  \draw[trait] (0.0000,0) rectangle (2.9698,2.1000); \draw[thick, dzTrois] (0.0000,0.0000) -- (2.9698,2.1000);
+  \node[align=center, below] at (1.48,-0.10) {$\mathrm{CsCl}$, plan diagonal\\$\sqrt3-1=0{,}732$};
+  \begin{scope} \clip (4.3000,0) rectangle (6.4213,2.1213); \draw[thin, fill=dzUn!25] (4.3000,0.0000) circle (0.7500); \draw[thin, fill=dzUn!25] (6.4213,0.0000) circle (0.7500); \draw[thin, fill=dzUn!25] (4.3000,2.1213) circle (0.7500); \draw[thin, fill=dzUn!25] (6.4213,2.1213) circle (0.7500); \draw[thin, fill=dzUn!25] (5.3607,1.0607) circle (0.7500); \draw[thin, fill=dzTrois!55] (5.3607,0.0000) circle (0.3107); \draw[thin, fill=dzTrois!55] (5.3607,2.1213) circle (0.3107); \draw[thin, fill=dzTrois!55] (4.3000,1.0607) circle (0.3107); \draw[thin, fill=dzTrois!55] (6.4213,1.0607) circle (0.3107); \end{scope}
+  \draw[trait] (4.3000,0) rectangle (6.4213,2.1213); \draw[thick, dzTrois] (4.3000,1.0607) -- (6.4213,1.0607);
+  \node[align=center, below] at (5.36,-0.10) {$\mathrm{NaCl}$, face\\$\sqrt2-1=0{,}414$};
+  \begin{scope} \clip (7.9000,0) rectangle (10.9000,2.1213); \draw[thin, fill=dzUn!25] (7.9000,0.0000) circle (0.7500); \draw[thin, fill=dzUn!25] (10.9000,0.0000) circle (0.7500); \draw[thin, fill=dzUn!25] (7.9000,2.1213) circle (0.7500); \draw[thin, fill=dzUn!25] (10.9000,2.1213) circle (0.7500); \draw[thin, fill=dzUn!25] (9.4000,0.0000) circle (0.7500); \draw[thin, fill=dzUn!25] (9.4000,2.1213) circle (0.7500); \draw[thin, fill=dzTrois!55] (8.6500,0.5303) circle (0.1686); \draw[thin, fill=dzTrois!55] (10.1500,0.5303) circle (0.1686); \end{scope}
+  \draw[trait] (7.9000,0) rectangle (10.9000,2.1213); \draw[thick, dzTrois] (7.9000,0.0000) -- (8.6500,0.5303);
+  \node[align=center, below] at (9.40,-0.10) {$\mathrm{ZnS}$ blende, plan diagonal\\$\sqrt{\frac32}-1=0{,}225$};
+\end{tikzpicture}

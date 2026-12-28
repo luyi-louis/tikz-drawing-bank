@@ -1,0 +1,9 @@
+% Droite et cercle : extérieure, tangente, sécante
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\R}{1.2}
+  \foreach \x/\d/\t in {0/1.6/{$d>R$}, 4.4/1.2/{$d=R$}, 8.8/0.65/{$d<R$}} { \begin{scope}[shift={(\x,0)}] \draw[trait] (0,0) circle (\R); \draw[rayon] (-1.75,\d) -- (1.75,\d); \draw[rayon deux] (0,0) -- (0,\d) node[midway, right] {$d$};
+    \draw[fin] (0.17,\d) -- (0.17,\d-0.17) -- (0,\d-0.17); \node[point, label=below:$\Omega$] at (0,0) {}; \node[point] at (0,\d) {}; \node[above] at (0,\d) {$H$}; \node[dzUn, above] at (1.6,\d) {$D$}; \node at (0,-1.6) {\t}; \end{scope}}
+  \pgfmathsetmacro{\c}{sqrt(\R*\R-0.65*0.65)} \foreach \e in {-1,1} {\node[point, dzTrois] at ({8.8+\e*\c},0.65) {};} \draw[aide] (8.8,0) -- (8.8-\c,0.65) node[midway, below left, inner sep=1pt] {$R$};
+\end{tikzpicture}

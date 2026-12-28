@@ -1,0 +1,32 @@
+% Liaison métal-carbonyle : donation sigma du carbone, rétrodonation du métal dans l'orbitale pi antiliante
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thick, fill=white] (0.160,0.000) .. controls (0.529,0.225) and (0.980,0.315) .. (0.980,0.000) .. controls (0.980,-0.315) and (0.529,-0.225) .. (0.160,0.000) -- cycle;
+  \draw[thick, fill=dzUn!30] (1.720,0.000) .. controls (1.369,-0.225) and (0.940,-0.315) .. (0.940,0.000) .. controls (0.940,0.315) and (1.369,0.225) .. (1.720,0.000) -- cycle;
+  \draw[thick, fill=dzUn!30] (0.000,-2.300) .. controls (0.111,-1.807) and (0.404,-1.361) .. (0.672,-1.628) .. controls (0.939,-1.896) and (0.493,-2.189) .. (0.000,-2.300) -- cycle;
+  \draw[thick, fill=white] (0.000,-2.300) .. controls (-0.493,-2.189) and (-0.939,-1.896) .. (-0.672,-1.628) .. controls (-0.404,-1.361) and (-0.111,-1.807) .. (0.000,-2.300) -- cycle;
+  \draw[thick, fill=dzUn!30] (0.000,-2.300) .. controls (-0.111,-2.793) and (-0.404,-3.239) .. (-0.672,-2.972) .. controls (-0.939,-2.704) and (-0.493,-2.411) .. (0.000,-2.300) -- cycle;
+  \draw[thick, fill=white] (0.000,-2.300) .. controls (0.493,-2.411) and (0.939,-2.704) .. (0.672,-2.972) .. controls (0.404,-3.239) and (0.111,-2.793) .. (0.000,-2.300) -- cycle;
+  \draw[thick, fill=dzUn!30] (1.900,-2.300) .. controls (1.484,-2.047) and (1.177,-1.644) .. (1.520,-1.484) .. controls (1.862,-1.325) and (1.974,-1.819) .. (1.900,-2.300) -- cycle;
+  \draw[thick, fill=white] (1.900,-2.300) .. controls (1.974,-2.781) and (1.862,-3.275) .. (1.520,-3.116) .. controls (1.177,-2.956) and (1.484,-2.553) .. (1.900,-2.300) -- cycle;
+  \draw[thick, fill=white] (2.900,-2.300) .. controls (2.835,-1.942) and (2.912,-1.578) .. (3.179,-1.702) .. controls (3.445,-1.826) and (3.216,-2.120) .. (2.900,-2.300) -- cycle;
+  \draw[thick, fill=dzUn!30] (2.900,-2.300) .. controls (3.216,-2.480) and (3.445,-2.774) .. (3.179,-2.898) .. controls (2.912,-3.022) and (2.835,-2.658) .. (2.900,-2.300) -- cycle;
+  \node[inner sep=0pt] at (0.000,0.000) {M};
+  \node[inner sep=0pt] at (1.900,0.000) {C};
+  \node[inner sep=0pt] at (2.900,0.000) {O};
+  \draw[thick, black] (2.070,-0.070) -- (2.730,-0.070);
+  \draw[thick, black] (2.070,0.000) -- (2.730,0.000);
+  \draw[thick, black] (2.070,0.070) -- (2.730,0.070);
+  \draw[thick, dzTrois, ->] (1.450,0.300) .. controls (1.230,0.520) and (0.670,0.520) .. (0.450,0.300);
+  \node[above, inner sep=1pt] at (0.950,0.820) {\footnotesize $\sigma$ : du carbone au métal};
+  \node[inner sep=0pt] at (0.000,-0.350) {};
+  \draw[thick, black] (2.050,-2.300) -- (2.750,-2.300);
+  \draw[thick, dzTrois, ->] (0.750,-1.680) .. controls (0.873,-1.528) and (1.237,-1.472) .. (1.400,-1.580);
+  \draw[thick, dzTrois, ->] (0.750,-2.920) .. controls (0.873,-3.072) and (1.237,-3.128) .. (1.400,-3.020);
+  \node[inner sep=1pt, fill=white] at (0,-2.3) {M};
+  \node[inner sep=1pt, fill=white] at (1.9,-2.3) {C};
+  \node[inner sep=1pt, fill=white] at (2.9,-2.3) {O};
+  \node[inner sep=0pt] at (1.500,-3.650) {\footnotesize $\pi$ : du métal vers $\pi^*$ de $\mathrm{CO}$};
+\end{tikzpicture}

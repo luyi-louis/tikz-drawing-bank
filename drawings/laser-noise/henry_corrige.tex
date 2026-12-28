@@ -1,0 +1,20 @@
+% Émission spontanée dans le plan complexe : un apport de phase quelconque change l'amplitude et la phase du champ E = sqrt(I) exp(-i Phi)
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28 ; d'après C. H. Henry (1982), figure 1
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \def\champ{4.0}\def\angleChamp{34}\def\bruit{0.95}\def\angleBruit{108}   % arg E = -Phi ; apport de module fixe
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (\angleChamp:\champ);
+    \coordinate (B) at ($(A)+(\angleBruit:\bruit)$);
+    \pgfmathsetmacro{\angleApres}{atan2(\champ*sin(\angleChamp)+\bruit*sin(\angleBruit), \champ*cos(\angleChamp)+\bruit*cos(\angleBruit))}
+    \draw[aide] (A) circle (\bruit);
+    \draw[axe, thick] (O) -- (4.6,0) node[right] {$\Re(E)$};
+    \draw[axe, thick] (O) -- (0,4.4) node[right] {$\Im(E)$};
+    \draw[vecteur, dzUn] (O) -- (A) node[pos=0.56, below, sloped] {$\sqrt{I}$};
+    \draw[vecteur, dzDeux] (O) -- (B) node[pos=0.62, above, sloped] {$\sqrt{I+\Delta I}$};
+    \draw[vecteur, dzTrois] (A) -- (B);
+    \draw[fin] ($(A)!0.5!(B)$) -- ++(0.95,1.05) node[above, inner sep=1.5pt] {$\int_o^t F_\theta\,dt$};
+    % phases : angles orientés depuis l'axe réel
+    \draw[thin, ->] (1.25,0) arc[start angle=0, end angle=\angleChamp, radius=1.25] node[midway, right] {$-\Phi$};
+    \draw[thin, ->] (\angleChamp:1.6) arc[start angle=\angleChamp, end angle=\angleApres, radius=1.6] node[above left=-1mm] {$-\Delta\Phi$};
+\end{tikzpicture}

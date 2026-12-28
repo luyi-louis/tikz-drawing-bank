@@ -1,0 +1,33 @@
+% Angle de Bragg : diffraction sur deux plans d'onde acoustiques voisins, différence de marche 2 Lambda sin(i_B)
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % i_B dans le cristal, e hors du cristal (Snell) ; P1 et P2 : même rayon incident, deux plans distants de Lambda
+    \pgfmathsetmacro{\L}{6}\pgfmathsetmacro{\n}{1.5}\pgfmathsetmacro{\iB}{22}
+    \pgfmathsetmacro{\e}{asin(\n*sin(\iB))}
+    \pgfmathsetmacro{\pas}{0.75}
+    \pgfmathsetmacro{\xa}{1.75}\pgfmathsetmacro{\ya}{0.55+2*\pas}
+    \pgfmathsetmacro{\xb}{\xa+\pas/tan(\iB)}\pgfmathsetmacro{\yb}{\ya-\pas}
+    \pgfmathsetmacro{\ye}{\ya+\xa*tan(\iB)}% entrée
+    \pgfmathsetmacro{\sa}{\ya+(\L-\xa)*tan(\iB)}\pgfmathsetmacro{\sb}{\yb+(\L-\xb)*tan(\iB)}% sorties
+    \draw[matiere] (0,0) -- (\L,0) -- (\L,4.7) -- (0,6.2) -- cycle;
+    \foreach \m in {0,...,5} \draw[thin, dashed] (0.25,{0.55+\m*\pas}) -- ({\L-0.25},{0.55+\m*\pas});
+    % rayons
+    \draw[rayon, fleche=0.5] ({-1.9},{\ye+1.9*tan(\e)}) -- (0,\ye);
+    \draw[rayon, fleche=0.6] (0,\ye) -- (\xa,\ya);
+    \draw[rayon, fleche=0.6] (\xa,\ya) -- (\xb,\yb);
+    \draw[rayon trois, fleche=0.7] (\xa,\ya) -- (\L,\sa);
+    \draw[rayon trois, ->] (\L,\sa) -- ({\L+1.9},{\sa+1.9*tan(\e)});
+    \draw[rayon trois, fleche=0.8] (\xb,\yb) -- (\L,\sb);
+    \draw[rayon trois, ->] (\L,\sb) -- ({\L+1.9},{\sb+1.9*tan(\e)});
+    \node[above, dzUn] at ({-1.7},{\ye+1.9*tan(\e)}) {rayon incident};
+    \node[above, dzTrois] at ({\L+1.9},{\sa+1.9*tan(\e)}) {rayons diffractés};
+    \foreach \x/\y in {\xa/\ya, \xb/\yb} {
+        \node[point] at (\x,\y) {};
+        \draw[thin] ($(\x,\y)+(1.15,0)$) arc[start angle=0, end angle=\iB, radius=1.15];
+        \node at ($(\x,\y)+({\iB/2}:1.45)$) {$i_B$};}
+    % pas du réseau
+    \draw[cote] (0.75,0.55) -- (0.75,{0.55+\pas}) node[midway, right] {$\Lambda$};
+    \node[align=center] (P) at (-1.75,0.92) {plans d'onde\\ acoustiques};
+    \draw[thin] (P.east) -- (0.25,0.55) (P.east) -- (0.25,{0.55+\pas});
+\end{tikzpicture}

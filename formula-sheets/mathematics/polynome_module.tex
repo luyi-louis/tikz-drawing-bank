@@ -1,0 +1,10 @@
+% Module de P(z) = z^3 - 1 au-dessus du plan complexe : la surface touche le plan aux trois racines
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[width=7.2cm, height=6.4cm, view={-30}{48}, xmin=-1.35, xmax=1.35, ymin=-1.35, ymax=1.35, zmin=0, zmax=3.4, xtick={-1,0,1}, ytick={-1,0,1}, ztick={0,1,2,3}, grid=major, major grid style={draw={rgb,255:red,190;green,190;blue,190}, line width=0.3pt},
+    axis line style={black!93, line width=0.6pt}, label style={font=\small, text=black!80}, tick label style={font=\small, text=black!67}, xlabel={$\operatorname{Re}z$ [--]}, ylabel={$\operatorname{Im}z$ [--]}, zlabel={$\abs{P(z)}$ [--]}, trig format plots=rad, zlabel style={yshift=-1.5mm}, xlabel style={yshift=1.5mm}, ylabel style={yshift=1.5mm}]
+    \addplot3[surf, faceted color=dzUn, fill=white, line width=0.25pt, domain=0:1.2, y domain=0:2*pi, samples=13, samples y=49, z buffer=sort] ({x*cos(y)},{x*sin(y)},{sqrt(abs(x^6-2*x^3*cos(3*y)+1))});
+    \addplot3[only marks, mark=*, mark size=1.7pt, dzTrois] coordinates {(1,0,0) (-0.5,0.8660,0) (-0.5,-0.8660,0)};
+  \end{axis}
+\end{tikzpicture}

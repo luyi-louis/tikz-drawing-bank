@@ -1,0 +1,14 @@
+% Rayon d'une naine blanche froide selon sa masse, gaz d'électrons relativiste, deux nucléons par électron ; limite de Chandrasekhar
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.50cm, height=3.40cm, xmin=0, xmax=1.6, ymin=0, ymax=20, xtick={0,0.4,...,1.6}, ytick={0,5,...,20}, minor x tick num=3, minor y tick num=4, xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={$M$ [masses solaires]}, ylabel={$R$ [$10^3$ km]}]
+    \addplot[forget plot, black, line width=1.2pt] coordinates {(0.08443,20.02) (0.1109,18.19) (0.1449,16.52) (0.1882,15) (0.2423,13.6) (0.3085,12.32) (0.3871,11.14) (0.4776,10.05) (0.5776,9.046) (0.6837,8.119) (0.7916,7.264) (0.8966,6.477) (0.9949,5.754) (1.084,5.092) (1.161,4.488) (1.226,3.939) (1.28,3.443) (1.323,2.997) (1.357,2.597) (1.384,2.241) (1.404,1.926) (1.418,1.648) (1.429,1.406) (1.437,1.194) (1.443,1.011) (1.447,0.8536) (1.45,0.7187) (1.452,0.6036) (1.453,0.5058) (1.454,0.4231)};
+    \draw[aide] (axis cs:1.456,0) -- (axis cs:1.456,20); \node[left, font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:1.43,16) {$M=1{,}46$};
+  \end{axis}
+\end{tikzpicture}

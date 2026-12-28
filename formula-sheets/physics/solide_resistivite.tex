@@ -1,0 +1,15 @@
+% Résistivité du cuivre selon la température : formule de Bloch et Grüneisen, 343 K, sans et avec impuretés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.50cm, height=3.40cm, xmin=0, xmax=320, ymin=0, ymax=25, xtick={0,80,...,320}, ytick={0,5,...,25}, minor x tick num=3, minor y tick num=4, xlabel={$T$ [K]}, ylabel={$\rho$ [$\mathrm{n\Omega\cdot m}$]}, legend pos=north west]
+    \addplot[dzUn, line width=1.2pt] coordinates {(0,0) (4,2.278e-06) (6.947,3.6e-05) (9.895,0.000211) (12.84,0.000777) (15.79,0.002183) (18.74,0.005136) (21.68,0.01065) (24.63,0.02006) (27.58,0.03496) (30.53,0.05711) (33.47,0.08823) (36.42,0.1298) (39.37,0.1831) (42.32,0.2489) (45.26,0.3276) (48.21,0.4193) (51.16,0.5237) (54.11,0.6403) (57.05,0.7684) (60,0.9072) (70,1.446) (80,2.064) (90,2.733) (100,3.432) (110,4.148) (120,4.87) (130,5.595) (140,6.317) (150,7.036) (160,7.75) (170,8.459) (180,9.162) (190,9.861) (200,10.55) (210,11.24) (220,11.93) (230,12.61) (240,13.28) (250,13.96) (260,14.62) (270,15.29) (280,15.95) (290,16.62) (300,17.27) (310,17.93) (320,18.58)}; \addlegendentry{cuivre pur}
+    \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt] coordinates {(0,3) (4,3) (6.947,3) (9.895,3) (12.84,3.001) (15.79,3.002) (18.74,3.005) (21.68,3.011) (24.63,3.02) (27.58,3.035) (30.53,3.057) (33.47,3.088) (36.42,3.13) (39.37,3.183) (42.32,3.249) (45.26,3.328) (48.21,3.419) (51.16,3.524) (54.11,3.64) (57.05,3.768) (60,3.907) (70,4.446) (80,5.064) (90,5.733) (100,6.432) (110,7.148) (120,7.87) (130,8.595) (140,9.317) (150,10.04) (160,10.75) (170,11.46) (180,12.16) (190,12.86) (200,13.55) (210,14.24) (220,14.93) (230,15.61) (240,16.28) (250,16.96) (260,17.62) (270,18.29) (280,18.95) (290,19.62) (300,20.27) (310,20.93) (320,21.58)}; \addlegendentry{impur}
+    \node[anchor=south west, inner sep=1pt, font=\footnotesize, fill=white] at (axis cs:5,3.6) {$\rho_0$};
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,22 @@
+% Coupe longitudinale de deux faisceaux de même col W_o, M² = 1 et M² = 1,2 : bords, asymptotes, longueurs de Rayleigh
+% Copyright 2020-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \def\wo{1.2}\def\zRo{3}\def\Mq{1.2}\def\a{-2.4}\def\b{8.2}% col, longueur de Rayleigh pour M² = 1, M², cotes extrêmes
+    \pgfmathsetmacro{\zR}{\zRo/\Mq}\pgfmathsetmacro{\to}{atan(\wo/\zRo)}\pgfmathsetmacro{\tM}{atan(\Mq*\wo/\zRo)}
+    \tikzset{declare function={W(\M,\z)=\wo*sqrt(1+(\M*\z/\zRo)^2);}}
+    \draw[axe optique, ->] (\a-.4,0) -- (\b+1.3,0) node[right] {$z$};
+    \foreach \s in {1,-1} {
+        \draw[thin, dashed] (\a,\s*\a*\wo/\zRo) -- (\b,\s*\b*\wo/\zRo);
+        \draw[thin, dzUn, dash pattern=on 1pt off 2.5pt] (\a,\s*\a*\Mq*\wo/\zRo) -- (\b,\s*\b*\Mq*\wo/\zRo);
+        \draw[trait] plot[domain=\a:\b, samples=81, variable=\z] (\z,{\s*W(1,\z)});
+        \draw[rayon, very thick] plot[domain=\a:\b, samples=81, variable=\z] (\z,{\s*W(\Mq,\z)});}
+    \node[right] at (\b+.05,{W(1,\b)-.05}) {$M^2=1$};\node[right, dzUn] at (\b+.05,{W(\Mq,\b)+.05}) {$M^2=1{,}2$};
+    \draw[cote] (0,0) -- (0,\wo) node[pos=.62, left] {$W_o$};
+    \draw[cote] (6.9,0) -- (6.9,{W(1,6.9)}) node[pos=.45, right] {$W(z)$};
+    % à z_R(M) comme à z_Ro, le rayon vaut sqrt(2) W_o
+    \draw[aide, dzUn] (\zR,0) -- (\zR,{W(\Mq,\zR)});\draw[aide, black] (\zRo,0) -- (\zRo,{W(1,\zRo)});
+    \fill[dzUn] (\zR,0) circle[radius=1.6pt] node[below left=1pt and -4pt] {$z_R(M)$};\fill (\zRo,0) circle[radius=1.6pt] node[below right=1pt and -3pt] {$z_{R_o}$};
+    \draw[thin, ->] (4.4,0) arc[start angle=0, end angle=\to, radius=4.4];\node at ({\to/2}:4.75) {$\theta_o$};
+    \draw[thin, dzUn, ->] (5.5,0) arc[start angle=0, end angle=\tM, radius=5.5];\node[dzUn] at ({\tM/2}:6.05) {$\theta(M)$};
+\end{tikzpicture}

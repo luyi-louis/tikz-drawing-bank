@@ -1,0 +1,15 @@
+% Plan focal image de l'objectif, éclairage incohérent, cas 3 : disques des ordres -1, 0, +1 et pupille de rayon R'
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, scale=.84]
+    \pgfmathsetmacro{\R}{1.35}\pgfmathsetmacro{\d}{1.45*\R}% rayon R' = lambda f'_o f_coh, écart entre ordres lambda f'_o f_mire
+    \path (-3*\R-.1,-\R-1) rectangle (3*\R+1.1,\R+.8);% même cadre pour les quatre cas
+    \fill[dzMatiere!60] (0,0) circle[radius=\R];
+    \foreach \n in {-1,1} \fill[dzUn, fill opacity=.22] (\n*\d,0) circle[radius=\R];
+    \foreach \n in {-1,1} {\begin{scope}\clip (0,0) circle[radius=\R];\fill[dzUn, fill opacity=.3] (\n*\d,0) circle[radius=\R];\end{scope}\draw[thin, dzUn] (\n*\d,0) circle[radius=\R];}
+    \draw[trait] (0,0) circle[radius=\R];
+    \draw[axe] (0,0) -- (3*\R+.3,0) node[right] {$x_{f'_o}$};\draw[axe] (0,0) -- (0,\R+.5) node[right] {$y_{f'_o}$};
+    \draw[<-] (125:\R) -- ++(125:.5) node[above left=-2pt] {$R'$};
+    \fill (0,0) circle[radius=1.3pt];\foreach \n in {-1,1} \fill[dzUn] (\n*\d,0) circle[radius=1.6pt];
+    \draw[aide] (0,0) -- (0,-\R-.35) (\d,0) -- (\d,-\R-.35);\draw[cote] (0,-\R-.25) -- (\d,-\R-.25);\node[anchor=north] at (0,-\R-.4) {$\lambda f'_o\cdot  f_\mathrm{mire}$, with $f_\mathrm{mire}>f_\mathrm{coh}$};
+\end{tikzpicture}

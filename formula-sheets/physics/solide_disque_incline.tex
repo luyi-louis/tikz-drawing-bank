@@ -1,0 +1,8 @@
+% Disque monté de travers : les forces centrifuges de ses deux moitiés font un couple qui tourne avec lui
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\a}{14}
+  \draw[axe optique] (-2.5,0) -- (2.7,0); \draw[trait, fill=dzMatiere] (-2.1,-0.1) rectangle (2.1,0.1); \foreach \x in {-1.75,1.75} {\draw[trait, fill=white] (\x-0.2,0.1) rectangle (\x+0.2,0.36) (\x-0.2,-0.1) rectangle (\x+0.2,-0.36);} \begin{scope}[rotate=-\a]\draw[trait, fill=dzUn!12] (-0.13,-1.35) rectangle (0.13,1.35); \draw[axe optique, dzUn] (-1.1,0) -- (1.3,0);\end{scope}
+  \draw[vecteur, dzTrois] (90-\a:0.85) -- ++(0,1.1); \draw[vecteur, dzTrois] (270-\a:0.85) -- ++(0,-1.1); \draw[thin] (1.05,0) arc[start angle=0, end angle=-\a, radius=1.05]; \node at (-\a/2:1.3) {}; \node[below, inner sep=2pt] at (1.12,-0.3) {$\alpha$}; \draw[vecteur, dzDeux] (1.75,0.4) -- (1.75,1.05) node[right, inner sep=3pt] {$\vv F$}; \draw[vecteur, dzDeux] (-1.75,-0.4) -- (-1.75,-1.05) node[left, inner sep=3pt] {$-\vv F$}; \draw[cote] (-1.75,-1.75) -- (1.75,-1.75) node[pos=0.72, below, inner sep=2pt] {$L$}; \draw[thick, ->] (2.45,-0.32) arc[start angle=-110, end angle=110, x radius=0.13, y radius=0.34]; \node[right, inner sep=3pt] at (2.6,0.35) {$\omega$};
+\end{tikzpicture}

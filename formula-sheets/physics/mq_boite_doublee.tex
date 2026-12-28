@@ -1,0 +1,14 @@
+% Boîte dont la largeur double d'un coup : la fonction d'onde n'a pas le temps de changer ; probabilités des nouvelles énergies, 32/(pi2 (n2-4)2) pour n impair, 1/2 pour n = 2
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{scope}[shift={(0.1,1.25)}] \fill[pattern=north east lines, pattern color=black!50] (-0.25,0) rectangle (0,1.5) (4,0) rectangle (4.25,1.5); \draw[very thick] (0,1.5) -- (0,0) -- (4,0) -- (4,1.5); \draw[aide, thick] (2,0) -- (2,1.5); \draw[vecteur, dzDeux] (2.1,1.3) -- (3.9,1.3); \draw[thick, dzUn] plot[smooth] coordinates {(0,0) (0.06667,0.115) (0.1333,0.2287) (0.2,0.3399) (0.2667,0.4474) (0.3333,0.55) (0.4,0.6466) (0.4667,0.736) (0.5333,0.8175) (0.6,0.8899) (0.6667,0.9526) (0.7333,1.005) (0.8,1.046) (0.8667,1.076) (0.9333,1.094) (1,1.1) (1.067,1.094) (1.133,1.076) (1.2,1.046) (1.267,1.005) (1.333,0.9526) (1.4,0.8899) (1.467,0.8175) (1.533,0.736) (1.6,0.6466) (1.667,0.55) (1.733,0.4474) (1.8,0.3399) (1.867,0.2287) (1.933,0.115) (2,1.347e-16)} -- (4,0); \draw[cote] (0,-0.2) -- (2,-0.2) node[midway, below=-1pt] {$L$}; \draw[cote] (2,-0.2) -- (4,-0.2) node[midway, below=-1pt] {$L$}; \end{scope}
+  \begin{axis}[graphetechnique, at={(0cm,-2.6cm)}, width=4.2cm, height=2.6cm, xmin=0.4, xmax=8.6, ymin=0, ymax=0.6, xtick={1,2,...,8}, ytick={0,0.2,...,0.6}, minor y tick num=3, xmajorgrids=false, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={$n$ [--]}, ylabel={$\mathbb{P}(E=E'_n)$ [--]}, ybar, bar width=6pt]
+    \addplot[draw=black, fill=dzUn!45] coordinates {(1,0.3603) (2,0.5) (3,0.1297) (4,0) (5,0.007352) (6,0) (7,0.001601) (8,0)};
+  \end{axis}
+\end{tikzpicture}

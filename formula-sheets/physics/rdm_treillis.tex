@@ -1,0 +1,23 @@
+% Treillis de Warren à triangles équilatéraux chargé en D : efforts calculés en fraction de F, bleu plein tendu, magenta tireté comprimé
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+\draw[trait, fill=white] (0.000,0.000) -- (-0.170,-0.280) -- (0.170,-0.280) -- cycle; \draw[thin] (-0.270,-0.280) -- (0.270,-0.280); \Hachures[1.4mm]{(-0.270,-0.280)}{(0.270,-0.280)}\draw[trait, fill=white] (4.600,-0.130) circle (0.130); \draw[thin] (4.330,-0.260) -- (4.870,-0.260); \Hachures[1.4mm]{(4.330,-0.260)}{(4.870,-0.260)}
+  \draw[line width=2pt, dzUn] (0.000,0.000) -- (2.300,0.000);
+  \draw[line width=2pt, dzUn] (2.300,0.000) -- (4.600,0.000);
+  \draw[line width=2pt, dzTrois, dash pattern=on 5pt off 2.5pt] (1.150,1.992) -- (3.450,1.992);
+  \draw[line width=2pt, dzTrois, dash pattern=on 5pt off 2.5pt] (0.000,0.000) -- (1.150,1.992);
+  \draw[line width=2pt, dzUn] (1.150,1.992) -- (2.300,0.000);
+  \draw[line width=2pt, dzUn] (2.300,0.000) -- (3.450,1.992);
+  \draw[line width=2pt, dzTrois, dash pattern=on 5pt off 2.5pt] (3.450,1.992) -- (4.600,0.000);
+  \node[below, inner sep=3pt, font=\footnotesize] at (1.15,0.00) {$0{,}29$};
+  \node[below, inner sep=3pt, font=\footnotesize] at (3.45,0.00) {$0{,}29$};
+  \node[above, inner sep=3pt, font=\footnotesize] at (2.30,1.99) {$-0{,}58$};
+  \node[above left=-2pt, inner sep=3pt, font=\footnotesize] at (0.57,1.00) {$-0{,}58$};
+  \node[left, inner sep=3pt, font=\footnotesize] at (1.72,1.00) {$0{,}58$};
+  \node[right, inner sep=3pt, font=\footnotesize] at (2.88,1.00) {$0{,}58$};
+  \node[above right=-2pt, inner sep=3pt, font=\footnotesize] at (4.02,1.00) {$-0{,}58$};
+  \draw[trait, fill=white] (0.000,0.000) circle (2pt);  \draw[trait, fill=white] (2.300,0.000) circle (2pt);  \draw[trait, fill=white] (4.600,0.000) circle (2pt);  \draw[trait, fill=white] (1.150,1.992) circle (2pt);  \draw[trait, fill=white] (3.450,1.992) circle (2pt);
+  \draw[vecteur] (2.300,0.000) -- (2.3,-0.95) node[right, inner sep=3pt] {$F$}; \node[left, inner sep=5pt] at (0.000,0.000) {$A$}; \node[right, inner sep=5pt] at (4.600,0.000) {$B$}; \node[above left, inner sep=3pt] at (1.150,1.992) {$C$}; \node[above right, inner sep=3pt] at (3.450,1.992) {$E$}; \node[below left, inner sep=4pt] at (2.300,0.000) {$D$};
+\end{tikzpicture}

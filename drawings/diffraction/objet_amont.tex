@@ -1,0 +1,13 @@
+% Objet à la distance L en amont d'une lentille de rayon R, champ dans le plan x_2, y_2
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, banc, scale=.95]
+    \pgfmathsetmacro{\D}{2.4}\pgfmathsetmacro{\L}{3.9}\pgfmathsetmacro{\Dp}{5.4}\pgfmathsetmacro{\f}{3.7}% plan 1 en z = 0, objet en D, lentille en D + L, écran en D + L + D'
+    \draw[axe optique, ->] (0,0,-.8) -- (0,0,\D+\L+\Dp+1.6) node[right] {$z$};
+    \BancPlan{0}{x_1}{y_1}\BancObjet{\D}{.95}\BancPlan{\D}{x_D}{y_D}\BancLentille{\D+\L}{1.5}\BancPlan{\D+\L}{x_L}{y_L}\BancPlan{\D+\L+\Dp}{x_2}{y_2}
+    \node[anchor=south] at (2.35,0,-.25) {$U_o\cdot  e^{ik(z_D-z_1)}$};\node[anchor=south, dzQuatre] at (2.35,0,\D+.45) {$T_\mathrm{obj}(x_D,y_D)\textcolor{black}{{}\cdot  U_o}$};
+    \node[anchor=south] at (2.35,0,\D+\L+.5) {$T_L(x_L,y_L)\cdot  U(x_L^-,y_L^-)$};\node[anchor=south] at (2.35,0,\D+\L+\Dp) {$U(x_2,y_2)$};
+    \fill (0,0,\D) circle[radius=2pt] (0,0,\D+\L) circle[radius=2pt] (0,0,\D+\L+\f) circle[radius=2pt] node[above] {$F'$};
+    \draw[<-] ({-1.5*cos(35)},{-1.5*sin(35)},\D+\L) -- ++(-.35,0,.5) node[below right=-2pt] {$R$};
+    \BancCote{0}{\D}{D}\BancCote{\D}{\D+\L}{L}\BancCote{\D+\L}{\D+\L+\Dp}{D'}
+\end{tikzpicture}

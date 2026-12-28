@@ -1,0 +1,13 @@
+% Impédances en parallèle : même tension V, courants qui s'ajoutent
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw (0,2.6) to[R, l_=$Z_1$] (0,0) -- (1.8,0);
+    \draw (0,2.6) -- (1.8,2.6) to[R, l=$Z_2$] (1.8,0);
+    \draw (0.9,2.6) -- (0.9,3.5) (0.9,0) -- (0.9,-0.6);
+    \draw[fleche courant] (0.9,3.5) -- (0.9,2.8) node[midway, right] {$i$};
+    \draw[fleche courant] (0,2.5) -- (0,1.9) node[midway, right] {$i_1$};
+    \draw[fleche courant] (1.8,2.5) -- (1.8,1.9) node[midway, right] {$i_2$};
+    \draw[fleche tension] (-1.2,0) -- (-1.2,2.6) node[midway, left] {$V$};
+    \foreach \y in {0,2.6} \node[circ] at (0.9,\y) {};
+\end{tikzpicture}

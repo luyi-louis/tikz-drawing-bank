@@ -1,0 +1,22 @@
+% Volume Omega limité par la surface fermée Sigma, élément de surface d2S orienté vers l'extérieur
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % réunion de deux boules de rayons Ra et Rb, centres distants de d sur la verticale, vue de la hauteur el
+    \pgfmathsetmacro\Ra{1.5}\pgfmathsetmacro\Rb{1.1}\pgfmathsetmacro\d{1.8}\pgfmathsetmacro\el{17}
+    % contour : réunion des deux disques, centres projetés à la distance dc
+    \pgfmathsetmacro\dc{\d*cos(\el)}\pgfmathsetmacro\yc{(\dc^2+\Ra^2-\Rb^2)/(2*\dc)}
+    \pgfmathsetmacro\aa{asin(\yc/\Ra)}\pgfmathsetmacro\ab{asin((\yc-\dc)/\Rb)}
+    % cercle commun aux deux sphères, vu en ellipse
+    \pgfmathsetmacro\yo{(\d^2+\Ra^2-\Rb^2)/(2*\d)}\pgfmathsetmacro\rc{sqrt(\Ra^2-\yo^2)}
+    \draw[trait, dzUn, fill=dzUn!8] (\aa:\Ra) arc[start angle=\aa, end angle=-180-\aa, radius=\Ra] arc[start angle=180-\ab, end angle=\ab, radius=\Rb] -- cycle;
+    \draw[thin, dashed, dzUn] (\rc,{\yo*cos(\el)}) arc[start angle=0, end angle=180, x radius=\rc, y radius={\rc*sin(\el)}];
+    \draw[thick, dzUn] (\rc,{\yo*cos(\el)}) arc[start angle=0, end angle=-180, x radius=\rc, y radius={\rc*sin(\el)}];
+    % élément de surface sur la sphère du haut, longitude lo (0 vers le lecteur), latitude la ; normale radiale
+    \begin{scope}[shift={(0,\dc)}, declare function={U(\lo,\la)=cos(\la)*sin(\lo); V(\lo,\la)=sin(\la)*cos(\el)-cos(\la)*cos(\lo)*sin(\el);}]
+        \draw[thin, dzDeux, fill=dzDeux!40] ({\Rb*U(34,30)},{\Rb*V(34,30)}) -- ({\Rb*U(48,30)},{\Rb*V(48,30)}) -- ({\Rb*U(48,42)},{\Rb*V(48,42)}) -- ({\Rb*U(34,42)},{\Rb*V(34,42)}) -- cycle;
+        \draw[vecteur, dzDeux] ({\Rb*U(41,36)},{\Rb*V(41,36)}) -- ({2.2*\Rb*U(41,36)},{2.2*\Rb*V(41,36)}) node[right] {$\overrightarrow{\mathrm{d}^2S}$};
+        \node[dzUn, above left] at (145:\Rb) {$\Sigma$};
+    \end{scope}
+    \node[dzUn] at (-0.3,-0.55) {$\Omega$};
+\end{tikzpicture}

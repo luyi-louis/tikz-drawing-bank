@@ -1,0 +1,11 @@
+% Onduleur triphasé à trois bras
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw (0,0) to[european voltage source] (0,3.4) -- (4.6,3.4) (0,0) -- (4.6,0); \draw[fleche tension] (-0.5,1.3) -- (-0.5,2.1) node[midway, left] {$E$};
+  \foreach \x/\y in {1.4/2, 3/1.7, 4.6/1.4} {\draw (\x,3.4) to[nos] (\x,2.2) -- (\x,1.2) to[nos] (\x,0); \draw (\x,\y) -- (5.7,\y); \node[circ] at (\x,\y) {};} \node[draw, thick, circle, fill=gray!15, minimum size=11mm, align=center, inner sep=1pt] at (6.1,1.7) {$3\sim$};
+  \node[left] at (1.25,2.8) {$K_a$}; \node[left] at (1.25,0.6) {$K_a'$}; \node[left] at (2.85,2.8) {$K_b$}; \node[left] at (2.85,0.6) {$K_b'$}; \node[left] at (4.45,2.8) {$K_c$}; \node[left] at (4.45,0.6) {$K_c'$}; \node[above left, inner sep=2pt] at (1.4,1.95) {$a$}; \node[above left, inner sep=2pt] at (3,1.3) {$b$}; \node[above left, inner sep=2pt] at (4.6,0.98) {$c$};
+\end{tikzpicture}

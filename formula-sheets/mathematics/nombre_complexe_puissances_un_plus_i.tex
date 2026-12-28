@@ -1,0 +1,10 @@
+% Puissances de 1+i : chaque multiplication tourne de 45 degrés et allonge de racine de 2
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[scale=0.62]
+  \foreach \n in {0,...,4} {\draw[thin, fill=dzUn!\ifodd\n 8\else 16\fi] (0,0) -- ({45*\n}:{sqrt(2)^\n}) -- ({45*\n+45}:{sqrt(2)^(\n+1)}) -- cycle;}
+  \draw[axe] (-4.7,0) -- (2.4,0) node[below] {$\operatorname{Re}$}; \draw[axe] (0,-4.5) -- (0,3) node[left] {$\operatorname{Im}$}; \draw[rayon] (1,0) \foreach \n in {1,...,5} { -- ({45*\n}:{sqrt(2)^\n})}; \foreach \n in {0,...,5} {\node[point] at ({45*\n}:{sqrt(2)^\n}) {};}
+  \end{scope}
+  \node[below right, inner sep=2pt] at (0.62,0) {$1$}; \node[right] at (0.62,0.66) {$1+\ii$}; \node[above right, inner sep=2pt] at (0,1.24) {$2\,\ii$}; \node[above left, inner sep=1pt] at (-1.24,1.24) {$-2+2\,\ii$}; \node[above left, inner sep=2pt] at (-2.4,0) {$-4$}; \node[below, xshift=6pt] at (-2.48,-2.48) {$-4-4\,\ii$};
+\end{tikzpicture}

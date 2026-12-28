@@ -1,0 +1,7 @@
+% Charge, décharge, recharge : il reste la déformation plastique, et la limite élastique a augmenté
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (0,0) -- (4.1,0) node[below, inner sep=3pt] {$\varepsilon$}; \draw[axe] (0,0) -- (0,3.0) node[left, inner sep=3pt] {$\sigma$}; \draw[rayon] (0,0) -- (0.5,1.5) .. controls (0.75,1.95) and (1.6,2.25) .. (2.3,2.4) .. controls (2.8,2.5) and (3.2,2.55) .. (3.7,2.6); \draw[thick, dzDeux] (2.3,2.4) -- (1.5,0); \draw[thick, dzDeux, ->] (2.1,1.8) -- (1.95,1.35); \draw[aide] (0,1.5) node[left, black, inner sep=3pt] {$R_e$} -- (0.5,1.5) (0,2.4) node[left, black, inner sep=3pt] {$R_e'$} -- (2.3,2.4) -- (2.3,0); \draw[thin, <->] (0,-0.3) -- (1.5,-0.3) node[midway, below=-1pt] {$\varepsilon^p$}; \draw[thin, <->] (1.5,-0.3) -- (2.3,-0.3) node[midway, below=-1pt] {$\varepsilon^e$};
+\end{tikzpicture}

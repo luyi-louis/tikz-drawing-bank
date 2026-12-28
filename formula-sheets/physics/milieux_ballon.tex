@@ -1,0 +1,15 @@
+% Ballon néo-hookéen : la pression passe par un maximum pour un rayon 1,38 fois le rayon initial
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma, /pgf/number format/1000 sep={\,},
+    legend style={font=\footnotesize, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.8},
+    trig format plots=rad, scale only axis, xlabel style={yshift=1mm}, ylabel style={yshift=-1mm},
+    width=4.85cm, height=3.00cm, xmin=1, xmax=5, ymin=0, ymax=0.8, xtick={1,2,...,5}, ytick={0,0.2,...,0.8}, minor x tick num=4, minor y tick num=3, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={$R/R_0$ [--]}, ylabel={$p\,R_0/(2\,G\,e_0)$ [--]}]
+    \addplot[black, line width=1.2pt, forget plot] coordinates {(1,0) (1.051,0.2441) (1.101,0.399) (1.152,0.4965) (1.203,0.5566) (1.253,0.5919) (1.304,0.6108) (1.354,0.6187) (1.405,0.6192) (1.456,0.6148) (1.506,0.607) (1.557,0.5972) (1.608,0.586) (1.658,0.574) (1.709,0.5617) (1.759,0.5492) (1.81,0.5367) (1.861,0.5245) (1.911,0.5125) (1.962,0.5007) (2.013,0.4894) (2.063,0.4784) (2.114,0.4678) (2.165,0.4575) (2.215,0.4476) (2.266,0.4381) (2.316,0.4289) (2.367,0.4201) (2.418,0.4115) (2.468,0.4033) (2.519,0.3954) (2.57,0.3878) (2.62,0.3805) (2.671,0.3734) (2.722,0.3665) (2.772,0.3599) (2.823,0.3536) (2.873,0.3474) (2.924,0.3414) (2.975,0.3357) (3.025,0.3301) (3.076,0.3247) (3.127,0.3195) (3.177,0.3144) (3.228,0.3095) (3.278,0.3048) (3.329,0.3002) (3.38,0.2957) (3.43,0.2913) (3.481,0.2871) (3.532,0.283) (3.582,0.279) (3.633,0.2751) (3.684,0.2714) (3.734,0.2677) (3.785,0.2641) (3.835,0.2606) (3.886,0.2573) (3.937,0.254) (3.987,0.2507) (4.038,0.2476) (4.089,0.2445) (4.139,0.2415) (4.19,0.2386) (4.241,0.2358) (4.291,0.233) (4.342,0.2303) (4.392,0.2276) (4.443,0.225) (4.494,0.2225) (4.544,0.22) (4.595,0.2176) (4.646,0.2152) (4.696,0.2129) (4.747,0.2106) (4.797,0.2084) (4.848,0.2063) (4.899,0.2041) (4.949,0.202) (5,0.2)};
+    \addplot[thin, dashed, dzTrois] coordinates {(1.383,0) (1.383,0.62)} node[pos=0.25, right, font=\footnotesize, fill=white, inner sep=1.5pt] {1,38};
+  \end{axis}
+\end{tikzpicture}

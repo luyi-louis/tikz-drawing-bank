@@ -1,0 +1,13 @@
+% Eau plus haute que l'huile
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzUn!25] (0,0.800) -- (0,0) -- (2.1,0) -- (2.1,2.400) -- (1.6,2.400) -- (1.6,0.5) -- (0.5,0.5) -- (0.5,0.800) -- cycle;
+  \fill[dzDeux!45] (0,0.800) rectangle (0.5,2.050);
+  \draw[thin] (0,0.800) -- (0.5,0.800) (0,2.050) -- (0.5,2.050);
+  \node[left, font=\footnotesize] at (0,1.425) {huile};
+  \draw[thin] (1.6,2.400) -- (2.1,2.400);
+  \node[right, font=\footnotesize] at (2.1,1.200) {eau};
+  \draw[trait] (0,2.5) -- (0,0) -- (2.1,0) -- (2.1,2.5) (0.5,2.5) -- (0.5,0.5) -- (1.6,0.5) -- (1.6,2.5);
+\end{tikzpicture}

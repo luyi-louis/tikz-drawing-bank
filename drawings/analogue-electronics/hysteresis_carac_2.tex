@@ -1,0 +1,14 @@
+% Hystérésis, entrée sur la borne - (e1 = 0) : descente au seuil haut, montée au seuil bas ; points B et D atteints
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro\Vs{1.3}\pgfmathsetmacro\Vsat{1.5}\pgfmathsetmacro\L{3.1}   % seuil, saturation, demi-axe
+    \draw[axe] (-\L,0) -- (\L,0) node[below] {$e$};
+    \draw[axe] (0,-2.4) -- (0,2.6) node[right] {$s$};
+    \draw[rayon deux, ->] (-\L,\Vsat) -- (\Vs,\Vsat) -- (\Vs,-\Vsat+0.03);
+    \draw[rayon, ->] (\L,-\Vsat) -- (-\Vs,-\Vsat) -- (-\Vs,\Vsat-0.03);
+    \foreach \p in {(-\Vs,0), (\Vs,0), (0,\Vsat), (0,-\Vsat)} \node[point] at \p {};
+    \node[below left] at (-\Vs,0) {$-V_{seuil}$}; \node[below right] at (\Vs,0) {$+V_{seuil}$};
+    \node[above right] at (0,\Vsat) {$+V_{sat}$}; \node[below right] at (0,-\Vsat) {$-V_{sat}$};
+    \foreach \x/\y/\n in {-1/1/B, 1/-1/D} \node[point, label=below:$\n$] at (\x*2.6,\y*\Vsat) {};
+\end{tikzpicture}

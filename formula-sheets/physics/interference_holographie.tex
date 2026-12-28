@@ -1,0 +1,30 @@
+% Holographie : à gauche, enregistrement des franges entre l'onde de l'objet et l'onde de référence ; à droite, la référence seule restitue l'onde de l'objet
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[dzDeux, thick, fleche=0.45] (-0.166,0.939) -- (1.600,0.000);
+  \draw[dzDeux, thick, thin] (0.053,0.392) -- (0.410,1.063);
+  \draw[dzDeux, thick, thin] (-0.079,0.463) -- (0.277,1.134);
+  \draw[dzDeux, thick, thin] (-0.212,0.533) -- (0.145,1.204);
+  \fill[dzUn] (-0.2,-0.6) circle (2.2pt); \node[below] at (-0.35,-0.65) {objet $\underline{O}$};
+  \draw[dzUn, thin] (0.249,-0.819) arc[start angle=-26, end angle=26, radius=0.5];
+  \draw[dzUn, thin] (0.474,-0.929) arc[start angle=-26, end angle=26, radius=0.75];
+  \draw[dzUn, thin] (0.699,-1.038) arc[start angle=-26, end angle=26, radius=1.0];
+  \draw[dzUn, thin] (0.923,-1.148) arc[start angle=-26, end angle=26, radius=1.25];
+  \draw[dzUn, thin] (1.148,-1.258) arc[start angle=-26, end angle=26, radius=1.5];
+  \filldraw[matiere] (1.6,-1.35) rectangle (1.75,1.35);
+  \node[left] at (-0.2,1.15) {référence $\underline{R}$}; \node[below] at (1.67,-1.4) {plaque};
+  \begin{scope}[xshift=5.4cm]
+  \draw[dzDeux, thick, fleche=0.45] (-0.166,0.939) -- (1.600,0.000);
+  \draw[dzDeux, thick, thin] (0.053,0.392) -- (0.410,1.063);
+  \draw[dzDeux, thick, thin] (-0.079,0.463) -- (0.277,1.134);
+  \draw[dzDeux, thick, thin] (-0.212,0.533) -- (0.145,1.204);
+  \draw[dzUn, thick] (-0.2,-0.6) circle (2.2pt); \node[below] at (-0.2,-0.95) {image virtuelle}; \draw[aide] (-0.12,-0.58) -- (1.6,-0.05) (-0.12,-0.63) -- (1.6,-1.15);
+  \draw[dzUn, thin] (1.935,-1.132) arc[start angle=-14, end angle=14, radius=2.2];
+  \draw[dzUn, thin] (2.177,-1.193) arc[start angle=-14, end angle=14, radius=2.45];
+  \draw[dzUn, thin] (2.420,-1.253) arc[start angle=-14, end angle=14, radius=2.7];
+  \draw[dzUn, thin] (2.662,-1.314) arc[start angle=-14, end angle=14, radius=2.95];
+  \filldraw[matiere] (1.6,-1.35) rectangle (1.75,1.35);
+  \node[left] at (-0.2,1.15) {référence $\underline{R}$}; \node[below] at (1.67,-1.4) {hologramme}; \draw[rayon, ->] (1.75,0) -- (3.3,0.48);
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,28 @@
+% Réaction de Diels-Alder : diène en conformation s-cis et diénophile, un cyclohexène en une étape
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thick, black] (-0.350,0.750) -- (-0.950,0.380);
+  \draw[thick, black] (-0.383,0.612) -- (-0.812,0.347);
+  \draw[thick, black] (-0.950,0.380) -- (-0.950,-0.380);
+  \draw[thick, black] (-0.950,-0.380) -- (-0.350,-0.750);
+  \draw[thick, black] (-0.812,-0.347) -- (-0.383,-0.612);
+  \draw[thick, black] (0.800,0.380) -- (0.800,-0.380);
+  \draw[thick, black] (0.700,0.380) -- (0.700,-0.380);
+  \draw[thick, black] (0.750,0.380) -- (1.211,0.642);
+  \node[inner sep=0pt, text=black] at (1.350,0.720) {$\mathrm{Z}$};
+  \draw[thick, dzTrois, ->] (-0.550,0.720) .. controls (-0.227,1.023) and (0.429,0.899) .. (0.620,0.500);
+  \draw[thick, dzTrois, ->] (0.880,0.000) .. controls (0.938,-0.466) and (0.446,-0.870) .. (0.000,-0.720);
+  \draw[thick, dzTrois, ->] (-0.720,-0.680) .. controls (-1.051,-0.656) and (-1.236,-0.275) .. (-1.050,0.000);
+  \draw[thick, ->, black] (1.750,0.000) -- (2.450,0.000);
+  \draw[thick, black] (3.600,0.750) -- (2.950,0.380);
+  \draw[thick, black] (2.950,0.380) -- (2.950,-0.380);
+  \draw[thick, black] (3.050,0.280) -- (3.050,-0.280);
+  \draw[thick, black] (2.950,-0.380) -- (3.600,-0.750);
+  \draw[thick, black] (3.600,-0.750) -- (4.250,-0.380);
+  \draw[thick, black] (4.250,-0.380) -- (4.250,0.380);
+  \draw[thick, black] (4.250,0.380) -- (3.600,0.750);
+  \draw[thick, black] (4.250,0.380) -- (4.711,0.642);
+  \node[inner sep=0pt, text=black] at (4.850,0.720) {$\mathrm{Z}$};
+\end{tikzpicture}

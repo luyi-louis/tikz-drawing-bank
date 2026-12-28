@@ -1,0 +1,15 @@
+% Fonction gamma sur x > 0 et ses valeurs entières (n-1)! ; valeurs calculées par scipy
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.8, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=1.05},
+    trig format plots=rad, scale only axis, xlabel={$x$ [--]}, ylabel={$y$ [--]}, xlabel style={yshift=1mm}, ylabel style={yshift=-1mm},
+    width=6.63cm, height=4.10cm, xmin=0, xmax=5, ymin=0, ymax=8, xtick distance=1, ytick distance=2, minor x tick num=4, minor y tick num=3, ylabel={$\Gamma(x)$ [--]}]
+    \addplot[black, line width=1.2pt] coordinates {(0.13,7.23) (0.1523,6.121) (0.1746,5.299) (0.1969,4.667) (0.2192,4.166) (0.2415,3.76) (0.2638,3.425) (0.2862,3.144) (0.3085,2.905) (0.3308,2.701) (0.3531,2.523) (0.3754,2.368) (0.3977,2.231) (0.42,2.11) (0.4423,2.003) (0.4646,1.906) (0.4869,1.819) (0.5092,1.741) (0.5315,1.67) (0.5538,1.605) (0.5762,1.547) (0.5985,1.493) (0.6208,1.443) (0.6431,1.398) (0.6654,1.356) (0.6877,1.318) (0.71,1.282) (0.7323,1.25) (0.7546,1.219) (0.7769,1.191) (0.7992,1.165) (0.8215,1.141) (0.8438,1.118) (0.8662,1.098) (0.8885,1.078) (0.9108,1.06) (0.9331,1.043) (0.9554,1.028) (0.9777,1.013) (1,1) (1.05,0.9735) (1.1,0.9514) (1.15,0.933) (1.2,0.9182) (1.25,0.9064) (1.3,0.8975) (1.35,0.8912) (1.4,0.8873) (1.45,0.8857) (1.5,0.8862) (1.55,0.8889) (1.6,0.8935) (1.65,0.9001) (1.7,0.9086) (1.75,0.9191) (1.8,0.9314) (1.85,0.9456) (1.9,0.9618) (1.95,0.9799) (2,1) (2.05,1.022) (2.1,1.046) (2.15,1.073) (2.2,1.102) (2.25,1.133) (2.3,1.167) (2.35,1.203) (2.4,1.242) (2.45,1.284) (2.5,1.329) (2.55,1.378) (2.6,1.43) (2.65,1.485) (2.7,1.545) (2.75,1.608) (2.8,1.676) (2.85,1.749) (2.9,1.827) (2.95,1.911) (3,2) (3.05,2.095) (3.1,2.198) (3.15,2.307) (3.2,2.424) (3.25,2.549) (3.3,2.683) (3.35,2.827) (3.4,2.981) (3.45,3.146) (3.5,3.323) (3.55,3.513) (3.6,3.717) (3.65,3.936) (3.7,4.171) (3.75,4.423) (3.8,4.694) (3.85,4.986) (3.9,5.299) (3.95,5.637) (4,6) (4.05,6.391) (4.1,6.813) (4.15,7.267) (4.2,7.757)};
+    \addplot[only marks, mark=*, mark size=1.8pt, dzTrois] coordinates {(1,1) (2,1) (3,2) (4,6)};
+    \node[anchor=north west, font=\small] at (axis cs:1.95,1) {$1!$}; \node[anchor=north west, font=\small] at (axis cs:2.95,2) {$2!$}; \node[anchor=north west, font=\small] at (axis cs:4,6) {$3!$};
+  \end{axis}
+\end{tikzpicture}

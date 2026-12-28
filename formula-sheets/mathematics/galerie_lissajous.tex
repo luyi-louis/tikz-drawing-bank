@@ -1,0 +1,9 @@
+% Courbes de Lissajous x = a sin(p t), y = b sin(q t + phi), rapports p:q = 1:1, 1:2 et 2:3
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[shift={(0.0,0)}] \draw[aide] (-1.25,-1.0) rectangle (1.25,1.0); \draw[rayon] plot[domain=0:360, samples=160] ({1.25*sin(1*\x)},{1.0*sin(1*\x+90)}); \node at (0,-1.4) {$1:1$, $\varphi=\frac{\pi}{2}$}; \end{scope}
+  \begin{scope}[shift={(3.3,0)}] \draw[aide] (-1.25,-1.0) rectangle (1.25,1.0); \draw[rayon] plot[domain=0:360, samples=160] ({1.25*sin(1*\x)},{1.0*sin(1*\x+40)}); \node at (0,-1.4) {$1:1$, $\varphi=\frac{2\pi}{9}$}; \end{scope}
+  \begin{scope}[shift={(6.6,0)}] \draw[aide] (-1.25,-1.0) rectangle (1.25,1.0); \draw[rayon] plot[domain=0:360, samples=160] ({1.25*sin(1*\x)},{1.0*sin(2*\x+0)}); \node at (0,-1.4) {$1:2$, $\varphi=0$}; \end{scope}
+  \begin{scope}[shift={(9.899999999999999,0)}] \draw[aide] (-1.25,-1.0) rectangle (1.25,1.0); \draw[rayon] plot[domain=0:360, samples=160] ({1.25*sin(2*\x)},{1.0*sin(3*\x+90)}); \node at (0,-1.4) {$2:3$, $\varphi=\frac{\pi}{2}$}; \end{scope}
+\end{tikzpicture}

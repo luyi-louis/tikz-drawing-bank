@@ -1,0 +1,13 @@
+% Fibre à saut d'indice : n1 = 1,5, n2 = 1,4, ouverture numérique 0,54, rayon guidé entré sous 28 degrés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\nun}{1.5}\pgfmathsetmacro{\nde}{1.4}\pgfmathsetmacro{\tm}{asin(sqrt(\nun*\nun-\nde*\nde))}
+  \pgfmathsetmacro{\t}{28}\pgfmathsetmacro{\r}{asin(sin(\t)/\nun)}\pgfmathsetmacro{\R}{0.55}\pgfmathsetmacro{\p}{\R/tan(\r)}\pgfmathsetmacro{\L}{4.0}
+  \draw[matiere, fill=dzMatiere] (0,-0.95) rectangle (\L,0.95); \draw[matiere, fill=dzMatiereDeux] (0,-\R) rectangle (\L,\R);
+  \fill[dzDeux!15] (0,0) -- (180-\tm:1.45) -- (180+\tm:1.45) -- cycle; \draw[thin, dzDeux] (180-\tm:1.45) -- (0,0) -- (180+\tm:1.45);
+  \draw[axe optique] (-1.5,0) -- (\L+0.3,0);
+  \draw[rayon, fleche=0.35] (180+\t:1.35) -- (0,0); \draw[rayon, fleche=0.6] (0,0) -- (\p,\R); \draw[rayon, fleche] (\p,\R) -- (\L,{\R-(\L-\p)*tan(\r)});
+  \draw[thin] (180:0.95) arc[start angle=180, end angle=180-\tm, radius=0.95]; \node[anchor=south] at (-0.95,0.72) {$\theta_{\max}$};
+  \node at (3.4,0.3) {$n_1$}; \node at (3.4,0.75) {$n_2$}; \node at (-1.25,-1.1) {$n_0$}; \node[anchor=north] at (2.15,-0.95) {gaine d'indice $n_2<n_1$};
+\end{tikzpicture}

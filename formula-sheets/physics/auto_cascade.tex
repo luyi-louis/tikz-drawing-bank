@@ -1,0 +1,19 @@
+% Commande d'un axe par trois boucles emboîtées : courant, vitesse, position
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \tikzset{b/.style={draw, thick, fill=gray!15, minimum height=7mm, minimum width=9mm, inner sep=3pt}, s/.style={draw, thick, circle, fill=white, minimum size=4.5mm, inner sep=0pt}, f/.style={thick, ->}, q/.style={font=\footnotesize, inner sep=1pt}}
+  \node[s] (s1) at (0,0) {}; \node[q] at ($(s1)+(145:0.40)$) {$+$}; \node[q] at ($(s1)+(-55:0.40)$) {$-$};
+  \node[s] (s2) at (2.75,0) {}; \node[q] at ($(s2)+(145:0.40)$) {$+$}; \node[q] at ($(s2)+(-55:0.40)$) {$-$};
+  \node[s] (s3) at (5.5,0) {}; \node[q] at ($(s3)+(145:0.40)$) {$+$}; \node[q] at ($(s3)+(-55:0.40)$) {$-$};
+  \node[s] (s4) at (11.15,0) {}; \node[q] at ($(s4)+(145:0.40)$) {$+$}; \node[q] at ($(s4)+(55:0.40)$) {$-$};
+
+  \begin{scope}[on background layer]
+    \draw[aide, fill=dzUn!4] (5.0,-1.15) rectangle (9.55,0.85); \node[q, dzUn, anchor=south west] at (5.0,0.95) {boucle de courant};
+  \end{scope}
+  \node[b] (a) at (1.1,0) {$C_\theta$}; \node[b] (d) at (3.85,0) {$C_\Omega$}; \node[b] (g) at (6.55,0) {$C_i$}; \node[b] (h) at (8.1,0) {$\dfrac{1}{R+L\,p}$}; \node[b] (k) at (10.2,0) {$K$}; \node[b] (m) at (12.15,0) {$\dfrac{1}{J\,p}$}; \node[b] (n) at (13.9,0) {$\dfrac1p$};
+  \draw[f] (-1.0,0) -- (s1) node[pos=0.25, above] {$\theta_c$}; \draw[f] (s1) -- (a); \draw[f] (a) -- (s2) node[pos=0.3, above] {$\Omega_c$}; \draw[f] (s2) -- (d); \draw[f] (d) -- (s3) node[pos=0.3, above] {$i_c$}; \draw[f] (s3) -- (g); \draw[f] (g) -- (h); \draw[f] (h) -- (k) node[pos=0.68, above] {$i$}; \draw[f] (k) -- (s4); \draw[f] (s4) -- (m); \draw[f] (m) -- (n) node[midway, above] {$\Omega$}; \draw[f] (n) -- (15.5,0) node[pos=0.9, above] {$\theta$};
+  \draw[f, dzTrois] (11.15,1.1) node[above] {$C_r$} -- (s4);
+  \node[point] at (9.2,0) {}; \draw[f] (9.2,0) |- (6.5,-0.85) -| (s3); \node[point] at (13.0,0) {}; \draw[f] (13.0,0) |- (6.5,-1.55) -| (s2); \node[point] at (14.8,0) {}; \draw[f] (14.8,0) |- (6.5,-2.25) -| (s1);
+  \node[q, fill=white, inner sep=2pt] at (10.9,-1.55) {vitesse}; \node[q, fill=white, inner sep=2pt] at (10.9,-2.25) {position};
+\end{tikzpicture}

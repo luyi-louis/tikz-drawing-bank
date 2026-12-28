@@ -1,0 +1,7 @@
+% Ellipse, demi-axes a = 2,15 et b = 1,45 : cercles osculateurs aux sommets, rayons b^2/a et a^2/b
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe optique] (-2.5,0) -- (2.6,0) (0,-2.0) -- (0,1.8); \draw[trait] (0,0) ellipse[x radius=2.15, y radius=1.45]; \draw[rayon] (1.172,0) circle (0.978); \draw[rayon deux] (0,-1.738) ++(38:3.188) arc[start angle=38, end angle=142, radius=3.188];
+  \draw[dzUn, thick, ->] (1.172,0) -- ++(55:0.978) node[midway, left, inner sep=3pt] {$\frac{b^2}{a}$}; \draw[dzDeux, thick, ->] (0,-1.738) -- ++(112:3.188) node[pos=0.5, left, inner sep=3pt] {$\frac{a^2}{b}$}; \node[point] at (1.172,0) {}; \node[point] at (0,-1.738) {}; \node[below right, inner sep=3pt] at (2.15,0) {$A$}; \node[above right, inner sep=3pt] at (0,1.45) {$B$};
+\end{tikzpicture}

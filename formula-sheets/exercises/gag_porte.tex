@@ -1,0 +1,17 @@
+% Une porte est ouverte ou fermée ; un ensemble peut être les deux
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[fin] (-2.3,0) -- (3,0);
+  \draw[matiere] (0,0) rectangle (1.9,3.2);
+  \draw[trait, fill=white] (0.3,1.7) rectangle (1.6,2.85); \node at (0.95,2.28) {\Large$\mathbb R$};
+  \fill (0.14,1.4) circle[radius=0.07];
+  \draw[fin] (0.95,1.62) -- (0.4,1.3) (0.95,1.62) -- (1.5,1.3) (0.95,0.78) -- (0.4,0.62) (0.95,0.78) -- (1.5,0.62); \fill (0.95,1.62) circle[radius=0.035];
+  \node[draw=dzUn, trait, fill=white, text=dzUn, minimum width=1.25cm, inner sep=3pt, font=\footnotesize\bfseries] at (0.95,1.12) {OUVERT};
+  \node[draw=dzDeux, trait, fill=white, text=black, minimum width=1.25cm, inner sep=3pt, font=\footnotesize\bfseries] at (0.95,0.45) {FERMÉ};
+  \draw[trait] (-1.3,1.72) circle[radius=0.26] (-1.3,1.46) -- (-1.3,0.68) -- (-1.55,0) (-1.3,0.68) -- (-1.05,0) (-1.3,1.25) -- (-0.85,1.05) -- (-0.6,1.25) (-1.3,1.25) -- (-1.75,1.4) -- (-1.52,1.86);
+  \fill (-1.2,1.76) circle[radius=0.03]; \draw[fin] (-1.2,1.62) -- (-1.1,1.62);
+  \node at (-1.25,2.3) {\large ?};
+  \node[below, align=center] at (0.35,-0.08) {Un ensemble n'est pas une porte.};
+\end{tikzpicture}

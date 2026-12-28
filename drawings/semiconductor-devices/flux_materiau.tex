@@ -1,0 +1,13 @@
+% Flux de photons sur la face d'entrée : réfléchi R phi_i, transmis (1-R) phi_i, puis atténué en exp(-alpha x) ; x compté depuis la face, vers la gauche
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \fill[dzMatiere!60] (3.0,0) -- (3.0,2.3) -- (5.2,3.05) -- (5.2,0.75) -- cycle;
+    \draw[aide] (0,0) -- (2.2,0.75) -- (10.600000000000001,0.75) (2.2,0.75) -- (2.2,3.05);
+    \draw[trait] (0,0) rectangle (8.4,2.3) (0,2.3) -- (2.2,3.05) -- (10.600000000000001,3.05) -- (8.4,2.3) (8.4,0) -- (10.600000000000001,0.75) -- (10.600000000000001,3.05);
+    \draw[trait] (3.0,0) -- (3.0,2.3) -- (5.2,3.05); \draw[aide] (3.0,0) -- (5.2,0.75) -- (5.2,3.05);
+    \draw[vecteur] (13.1,2.75) node[above] {$\phi_i$} -- (9.55,1.78); \draw[vecteur, dzDeux] (9.55,1.68) -- (11.9,1.04) node[right] {$\phi_R=R\,\phi_i$};
+    \draw[vecteur, dzQuatre] (9.35,1.73) -- (7.1,1.73); \node[dzQuatre, anchor=north east, inner sep=1pt] at (8.3,1.55) {$\phi_o=(1-R)\,\phi_i$};
+    \draw[vecteur, dzUn] (5.0,1.73) -- (4.1,1.73); \node[dzUn, anchor=east, fill=white, inner sep=1.5pt] at (2.9,1.45) {$\phi(x)=e^{-\alpha x}\,\phi_o$};
+    \draw[axe] (8.4,-0.4) -- (-0.4,-0.4) node[left] {$x$}; \draw[thin] (8.4,-0.3) -- (8.4,-0.5) node[below] {$o$};
+\end{tikzpicture}

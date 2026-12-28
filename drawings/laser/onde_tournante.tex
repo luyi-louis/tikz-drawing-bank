@@ -1,0 +1,18 @@
+% Approximation de l'onde tournante : |G_12| = 1/racine(1+((w-wB)/g)^2), centrée en +wB (convention e^{+iwt}) ; champ de même forme en +wL et -wL, wL = 14/15 wB ; demi-largeurs 0.04 wB
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\begin{axis}[graphetechnique, width=12.00cm, height=8.02cm, xmin=-1.5, xmax=1.5, ymin=0, ymax=1.4, xtick={-1.5,-1,...,1.5}, ytick={0,0.2,...,1.41}, minor x tick num=4, minor y tick num=3,
+    xticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1}, yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1},
+    xlabel={Pulsation $\omega\,/\,\omega_B$ [--]}, ylabel={Module normalisé [--]}]
+    \pgfmathsetmacro\wL{14/15}\def\g{0.04}
+    \foreach \s in {-1,1} {\edef\trace{\noexpand\draw[aide, black] (axis cs:\s*\wL,0) -- (axis cs:\s*\wL,1.05);}\trace}
+    % courbe en paramètre t : w = w0 + g sinh(t), module 1/cosh(t) ; les points se resserrent sur le pic
+    \addplot[courbea, domain=-5:5, samples=121, variable=\t] ({-\wL+\g*sinh(\t)},{1/cosh(\t)});
+    \addplot[courbea, domain=-5:5, samples=121, variable=\t] ({\wL+\g*sinh(\t)},{1/cosh(\t)});
+    \addplot[courbeb, domain=-5:5, samples=121, variable=\t] ({1+\g*sinh(\t)},{1/cosh(\t)});
+    \node[oiBleu, above] at (axis cs:-\wL,1.05) {$\left|\mathcal{E}^*\left(-\omega\right)\right|$};
+    \node[oiBleu, above left] at (axis cs:\wL,1.02) {$\left|\mathcal{E}\left(\omega\right)\right|$};
+    \node[oiVermillon, above right] at (axis cs:1,1.02) {$\left|G_{12}\left(\omega\right)\right|$};
+\end{axis}
+\end{tikzpicture}

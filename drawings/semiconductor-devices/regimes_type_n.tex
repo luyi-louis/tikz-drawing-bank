@@ -1,0 +1,37 @@
+% Silicium de type n, phosphore à 45 meV, 1e15 cm^-3 : ionisation des donneurs de 0 à 700 K ; nombres de porteurs schématiques
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \fill[dzMatiere!60] (7.6,-3.4) rectangle (11.399999999999999,3.05);
+    \begin{scope}[shift={(0.00,0)}]
+        \draw[thick] (0.1,1.9) -- (3.6999999999999997,1.9) (0.1,0) -- (3.6999999999999997,0); \draw[thin, dashed] (0.1,1.52) -- (3.6999999999999997,1.52);
+        \fill (0.34,1.46) rectangle ++(0.12,0.12); \fill (0.94,1.46) rectangle ++(0.12,0.12); \fill (1.54,1.46) rectangle ++(0.12,0.12); \fill (2.14,1.46) rectangle ++(0.12,0.12); \fill (2.74,1.46) rectangle ++(0.12,0.12); \fill (3.34,1.46) rectangle ++(0.12,0.12);
+        
+        \node at (1.90,2.75) {$T=0$ K}; \node at (1.90,-1.45) {$n=p=0$}; \node[anchor=north, align=center, inner sep=1pt] at (1.90,-1.78) {pas d'ionisation};
+    \end{scope}
+    \begin{scope}[shift={(3.80,0)}]
+        \draw[thick] (0.1,1.9) -- (3.6999999999999997,1.9) (0.1,0) -- (3.6999999999999997,0); \draw[thin, dashed] (0.1,1.52) -- (3.6999999999999997,1.52);
+        \fill (0.34,1.46) rectangle ++(0.12,0.12); \fill (0.94,1.46) rectangle ++(0.12,0.12); \fill (1.54,1.46) rectangle ++(0.12,0.12); \fill (2.14,1.46) rectangle ++(0.12,0.12); \draw[thin, fill=white] (2.74,1.46) rectangle ++(0.12,0.12); \fill (3.34,1.46) rectangle ++(0.12,0.12);
+        \fill[dzUn] (2.80,2.10) circle (0.055);
+        \node at (1.90,2.75) {$T\sim 50$ K}; \node at (1.90,-1.45) {$n=N_D^+,\ p\simeq 0$}; \node[anchor=north, align=center, inner sep=1pt] at (1.90,-1.78) {faible ionisation};
+    \end{scope}
+    \begin{scope}[shift={(7.60,0)}]
+        \draw[thick] (0.1,1.9) -- (3.6999999999999997,1.9) (0.1,0) -- (3.6999999999999997,0); \draw[thin, dashed] (0.1,1.52) -- (3.6999999999999997,1.52);
+        \draw[thin, fill=white] (0.34,1.46) rectangle ++(0.12,0.12); \draw[thin, fill=white] (0.94,1.46) rectangle ++(0.12,0.12); \draw[thin, fill=white] (1.54,1.46) rectangle ++(0.12,0.12); \draw[thin, fill=white] (2.14,1.46) rectangle ++(0.12,0.12); \draw[thin, fill=white] (2.74,1.46) rectangle ++(0.12,0.12); \draw[thin, fill=white] (3.34,1.46) rectangle ++(0.12,0.12);
+        \fill[dzUn] (0.40,2.10) circle (0.055); \fill[dzUn] (1.00,2.10) circle (0.055); \fill[dzUn] (1.60,2.10) circle (0.055); \fill[dzUn] (2.20,2.10) circle (0.055); \fill[dzUn] (2.80,2.10) circle (0.055); \fill[dzUn] (3.40,2.10) circle (0.055); \draw[thin, dzDeux, fill=white] (2.80,-0.20) circle (0.06);
+        \node at (1.90,2.75) {$T\sim 300$ K}; \node at (1.90,-1.45) {$n=N_D\gg n_i\gg p$}; \node[anchor=north, align=center, inner sep=1pt] at (1.90,-1.78) {ionisation complète};
+    \end{scope}
+    \begin{scope}[shift={(11.40,0)}]
+        \draw[thick] (0.1,1.9) -- (3.6999999999999997,1.9) (0.1,0) -- (3.6999999999999997,0); \draw[thin, dashed] (0.1,1.52) -- (3.6999999999999997,1.52);
+        \draw[thin, fill=white] (0.34,1.46) rectangle ++(0.12,0.12); \draw[thin, fill=white] (0.94,1.46) rectangle ++(0.12,0.12); \draw[thin, fill=white] (1.54,1.46) rectangle ++(0.12,0.12); \draw[thin, fill=white] (2.14,1.46) rectangle ++(0.12,0.12); \draw[thin, fill=white] (2.74,1.46) rectangle ++(0.12,0.12); \draw[thin, fill=white] (3.34,1.46) rectangle ++(0.12,0.12);
+        \fill[dzUn] (0.30,2.03) circle (0.055); \fill[dzUn] (0.50,2.27) circle (0.055); \fill[dzUn] (0.70,2.15) circle (0.055); \fill[dzUn] (0.90,2.03) circle (0.055); \fill[dzUn] (1.10,2.27) circle (0.055); \fill[dzUn] (1.30,2.15) circle (0.055); \fill[dzUn] (1.50,2.03) circle (0.055); \fill[dzUn] (1.70,2.27) circle (0.055); \fill[dzUn] (1.90,2.15) circle (0.055); \fill[dzUn] (2.10,2.03) circle (0.055); \fill[dzUn] (2.30,2.27) circle (0.055); \fill[dzUn] (2.50,2.15) circle (0.055); \fill[dzUn] (2.70,2.03) circle (0.055); \fill[dzUn] (2.90,2.27) circle (0.055); \fill[dzUn] (3.10,2.15) circle (0.055); \fill[dzUn] (3.30,2.03) circle (0.055); \fill[dzUn] (3.50,2.27) circle (0.055); \draw[thin, dzDeux, fill=white] (0.30,-0.13) circle (0.06); \draw[thin, dzDeux, fill=white] (0.59,-0.37) circle (0.06); \draw[thin, dzDeux, fill=white] (0.88,-0.25) circle (0.06); \draw[thin, dzDeux, fill=white] (1.17,-0.13) circle (0.06); \draw[thin, dzDeux, fill=white] (1.46,-0.37) circle (0.06); \draw[thin, dzDeux, fill=white] (1.75,-0.25) circle (0.06); \draw[thin, dzDeux, fill=white] (2.05,-0.13) circle (0.06); \draw[thin, dzDeux, fill=white] (2.34,-0.37) circle (0.06); \draw[thin, dzDeux, fill=white] (2.63,-0.25) circle (0.06); \draw[thin, dzDeux, fill=white] (2.92,-0.13) circle (0.06); \draw[thin, dzDeux, fill=white] (3.21,-0.37) circle (0.06); \draw[thin, dzDeux, fill=white] (3.50,-0.25) circle (0.06);
+        \node at (1.90,2.75) {$T\sim 700$ K}; \node at (1.90,-1.45) {$n\simeq p\simeq n_i(T)$}; \node[anchor=north, align=center, inner sep=1pt] at (1.90,-1.78) {comportement\\ intrinsèque};
+    \end{scope}
+    \draw[thin] (0,-0.65) rectangle (15.2,2.45) \foreach \x in {1,2,3} {(\x*3.8,-0.65) -- (\x*3.8,2.45)};
+    \draw[transition] (0,-0.95) -- (15.2,-0.95) node[pos=0.25, fill=white, inner sep=2pt] {température croissante};
+    \draw[thin] (0,-3.35) rectangle (15.2,-2.7) (7.6,-3.35) -- (7.6,-2.7) (11.399999999999999,-3.35) -- (11.399999999999999,-2.7);
+    \node at (3.8,-3.025) {régime d'ionisation}; \node at (9.5,-3.025) {régime d'épuisement}; \node at (13.299999999999999,-3.025) {régime intrinsèque};
+    \draw[very thick] (7.6,-3.4) rectangle (11.399999999999999,3.05);
+    \node[left] at (0,1.9) {$E_C$}; \node[left] at (0,0) {$E_V$}; \node[left] at (0,1.52) {$E_D$};
+    \fill (1.14,-3.86) rectangle ++(0.12,0.12); \node[right] at (1.28,-3.8) {état occupé}; \draw[thin, fill=white] (4.84,-3.86) rectangle ++(0.12,0.12); \node[right] at (4.98,-3.8) {état libre}; \fill[dzUn] (8.30,-3.80) circle (0.055); \node[right] at (8.38,-3.8) {électron libre}; \draw[thin, dzDeux, fill=white] (12.20,-3.80) circle (0.06); \node[right] at (12.28,-3.8) {trou libre};
+\end{tikzpicture}

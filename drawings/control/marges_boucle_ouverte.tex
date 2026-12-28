@@ -1,0 +1,37 @@
+% Marges de KG(p) = 4(1 + p/2)/((1 + p/8 + p^2/64)(1 + p/32)) : a, Bode ; b, Black-Nichols
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, declare function={gain(\w)=20*log10(4)+10*log10(1+\w^2/4)-10*log10(1+\w^2/1024)-10*log10((1-\w^2/64)^2+\w^2/64);
+    phase(\w)=atan(\w/2)-atan(\w/32)-90+atan((1-\w^2/64)/(\w/8));}]
+    \tikzset{repere/.style={black!70, dash pattern=on 4pt off 2pt, line width=0.7pt}, valeur/.style={font=\small, fill=white, inner sep=1.5pt}}
+    \pgfmathsetmacro{\wc}{60.44}\pgfmathsetmacro{\pc}{-146.33}% coupure à 0 dB : pulsation et phase, d'où la marge de 33.7 degrés
+    \begin{semilogxaxis}[graphetechnique, name=gain, width=7.1cm, height=5.6cm, xmin=0.1, xmax=1000,
+        ymin=-60, ymax=40, ytick={-60,-40,...,40}, minor y tick num=3, ylabel={Gain $G_{dB}$ [dB]}]
+    \draw[repere] (axis cs:0.1,0) -- (axis cs:1000,0);
+    \draw[repere] (axis cs:\wc,0) -- (axis cs:\wc,-60);
+    \addplot[black, line width=1.2pt, domain=0.1:1000, samples=300] {gain(x)};
+    \node[valeur, anchor=east] at (axis cs:48,-31) {$\omega_c = 60.4$ rad/s};
+    \node[valeur, anchor=east, text=dzTrois] at (axis cs:48,-47) {$M_G = \infty$};
+    \node[valeur, anchor=north east] at (rel axis cs:0.97,0.95) {\textbf{a}};
+    \end{semilogxaxis}
+    \begin{semilogxaxis}[graphetechnique, name=phase, at={(gain.below south west)}, anchor=above north west, yshift=-1mm, width=7.1cm, height=5.6cm, xmin=0.1, xmax=1000,
+        ymin=-225, ymax=90, ytick={-225,-180,...,90}, minor y tick num=2, xlabel={Pulsation $\omega$ [rad/s]}, ylabel={Phase $\varphi$ [\textdegree]}]
+    \draw[repere] (axis cs:0.1,-180) -- (axis cs:1000,-180);
+    \draw[repere] (axis cs:\wc,90) -- (axis cs:\wc,\pc);
+    \addplot[black, line width=1.2pt, domain=0.1:1000, samples=300] {phase(x)};
+    \draw[vecteur, dzUn] (axis cs:\wc,-180) -- (axis cs:\wc,\pc);
+    \node[valeur, anchor=east, text=dzUn] at (axis cs:42,-155) {$M_\varphi = 33.7$\textdegree};
+    \end{semilogxaxis}
+    \begin{axis}[graphetechnique, at={(gain.outer north east)}, anchor=outer north west, xshift=1mm, width=7.85cm, height=10.62cm, xmin=-270, xmax=45, xtick={-270,-180,...,0}, minor x tick num=5,
+        ymin=-60, ymax=40, ytick={-60,-40,...,40}, minor y tick num=3, xlabel={Phase $\varphi$ [\textdegree]}, ylabel={Gain $G_{dB}$ [dB]}]
+    \draw[repere] (axis cs:-270,0) -- (axis cs:45,0);
+    \draw[repere] (axis cs:-180,-60) -- (axis cs:-180,40);
+    \draw[repere] (axis cs:0,-60) -- (axis cs:0,40);
+    \addplot[black, line width=1.2pt, domain=-1:3, samples=400, variable=\u] ({phase(10^\u)},{gain(10^\u)});
+    \draw[vecteur, dzTrois] (axis cs:-180,0) -- (axis cs:-180,-60);
+    \draw[vecteur, dzUn] (axis cs:-180,0) -- (axis cs:\pc,0);
+    \node[valeur, anchor=south east, text=dzUn] at (axis cs:-184,1) {$M_\varphi = 34$\textdegree};
+    \node[valeur, anchor=east, text=dzTrois] at (axis cs:-184,-50) {$M_G = \infty$};
+    \node[valeur, anchor=north east] at (rel axis cs:0.97,0.97) {\textbf{b}};
+    \end{axis}
+\end{tikzpicture}

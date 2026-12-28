@@ -1,0 +1,28 @@
+% Rotation d'une constellation à deux symboles, +sqrt(P) et -sqrt(P), dans une fibre sans dispersion : A' = -i gamma |A|^2 A, bruit d'amplification ajouté le long de la fibre
+% Copyright 2022-2026 ℓouis ; recalculé avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+% L = 5000 km, gamma = 1,27 /W/km, bruit total -21,3 dBm en 50 pas ; 600 tirages par symbole ; échelle : 1 sqrt(µW) = 0,001 sqrt(W)
+\begin{tikzpicture}[dessin]
+    % abscisse du graphe, repère de la série, puissance, demi-largeur, puissance en dBm, gamma L P en rad
+    \foreach \X/\s/\M/\dbm in {0/a/40/-5, 5.3/b/60/1, 10.6/c/80/5} {
+        \pgfmathsetmacro{\R}{sqrt(1000*10^(\dbm/10))}\pgfmathsetmacro{\ph}{1.27*5*10^(\dbm/10)}% module en sqrt(µW), rotation en rad
+        \pgfmathsetmacro{\xr}{\R*cos(deg(\ph))}\pgfmathsetmacro{\yr}{-\R*sin(deg(\ph))}\pgfmathprintnumberto[fixed, precision=2, fixed zerofill]{\ph}{\phT}
+        \begin{axis}[graphetechnique, label style={font=\footnotesize\bfseries}, at={(\X cm,0)}, anchor=south west, scale only axis, width=3.7cm, height=3.7cm, xticklabel style={yshift=-2pt}, xmin=-\M, xmax=\M, ymin=-\M, ymax=\M,
+            xtick={-80,-60,...,80}, ytick={-80,-60,...,80}, minor x tick num=3, minor y tick num=3, xlabel={Partie réelle [$\sqrt{\mu W}$]}, ylabel={Partie imaginaire [$\sqrt{\mu W}$]}, ylabel shift=-5pt,
+            xticklabel={\pgfmathtruncatemacro{\k}{\tick}\pgfmathtruncatemacro{\c}{(\M>40)*mod(abs(\k),40)}\ifnum\c=0 $\k$\fi}, yticklabel={\pgfmathtruncatemacro{\k}{\tick}$\k$}, scaled ticks=false,
+            title={$P_0=\dbm~dBm$\\$\gamma\, L\, P_0=\phT~rad$}, title style={align=center, font=\small, yshift=-3pt}]
+            \addplot[only marks, mark=*, mark size=.45pt, dzUn] table[x=x\s0, y=y\s0] {drawings/nonlinear-optics/data/rotation_constellation.dat};
+            \addplot[only marks, mark=*, mark size=.45pt, dzDeux] table[x=x\s1, y=y\s1] {drawings/nonlinear-optics/data/rotation_constellation.dat};
+            \addplot[only marks, mark=*, mark size=1.7pt, mark options={fill=white, draw=black, line width=.8pt}] coordinates {(\R,0)};
+            \addplot[only marks, mark=square*, mark size=1.6pt, mark options={fill=white, draw=black, line width=.8pt}] coordinates {(-\R,0)};
+            \addplot[only marks, mark=*, mark size=1.7pt, mark options={fill=black, draw=white, line width=.5pt}] coordinates {(\xr,\yr)};
+            \addplot[only marks, mark=square*, mark size=1.6pt, mark options={fill=black, draw=white, line width=.5pt}] coordinates {(-\xr,-\yr)};
+        \end{axis}}
+    % légende
+    \begin{scope}[shift={(-.7,-1.75)}, every node/.style={anchor=west, inner sep=3pt}]
+        \draw[thick, fill=white] (0,0) circle[radius=1.9pt];\draw[thick, fill=white] (.2,-1.8pt) rectangle ++(3.6pt,3.6pt);\node at (.35,0) {symboles émis};
+        \fill (3.35,0) circle[radius=2.1pt];\fill (3.55,-2pt) rectangle ++(4pt,4pt);\node at (3.7,0) {reçus, sans bruit};
+        \foreach \x/\y in {-3/0,-1.4/1.3,0/-.8,1.3/.9,2.8/-.2} {\fill[dzUn] ([xshift=\x pt, yshift=\y pt]7.05,0) circle[radius=.6pt];\fill[dzDeux] ([xshift=\x pt, yshift=\y pt]11.35,0) circle[radius=.6pt];}
+        \node at (7.15,0) {reçus, émis en $+\sqrt{P_0}$};\node at (11.45,0) {reçus, émis en $-\sqrt{P_0}$};
+    \end{scope}
+\end{tikzpicture}

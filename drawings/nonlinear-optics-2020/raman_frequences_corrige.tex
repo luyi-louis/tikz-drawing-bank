@@ -1,0 +1,9 @@
+% Effet Raman, spectre : raies Stokes et anti-Stokes, à omega_o de part et d'autre de la pompe
+% Copyright 2020-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw[axe] (0,0) -- (7.4,0) node[right] {$\omega$};
+    \foreach \x/\h/\c/\n in {1/1/dzUn/{s}, 3.6/2.6/black/{p}, 6.2/0.4/dzTrois/{as}} \draw[vecteur, \c] (\x,0) node[below] {$\omega_{\n}$} -- (\x,\h);
+    \draw[aide] (1,1.05) -- (1,1.9) (6.2,0.45) -- (6.2,1.9);
+    \Cote{(1,1.75)}{(3.6,1.75)}{$\omega_o$} \Cote{(3.6,1.75)}{(6.2,1.75)}{$\omega_o$}
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+% Puissance d'un moteur réversible relié à ses sources par des résistances thermiques, selon son rendement ; Tc = 570 K, Tf = 300 K
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.18cm, height=3.20cm, xmin=0, xmax=80, ymin=0, ymax=1.2, xtick={0,20,...,80}, ytick={0,0.2,...,1.2}, minor x tick num=3, minor y tick num=3, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={Rendement [\%]}, ylabel={$\mathcal P/\mathcal P_{\max}$ [--]}]
+    \addplot[black, line width=1.2pt] coordinates {(0,0) (0.8029,0.05001) (1.606,0.09909) (2.409,0.1472) (3.211,0.1944) (4.014,0.2406) (4.817,0.2857) (5.62,0.3299) (6.423,0.3729) (7.226,0.4149) (8.029,0.4557) (8.831,0.4953) (9.634,0.5338) (10.44,0.5711) (11.24,0.6071) (12.04,0.6418) (12.85,0.6752) (13.65,0.7072) (14.45,0.7378) (15.25,0.767) (16.06,0.7947) (16.86,0.8209) (17.66,0.8456) (18.47,0.8686) (19.27,0.8899) (20.07,0.9096) (20.87,0.9274) (21.68,0.9435) (22.48,0.9577) (23.28,0.9699) (24.09,0.9802) (24.89,0.9884) (25.69,0.9945) (26.49,0.9983) (27.3,1) (28.1,0.9992) (28.9,0.9961) (29.71,0.9904) (30.51,0.9822) (31.31,0.9712) (32.11,0.9575) (32.92,0.9409) (33.72,0.9214) (34.52,0.8987) (35.33,0.8728) (36.13,0.8436) (36.93,0.811) (37.73,0.7747) (38.54,0.7347) (39.34,0.6909) (40.14,0.643) (40.95,0.5909) (41.75,0.5345) (42.55,0.4734) (43.35,0.4077) (44.16,0.337) (44.96,0.2611) (45.76,0.1798) (46.57,0.09284) (47.37,0)};
+    \draw[aide] (axis cs:27.45,0) -- (axis cs:27.45,1); \fill (axis cs:27.45,1) circle (1.6pt) node[above] {27 \%}; \fill (axis cs:47.37,0) circle (1.6pt); \node[above right=1pt] at (axis cs:46.37,0.02) {Carnot};
+  \end{axis}
+\end{tikzpicture}

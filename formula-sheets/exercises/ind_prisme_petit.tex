@@ -1,0 +1,16 @@
+% Prisme de petit angle
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[matiere] (0,1.6) -- (-0.364,-0.7) -- (0.364,-0.7) -- cycle;
+  \draw[aide] (-0.238,0.100) -- (2.362,0.100);
+  \draw[rayon, fleche=0.5] (-1.838,0.100) -- (-0.238,0.100);
+  \draw[rayon, fleche=0.7] (-0.238,0.100) -- (0.242,0.075);
+  \draw[rayon, fleche=0.6] (0.242,0.075) -- (2.413,-0.277);
+  \draw[thin] (-0.141,0.711) arc[start angle=261.00, end angle=279.00, radius=0.9];
+  \node[inner sep=2pt] at (-0.000,0.480) {$A$};
+  \draw[thin] (1.722,-0.165) arc[start angle=-9.19, end angle=0.00, radius=1.5];
+  \node[inner sep=2pt] at (1.986,-0.065) {$D$};
+  \node[inner sep=2pt] at (0.000,-0.450) {$n$};
+\end{tikzpicture}

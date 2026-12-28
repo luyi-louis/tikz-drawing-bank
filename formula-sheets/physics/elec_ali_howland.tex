@@ -1,0 +1,10 @@
+% Source de courant de Howland : le courant de la charge ne dépend que de l'entrée
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+  \draw (0,0) node[op amp] (ali) {}; \node at ([xshift=1.5mm]ali.center) {$\infty$};
+  \coordinate (S) at ($(ali.out)+(0.25,0)$); \draw (ali.out) -- (S); \coordinate (A) at ($(ali.-)+(-0.3,0)$); \coordinate (B) at ($(ali.+)+(-0.3,0)$); \draw (ali.-) -- (A) -- ++(0,0.7) coordinate (a) to[R, l=$R$] (a -| S) -- (S) (A) to[R, l_=$R$] ++(-1.5,0) -- ++(-0.15,0) -- ++(0,-0.2) node[ground] {} (ali.+) -- (B) -- ++(0,-0.75) coordinate (b) to[R, l=$R$] (b -| S) -- (S);
+  \draw (b) to[R, l_=$R$] ++(-1.6,0) node[ocirc] (e) {} (b) to[generic, l=charge] ++(0,-1.5) node[ground] {}; \node[left] at (e) {$V_e$}; \draw[fleche courant] ($(b)+(-0.35,-0.15)$) -- ++(0,-0.55) node[midway, left] {$i$}; \foreach \p in {A,b,S} \node[circ] at (\p) {}; \node[circ] at (B) {};
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+% Vecteur d'onde k en coordonnées sphériques : angle theta avec l'axe z, azimut phi compté depuis l'axe x ; sphère de rayon k en repère
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-.4226cm,-.31cm)}, y={(.9063cm,-.1445cm)}, z={(0cm,.9397cm)}]
+    \pgfmathsetmacro{\k}{3}\pgfmathsetmacro{\t}{42}\pgfmathsetmacro{\p}{58}% norme, theta, phi
+    \coordinate (K) at ({\k*sin(\t)*cos(\p)},{\k*sin(\t)*sin(\p)},{\k*cos(\t)});\coordinate (H) at ({\k*sin(\t)*cos(\p)},{\k*sin(\t)*sin(\p)},0);
+    \SphereReperage{\k}
+    \draw[axe] (0,0,0) -- (4.9,0,0) node[below left=-2pt] {$x$};\draw[axe] (0,0,0) -- (0,4,0) node[right] {$y$};\draw[axe] (0,0,0) -- (0,0,4) node[above] {$z$};
+    \draw[aide] (0,0,0) -- (H) -- (K);
+    \draw[thin, ->] plot[domain=0:\t, samples=25, variable=\u] ({1.5*sin(\u)*cos(\p)},{1.5*sin(\u)*sin(\p)},{1.5*cos(\u)});\node at ({1.8*sin(\t/2)*cos(\p)},{1.8*sin(\t/2)*sin(\p)},{1.8*cos(\t/2)}) {$\theta$};
+    \draw[thin, ->] plot[domain=0:\p, samples=25, variable=\u] ({1.2*cos(\u)},{1.2*sin(\u)},0);\node at ({2.1*cos(\p/2)},{2.1*sin(\p/2)},0) {$\phi$};
+    \draw[vecteur, dzUn] (0,0,0) -- (K);
+    \node[anchor=west] at ($(K)+(0,1.5,.75)$) {$\vec k=k\,\hat k=k\begin{pmatrix}\sin(\theta)\cos(\phi)\\ \sin(\theta)\sin(\phi)\\ \cos(\theta)\end{pmatrix}_{\{x,y,z\}}$};
+\end{tikzpicture}

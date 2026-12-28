@@ -1,0 +1,14 @@
+% Oscillateur à résistance négative : RLC série relié à l'entrée inverseuse ; vu de A, l'ALI se comporte comme -R0
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85}
+  \draw (0,0) node[op amp] (ali) {}; \node at ([xshift=1.5mm]ali.center) {$\infty$};
+  \coordinate (A) at ($(ali.-)+(-0.5,0)$); \coordinate (B) at ($(ali.+)+(-0.5,0)$); \coordinate (S) at ($(ali.out)+(0.25,0)$); \coordinate (Z) at (0,-2.3);
+  \draw (ali.-) -- (A) -- ++(0,0.9) coordinate (H) to[R, l=$R_1$] (H -| S) -- (S) (ali.+) -- (B) -- ++(0,-0.5) coordinate (K) to[R, l_=$R_1$] (K -| S) -- (S) (K) to[R, l=$R_0$] (K |- Z) coordinate (M) node[ground] {} (ali.out) -- ++(0.55,0) node[ocirc] {} node[right] {$V_s$};
+  \draw (A) -- ++(-0.4,0) to[R, l_=$R$] ++(-1.15,0) to[L, l_=$L$] ++(-1.1,0) coordinate (P) to[C, l_=$C$] (P |- Z) -- (M);
+  \foreach \p in {A,K,S,M} \node[circ] at (\p) {}; \node[below left=0pt and -2pt] at (A) {$A$};
+  \draw[fleche courant] ($(A)+(-0.5,0)$) -- ($(A)+(-0.12,0)$) node[midway, above=1pt] {$i$};
+  \draw[fleche tension] ($(A |- Z)+(-0.65,0.15)$) -- ($(A)+(-0.65,-0.3)$) node[midway, left] {$u$};
+\end{tikzpicture}

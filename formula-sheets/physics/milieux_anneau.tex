@@ -1,0 +1,10 @@
+% Déplacement radial u_r : l'arc r dθ devient (r + u_r) dθ, donc un allongement relatif u_r / r
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[aide] (0,0) -- (62:2.85) (0,0) -- (118:2.85); \draw[thin] (62:0.7) arc[start angle=62, end angle=118, radius=0.7]; \node at (90:0.95) {$\dd\theta$}; \fill (0,0) circle (1.4pt) node[below, inner sep=3pt] {$O$};
+  \draw[very thick, black!60] (62:2.0) arc[start angle=62, end angle=118, radius=2.0]; \draw[very thick, dzUn] (62:2.65) arc[start angle=62, end angle=118, radius=2.65]; \node[below, inner sep=3pt] at (90:2.0) {$r\,\dd\theta$}; \node[dzUn, above, inner sep=3pt] at (90:2.65) {$(r+u_r)\,\dd\theta$};
+  \foreach \a in {74,106} { \draw[vecteur, dzTrois] (\a:2.03) -- (\a:2.61); } \node[dzTrois] at (90:2.325) {$u_r$};
+  \draw[thin, <->] (125:0) -- (125:2.0) node[midway, below left, inner sep=2pt] {$r$};
+\end{tikzpicture}

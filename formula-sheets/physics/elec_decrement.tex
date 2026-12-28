@@ -1,0 +1,19 @@
+% Régime pseudo-périodique, Q = 8 : deux maximums séparés de n = 3 pseudo-périodes
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \pgfmathsetmacro{\Q}{8}\pgfmathsetmacro{\T}{1/sqrt(1-1/(4*\Q*\Q))}\pgfmathsetmacro{\k}{3.14159265/\Q}
+  \begin{axis}[graphetechnique, width=5.82cm, height=3.60cm, xmin=0, xmax=5, ymin=-1.5, ymax=1.2, xtick={0,...,5}, ytick={-1.5,-1,-0.5,0,0.5,1}, minor x tick num=4, minor y tick num=4,
+    yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=1, /pgf/number format/zerofill}, xlabel={$t/T_0$ [--]}, ylabel={$s/s_0$ [--]}, clip=false]
+    \addplot[thin, dashed, black!70, domain=0:5, samples=60] {exp(-\k*x)}; \addplot[thin, dashed, black!70, domain=0:5, samples=60] {-exp(-\k*x)};
+    \addplot[dzUn, line width=1.2pt, domain=0:5, samples=201] {exp(-\k*x)*cos(2*pi*x/\T)};
+    \addplot[only marks, mark=*, mark size=1.6pt, dzTrois] coordinates {(\T,{exp(-\k*\T)}) (4*\T,{exp(-4*\k*\T)})};
+    \node[right, inner sep=2pt, font=\footnotesize, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:1.12,0.86) {$s(t)$}; \node[above, inner sep=2pt, font=\footnotesize, fill=white, fill opacity=0.85, text opacity=1] at (axis cs:4,0.32) {$s(t+nT)$};
+    \draw[cote] (axis cs:\T,-1) -- (axis cs:2*\T,-1) node[midway, below, inner sep=2.5pt, font=\footnotesize] {$T$};
+    \draw[thin, dashed, black!60] (axis cs:\T,-1.1) -- (axis cs:\T,0.6) (axis cs:2*\T,-1.1) -- (axis cs:2*\T,0.4);
+  \end{axis}
+\end{tikzpicture}

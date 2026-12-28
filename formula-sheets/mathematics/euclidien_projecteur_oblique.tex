@@ -1,0 +1,20 @@
+% Projection orthogonale, qui raccourcit, et projection oblique, qui peut allonger ; arc de rayon norme de x
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[aide] (1.314,-0.613) arc[start angle=-25, end angle=100, radius=1.45];
+  \draw[rayon] (-0.495,-0.070) -- (2.624,0.369) node[above, inner sep=4pt] {$F$};
+  \draw[aide] (0.681,1.280) -- (0.844,0.119);
+  \draw[vecteur] (0.000,0.000) -- (0.681,1.280) node[above, inner sep=3pt] {$x$};
+  \draw[vecteur, dzTrois] (0.000,0.000) -- (0.844,0.119) node[below, inner sep=4pt] {$p(x)$};
+  \node[point] at (0.000,0.000) {};
+  \node[] at (0.900,-1.150) {\strut orthogonale};
+  \draw[thin] (0.686,0.096) -- (0.663,0.255) -- (0.822,0.277);
+  \draw[aide] (5.914,-0.613) arc[start angle=-25, end angle=100, radius=1.45];
+  \draw[rayon] (4.105,-0.070) -- (7.224,0.369) node[above, inner sep=4pt] {$F$};
+  \draw[aide] (5.281,1.280) -- (6.931,0.328);
+  \draw[vecteur] (4.600,0.000) -- (5.281,1.280) node[above, inner sep=3pt] {$x$};
+  \draw[vecteur, dzTrois] (4.600,0.000) -- (6.931,0.328) node[below, inner sep=4pt] {$p(x)$};
+  \node[point] at (4.600,0.000) {};
+  \node[] at (5.500,-1.150) {\strut oblique};
+\end{tikzpicture}

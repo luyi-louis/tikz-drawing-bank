@@ -1,0 +1,21 @@
+% Gabarit passe bande : zones interdites hachurées, bande passante de omega_p- à omega_p+, centrée sur omega_o
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x=4.9cm, y=4.6cm, interdit/.style={pattern=north east lines, pattern color=black!45}]
+    \fill[interdit] (0,0.2) rectangle (0.6,1);
+    \fill[interdit] (1.4,0.2) rectangle (2,1);
+    \fill[interdit] (0.8,0) rectangle (1.2,0.8);
+    \draw[trait] (0,0.2) -- (0.6,0.2) -- (0.6,1) (1.4,1) -- (1.4,0.2) -- (2,0.2) (0.8,0) -- (0.8,0.8) -- (1.2,0.8) -- (1.2,0);
+    \draw[axe] (0,0) -- (2.2,0) node[above left] {$\omega$};
+    \draw[axe] (0,0) -- (0,1.15) node[below right] {$G$};
+    \node[point, dzTrois] at (0.6,0.2) {};
+    \node[point, dzTrois] at (1.4,0.2) {};
+    \node[point, dzUn] at (0.8,0.8) {};
+    \node[point, dzUn] at (1.2,0.8) {};
+    \node[point, dzDeux] at (1,0) {};
+    \node[below, dzTrois] at (0.55,0.17) {$(\omega_a^-,G_{max})$};
+    \node[below, dzTrois] at (1.4,0.17) {$\omega_a^+$};
+    \node[above, dzUn] at (0.82,0.83) {$(\omega_p^-,G_{min})$};
+    \node[above, dzUn] at (1.2,0.83) {$\omega_p^+$};
+    \node[below, dzDeux] at (1,-0.02) {$\omega_o$};
+\end{tikzpicture}

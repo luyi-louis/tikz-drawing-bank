@@ -1,0 +1,38 @@
+% Les trois stéréoisomères de l'acide tartrique en projection de Fischer : deux énantiomères et le composé méso, qui a un plan de symétrie
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thick] (0.000,0.380) -- (0.000,-1.000);
+  \node[inner sep=1.5pt] at (0.000,0.600) {$\mathrm{COOH}$};
+  \node[inner sep=1.5pt] at (0.000,-1.220) {$\mathrm{COOH}$};
+  \draw[thick] (-0.384,0.000) -- (0.384,0.000);
+  \node[inner sep=1.5pt, anchor=east] at (-0.404,0.000) {$\mathrm{H}$};
+  \node[inner sep=1.5pt, anchor=west] at (0.404,0.000) {$\mathrm{OH}$};
+  \draw[thick] (-0.384,-0.620) -- (0.384,-0.620);
+  \node[inner sep=1.5pt, anchor=east] at (-0.404,-0.620) {$\mathrm{HO}$};
+  \node[inner sep=1.5pt, anchor=west] at (0.404,-0.620) {$\mathrm{H}$};
+  \node[inner sep=0pt] at (0.000,-1.750) {$(R,R)$};
+  \draw[thick] (3.200,0.380) -- (3.200,-1.000);
+  \node[inner sep=1.5pt] at (3.200,0.600) {$\mathrm{COOH}$};
+  \node[inner sep=1.5pt] at (3.200,-1.220) {$\mathrm{COOH}$};
+  \draw[thick] (2.816,0.000) -- (3.584,0.000);
+  \node[inner sep=1.5pt, anchor=east] at (2.796,0.000) {$\mathrm{HO}$};
+  \node[inner sep=1.5pt, anchor=west] at (3.604,0.000) {$\mathrm{H}$};
+  \draw[thick] (2.816,-0.620) -- (3.584,-0.620);
+  \node[inner sep=1.5pt, anchor=east] at (2.796,-0.620) {$\mathrm{H}$};
+  \node[inner sep=1.5pt, anchor=west] at (3.604,-0.620) {$\mathrm{OH}$};
+  \node[inner sep=0pt] at (3.200,-1.750) {$(S,S)$};
+  \draw[thick] (7.000,0.380) -- (7.000,-1.000);
+  \node[inner sep=1.5pt] at (7.000,0.600) {$\mathrm{COOH}$};
+  \node[inner sep=1.5pt] at (7.000,-1.220) {$\mathrm{COOH}$};
+  \draw[thick] (6.616,0.000) -- (7.384,0.000);
+  \node[inner sep=1.5pt, anchor=east] at (6.596,0.000) {$\mathrm{H}$};
+  \node[inner sep=1.5pt, anchor=west] at (7.404,0.000) {$\mathrm{OH}$};
+  \draw[thick] (6.616,-0.620) -- (7.384,-0.620);
+  \node[inner sep=1.5pt, anchor=east] at (6.596,-0.620) {$\mathrm{H}$};
+  \node[inner sep=1.5pt, anchor=west] at (7.404,-0.620) {$\mathrm{OH}$};
+  \node[inner sep=0pt] at (7.000,-1.750) {$(R,S)$, méso};
+  \draw[aide] (1.6,0.8) -- (1.6,-1.4); \draw[aide] (5.9,-0.31) -- (8.1,-0.31) node[right, black] {\footnotesize miroir};
+  \draw[thick, <->] (0.5,-2.15) -- (2.7,-2.15) node[midway, below] {\footnotesize énantiomères}; \draw[thick, <->] (3.6,-2.15) -- (6.6,-2.15) node[midway, below] {\footnotesize diastéréoisomères};
+\end{tikzpicture}

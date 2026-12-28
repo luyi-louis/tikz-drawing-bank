@@ -1,0 +1,39 @@
+% Principe du cyclotron, vu de dessus : électron lâché en t_o, accéléré dans la fente (A), demi-cercles de rayon R_n = racine(n) R_1 dans les dees
+% Copyright 2026 ℓouis ; écrit en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\Ray}{1.55}\pgfmathsetmacro{\fente}{1.15}\pgfmathsetmacro{\Rm}{2.2*\Ray}% R_1, largeur de la fente (agrandie), R_max
+    % abscisses de passage dans la fente : x_{n+1} = x_n + 2 R_n vers la droite (Dee 2), - 2 R_n vers la gauche (Dee 1)
+    \pgfmathsetmacro{\xa}{0}\pgfmathsetmacro{\xb}{2*\Ray}\pgfmathsetmacro{\xc}{\xb-2*sqrt(2)*\Ray}\pgfmathsetmacro{\xd}{\xc+2*sqrt(3)*\Ray}\pgfmathsetmacro{\xe}{\xd-4*\Ray}
+    \pgfmathsetmacro{\xo}{(\xd+\xe)/2}% centre des dees
+    % dees
+    \draw[thin, dzAide, fill=dzMatiere] (\xo+\Rm,0) arc[start angle=0, end angle=180, radius=\Rm] -- cycle;
+    \draw[thin, dzAide, fill=dzMatiere] (\xo+\Rm,-\fente) arc[start angle=0, end angle=-180, radius=\Rm] -- cycle;
+    \node at (\xo-1.95*\Ray,1.75*\Ray) {$Dee\ 1$}; \node at (\xo-1.95*\Ray,-\fente-1.75*\Ray) {$Dee\ 2$};
+    \VersNous[dzUn]{(.55*\Ray,1.02*\Ray)}% un seul repère du champ par dee
+    \VersNous[dzUn]{(.64*\Ray,-.55*\Ray-\fente)}
+    \node[dzUn, right=2pt] at (.64*\Ray+.05,-.55*\Ray-\fente) {$\vec{B}$}; \node[dzUn, left=2pt] at (.55*\Ray-.05,1.02*\Ray) {$\vec{B}$};
+    % trajectoire, en rouge et en trait fort ; bords des dees en gris fin
+    \draw[very thick, dzTrois] (\xa,0) -- (\xa,-\fente) arc[start angle=180, end angle=360, radius=\Ray] -- (\xb,0) arc[start angle=0, end angle=180, radius={sqrt(2)*\Ray}]
+        -- (\xc,-\fente) arc[start angle=180, end angle=360, radius={sqrt(3)*\Ray}] -- (\xd,0) arc[start angle=0, end angle=180, radius=2*\Ray];
+    \foreach \x/\s in {\xa/-1, \xb/1, \xc/-1, \xd/1} \draw[very thick, dzTrois, ->] (\x,-\fente/2-\s*.12) -- (\x,-\fente/2+\s*.12);
+    \draw[vecteur, dzDeux] (\xe,0) -- (\xe,-.8*\fente) node[pos=.6, left] {$\vec{\upsilon}(t_8)$};
+    % champ dans la fente : il s'inverse à chaque demi-tour
+    \draw[vecteur, dzUn] (.42*\Ray,-.85*\fente) -- (.42*\Ray,-.15*\fente); \draw[vecteur, dzUn] (1.58*\Ray,-.15*\fente) -- (1.58*\Ray,-.85*\fente);
+    \node[dzUn] at (\Ray,-\fente/2) {$\vec{E}(t)$}; \node at (\xc/2,-\fente/2) {$(A)$};
+    % instants
+    \foreach \x/\y/\n/\p in {\xa/-\fente/1/below left, \xb/-\fente/2/below left, \xb/0/3/above left, \xc/0/4/above right, \xc/-\fente/5/below left, \xd/-\fente/6/below left, \xd/0/7/above left, \xe/0/8/above right}
+        {\node[point] at (\x,\y) {}; \node[\p=0pt] at (\x,\y) {$t_\n$};}
+    \node[draw, thick, circle, fill=white, inner sep=0pt, minimum size=4mm] at (0,0) {$-$}; \node[above left=1pt] at (-.05,0) {$t_o$}; \node[above=12pt] at (.1,0) {$q=-e$};
+    % rayons
+    \draw[cote] (\Ray,-\fente) -- ++(-60:\Ray) node[pos=.55, right] {$R_1$};
+    \draw[cote] (\xb-1.414*\Ray,0) -- ++(70:1.414*\Ray) node[pos=.75, right] {$R_2$};
+    \draw[cote] (\xo,-\fente) -- ++(-115:\Rm) node[pos=.8, left] {$R_{max}$};
+    % fente, repère
+    \foreach \y in {0,-\fente} \draw[fin, dzAide] (\xo+\Rm+.12,\y) -- (\xo+\Rm+.55,\y);
+    \Cote[right]{(\xo+\Rm+.42,0)}{(\xo+\Rm+.42,-\fente)}{$d$}
+    \begin{scope}[shift={(\xo+\Rm+.1,-\fente-\Rm)}]
+        \draw[axe] (0,0) -- (.9,0) node[right] {$\hat{x}$}; \draw[axe] (0,0) -- (0,.9) node[above] {$\hat{y}$};
+        \VersNous{(0,0)}\node[below left=1pt] at (0,0) {$\hat{z}$};
+    \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+% Probabilité conditionnelle : A devient l'univers, on y mesure la part de B
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}
+    \clip (1.55,1.25) circle (0.95); \fill[dzUn!18] (0,0) rectangle (5,3); \fill[dzUn!50] (2.75,1.25) circle (0.85);
+  \end{scope}
+  \draw[trait] (0,0) rectangle (4.4,2.6); \draw[trait, dzUn] (1.55,1.25) circle (0.95); \draw[trait] (2.75,1.25) circle (0.85);
+  \node[anchor=south west] at (0,2.6) {$\Omega$}; \node[dzUn] at (1.2,1.25) {$A$}; \node at (3.1,1.25) {$B$}; \draw[thin] (2.2,1.25) -- (2.2,-0.3); \node[anchor=north] at (2.2,-0.25) {$A\cap B$};
+\end{tikzpicture}

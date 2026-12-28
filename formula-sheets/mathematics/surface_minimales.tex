@@ -1,0 +1,17 @@
+% Surfaces minimales, de courbure moyenne nulle : caténoïde (a = 0,62) et hélicoïde droit
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[shift={(0cm,0cm)}, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!55, line width=0.25pt, domain=-1.6:1.6, y domain=0:2*pi, samples=15, samples y=31] ({0.62*cosh(x)*cos(y)},{0.62*cosh(x)*sin(y)},{0.62*x});
+    \end{axis}
+    \draw[very thick, dzTrois] plot[domain=0:360, samples=60] ({0.62*2.5775*cos(\x)},{0.62*2.5775*sin(\x)},{0.62*1.6}); \draw[very thick, dzTrois] plot[domain=-65:115, samples=40] ({0.62*2.5775*cos(\x)},{0.62*2.5775*sin(\x)},{-0.62*1.6}); \node[align=center] at (0,0,-2.3) {caténoïde\\film entre deux anneaux};
+  \end{scope}
+  \begin{scope}[shift={(6.0cm,0cm)}, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!55, line width=0.25pt, domain=-1.25:1.25, y domain=0:3*pi, samples=11, samples y=49] ({x*cos(y)},{x*sin(y)},{0.42*(y-1.5*pi)*0.6});
+    \end{axis}
+    \node[align=center] at (0,0,-2.3) {hélicoïde\\film sur une hélice};
+  \end{scope}
+\end{tikzpicture}

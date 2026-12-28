@@ -1,0 +1,24 @@
+% Boule de Poincaré : vecteur de Stokes d'une onde totalement polarisée, longitude 2 psi, latitude 2 chi
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\R}{2.9}\pgfmathsetmacro{\lon}{75}\pgfmathsetmacro{\lat}{42}% rayon S_o, 2 psi, 2 chi
+    \pgfmathsetmacro{\az}{33}\pgfmathsetmacro{\el}{17}% direction de l'observateur : longitude, latitude
+    \draw[trait] (0,0) circle[radius=\R];
+    \begin{scope}[x={({-sin(\az)*1cm},{-sin(\el)*cos(\az)*1cm})}, y={({cos(\az)*1cm},{-sin(\el)*sin(\az)*1cm})}, z={(0cm,{cos(\el)*1cm})}]
+        \draw[thick, dashed] plot[domain=\az+90:\az+270, samples=61, variable=\t] ({\R*cos(\t)},{\R*sin(\t)},0);
+        \draw[trait] plot[domain=\az-90:\az+90, samples=61, variable=\t] ({\R*cos(\t)},{\R*sin(\t)},0);
+        \draw[axe] (0,0,0) -- (2*\R,0,0) node[below left=-2pt] {$\mathcal{S}_1$};
+        \draw[axe] (0,0,0) -- (0,1.45*\R,0) node[right] {$\mathcal{S}_2$};
+        \draw[axe] (0,0,0) -- (0,0,1.32*\R) node[above] {$\mathcal{S}_3$};
+        % extrémité du vecteur, sur la sphère, et son projeté dans le plan de l'équateur
+        \coordinate (P) at ({\R*cos(\lat)*cos(\lon)},{\R*cos(\lat)*sin(\lon)},{\R*sin(\lat)});
+        \draw[aide] (0,0,0) -- ({\R*cos(\lat)*cos(\lon)},{\R*cos(\lat)*sin(\lon)},0) -- (P);
+        \draw[rayon, ->] plot[domain=0:\lon, samples=31, variable=\t] ({0.3*\R*cos(\t)},{0.3*\R*sin(\t)},0);
+        \node[dzUn] at ({0.56*\R*cos(0.45*\lon)},{0.56*\R*sin(0.45*\lon)},0) {$2\psi$};
+        \draw[rayon trois, ->] plot[domain=0:\lat, samples=31, variable=\t] ({0.39*\R*cos(\t)*cos(\lon)},{0.39*\R*cos(\t)*sin(\lon)},{0.39*\R*sin(\t)});
+        \node[dzTrois, right=-1pt] at ({0.39*\R*cos(0.5*\lat)*cos(\lon)},{0.39*\R*cos(0.5*\lat)*sin(\lon)},{0.39*\R*sin(0.5*\lat)}) {$2\chi$};
+        \draw[vecteur] (0,0,0) -- (P) node[pos=0.68, above left=-1pt] {$\mathcal{S}_o$};
+    \end{scope}
+    \node[point] at (0,0) {};
+\end{tikzpicture}

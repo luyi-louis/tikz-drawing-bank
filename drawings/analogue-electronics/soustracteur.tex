@@ -1,0 +1,34 @@
+% Soustracteur : entrées E1 à EN sur la borne -, e1 à eN sur la borne + ; R et r ramènent la sortie
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw (0,0) node[op amp] (ali) {};
+    \node at ([xshift=2mm]ali.center) {$\infty$};
+    \coordinate (A) at ($(ali.-)+(-0.7,0)$);
+    \coordinate (B) at ($(ali.+)+(-0.7,0)$);
+    \coordinate (S) at ($(ali.out)+(0.35,0)$);
+    % entrées : #1 sens (1 en haut, -1 en bas), #2 borne, #3 résistances, #4 tensions
+    \def\entrees#1#2#3#4{
+        \coordinate (J) at ($(#2)+(-0.7,0)$);
+        \coordinate (J1) at ($(J)+(0,#1*0.85)$);
+        \coordinate (JN) at ($(J)+(0,#1*2.95)$);
+        \coordinate (E1) at ($(J1)+(-2,0)$);
+        \coordinate (EN) at ($(JN)+(-2,0)$);
+        \draw (#2) -- (J) -- (J1) -- ++(0,#1*0.35) (JN) -- ++(0,-#1*0.35);
+        \draw (E1) to[R, l=$#3_1$] (J1) (EN) to[R, l=$#3_N$] (JN);
+        \draw[very thick, dash pattern=on 0pt off 4.5pt] ($(J1)+(0,#1*0.55)$) -- ($(JN)+(0,-#1*0.5)$) ($(E1)!0.5!(J1)+(0,#1*1.05+0.2-0.4)$) -- ++(0,0.8);
+        \node[circ] at (J1) {};
+        \foreach \p/\i in {E1/1, EN/N} {
+            \node[ocirc] at (\p) {};
+            \draw[fleche tension] ($(\p)+(0,-0.95)$) -- ($(\p)+(0,-0.15)$) node[midway, left] {$#4_\i$};}}
+    \entrees{1}{A}{R}{E}
+    \entrees{-1}{B}{r}{e}
+    \draw (A) -- (ali.-) (B) -- (ali.+);
+    \draw (A) -- ++(0,1.3) coordinate (H) to[R, l=$R$] (H -| S) -- (S);
+    \draw (B) -- ++(0,-1.3) coordinate (K) to[R, l_=$r$] (K -| S) -- (S);
+    \draw (ali.out) -- (S) -- ++(0.7,0) coordinate (s);
+    \foreach \p in {A,B,S} \node[circ] at (\p) {};
+    \node[ocirc] at (s) {};
+    \node[below right=-1pt] at (A) {$A$}; \node[below right=-1pt] at (B) {$B$};
+    \draw[fleche tension] ($(s)+(0,-1.2)$) -- ($(s)+(0,-0.15)$) node[midway, right] {$s$};
+\end{tikzpicture}

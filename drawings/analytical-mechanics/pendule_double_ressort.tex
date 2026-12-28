@@ -1,0 +1,39 @@
+% Masse M entre deux ressorts, sur l'axe Ox ; pendule de longueur l et de masse m accroché à M
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin,
+    ressort/.style={thick, decorate, decoration={zigzag, segment length=#1, amplitude=2.6mm, pre length=4mm, post length=4mm}}]
+    \pgfmathsetmacro{\angT}{43}\pgfmathsetmacro{\Lp}{2.8}\pgfmathsetmacro{\xM}{-1.55}% angle, longueur du pendule, abscisse de M
+    \pgfmathsetmacro{\demi}{0.75}\pgfmathsetmacro{\rb}{0.32}\pgfmathsetmacro{\ecart}{2.05}% demi-côté de M, rayon de m, écart de la cote
+    \coordinate (O) at (0,0); \coordinate (M) at (\xM,0);
+    \coordinate (m) at ($(M)+(-90+\angT:\Lp)$);
+    % repère
+    \draw[aide] (0.8,0) -- (4.7,0);\draw[thin, dashed, ->] (5.1,0) -- (6.2,0) node[right] {$\hat{x}$};
+    \draw[thin, dashed, ->] (O) -- (0,1.65) node[above] {$\hat{y}$};
+    % murs et ressorts, tous deux étirés
+    \Hachures{(-5.6,1.1)}{(-5.6,-1.1)}\draw[very thick] (-5.6,1.1) -- (-5.6,-1.1);
+    \Hachures{(5.1,-1.1)}{(5.1,1.1)}\draw[very thick] (5.1,-1.1) -- (5.1,1.1);
+    \draw[ressort=5.5mm] (-5.6,0) -- (\xM-\demi,0);
+    \draw[thick] (\xM+\demi,0) -- (0.4,0); \draw[ressort=8.5mm] (0.4,0) -- (5.1,0);
+    \node[below] at (-3.95,-0.4) {$k_1$}; \node[below] at (2.75,-0.4) {$k_2$};
+    \fill (O) circle[radius=0.07] node[below=3pt] {$O$};
+    % masse M, verticale, angle
+    \draw[matiere] (\xM-\demi,-\demi) rectangle (\xM+\demi,\demi);
+    \node at (\xM-0.4,0.42) {$M$};
+    \draw[aide] (M) -- ($(M)+(0,-2.05)$);
+    \draw[thin, <->] ($(M)+(-90:1.6)$) arc[start angle=-90, end angle=-90+\angT, radius=1.6];
+    \node at ($(M)+(-90+0.5*\angT:1.3)$) {$\theta$};
+    % pendule : pivot au centre de M
+    \draw[line width=1.6pt] (M) -- (m);
+    \draw[thick, fill=white] (M) circle[radius=0.09];
+    \draw[thick, fill=dzMatiereDeux] (m) circle[radius=\rb]; \node at (m) {$m$};
+    \draw[thin, ->] ($(m)+(-90+\angT:\rb)$) -- ++(-90+\angT:0.75) node[below right=-1pt] {$\hat{r}$};
+    \draw[thin, ->] ($(m)+(\angT:\rb)$) -- ++(\angT:0.75) node[above right=-1pt] {$\hat{\theta}$};
+    % cote de la longueur, parallèle à la tige
+    \draw[aide] ($(M)+(180+\angT:1.1)$) -- ($(M)+(180+\angT:\ecart+0.12)$) ($(m)+(180+\angT:\rb)$) -- ($(m)+(180+\angT:\ecart+0.12)$);
+    \draw[cote] ($(M)+(180+\angT:\ecart)$) -- ($(m)+(180+\angT:\ecart)$) node[midway, below left=1pt] {$\ell$};
+    % forces : rappels des ressorts sur M, poids de m
+    \draw[vecteur, dzDeux] (\xM-\demi,0.52) -- ++(-1.7,0) node[midway, above=4pt] {$\overrightarrow{R}_1$};
+    \draw[vecteur, dzDeux] (\xM+\demi,0.52) -- ++(2.3,0) node[pos=0.72, above=4pt] {$\overrightarrow{R}_2$};
+    \draw[vecteur, dzDeux] ($(m)+(0,-\rb)$) -- ++(0,-1.3) node[pos=0.72, left=4pt] {$\overrightarrow{P}$};
+\end{tikzpicture}

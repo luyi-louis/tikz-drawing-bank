@@ -1,0 +1,9 @@
+% Suites monotones d'événements : réunion d'une suite croissante, intersection d'une suite décroissante (en magenta)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \foreach \r/\k in {1.15/10, 0.9/20, 0.65/32, 0.4/46} {\draw[trait, fill=dzUn!\k] (0,0) ellipse (\r*1.02 and \r*0.8); \draw[trait, fill=dzDeux!\k] (2.8,0) ellipse (\r*1.02 and \r*0.8);}
+  \draw[trait, dashed, dzTrois] (0,0) ellipse (1.36 and 1.08); \draw[trait, fill=dzTrois!35] (2.8,0) ellipse (0.2 and 0.15);
+  \node[font=\footnotesize] at (0,0) {$A_0$}; \draw[thin, ->] (0.3,0.02) -- (1.12,0.02); \draw[thin, ->] (3.9,0.02) -- (3.08,0.02);
+  \node[anchor=north] at (0,-1.15) {$\bigcup A_n$}; \node[anchor=north] at (2.8,-1.15) {$\bigcap A_n$}; \node[anchor=south] at (0,1.12) {croissante}; \node[anchor=south] at (2.8,1.12) {décroissante};
+\end{tikzpicture}

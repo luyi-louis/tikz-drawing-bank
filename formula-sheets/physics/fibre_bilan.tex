@@ -1,0 +1,14 @@
+% Bilan de puissance d'une liaison de 100 km : 0 dBm à l'émission, quatre raccords de 0,5 dB, fibre à 0,2 dB/km, seuil du récepteur à -28 dBm
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=1.05},
+    scale only axis, xlabel={Distance [km]}, ylabel={Puissance [dBm]}, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    width=6.15cm, height=3.80cm, xmin=0, xmax=110, ymin=-30, ymax=5, xtick distance=20, ytick distance=5, minor x tick num=3, minor y tick num=4]
+    \addplot[black, line width=1.2pt, forget plot] coordinates {(0.0000,0.0000) (0.0000,-0.5000) (33.0000,-7.1000) (33.0000,-7.6000) (66.0000,-14.2000) (66.0000,-14.7000) (100.0000,-21.5000) (100.0000,-22.0000)};
+    \draw[thin, dashed] (axis cs:0,-28) -- (axis cs:110,-28); \node[fill=white, inner sep=1.2pt] at (axis cs:30,-25.8) {seuil $-28$ dBm}; \draw[cote] (axis cs:104,-28) -- (axis cs:104,-22); \draw[thin, dashed] (axis cs:100,-22) -- (axis cs:107,-22); \node[left, fill=white, inner sep=1.2pt] at (axis cs:101,-24.6) {marge};
+  \end{axis}
+\end{tikzpicture}

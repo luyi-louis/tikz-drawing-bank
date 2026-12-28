@@ -1,0 +1,14 @@
+% Gain de l'instabilité de modulation pour deux puissances : 2|x| racine(P-x^2), maximum 2 gamma P
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.8},
+    scale only axis, xlabel={$\Omega/\Omega_c$ à $1\ \mathrm{W}$ [--]}, ylabel={Gain $g/2\gamma P$ à $1\ \mathrm W$ [--]}, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    width=6.15cm, height=3.80cm, xmin=-2, xmax=2, ymin=0, ymax=2.4, xtick distance=1, ytick distance=0.4, minor x tick num=4, minor y tick num=3, legend style={font=\footnotesize}, legend columns=2, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}]
+    \addplot[dzUn, line width=1.2pt] coordinates {(-1,0.000) (-0.99,0.279) (-0.98,0.390) (-0.95,0.593) (-0.92,0.721) (-0.88,0.836) (-0.83,0.926) (-0.8,0.960) (-0.77,0.983) (-0.74,0.995) (-0.71,1.000) (-0.68,0.997) (-0.65,0.988) (-0.62,0.973) (-0.58,0.945) (-0.51,0.877) (-0.43,0.776) (-0.34,0.639) (-0.25,0.484) (0,0.000) (0.16,0.316) (0.28,0.538) (0.38,0.703) (0.47,0.830) (0.55,0.919) (0.59,0.953) (0.63,0.979) (0.67,0.995) (0.7,1.000) (0.74,0.995) (0.77,0.983) (0.82,0.939) (0.87,0.858) (0.91,0.755) (0.94,0.641) (0.98,0.390) (0.99,0.279) (1,0.000)}; \addlegendentry{$P=1\ \mathrm W$}
+    \addplot[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt] coordinates {(-1.4142,0.000) (-1.4001,0.559) (-1.3859,0.780) (-1.3435,1.187) (-1.3011,1.442) (-1.2445,1.672) (-1.2162,1.755) (-1.1738,1.852) (-1.1314,1.920) (-1.0889,1.965) (-1.0465,1.991) (-1.0041,2.000) (-0.96167,1.994) (-0.91924,1.976) (-0.87681,1.946) (-0.82024,1.890) (-0.72125,1.755) (-0.60811,1.553) (-0.48083,1.279) (-0.35355,0.968) (-0.19799,0.554) (0,0.000) (0.22627,0.632) (0.39598,1.075) (0.5374,1.406) (0.66468,1.659) (0.77782,1.837) (0.83439,1.905) (0.89095,1.957) (0.94752,1.990) (0.98995,2.000) (1.0182,1.999) (1.0465,1.991) (1.0889,1.965) (1.1314,1.920) (1.1597,1.877) (1.2021,1.791) (1.2304,1.716) (1.2869,1.509) (1.3294,1.283) (1.3576,1.075) (1.3859,0.780) (1.4001,0.559) (1.4142,0.000)}; \addlegendentry{$P=2\ \mathrm W$}
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+% Trois premières zones de Brillouin d'un réseau carré ; en tirets, cercle de Fermi de deux électrons libres par maille
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{scope}[scale=1.0]
+  \fill[dzUn!35] (-1,-1) rectangle (1,1); \fill[dzDeux!45, rotate=0] (1,1) -- (2,0) -- (1,-1) -- cycle; \fill[dzMatiere, rotate=0] (1,1) -- (2,0) -- (2,1) -- cycle (1,-1) -- (2,0) -- (2,-1) -- cycle; \fill[dzDeux!45, rotate=90] (1,1) -- (2,0) -- (1,-1) -- cycle; \fill[dzMatiere, rotate=90] (1,1) -- (2,0) -- (2,1) -- cycle (1,-1) -- (2,0) -- (2,-1) -- cycle; \fill[dzDeux!45, rotate=180] (1,1) -- (2,0) -- (1,-1) -- cycle; \fill[dzMatiere, rotate=180] (1,1) -- (2,0) -- (2,1) -- cycle (1,-1) -- (2,0) -- (2,-1) -- cycle; \fill[dzDeux!45, rotate=270] (1,1) -- (2,0) -- (1,-1) -- cycle; \fill[dzMatiere, rotate=270] (1,1) -- (2,0) -- (2,1) -- cycle (1,-1) -- (2,0) -- (2,-1) -- cycle;
+  \draw[thin] (-2,-1) -- (2,-1) (-2,1) -- (2,1) (-1,-2) -- (-1,2) (1,-2) -- (1,2) (2,0) -- (0,2) -- (-2,0) -- (0,-2) -- cycle (2,-1) -- (2,1) (-2,-1) -- (-2,1) (-1,2) -- (1,2) (-1,-2) -- (1,-2); \draw[trait] (-1,-1) rectangle (1,1);
+  \draw[thick, dzTrois, dashed] (0,0) circle (1.1284); \foreach \x in {-2,0,2} \foreach \y in {-2,0,2} \fill (\x,\y) circle (1.6pt); \draw[axe] (0,0) -- (2.55,0) node[right] {$k_x$}; \draw[axe] (0,0) -- (0,2.55) node[above] {$k_y$};
+  \node[fill=dzUn!35, inner sep=1pt] at (-0.45,-0.45) {1}; \node[fill=dzDeux!45, inner sep=1pt] at (-1.55,0) {2}; \node[inner sep=1pt] at (-1.72,-0.66) {3}; \draw[cote] (-1,-2.3) -- (1,-2.3) node[midway, below] {$2\pi/a$}; \end{scope}
+\end{tikzpicture}

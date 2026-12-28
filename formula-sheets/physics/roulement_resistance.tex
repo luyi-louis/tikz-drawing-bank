@@ -1,0 +1,9 @@
+% Roue qui s'enfonce : pressions plus fortes à l'avant, réaction décalée de delta, de composantes N et T = F
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\R}{1.4}\pgfmathsetmacro{\u}{40}\pgfmathsetmacro{\w}{22}
+  \draw[trait, fill=dzMatiere] (-2.3,{-\R*cos(\w)}) -- ({-\R*sin(\w)},{-\R*cos(\w)}) arc[start angle=-90-\w, end angle=-90+\u, radius=\R] -- (2.5,{-\R*cos(\u)}) -- (2.5,-1.95) -- (-2.3,-1.95) -- cycle; \draw[trait, fill=white] (0,0) circle (\R); \fill (0,0) circle (1.6pt); \draw[axe optique] (0,0) -- (0,-1.95);
+  \foreach \t/\l in {-16/0.2,-9/0.34,8/0.62,16/0.7,24/0.62,32/0.36} {\draw[thin, dzUn, ->] (-90+\t:\R) -- (-90+\t:\R-\l);}
+  \draw[vecteur, dzTrois] (0,0) -- (0,-1.15) node[pos=0.6, left, inner sep=3pt] {$\vv P$}; \draw[vecteur, dzDeux] (0.32,{-sqrt(\R^2-0.32^2)}) -- (0.32,-0.21) node[pos=0.78, right, inner sep=3pt] {$\vv N$}; \draw[vecteur, dzDeux] (0.32,-1.62) -- (-0.68,-1.62) node[left, inner sep=3pt] {$\vv T$}; \draw[thin] (0.32,-1.4) -- (0.32,-2.3) (0,-1.95) -- (0,-2.3); \draw[thin, ->] (-0.45,-2.2) -- (0,-2.2); \draw[thin, ->] (0.77,-2.2) -- (0.32,-2.2) node[pos=0, right, inner sep=2pt] {$\delta$}; \draw[vecteur] (0,0) -- (-0,0) ++(0,0) -- (1.0,0) node[above, inner sep=3pt] {$\vv F$}; \draw[thick, ->] (120:0.85) arc[start angle=120, end angle=60, radius=0.85]; \node at (0,1.1) {$\omega$}; \draw[vecteur, dzAide] (1.55,0.95) -- (2.35,0.95) node[above, inner sep=3pt, pos=0.5] {$\vv v$};
+\end{tikzpicture}

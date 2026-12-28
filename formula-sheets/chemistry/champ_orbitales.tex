@@ -1,0 +1,40 @@
+% Orbitales d face aux ligands d'un octaèdre, points : eg pointe vers eux, t2g passe entre eux
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thin] (-1.100,0) -- (1.100,0) (0.000,-1.1) -- (0.000,1.1);
+  \draw[thick, fill=dzUn!30] (0.000,0.000) .. controls (0.414,0.270) and (0.920,0.378) .. (0.920,0.000) .. controls (0.920,-0.378) and (0.414,-0.270) .. (0.000,0.000) -- cycle;
+  \draw[thick, fill=white] (0.000,0.000) .. controls (-0.270,0.414) and (-0.378,0.920) .. (0.000,0.920) .. controls (0.378,0.920) and (0.270,0.414) .. (0.000,0.000) -- cycle;
+  \draw[thick, fill=dzUn!30] (0.000,0.000) .. controls (-0.414,-0.270) and (-0.920,-0.378) .. (-0.920,0.000) .. controls (-0.920,0.378) and (-0.414,0.270) .. (0.000,0.000) -- cycle;
+  \draw[thick, fill=white] (0.000,0.000) .. controls (0.270,-0.414) and (0.378,-0.920) .. (-0.000,-0.920) .. controls (-0.378,-0.920) and (-0.270,-0.414) .. (0.000,0.000) -- cycle;
+  \fill[dzTrois] (1.100,0.000) circle (.09);
+  \fill[dzTrois] (0.000,1.100) circle (.09);
+  \fill[dzTrois] (-1.100,0.000) circle (.09);
+  \fill[dzTrois] (-0.000,-1.100) circle (.09);
+  \node[inner sep=0pt] at (0.000,-1.500) {$d_{x^2-y^2}$};
+  \node[inner sep=0pt] at (0.000,-1.900) {$e_g$};
+  \node[inner sep=0pt] at (1.220,-2.350) {\footnotesize vers les ligands};
+  \draw[thin] (1.350,0) -- (3.550,0) (2.450,-1.1) -- (2.450,1.1);
+  \draw[thick, fill=dzUn!30] (2.450,0.000) .. controls (2.180,0.423) and (2.072,0.940) .. (2.450,0.940) .. controls (2.828,0.940) and (2.720,0.423) .. (2.450,0.000) -- cycle;
+  \draw[thick, fill=dzUn!30] (2.450,0.000) .. controls (2.720,-0.423) and (2.828,-0.940) .. (2.450,-0.940) .. controls (2.072,-0.940) and (2.180,-0.423) .. (2.450,0.000) -- cycle;
+  \draw[thick, fill=white] (2.450,0) ellipse[x radius=.42, y radius=.11];
+  \fill[dzTrois] (3.550,0.000) circle (.09);
+  \fill[dzTrois] (2.450,1.100) circle (.09);
+  \fill[dzTrois] (1.350,0.000) circle (.09);
+  \fill[dzTrois] (2.450,-1.100) circle (.09);
+  \node[inner sep=0pt] at (2.450,-1.500) {$d_{z^2}$};
+  \node[inner sep=0pt] at (2.450,-1.900) {$e_g$};
+  \draw[thin] (3.800,0) -- (6.000,0) (4.900,-1.1) -- (4.900,1.1);
+  \draw[thick, fill=dzUn!30] (4.900,0.000) .. controls (5.002,0.484) and (5.283,0.918) .. (5.551,0.651) .. controls (5.818,0.383) and (5.384,0.102) .. (4.900,0.000) -- cycle;
+  \draw[thick, fill=white] (4.900,0.000) .. controls (4.416,0.102) and (3.982,0.383) .. (4.249,0.651) .. controls (4.517,0.918) and (4.798,0.484) .. (4.900,0.000) -- cycle;
+  \draw[thick, fill=dzUn!30] (4.900,0.000) .. controls (4.798,-0.484) and (4.517,-0.918) .. (4.249,-0.651) .. controls (3.982,-0.383) and (4.416,-0.102) .. (4.900,0.000) -- cycle;
+  \draw[thick, fill=white] (4.900,0.000) .. controls (5.384,-0.102) and (5.818,-0.383) .. (5.551,-0.651) .. controls (5.283,-0.918) and (5.002,-0.484) .. (4.900,0.000) -- cycle;
+  \fill[dzTrois] (6.000,0.000) circle (.09);
+  \fill[dzTrois] (4.900,1.100) circle (.09);
+  \fill[dzTrois] (3.800,0.000) circle (.09);
+  \fill[dzTrois] (4.900,-1.100) circle (.09);
+  \node[inner sep=0pt] at (4.900,-1.500) {$d_{xy}$, $d_{xz}$, $d_{yz}$};
+  \node[inner sep=0pt] at (4.900,-1.900) {$t_{2g}$};
+  \node[inner sep=0pt] at (4.900,-2.350) {\footnotesize entre les ligands};
+\end{tikzpicture}

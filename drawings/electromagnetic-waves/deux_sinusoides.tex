@@ -1,0 +1,13 @@
+% Deux sinusoïdes de fréquences voisines : cos(x) et cos(1,2 x)
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \begin{axis}[graphetechnique, scale only axis, width=13.6cm, height=3.6cm, xmin=-35, xmax=35, ymin=-1.25, ymax=2.25,
+        xtick={-30,-20,...,30}, ytick={-1,0,1,2}, minor x tick num=4, minor y tick num=4,
+        xlabel={Phase $x$ [rad]}, ylabel={Amplitude $s/S_o$ [–]},
+        legend style={at={(0.01,0.96)}, anchor=north west, legend columns=2}]
+        \addplot[courbea, domain=-35:35, samples=421] {cos(deg(x))};
+        \addplot[courbeb, domain=-35:35, samples=421] {cos(deg(1.2*x))};
+        \legend{$\cos(x)$,$\cos(1{,}2x)$}
+    \end{axis}
+\end{tikzpicture}

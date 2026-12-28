@@ -1,0 +1,14 @@
+% Anneaux d'un Michelson en lame d'air, lampe à sodium : raies 589,0 et 589,6 nm, e = 0,868 mm (ordres 2948 et 2945 au centre), D = 1 m
+% Copyright 2018-2026 ℓouis ; calculé avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % carte de l'intensité : disques emboîtés, un tous les 0,25 mm ; somme des deux raies, phases 180 (e / lambda) (R / D)^2 degrés
+    \begin{scope}[x=0.055cm, y=0.055cm]
+        \clip (-50,-50) rectangle (50,50);
+        \foreach \R in {71,70.75,...,0.25} {
+            \pgfmathtruncatemacro{\I}{50*cos(0.265320*(\R-0.125)^2)^2+50*cos(0.265050*(\R-0.125)^2)^2}
+            \fill[white!\I!black] (0,0) circle[radius=\R];}
+    \end{scope}
+    \begin{axis}[graphetechnique, scale only axis, width=5.5cm, height=5.5cm, at={(0,0)}, anchor=center, grid=none, tick align=outside, tick pos=left, xmin=-50, xmax=50, ymin=-50, ymax=50, xtick distance=25, ytick distance=25,
+        xlabel={Position $x$ [mm]}, ylabel={Position $y$ [mm]}] \end{axis}
+\end{tikzpicture}

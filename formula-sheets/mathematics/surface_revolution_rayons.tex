@@ -1,0 +1,8 @@
+% Méridien d'un ellipsoïde de révolution : 1/kappa_1 rayon de courbure du méridien, 1/kappa_2 longueur de la normale jusqu'à l'axe
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe optique] (0,-1.75) -- (0,1.75); \draw[axe] (0,1.75) -- (0,2.2) node[left] {$z$}; \draw[trait] (0,0) ellipse[x radius=1.9, y radius=1.25]; \draw[aide] (1.497,0.770) -- (0,0.770) node[midway, above, inner sep=2pt, black] {$r$};
+  \draw[thick] (1.497,0.770) -- (0.000,-1.008); \draw[aide] (0.527,-0.382) circle[radius=1.506]; \draw[cote, dzUn] (1.627,0.660) -- (0.657,-0.492) node[midway, below right, inner sep=1pt] {$\frac{1}{\kappa_1}$}; \draw[cote, dzDeux] (1.367,0.879) -- (-0.130,-0.899) node[pos=0.62, above left, inner sep=1pt] {$\frac{1}{\kappa_2}$};
+  \node[point] at (1.497,0.770) {}; \node[above right, inner sep=2pt] at (1.497,0.770) {$M$}; \node[point, dzUn] at (0.527,-0.382) {}; \node[point, dzDeux] at (0.000,-1.008) {};
+\end{tikzpicture}

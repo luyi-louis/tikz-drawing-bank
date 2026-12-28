@@ -1,0 +1,7 @@
+% Corps qui flotte, immergé à 60 pour cent : poussée au centre du volume immergé, poids au centre d'inertie
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\fill[dzUn!14] (-2.4,-1.9) rectangle (2.4,0); \draw[trait, dzUn] (-2.4,0) -- (2.4,0); \draw[trait, fill=dzMatiere] (-1,-1.02) rectangle (1,0.68); \draw[aide] (-1,0) -- (1,0); \fill[pattern=north east lines, pattern color=dzUn!45] (-1,-1.02) rectangle (1,0);
+  \draw[vecteur, dzTrois] (0,-0.17) -- (0,-1.67) node[right, inner sep=4pt] {$m\,\vv g$}; \draw[vecteur, dzUn] (0,-0.51) ++(0.09,0) -- ++(0,1.5) node[right, inner sep=4pt] {$\vv\Pi$}; \fill (0,-0.17) circle (1.8pt); \node[left, inner sep=4pt] at (0,-0.17) {$G$}; \fill[dzUn] (0.09,-0.51) circle (1.8pt); \node[fill=white, inner sep=1.5pt] at (-0.62,-0.72) {$V$}; \node at (-1.8,-1.55) {$\rho_f$}; \node at (-0.7,0.38) {$\rho_s$};
+\end{tikzpicture}

@@ -1,0 +1,7 @@
+% Ligne de charge entre deux réservoirs : pertes régulières le long de la conduite, singulières à l'entrée, à la vanne et à la sortie
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\fill[dzUn!14] (0,0) rectangle (0.95,2.9) (4.75,0) rectangle (5.6,0.95); \draw[trait, dzUn] (0,2.9) -- (0.95,2.9) (4.75,0.95) -- (5.6,0.95); \fill[dzUn!14] (0.95,0.2) rectangle (4.75,0.42); \draw[trait] (0,3.3) -- (0,0) -- (0.95,0) -- (0.95,0.2) -- (4.75,0.2) -- (4.75,0) -- (5.6,0) -- (5.6,3.3) (0.95,3.3) -- (0.95,0.42) -- (4.75,0.42) -- (4.75,1.4); \draw[trait, fill=white] (2.65,0.13) -- (3.05,0.49) -- (3.05,0.13) -- (2.65,0.49) -- cycle; \draw[vecteur, dzUn] (1.35,0.31) -- (2.15,0.31);
+  \draw[rayon trois] (0.95,2.9) -- (0.95,2.75) -- (2.85,2.25) -- (2.85,1.75) -- (4.75,1.25) -- (4.75,0.95); \draw[rayon deux, dashed] (0.95,2.45) -- (2.85,1.95) -- (2.85,1.45) -- (4.75,0.95); \draw[aide] (0.95,2.9) -- (4.75,2.9); \Cote[right]{(4.25,1.38)}{(4.25,2.9)}{$h_\eta$} \node[dzTrois, above, inner sep=3pt] at (3.5,1.62) {charge}; \node[dzDeux, below, inner sep=3pt] at (1.7,2.0) {$\frac{p}{\rho g}+z$};
+\end{tikzpicture}

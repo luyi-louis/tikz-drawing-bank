@@ -1,0 +1,12 @@
+% Méthode de Bessel : D = 5, f' = 1,05, deux positions de la lentille distantes de d = 2 donnent une image nette
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\D}{5.0}\pgfmathsetmacro{\f}{1.05}\pgfmathsetmacro{\d}{sqrt(\D*\D-4*\f*\D)}\pgfmathsetmacro{\xa}{(\D-\d)/2}\pgfmathsetmacro{\xb}{(\D+\d)/2}\pgfmathsetmacro{\h}{0.62}
+  \pgfmathsetmacro{\ya}{-\xb/\xa*\h}\pgfmathsetmacro{\yb}{-\xa/\xb*\h}
+  \draw[axe optique] (-0.3,0) -- (\D+0.4,0); \LentilleConvergente{(\xa,0)}{0.95} \begin{scope}[black!55] \LentilleConvergente{(\xb,0)}{0.95} \end{scope}
+  \draw[rayon, fleche=0.35] (0,\h) -- (\D,\ya); \draw[rayon] (0,\h) -- (\xa,\h) -- (\D,\ya); \draw[rayon deux, fleche=0.7] (0,\h) -- (\D,\yb); \draw[rayon deux] (0,\h) -- (\xb,\h) -- (\D,\yb);
+  \draw[very thick] (\D,-1.75) -- (\D,1.0); \draw[vecteur] (0,0) -- (0,\h); \draw[vecteur, dzUn] (\D+0.08,0) -- (\D+0.08,\ya); \draw[vecteur, dzDeux] (\D-0.08,0) -- (\D-0.08,\yb);
+  \node[below] at (0,0) {$A$}; \node[above] at (0,\h) {$B$}; \node[above] at (\xa,0.95) {$O_1$}; \node[above] at (\xb,0.95) {$O_2$}; \node[above] at (\D,1.0) {écran};
+  \draw[cote] (\xa,-1.75) -- (\xb,-1.75) node[midway, below] {$d$}; \draw[cote] (0,-2.3) -- (\D,-2.3) node[midway, below] {$D$};
+\end{tikzpicture}

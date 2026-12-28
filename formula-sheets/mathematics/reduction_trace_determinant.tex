@@ -1,0 +1,16 @@
+% Matrice réelle de taille 2 : nature des valeurs propres dans le plan (trace, déterminant), parabole det = tr^2/4
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both, axis on top=false,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    scale only axis, xlabel={$\operatorname{tr}M$ [--]}, ylabel={$\det M$ [--]}, xlabel style={yshift=1mm}, ylabel style={yshift=-2mm},
+    width=7.12cm, height=4.40cm, xmin=-4, xmax=4, ymin=-3, ymax=5, xtick distance=2, ytick={-2,0,2,4}, minor x tick num=3, minor y tick num=3]
+    \draw[black, line width=0.6pt] (axis cs:-4,0) -- (axis cs:4,0) (axis cs:0,-3) -- (axis cs:0,5);
+    \addplot[dzUn, line width=1.2pt, domain=-4:4, samples=81] {x^2/4};
+    \node[fill=white, inner sep=1.5pt, font=\small] at (axis cs:0,3.4) {$\Delta<0$}; \node[fill=white, inner sep=1.5pt, font=\small] at (axis cs:0,2.35) {$\rho\,\mathrm{e}^{\pm\mathrm{i}\theta}$};
+    \node[fill=white, inner sep=1.5pt, font=\small] at (axis cs:0,-1.1) {$\Delta>0$}; \node[fill=white, inner sep=1.5pt, font=\small] at (axis cs:0,-2.1) {$\lambda_1\neq\lambda_2$ réelles};
+    \draw[thin] (axis cs:2.6,1.69) -- (axis cs:2.75,0.95); \node[fill=white, inner sep=1.5pt, font=\small, text=dzUn] at (axis cs:2.75,0.62) {$\Delta=0$};
+  \end{axis}
+\end{tikzpicture}

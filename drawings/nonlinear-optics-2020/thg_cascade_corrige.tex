@@ -1,0 +1,11 @@
+% Troisième harmonique par deux cristaux d'ordre 2 : doublage de type I, puis somme de fréquences de type II ; polarisations
+% Copyright 2020-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw[axe optique, ->] (0,0) -- (11.6,0) node[right] {$z$};
+    \foreach \x in {3,8} {\draw[matiere] (\x-0.7,-0.65) rectangle (\x+0.7,0.65); \node[fill=dzMatiere, inner sep=1pt] at (\x,0) {$\chi^{(2)}$};}
+    \draw[vecteur, <->, dzTrois] (1,-0.6) -- (1,0.6) node[above] {$\omega$};
+    \draw[vecteur, <->, dzTrois] (5,-0.6) -- (5,0.6) node[above] {$\omega$};
+    \VersNous[dzQuatre]{(6,0)} \node[dzQuatre, above] at (6,0.6) {$2\cdot\omega$};
+    \draw[vecteur, <->, dzUn] (10.2,-0.6) -- (10.2,0.6) node[above] {$3\cdot\omega$};
+\end{tikzpicture}

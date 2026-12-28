@@ -1,0 +1,14 @@
+% Plan tangent en M0 et vecteur normal n = (-f_x, -f_y, 1) ; z = 1,9 - 0,35 (x^2 + y^2), M0 = (0,7 ; 0,3)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\xo}{0.7}\pgfmathsetmacro{\yo}{0.3}\pgfmathsetmacro{\zo}{1.9-0.35*(\xo*\xo+\yo*\yo)}\pgfmathsetmacro{\p}{-0.7*\xo}\pgfmathsetmacro{\q}{-0.7*\yo}
+  \begin{axis}[axis lines=none, clip=false, trig format plots=rad, scale only axis, view={125}{20}, unit vector ratio=1 1 1, width=5.2cm, height=4.6cm, xmin=-2, xmax=2, ymin=-2, ymax=2, zmin=0, zmax=3]
+    \draw[axe] (axis cs:0,0,0) -- (axis cs:2.6,0,0) node[left] {$x$}; \draw[axe] (axis cs:0,0,0) -- (axis cs:0,2.4,0) node[right] {$y$};
+    \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!70, line width=0.25pt, domain=-1.5:1.5, y domain=-1.5:1.5, samples=16] {1.9-0.35*(x^2+y^2)};
+    \draw[axe] (axis cs:0,0,1.9) -- (axis cs:0,0,3.1) node[left] {$z$};
+    \addplot3[surf, shader=faceted, fill=dzDeux!35, fill opacity=0.6, faceted color=dzDeux, line width=0.6pt, domain=-0.2:1.6, y domain=-0.6:1.2, samples=2] {\zo+\p*(x-\xo)+\q*(y-\yo)};
+    \draw[vecteur, dzTrois] (axis cs:\xo,\yo,\zo) -- (axis cs:{\xo-1.65*\p},{\yo-1.65*\q},{\zo+1.65}) node[left, inner sep=2pt] {$\overrightarrow{n}$};
+    \node[point] at (axis cs:\xo,\yo,\zo) {}; \node[anchor=north, inner sep=1pt, yshift=-2pt, fill=white, fill opacity=0.75, text opacity=1] at (axis cs:\xo,\yo,\zo) {$M_0$};
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,17 @@
+% Rayon avant et après une lentille mince
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe optique] (-1.8,0) -- (2.2,0);
+  \LentilleConvergente{(0,0)}{1.1}
+  \draw[aide] (0.000,0.600) -- (1.700,0.600);
+  \draw[aide] (-1.700,0.175) -- (-0.600,0.175);
+  \draw[rayon, fleche=0.55] (-1.700,0.175) -- (0.000,0.600);
+  \draw[rayon, fleche=0.55] (0.000,0.600) -- (2.100,-0.030);
+  \draw[cote] (-.12,0) -- (-.12,.57) node[midway, left, inner sep=2pt] {$y$};
+  \draw[thin] (-0.900,0.175) arc[start angle=0.00, end angle=14.04, radius=0.8];
+  \node[inner sep=2pt] at (-0.707,0.297) {$\theta$};
+  \draw[thin] (1.054,0.284) arc[start angle=-16.70, end angle=0.00, radius=1.1];
+  \node[inner sep=2pt] at (1.306,0.408) {$\theta'$};
+\end{tikzpicture}

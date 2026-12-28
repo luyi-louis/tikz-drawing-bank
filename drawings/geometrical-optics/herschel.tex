@@ -1,0 +1,32 @@
+% Condition de Herschel : objet AB et image A'B' le long de l'axe, H et H' pieds des perpendiculaires aux rayons
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % faces de S : cercles de rayon 6, sommets en 4,4 et 7,6 ; I et K à la hauteur h
+    \pgfmathsetmacro\h{1.7}\pgfmathsetmacro\Rf{6}\pgfmathsetmacro\Xg{4.4}\pgfmathsetmacro\Xd{7.6}
+    \pgfmathsetmacro\Xi{\Xg+\Rf-sqrt(\Rf*\Rf-\h*\h)}\pgfmathsetmacro\Xk{\Xd-\Rf+sqrt(\Rf*\Rf-\h*\h)}\pgfmathsetmacro\T{asin(2.3/\Rf)}
+    % u en B et u' en B' ; n BA sin^2(u/2) = n' B'A' sin^2(u'/2), tracé pour n = n' : l'image garde le sens de l'objet
+    \pgfmathsetmacro\Xb{0.4}\pgfmathsetmacro\Xbp{10.6}\pgfmathsetmacro\L{1.5}
+    \pgfmathsetmacro\u{atan(\h/(\Xi-\Xb))}\pgfmathsetmacro\up{atan(\h/(\Xbp-\Xk))}\pgfmathsetmacro\Lp{\L*(sin(\u/2)/sin(\up/2))^2}
+    \coordinate (B) at (\Xb,0); \coordinate (A) at (\Xb+\L,0); \coordinate (I) at (\Xi,\h);
+    \coordinate (K) at (\Xk,\h); \coordinate (Bp) at (\Xbp,0); \coordinate (Ap) at (\Xbp+\Lp,0);
+    \coordinate (H) at ($(B)!(A)!(I)$); \coordinate (Hp) at ($(K)!(Ap)!(Bp)$);
+    \fill[dzMatiere] ($(\Xg+\Rf,0)+(180-\T:\Rf)$) arc[start angle=180-\T, end angle=180+\T, radius=\Rf] -- ($(\Xd-\Rf,0)+(-\T:\Rf)$) arc[start angle=-\T, end angle=\T, radius=\Rf] -- cycle;
+    \draw[axe optique, ->] (-0.3,0) -- (13.6,0);
+    \draw[very thick] ($(\Xg+\Rf,0)+(180-\T:\Rf)$) arc[start angle=180-\T, end angle=180+\T, radius=\Rf];
+    \draw[very thick] ($(\Xd-\Rf,0)+(-\T:\Rf)$) arc[start angle=-\T, end angle=\T, radius=\Rf];
+    \draw[aide] ($(A)!-0.4!(H)$) -- ($(A)!1.5!(H)$); \draw[aide] ($(Ap)!-0.6!(Hp)$) -- ($(Ap)!1.4!(Hp)$);
+    \pic[draw, thin, angle radius=1.6mm] {right angle=A--H--I}; \pic[draw, thin, angle radius=1.6mm] {right angle=Ap--Hp--K};
+    \draw[ultra thick] (B) -- (A) (Bp) -- (Ap);
+    \draw[rayon, fleche=0.33] (A) -- (I); \draw[rayon deux, fleche=0.52] (B) -- (I);
+    \draw[rayon, fleche=0.45] (K) -- (Ap); \draw[rayon, ->] (Ap) -- ($(K)!1.4!(Ap)$);
+    \draw[rayon deux, fleche=0.4] (K) -- (Bp); \draw[rayon deux, ->] (Bp) -- ($(K)!1.65!(Bp)$);
+    \pic[draw, thin, ->, angle radius=32mm] {angle=A--B--I}; \node at ($(B)+(6:29.8mm)$) {$u$};
+    \pic[draw, thin, <-, angle radius=14mm, angle eccentricity=0.82, "$u'$"] {angle=K--Bp--A};
+    \foreach \p in {A,B,I,K,Ap,Bp,H,Hp} \node[point] at (\p) {};
+    \node[below=2pt] at (A) {A}; \node[below=2pt] at (B) {B}; \node[above left=1pt and 0pt] at (H) {H};
+    \node[above left] at (I) {I}; \node[above right] at (K) {K};
+    \node[above right=0pt and 1pt] at (Ap) {$\mathrm{A'}$}; \node[below left=0pt and 0pt] at (Bp) {$\mathrm{B'}$}; \node[below left=-1pt and 2pt] at (Hp) {$\mathrm{H'}$};
+    \node[font=\large] at (6,0.75) {S};
+    \Milieu{(1.4,2.1)}{$n$} \Milieu{(10.6,2.1)}{$n'$}
+\end{tikzpicture}

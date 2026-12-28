@@ -1,0 +1,17 @@
+% Domaines d'emploi des interrupteurs commandés selon la fréquence de découpage et la puissance, ordres de grandeur
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{axis}[scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad,
+    width=7.77cm, height=4.80cm, xmode=log, ymode=log, xmin=10, xmax=1e7, ymin=10, ymax=1e9, xtick={10,1e2,1e3,1e4,1e5,1e6,1e7}, ytick={10,1e2,1e3,1e4,1e5,1e6,1e7,1e8,1e9}, xlabel={$f$ [Hz]}, ylabel={$P$ [W]}]
+    \draw[black!55, line width=1.2pt, fill=black!55, fill opacity=0.12] (axis cs:10,10000) -- (axis cs:10,1e+08) -- (axis cs:300,1e+08) -- (axis cs:1000,1e+06) -- (axis cs:1000,10000) -- cycle; \node[black!55, font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:75,3e+06) {thyristor};
+    \draw[dzUn, line width=1.2pt, fill=dzUn, fill opacity=0.12] (axis cs:1000,1000) -- (axis cs:1000,2e+07) -- (axis cs:3000,1e+07) -- (axis cs:50000,100000) -- (axis cs:50000,1000) -- cycle; \node[dzUn, font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:3200,30000) {IGBT};
+    \draw[dzTrois, line width=1.2pt, fill=dzTrois, fill opacity=0.12] (axis cs:10000,1000) -- (axis cs:10000,1e+06) -- (axis cs:50000,1e+06) -- (axis cs:500000,10000) -- (axis cs:500000,1000) -- cycle; \node[dzTrois, font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:120000,30000) {SiC};
+    \draw[dzDeux, line width=1.2pt, fill=dzDeux, fill opacity=0.12] (axis cs:10000,10) -- (axis cs:10000,10000) -- (axis cs:200000,10000) -- (axis cs:1e+06,1000) -- (axis cs:1e+06,10) -- cycle; \node[dzDeux, font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:30000,100) {MOS};
+    \draw[dzQuatre, line width=1.2pt, fill=dzQuatre, fill opacity=0.12] (axis cs:100000,10) -- (axis cs:100000,10000) -- (axis cs:500000,10000) -- (axis cs:1e+07,300) -- (axis cs:1e+07,10) -- cycle; \node[dzQuatre, font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:4e+06,100) {GaN};
+  \end{axis}
+\end{tikzpicture}

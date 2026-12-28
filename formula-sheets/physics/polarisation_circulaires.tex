@@ -1,0 +1,16 @@
+% Rectiligne vue comme somme de deux circulaires ; dans un milieu dextrogyre la gauche prend du retard et le plan tourne à droite de l'angle alpha
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[xshift=0cm]
+    \draw[axe] (-1.2,0) -- (1.75,0) node[below, inner sep=2pt] {$x$}; \draw[thin, dzAide] (0,0) circle (0.85); \draw[aide] (0.488,-0.696) -- (0.975,0.000) -- (0.488,0.696);
+    \draw[vecteur, dzUn] (0,0) -- (0.488,-0.696) node[below, inner sep=3pt] {$\vv{E_d}$}; \draw[vecteur, dzDeux] (0,0) -- (0.488,0.696) node[above right=-1pt and -2pt] {$\vv{E_g}$}; \draw[vecteur, dzTrois] (0,0) -- (0.975,0.000) node[pos=1, below right=-1pt and -5pt] {$\vv{E}$};
+    \node at (0,-1.55) {entrée};
+  \end{scope}
+  \begin{scope}[xshift=3.5cm]
+    \draw[axe] (-1.2,0) -- (1.75,0) node[below, inner sep=2pt] {$x$}; \draw[thin, dzAide] (0,0) circle (0.85); \draw[aide] (0.488,-0.696) -- (1.309,-0.476) -- (0.821,0.220);
+    \draw[vecteur, dzUn] (0,0) -- (0.488,-0.696) node[below, inner sep=3pt] {$\vv{E_d}$}; \draw[vecteur, dzDeux] (0,0) -- (0.821,0.220) node[above right=-1pt and -2pt] {$\vv{E_g}$}; \draw[vecteur, dzTrois] (0,0) -- (1.309,-0.476) node[pos=1, below right=-1pt and -5pt] {$\vv{E}$};
+    \node at (0,-1.55) {sortie};
+  \end{scope}
+  \draw[thin, ->] (4.55,0) arc[start angle=0, end angle=-20, radius=1.05]; \node[inner sep=0pt] at (4.93,-0.17) {$\alpha$};
+\end{tikzpicture}

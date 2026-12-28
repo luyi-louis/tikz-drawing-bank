@@ -1,0 +1,7 @@
+% Hélice : M' tangent, M'' horizontal jusqu'à l'axe, M' vectoriel M'' perpendiculaire aux deux
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-0.3420cm,-0.3520cm)}, y={(0.9397cm,-0.1281cm)}, z={(0cm,0.9272cm)}]
+  \draw[aide] (0,0,-0.9) -- (0,0,3.0); \draw[axe] (0,0,3.0) -- (0,0,3.4) node[left] {$z$}; \draw[trait] plot[domain=-130:490, samples=140] ({1.15*cos(\x)},{1.15*sin(\x)},{0.33*\x*pi/180});
+  \draw[vecteur, dzUn] (0.739,0.881,0.288) -- (-0.142,1.620,0.618) node[above right, inner sep=1pt] {$\vv{M'}$}; \draw[vecteur, dzDeux] (0.739,0.881,0.288) -- (0.000,0.000,0.288) node[left, inner sep=3pt] {$\vv{M''}$}; \draw[vecteur, dzTrois] (0.739,0.881,0.288) -- (1.030,0.637,1.610) node[left, inner sep=3pt] {$\vv{M'}\wedge\vv{M''}$}; \node[point] at (0.739,0.881,0.288) {}; \node[below, inner sep=4pt] at (0.739,0.881,0.288) {$M$};
+\end{tikzpicture}

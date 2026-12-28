@@ -1,0 +1,35 @@
+% Les douze diviseurs de 72 = 2^3 3^2, en grille de 4 colonnes sur 3 lignes : multiplier par 2 vers la droite, par 3 vers le haut
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[fin, dzUn, ->, shorten <=2.6mm, shorten >=2.6mm] (0.0,0.0) -- (1.35,0.0);
+  \draw[fin, dzDeux, ->, shorten <=2.4mm, shorten >=2.4mm] (0.0,0.0) -- (0.0,1.0);
+  \node at (0.0,0.0) {$1$};
+  \draw[fin, dzUn, ->, shorten <=2.6mm, shorten >=2.6mm] (0.0,1.0) -- (1.35,1.0);
+  \draw[fin, dzDeux, ->, shorten <=2.4mm, shorten >=2.4mm] (0.0,1.0) -- (0.0,2.0);
+  \node at (0.0,1.0) {$3$};
+  \draw[fin, dzUn, ->, shorten <=2.6mm, shorten >=2.6mm] (0.0,2.0) -- (1.35,2.0);
+  \node at (0.0,2.0) {$9$};
+  \draw[fin, dzUn, ->, shorten <=2.6mm, shorten >=2.6mm] (1.35,0.0) -- (2.7,0.0);
+  \draw[fin, dzDeux, ->, shorten <=2.4mm, shorten >=2.4mm] (1.35,0.0) -- (1.35,1.0);
+  \node at (1.35,0.0) {$2$};
+  \draw[fin, dzUn, ->, shorten <=2.6mm, shorten >=2.6mm] (1.35,1.0) -- (2.7,1.0);
+  \draw[fin, dzDeux, ->, shorten <=2.4mm, shorten >=2.4mm] (1.35,1.0) -- (1.35,2.0);
+  \node at (1.35,1.0) {$6$};
+  \draw[fin, dzUn, ->, shorten <=2.6mm, shorten >=2.6mm] (1.35,2.0) -- (2.7,2.0);
+  \node at (1.35,2.0) {$18$};
+  \draw[fin, dzUn, ->, shorten <=2.6mm, shorten >=2.6mm] (2.7,0.0) -- (4.050000000000001,0.0);
+  \draw[fin, dzDeux, ->, shorten <=2.4mm, shorten >=2.4mm] (2.7,0.0) -- (2.7,1.0);
+  \node at (2.7,0.0) {$4$};
+  \draw[fin, dzUn, ->, shorten <=2.6mm, shorten >=2.6mm] (2.7,1.0) -- (4.050000000000001,1.0);
+  \draw[fin, dzDeux, ->, shorten <=2.4mm, shorten >=2.4mm] (2.7,1.0) -- (2.7,2.0);
+  \node at (2.7,1.0) {$12$};
+  \draw[fin, dzUn, ->, shorten <=2.6mm, shorten >=2.6mm] (2.7,2.0) -- (4.050000000000001,2.0);
+  \node at (2.7,2.0) {$36$};
+  \draw[fin, dzDeux, ->, shorten <=2.4mm, shorten >=2.4mm] (4.050000000000001,0.0) -- (4.050000000000001,1.0);
+  \node at (4.050000000000001,0.0) {$8$};
+  \draw[fin, dzDeux, ->, shorten <=2.4mm, shorten >=2.4mm] (4.050000000000001,1.0) -- (4.050000000000001,2.0);
+  \node at (4.050000000000001,1.0) {$24$};
+  \node at (4.050000000000001,2.0) {$72$};
+  \node[dzUn, font=\small] at (2.03,-0.45) {$\times2$, de $2^0$ à $2^3$}; \node[dzDeux!85!black, font=\small, rotate=90] at (-0.45,1) {$\times3$, de $3^0$ à $3^2$};
+\end{tikzpicture}

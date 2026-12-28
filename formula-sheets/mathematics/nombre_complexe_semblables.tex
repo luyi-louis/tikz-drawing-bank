@@ -1,0 +1,8 @@
+% Triangle, image par une similitude directe (même sens) et par une similitude indirecte (sens contraire), rapport 1,4
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope} \coordinate (A) at (0,0); \coordinate (B) at (1.9,0); \coordinate (C) at (0.55,1.25); \draw[trait, fill=dzMatiere] (A) -- (B) -- (C) -- cycle; \draw[thin, ->] ($(0.8,0.42)+(-60:0.2)$) arc (-60:210:0.2); \node[below] at (A) {$A$}; \node[below] at (B) {$B$}; \node[above] at (C) {$C$}; \draw pic[draw, thin, angle radius=4mm] {angle=B--A--C}; \end{scope}
+  \begin{scope}[shift={(3.4,-0.2)}, rotate=18, scale=1.4] \coordinate (A) at (0,0); \coordinate (B) at (1.9,0); \coordinate (C) at (0.55,1.25); \draw[rayon, fill=dzUn!12] (A) -- (B) -- (C) -- cycle; \draw[thin, ->] ($(0.8,0.42)+(-60:0.2)$) arc (-60:210:0.2); \node[below] at (A) {$A'$}; \node[right] at (B) {$B'$}; \node[above] at (C) {$C'$}; \draw pic[draw, thin, angle radius=4mm] {angle=B--A--C}; \end{scope}
+  \begin{scope}[shift={(9.7,-0.2)}, rotate=-14, xscale=-1.4, yscale=1.4] \coordinate (A) at (0,0); \coordinate (B) at (1.9,0); \coordinate (C) at (0.55,1.25); \draw[rayon deux, fill=dzDeux!15] (A) -- (B) -- (C) -- cycle; \draw[thin, ->] ($(0.8,0.42)+(-60:0.2)$) arc (-60:210:0.2); \node[below] at (A) {$A'$}; \node[left] at (B) {$B'$}; \node[above] at (C) {$C'$}; \draw pic[draw, thin, angle radius=4mm] {angle=C--A--B}; \end{scope}
+\end{tikzpicture}

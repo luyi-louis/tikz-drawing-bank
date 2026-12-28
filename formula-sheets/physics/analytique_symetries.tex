@@ -1,0 +1,12 @@
+% Trois symétries et leurs grandeurs conservées : translation, rotation, décalage dans le temps
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[thin] (-0.2,-0.35) -- (3.2,-0.35); \fill[dzUn] (0.5,0) circle (3.4pt) (1.0,0.75) circle (2.6pt); \draw[thick, dzUn] (0.5,0) -- (1.0,0.75); \fill[dzUn!35] (2.1,0) circle (3.4pt) (2.6,0.75) circle (2.6pt); \draw[thick, dzUn!35] (2.1,0) -- (2.6,0.75); \draw[vecteur, dzTrois] (0.75,1.15) -- (2.35,1.15) node[midway, above, inner sep=2pt] {$\varepsilon\,\vv u$}; \node at (1.5,-0.85) {translation : $\vv p\cdot\vv u$};
+\begin{scope}[xshift=6.0cm]
+  \draw[axe optique] (0,-0.6) -- (0,1.7); \draw[aide] (0,0.3) ellipse (1.35 and 0.36); \coordinate (A) at ({1.35*cos(-20)},{0.3+0.36*sin(-20)}); \coordinate (B) at ({1.35*cos(-75)},{0.3+0.36*sin(-75)}); \draw[thick, dzUn!35] (0,0.95) -- (A); \fill[dzUn!35] (A) circle (3.4pt); \draw[thick, dzUn] (0,0.95) -- (B); \fill[dzUn] (B) circle (3.4pt); \draw[very thick, dzTrois, ->] ({1.75*cos(-70)},{0.3+0.52*sin(-70)}) arc[start angle=-70, end angle=-20, x radius=1.75, y radius=0.52] node[right, inner sep=3pt] {$\varepsilon$}; \draw[vecteur] (0,1.0) -- (0,1.65) node[right, inner sep=2pt] {$\vv u$}; \node at (0,-0.85) {rotation : $\vv\sigma\cdot\vv u$};
+\end{scope}
+\begin{scope}[xshift=9.0cm]
+  \draw[axe] (0,-0.35) -- (3.4,-0.35) node[below, inner sep=2pt] {$t$}; \draw[axe] (0,-0.35) -- (0,1.6) node[left, inner sep=2pt] {$q$}; \draw[thick, dzUn] plot[domain=0.1:1.9, samples=40] (\x,{0.45+0.5*sin(200*(\x-0.1))}); \draw[thick, dzUn!35] plot[domain=1.1:2.9, samples=40] (\x,{0.45+0.5*sin(200*(\x-1.1))}); \draw[vecteur, dzTrois] (0.55,1.2) -- (1.55,1.2) node[midway, above, inner sep=2pt] {$\varepsilon$}; \node at (1.6,-0.85) {temps : énergie};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+% Un même wagon vu à quatre vitesses : il se raccourcit de gamma dans le sens du mouvement, pas en travers
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[aide] (0,0.55) -- (0,-4.15) (3,0.55) -- (3,-4.15);
+  \draw[cote] (0,0.45) -- (3,0.45) node[midway, above, inner sep=2pt] {$L_0$};
+  \draw[matiere] (0,-0.80) rectangle (3.000,-0.10); \draw[trait, fill=white] (0.500,-0.42) ellipse (0.230 and 0.23); \draw[trait, fill=white] (1.500,-0.42) ellipse (0.230 and 0.23); \draw[trait, fill=white] (2.500,-0.42) ellipse (0.230 and 0.23); \node[right] at (3.1,-0.45) {$\beta=0$, $1{,}00\,L_0$};
+  \draw[matiere] (0,-1.80) rectangle (2.400,-1.10); \draw[trait, fill=white] (0.400,-1.42) ellipse (0.184 and 0.23); \draw[trait, fill=white] (1.200,-1.42) ellipse (0.184 and 0.23); \draw[trait, fill=white] (2.000,-1.42) ellipse (0.184 and 0.23); \node[right] at (3.1,-1.45) {$\beta=0{,}6$, $0{,}80\,L_0$};
+  \draw[matiere] (0,-2.80) rectangle (1.800,-2.10); \draw[trait, fill=white] (0.300,-2.42) ellipse (0.138 and 0.23); \draw[trait, fill=white] (0.900,-2.42) ellipse (0.138 and 0.23); \draw[trait, fill=white] (1.500,-2.42) ellipse (0.138 and 0.23); \node[right] at (3.1,-2.45) {$\beta=0{,}8$, $0{,}60\,L_0$};
+  \draw[matiere] (0,-3.80) rectangle (0.937,-3.10); \draw[trait, fill=white] (0.156,-3.42) ellipse (0.072 and 0.23); \draw[trait, fill=white] (0.468,-3.42) ellipse (0.072 and 0.23); \draw[trait, fill=white] (0.781,-3.42) ellipse (0.072 and 0.23); \node[right] at (3.1,-3.45) {$\beta=0{,}95$, $0{,}31\,L_0$};
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+% Condensateur en charge : E axial croissant, B induit orthoradial, vecteur de Poynting entrant par le bord
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[thick, postaction={decorate, decoration={markings, mark=at position 0.6 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (0,2.75) -- (0,1.7) node[pos=0.3, right] {$i$}; \draw[thick, postaction={decorate, decoration={markings, mark=at position 0.6 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (0,-0.33) -- (0,-1.05); \draw[trait, fill=dzMatiereDeux] (0,0) ellipse[x radius=1.6, y radius=0.4]; \draw[aide] (-1.6,0) -- (-1.6,1.7) (1.6,0) -- (1.6,1.7);
+  \draw[dzDeux, thick, postaction={decorate, decoration={markings, mark=at position 0.78 with {\arrowreversed{Stealth[length=2.4mm, width=1.8mm]}}}}] (0,0.85) ellipse[x radius=1.05, y radius=0.26]; \foreach \x in {-0.6,0.6} \draw[vecteur, dzUn] (\x,1.45) -- (\x,0.12); \draw[vecteur, dzUn] (0,1.45) -- (0,0.12); \node[dzUn, fill=white, inner sep=1pt] at (0.3,1.12) {$\vv{E}$}; \draw[trait, fill=dzMatiereDeux, fill opacity=0.75] (0,1.7) ellipse[x radius=1.6, y radius=0.4]; \draw[fin, ->] (0,1.7) -- (1.6,1.7) node[pos=0.6, above, inner sep=2pt] {$a$};
+  \draw[vecteur, dzTrois] (2.5,0.85) -- (1.68,0.85) node[pos=0, right] {$\vv{\Pi}$}; \draw[vecteur, dzTrois] (-2.5,0.85) -- (-1.68,0.85); \node[dzDeux, fill=white, inner sep=1pt] at (-1.3,0.52) {$\vv{B}$}; \draw[cote] (-1.95,0) -- (-1.95,1.7) node[pos=0.78, left] {$h$};
+\end{tikzpicture}

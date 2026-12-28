@@ -1,0 +1,13 @@
+% Algorithme d'Euclide en carrés : rectangle 126 x 35 pavé par 3 carrés de 35, 1 de 21, 1 de 14 et 2 de 7 ; le plus petit carré a pour côté le pgcd
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[thick, fill=dzUn!22] (0.0000,0.0000) rectangle +(2.9750,2.9750); \node[font=\small] at (1.4875,1.4875) {$35$};
+  \draw[thick, fill=dzUn!22] (2.9750,0.0000) rectangle +(2.9750,2.9750); \node[font=\small] at (4.4625,1.4875) {$35$};
+  \draw[thick, fill=dzUn!22] (5.9500,0.0000) rectangle +(2.9750,2.9750); \node[font=\small] at (7.4375,1.4875) {$35$};
+  \draw[thick, fill=dzDeux!22] (8.9250,0.0000) rectangle +(1.7850,1.7850); \node[font=\small] at (9.8175,0.8925) {$21$};
+  \draw[thick, fill=dzTrois!22] (8.9250,1.7850) rectangle +(1.1900,1.1900); \node[font=\small] at (9.5200,2.3800) {$14$};
+  \draw[thick, fill=dzQuatre!22] (10.1150,1.7850) rectangle +(0.5950,0.5950); \node[font=\footnotesize] at (10.4125,2.0825) {$7$};
+  \draw[thick, fill=dzQuatre!22] (10.1150,2.3800) rectangle +(0.5950,0.5950); \node[font=\footnotesize] at (10.4125,2.6775) {$7$};
+  \draw[cote] (0,-0.25) -- (10.71,-0.25) node[midway, below] {$126=3\times35+21$}; \draw[cote] (-0.25,0) -- (-0.25,2.975) node[midway, left] {$35$};
+\end{tikzpicture}

@@ -1,0 +1,15 @@
+% Bandes d'énergie d'un semiconducteur : bords paraboliques E = EC + a x^2 et E = EV - b x^2, gap entre les deux
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\EC}{3.3}\pgfmathsetmacro{\EV}{2.0}
+    \draw[axe] (0,-0.2) -- (0,6.4) node[above] {$E\ (~1~eV=1.6\cdot 1o^{-19}~J~)$};
+    \draw[rayon] plot[domain=0:1.35, samples=60, variable=\x] (\x,{\EC+1.5*\x*\x});
+    \draw[rayon deux] plot[domain=0:1.75, samples=60, variable=\x] (\x,{\EV-0.6*\x*\x});
+    \draw (-0.08,\EC) -- (0.08,\EC) (-0.08,\EV) -- (0.08,\EV);
+    \node[left] at (-0.08,\EC) {$E_C$}; \node[left] at (-0.08,\EV) {$E_V$};
+    \draw[vecteur, dzTrois] (-1.0,\EV) -- (-1.0,\EC) node[midway, left] {$E_{GAP}=E_C-E_V$};
+    \node[right, align=center] at (1.35,4.9) {bande de\\conduction};
+    \node[right, align=center] at (1.0,{0.5*(\EC+\EV)}) {bande\\interdite};
+    \node[right, align=center] at (1.65,0.95) {bande de\\valence};
+\end{tikzpicture}

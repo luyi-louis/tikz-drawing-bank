@@ -1,0 +1,11 @@
+% Centre du cercle circonscrit O, centre de gravité G, orthocentre H, alignés sur la droite d'Euler
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\bx}{0}\pgfmathsetmacro{\by}{0}\pgfmathsetmacro{\cx}{4.6}\pgfmathsetmacro{\cy}{0}\pgfmathsetmacro{\ax}{1.5}\pgfmathsetmacro{\ay}{3}
+  \pgfmathsetmacro{\ox}{\cx/2}\pgfmathsetmacro{\oy}{(\ax*\ax+\ay*\ay-\ax*\cx)/(2*\ay)}\pgfmathsetmacro{\gx}{(\ax+\cx)/3}\pgfmathsetmacro{\gy}{\ay/3}\pgfmathsetmacro{\hx}{3*\gx-2*\ox}\pgfmathsetmacro{\hy}{3*\gy-2*\oy}
+  \draw[aide] (\ax,\ay) -- (\cx/2,0) (0,0) -- ({(\ax+\cx)/2},\ay/2) (\cx,0) -- (\ax/2,\ay/2); \draw[thin, dzDeux] (\ax,\ay) -- (\ax,0); \draw[thin, dzUn] (\ox,-0.25) -- (\ox,\oy);
+  \draw[trait] (0,0) -- (\cx,0) -- (\ax,\ay) -- cycle; \draw[rayon trois] (\hx,\hy) -- ({\ox+0.9*(\ox-\hx)},{\oy+0.9*(\oy-\hy)});
+  \node[point, dzUn] at (\ox,\oy) {}; \node[point] at (\gx,\gy) {}; \node[point, dzDeux] at (\hx,\hy) {}; \node[dzUn, right, xshift=2pt, yshift=1pt] at (\ox,\oy) {$O$}; \node[above right, inner sep=2pt] at (\gx,\gy) {$G$}; \node[dzDeux, above left, inner sep=3pt] at (\hx,\hy) {$H$};
+  \node[below left] at (0,0) {$B$}; \node[below right] at (\cx,0) {$C$}; \node[above] at (\ax,\ay) {$A$};
+\end{tikzpicture}

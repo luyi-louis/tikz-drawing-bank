@@ -1,0 +1,8 @@
+% Toupie rapide, inclinée de 35 degrés : poids, moment cinétique propre et précession de l'axe autour de la verticale
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\t}{35}\coordinate (O) at (0,0); \draw[trait] (-1.2,0) -- (2,0); \Hachures{(-1.2,0)}{(2,0)} \draw[axe optique] (O) -- (0,3.7);
+  \begin{scope}[rotate=-\t]\draw[trait, fill=dzMatiere] (0,0) -- (1.1,1.5) arc[start angle=0, end angle=180, x radius=1.1, y radius=0.3] -- cycle; \draw[trait, fill=white] (0,1.5) ellipse (1.1 and 0.3); \draw[trait] (0,1.5) -- (0,2.1); \coordinate (G) at (0,1.12); \coordinate (T) at (0,3.35); \coordinate (H) at (0,2.1); \draw[->, thick, dzUn] (-0.42,2.55) arc[start angle=200, end angle=340, x radius=0.45, y radius=0.14];\end{scope}
+  \draw[vecteur, dzUn] (H) -- (T) node[right, inner sep=3pt] {$J\,\vv\omega$}; \draw[->, thick, dzDeux] (-0.5,3.2) arc[start angle=200, end angle=345, x radius=0.52, y radius=0.16]; \node[dzDeux, left, inner sep=4pt] at (-0.5,3.2) {$\vv\Omega$}; \draw[vecteur, dzTrois] (G) -- ++(0,-1.5) node[right, inner sep=4pt, pos=0.9] {$m\,\vv g$}; \fill (G) circle (1.8pt); \node[left, inner sep=3pt] at (G) {$G$}; \draw[->, fin] (0,2.55) arc[start angle=90, end angle=90-\t, radius=2.55]; \node at (90-\t/2:2.78) {$\theta$}; \fill (O) circle (1.8pt); \node[below, inner sep=7pt] at (O) {$O$};
+\end{tikzpicture}

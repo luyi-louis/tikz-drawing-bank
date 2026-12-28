@@ -1,0 +1,11 @@
+% Résistance, bobine, condensateur en convention récepteur : u et i de sens contraires
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85}
+  \draw (0,0) to[R, l=$R$] ++(1.9,0) (2.35,0) to[L, l=$L$] ++(1.9,0) (4.7,0) to[C, l=$C$] ++(1.9,0);
+  \foreach \x in {0,2.35,4.7} {
+    \draw[fleche courant] (\x,0) -- ++(0.38,0) node[midway, above=1pt] {$i$};
+    \draw[fleche tension] (\x+1.6,-0.5) -- (\x+0.3,-0.5) node[midway, below] {$u$};}
+\end{tikzpicture}

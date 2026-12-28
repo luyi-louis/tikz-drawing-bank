@@ -1,0 +1,64 @@
+% Modes de vibration du dioxyde de carbone et de l'eau, avec leur nombre d'onde et leur activité
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thick] (0.050000000000000044,0) -- (1.95,0);
+  \draw[thick, fill=dzTrois!35] (0.050,0.000) circle (0.2);
+  \draw[thick, fill=gray!55] (1.000,0.000) circle (0.2);
+  \draw[thick, fill=dzTrois!35] (1.950,0.000) circle (0.2);
+  \draw[very thick, dzUn, ->] (-0.150,0.000) -- (-0.650,0.000);
+  \draw[very thick, dzUn, ->] (2.150,0.000) -- (2.650,0.000);
+  \node[inner sep=0pt] at (1.000,-0.950) {$1333\ \mathrm{cm^{-1}}$};
+  \node[inner sep=0pt] at (1.000,-1.350) {\footnotesize Raman seul};
+  \draw[thick] (4.35,0) -- (6.25,0);
+  \draw[thick, fill=dzTrois!35] (4.350,0.000) circle (0.2);
+  \draw[thick, fill=gray!55] (5.300,0.000) circle (0.2);
+  \draw[thick, fill=dzTrois!35] (6.250,0.000) circle (0.2);
+  \draw[very thick, dzUn, ->] (4.140,0.360) -- (4.560,0.360);
+  \draw[very thick, dzUn, ->] (5.575,0.360) -- (5.025,0.360);
+  \draw[very thick, dzUn, ->] (6.040,0.360) -- (6.460,0.360);
+  \node[inner sep=0pt] at (5.300,-0.950) {$2349\ \mathrm{cm^{-1}}$};
+  \node[inner sep=0pt] at (5.300,-1.350) {\footnotesize infrarouge};
+  \draw[thick] (8.65,0) -- (10.549999999999999,0);
+  \draw[thick, fill=dzTrois!35] (8.650,0.000) circle (0.2);
+  \draw[thick, fill=gray!55] (9.600,0.000) circle (0.2);
+  \draw[thick, fill=dzTrois!35] (10.550,0.000) circle (0.2);
+  \draw[very thick, dzUn, ->] (8.650,-0.200) -- (8.650,-0.620);
+  \draw[very thick, dzUn, ->] (9.600,0.200) -- (9.600,0.700);
+  \draw[very thick, dzUn, ->] (10.550,-0.200) -- (10.550,-0.620);
+  \node[inner sep=0pt] at (9.600,-0.950) {$667\ \mathrm{cm^{-1}}$, double};
+  \node[inner sep=0pt] at (9.600,-1.350) {\footnotesize infrarouge};
+  \draw[thick] (1.000,-2.450) -- (0.249,-3.032);
+  \draw[thick] (1.000,-2.450) -- (1.751,-3.032);
+  \draw[thick, fill=dzTrois!35] (1.000,-2.450) circle (0.2);
+  \draw[thick, fill=white] (0.249,-3.032) circle (0.15);
+  \draw[thick, fill=white] (1.751,-3.032) circle (0.15);
+  \draw[very thick, dzUn, ->] (0.130,-3.123) -- (-0.202,-3.381);
+  \draw[very thick, dzUn, ->] (1.870,-3.123) -- (2.202,-3.381);
+  \draw[very thick, dzUn, ->] (1.000,-2.250) -- (1.000,-1.950);
+  \node[inner sep=0pt] at (1.000,-3.950) {$3657\ \mathrm{cm^{-1}}$};
+  \node[inner sep=0pt] at (1.000,-4.320) {\footnotesize infrarouge et Raman};
+  \draw[thick] (5.300,-2.450) -- (4.549,-3.032);
+  \draw[thick] (5.300,-2.450) -- (6.051,-3.032);
+  \draw[thick, fill=dzTrois!35] (5.300,-2.450) circle (0.2);
+  \draw[thick, fill=white] (4.549,-3.032) circle (0.15);
+  \draw[thick, fill=white] (6.051,-3.032) circle (0.15);
+  \draw[very thick, dzUn, ->] (4.430,-3.123) -- (4.098,-3.381);
+  \draw[very thick, dzUn, ->] (5.933,-2.940) -- (5.600,-2.683);
+  \draw[very thick, dzUn, ->] (5.500,-2.450) -- (5.800,-2.450);
+  \node[inner sep=0pt] at (5.300,-3.950) {$3756\ \mathrm{cm^{-1}}$};
+  \node[inner sep=0pt] at (5.300,-4.320) {\footnotesize infrarouge et Raman};
+  \draw[thick] (9.600,-2.450) -- (8.849,-3.032);
+  \draw[thick] (9.600,-2.450) -- (10.351,-3.032);
+  \draw[thick, fill=dzTrois!35] (9.600,-2.450) circle (0.2);
+  \draw[thick, fill=white] (8.849,-3.032) circle (0.15);
+  \draw[thick, fill=white] (10.351,-3.032) circle (0.15);
+  \draw[very thick, dzUn, ->] (8.942,-3.150) -- (9.272,-3.570);
+  \draw[very thick, dzUn, ->] (10.258,-3.150) -- (9.928,-3.570);
+  \draw[very thick, dzUn, ->] (9.600,-2.250) -- (9.600,-1.950);
+  \node[inner sep=0pt] at (9.600,-3.950) {$1595\ \mathrm{cm^{-1}}$};
+  \node[inner sep=0pt] at (9.600,-4.320) {\footnotesize infrarouge et Raman};
+  \node[inner sep=0pt] at (-0.650,0.550) {$\mathrm{CO_2}$};
+  \node[inner sep=0pt] at (-0.650,-2.100) {$\mathrm{H_2O}$};
+\end{tikzpicture}

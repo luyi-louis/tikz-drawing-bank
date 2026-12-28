@@ -1,0 +1,7 @@
+% Contact de deux solides en I : glissement dans le plan tangent, rotation décomposée en roulement et pivotement
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}]
+  \draw[trait, fill=dzMatiere] (-1.9,-2.0,0) -- (1.9,-2.0,0) -- (1.9,2.2,0) -- (-1.9,2.2,0) -- cycle; \draw[trait, dzUn, fill=dzUn!10] (0,0,1.06) circle (1cm); \draw[thin, dzUn] (-1.0cm,0.9964cm) arc[start angle=180, end angle=360, x radius=1cm, y radius=0.28cm];
+  \draw[axe optique] (0,0,0) -- (0,0,2.75) node[above, inner sep=2pt] {normale}; \draw[vecteur, dzTrois] (0,0,0) -- (0,0,1.35) node[pos=0.8, left, inner sep=3pt] {$\vv{\omega_n}$}; \draw[vecteur, dzTrois] (0,0,0) -- (1.5,0.5,0) node[below, inner sep=3pt] {$\vv{\omega_t}$}; \draw[vecteur, dzDeux] (0,0,0) -- (0.2,1.7,0) node[above right, inner sep=1pt] {$\vv{v_g}$}; \draw[vecteur, black] (0,0,0) -- (-0.15,-1.35,0) node[below, inner sep=4pt] {$\vv T$}; \fill (0,0,0) circle (1.8pt); \node[below, inner sep=5pt] at (0,0.05,0) {$I$};
+\end{tikzpicture}

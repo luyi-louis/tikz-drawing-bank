@@ -1,0 +1,11 @@
+% Spectre du corps noir, densité spectrale d'énergie u = 8 pi h nu^3 / c^3 / (exp(h nu / k T) - 1), à 1000, 1200 et 1400 K
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, declare function={planck(\f,\T) = 6.1806e-4*\f^3/(exp(47.9924*\f/\T)-1);}]% \f en THz, \T en K, résultat en aJ.s/m^3
+    \begin{axis}[graphetechnique, minor x tick num=4, minor y tick num=4, xmin=0, xmax=400, ymin=0, ymax=25, xtick distance=100, ytick distance=5,
+        xlabel={Fréquence $\nu$ [THz]}, ylabel={Densité spectrale $u$ [aJ\,s\,m$^{-3}$]}, legend pos=north east]
+        \addplot[courbea, domain=1:400, samples=120] {planck(x,1400)}; \addlegendentry{$T_3=1400$ K}
+        \addplot[courbec, domain=1:400, samples=120] {planck(x,1200)}; \addlegendentry{$T_2=1200$ K}
+        \addplot[courbeb, domain=1:400, samples=120] {planck(x,1000)}; \addlegendentry{$T_1=1000$ K}
+    \end{axis}
+\end{tikzpicture}

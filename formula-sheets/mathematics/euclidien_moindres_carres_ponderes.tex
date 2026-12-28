@@ -1,0 +1,14 @@
+% Droite ajustée à huit points d'incertitudes 0.15 (cinq) puis 0.9, 0.9, 1.2 : avec poids y = 0.525 x + 0.966, sans poids y = 0.750 x + 0.402
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.8, text opacity=1, inner sep=1.5pt, at={(0.03,0.97)}, anchor=north west}, legend cell align=left, legend image post style={xscale=0.6},
+    scale only axis, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm}, width=6.47cm, height=4.00cm, xmin=0, xmax=9, ymin=0, ymax=10, xtick distance=2, ytick distance=2, minor x tick num=3, minor y tick num=3, xlabel={$x$ [--]}, ylabel={$y$ [--]}]
+    \addplot[dzUn, line width=1.2pt, domain=0:9, samples=2] {0.52463*x+0.96635}; \addlegendentry{avec poids}
+    \addplot[dzDeux, line width=1.2pt, dash pattern=on 5pt off 3pt, domain=0:9, samples=2] {0.75000*x+0.40250}; \addlegendentry{sans poids}
+    \addplot[only marks, mark=*, mark size=1.5pt, black, error bars/.cd, y dir=both, y explicit, error bar style={line width=0.8pt}] coordinates {(1,1.58) +- (0,0.15) (2,1.95) +- (0,0.15) (3,2.60) +- (0,0.15) (4,2.94) +- (0,0.15) (5,3.55) +- (0,0.15) (6,5.40) +- (0,0.9) (7,5.30) +- (0,0.9) (8,6.90) +- (0,1.2)};
+  \end{axis}
+\end{tikzpicture}

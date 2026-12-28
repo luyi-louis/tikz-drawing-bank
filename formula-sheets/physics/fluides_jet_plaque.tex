@@ -1,0 +1,8 @@
+% Jet plan sur une plaque inclinée de 55 degrés : force normale, partage du débit (1 + cos)/2 et (1 - cos)/2, à l'échelle
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\a}{55}\pgfmathsetmacro{\e}{0.6}\pgfmathsetmacro{\eu}{\e*(1+cos(\a))/2}\pgfmathsetmacro{\ed}{\e*(1-cos(\a))/2}
+  \fill[dzUn!18] (-2.7,\e/2) .. controls (-0.9,\e/2) and ($(\a:0.6)+(\a+90:\eu)$) .. ($(\a:2.3)+(\a+90:\eu)$) -- (\a:2.3) -- (\a:-1.7) -- ($(\a:-1.7)+(\a+90:\ed)$) .. controls ($(\a:-0.75)+(\a+90:\ed)$) and (-1.0,-\e/2) .. (-2.7,-\e/2) -- cycle; \draw[rayon] (-2.7,\e/2) .. controls (-0.9,\e/2) and ($(\a:0.6)+(\a+90:\eu)$) .. ($(\a:2.3)+(\a+90:\eu)$) (-2.7,-\e/2) .. controls (-1.0,-\e/2) and ($(\a:-0.75)+(\a+90:\ed)$) .. ($(\a:-1.7)+(\a+90:\ed)$);
+  \draw[line width=1.6pt] (\a:-1.8) -- (\a:2.4); \Hachures{(\a:-1.8)}{(\a:2.4)} \draw[vecteur, dzUn] (-2.6,0) -- ++(0.9,0); \node[dzUn, left, inner sep=3pt] at (-2.7,0) {$\vv v$}; \draw[vecteur, dzUn] ($(\a:1.5)+(\a+90:\eu/2)$) -- ++(\a:0.95) node[above left, inner sep=2pt] {$D_1$}; \draw[vecteur, dzUn] ($(\a:-1.0)+(\a+90:\ed/2)$) -- ++(\a:-0.95) node[left, inner sep=3pt] {$D_2$}; \draw[vecteur, dzTrois] (0.12,-0.08) -- ++(\a-90:1.4) node[right, inner sep=3pt] {$\vv F$}; \draw[aide] (0,0) -- (1.75,0); \draw[->, fin] (0.75,0) arc[start angle=0, end angle=\a, radius=0.75]; \node at (\a/2:1.0) {$\alpha$};
+\end{tikzpicture}

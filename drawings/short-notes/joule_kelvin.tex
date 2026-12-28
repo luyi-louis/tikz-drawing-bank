@@ -1,0 +1,10 @@
+% Détente de Joule-Kelvin (Joule-Thomson) : écoulement permanent à travers un bouchon poreux, conduite calorifugée ; T_s = T_e pour un gaz parfait seulement
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \fill[dzMatiere!80] (0,0) rectangle (2.3,1.8); \fill[dzMatiere!30] (3.2,0) rectangle (5.7,1.8);
+    \draw[trait, fill=white] (2.3,0) rectangle (3.2,1.8); \draw[thin, pattern=crosshatch, pattern color=black!65] (2.3,0) rectangle (3.2,1.8);
+    \foreach \y in {0,1.8} \draw[trait] (0,\y) -- (5.7,\y); \foreach \y in {-.18,1.98} \draw[thin] (0,\y) -- (5.7,\y);
+    \draw[vecteur, dzUn] (-.45,.4) -- (1.9,.4);
+    \node[align=center] at (1.05,1.18) {$P_e$\\$T_e$}; \node[align=center] at (4.45,.98) {$P_s<P_e$\\$T_s=T_e$\\(gaz parfait)};
+\end{tikzpicture}

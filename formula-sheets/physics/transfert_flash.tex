@@ -1,0 +1,15 @@
+% Méthode flash : une impulsion chauffe la face avant ; température de la face arrière, à la moitié de sa montée quand Dt/e2 = 0,139
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \foreach \y in {0.25,0.6,0.95} \draw[thick, dzDeux, ->] (0.2,\y) -- (1.35,\y); \draw[trait, fill=dzMatiereDeux] (1.45,0) rectangle (2.25,1.2); \draw[cote] (1.45,-0.15) -- (2.25,-0.15) node[midway, below=-1pt] {$e$}; \draw[thick] (2.25,0.6) circle (1.2pt) -- (3.0,0.6); \node[right] at (2.95,0.6) {$T(t)$}; \node[above] at (0.7,1.0) {éclair, $Q$};
+  \begin{axis}[graphetechnique, at={(0cm,-4.1cm)}, width=4.69cm, height=2.90cm, xmin=0, xmax=0.6, ymin=0, ymax=1, xtick={0,0.1,...,0.6}, ytick={0,0.2,...,1}, minor x tick num=4, minor y tick num=3, xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={$D\,t/e^2$ [--]}, ylabel={$\Delta T/\Delta T_{\max}$ [--]}]
+    \addplot[black, line width=1.2pt] coordinates {(0,0) (0.01,1.567e-10) (0.02,2.973e-05) (0.03,0.001566) (0.04,0.01089) (0.05,0.034) (0.06,0.07142) (0.07,0.1199) (0.08,0.1753) (0.09,0.2339) (0.1,0.2929) (0.11,0.3505) (0.12,0.4056) (0.13,0.4574) (0.14,0.5057) (0.15,0.5503) (0.16,0.5913) (0.17,0.6289) (0.18,0.6632) (0.19,0.6945) (0.2,0.7229) (0.21,0.7488) (0.22,0.7723) (0.23,0.7936) (0.24,0.8129) (0.25,0.8305) (0.26,0.8464) (0.27,0.8608) (0.28,0.8739) (0.29,0.8857) (0.3,0.8965) (0.31,0.9062) (0.32,0.915) (0.33,0.923) (0.34,0.9302) (0.35,0.9368) (0.36,0.9427) (0.37,0.9481) (0.38,0.953) (0.39,0.9574) (0.4,0.9614) (0.41,0.965) (0.42,0.9683) (0.43,0.9713) (0.44,0.974) (0.45,0.9764) (0.46,0.9787) (0.47,0.9807) (0.48,0.9825) (0.49,0.9841) (0.5,0.9856) (0.51,0.987) (0.52,0.9882) (0.53,0.9893) (0.54,0.9903) (0.55,0.9912) (0.56,0.992) (0.57,0.9928) (0.58,0.9935) (0.59,0.9941) (0.6,0.9946)};
+    \addplot[thin, dashed, dzTrois] coordinates {(0,0.5) (0.1388,0.5) (0.1388,0)}; \node[right, font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:0.155,0.28) {0,139};
+  \end{axis}
+\end{tikzpicture}

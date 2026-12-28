@@ -1,0 +1,17 @@
+% Loi de Planck et loi de Wien : flux émis par unité de surface et de longueur d'onde, corps noir de 3000 à 6000 K ; maxima à 2,898e-3 / T
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, declare function={planck(\l,\T) = 374177.2/(\l^5)/(exp(14387.77/(\l*\T))-1);}]% \l en µm, \T en K ; 2 pi h c^2 = 374 177 kW µm^4 / m^2, à diviser par 1000 : kW / m^2 / nm
+    \begin{axis}[graphetechnique, scale only axis, width=11.34cm, height=7cm, xmin=0, xmax=2500, ymin=0, ymax=120, xtick distance=500, ytick distance=20, minor x tick num=4, minor y tick num=3,
+        /pgf/number format/1000 sep={\,}, xlabel={Longueur d'onde $\lambda$ [nm]}, ylabel={Intensité spectrale émise [kW\,m$^{-2}$\,nm$^{-1}$]},
+        legend style={at={(0.985,0.90)}, anchor=north east}]
+        \fill[black!30, fill opacity=.4] (400,0) rectangle (800,120);
+        \node[anchor=north] at (200,119) {Ultraviolet}; \node[anchor=north] at (600,119) {Visible}; \node[anchor=north] at (1650,119) {Infrarouge};
+        \addplot[courbea, domain=100:2500, samples=121] {planck(x/1000,6000)/1000}; \addlegendentry{6000 K : $\lambda_{\text{max}}=483$ nm}
+        \addplot[courbeb, domain=100:2500, samples=121] {planck(x/1000,5000)/1000}; \addlegendentry{5000 K : $\lambda_{\text{max}}=580$ nm}
+        \addplot[courbec, domain=150:2500, samples=121] {planck(x/1000,4000)/1000}; \addlegendentry{4000 K : $\lambda_{\text{max}}=724$ nm}
+        \addplot[courbed, domain=200:2500, samples=121] {planck(x/1000,3000)/1000}; \addlegendentry{3000 K : $\lambda_{\text{max}}=966$ nm}
+        \addplot[black, dash pattern=on 1.5pt off 2pt, line width=1pt, domain=2300:6000, samples=60, variable=\T] ({2897772/\T},{1.28669*(\T/1000)^5/100}); \addlegendentry{maxima : $\lambda_{\text{max}}T=2{,}898$ mm\,K}
+        \addplot[only marks, mark=*, mark size=1.8pt, black, forget plot] coordinates {(482.96,100.053) (579.55,40.209) (724.44,13.176) (965.92,3.127)};
+    \end{axis}
+\end{tikzpicture}

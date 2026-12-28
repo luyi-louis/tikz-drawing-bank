@@ -1,0 +1,9 @@
+% Échelle qui glisse contre un mur : centre instantané de rotation I à l'intersection des perpendiculaires aux vitesses
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\L}{3.3}\pgfmathsetmacro{\a}{56}\pgfmathsetmacro{\w}{0.42}\coordinate (O) at (0,0); \coordinate (A) at (0,{\L*sin(\a)}); \coordinate (B) at ({\L*cos(\a)},0); \coordinate (I) at ({\L*cos(\a)},{\L*sin(\a)});
+  \draw[trait] (0,3.5) -- (O) -- (3.6,0); \Hachures{(0,3.5)}{(0,0)} \Hachures{(0,0)}{(3.6,0)} \draw[aide] (A) -- (I) -- (B); \draw[line width=2.2pt, dzMatiereDeux] (A) -- (B); \draw[trait] (A) -- (B) node[pos=0.45, above right, inner sep=1pt] {$L$};
+  \draw[vecteur, dzUn] (A) -- ++(0,{-\w*\L*cos(\a)}) node[left, inner sep=7pt, pos=0.8] {$\vv{v_A}$}; \draw[vecteur, dzUn] (B) -- ++({\w*\L*sin(\a)},0) node[above, inner sep=3pt] {$\vv{v_B}$}; \draw[->, fin] ($(B)+(-0.62,0)$) arc[start angle=180, end angle=180-\a, radius=0.62]; \node at ($(B)+(180-\a/2:0.88)$) {$\alpha$};
+  \fill[dzTrois] (I) circle (2.4pt); \node[dzTrois, right, inner sep=4pt] at (I) {$I$}; \node[point] at (A) {}; \node[point] at (B) {}; \node[left, inner sep=7pt] at (A) {$A$}; \node[below, inner sep=7pt] at (B) {$B$};
+\end{tikzpicture}

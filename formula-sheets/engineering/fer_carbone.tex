@@ -1,0 +1,30 @@
+% Diagramme fer-carbone métastable simplifié (sans le péritectique) : points 0,022 ; 0,77 ; 2,11 ; 4,3 et 6,67 % C ; 727, 912, 1148 et 1538 °C
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma, /pgf/number format/1000 sep={\,},
+    legend style={font=\footnotesize, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.8},
+    scale only axis, xlabel style={yshift=1mm}, ylabel style={yshift=-1mm}, width=5.82cm, height=3.6cm, width=6.31cm, height=4.6cm, xmin=0, xmax=6.67, ymin=400, ymax=1600, xtick={0,1,...,6}, ytick={400,600,...,1600}, minor x tick num=4, minor y tick num=3, xlabel={Carbone [\% en masse]}, ylabel={Température [°C]}]
+    \addplot[dzUn, line width=1.2pt, smooth] coordinates {(0,912) (0.1,874) (0.2,841) (0.4,790) (0.6,752) (0.77,727)};
+    \addplot[dzUn, line width=1.2pt, smooth] coordinates {(0.77,727) (1,804) (1.2,868) (1.5,960) (1.8,1051) (2.11,1148)};
+    \addplot[dzUn, line width=1.2pt, smooth] coordinates {(0,1538) (1,1467) (2,1383) (3,1285) (3.7,1212) (4.3,1148)};
+    \addplot[dzUn, line width=1.2pt] coordinates {(0,1538) (2.11,1148)};
+    \addplot[dzUn, line width=1.2pt] coordinates {(4.3,1148) (6.67,1250)};
+    \addplot[dzUn, line width=1.2pt] coordinates {(2.11,1148) (6.67,1148)};
+    \addplot[dzUn, line width=1.2pt] coordinates {(0.022,727) (6.67,727)};
+    \addplot[dzUn, line width=1.2pt] coordinates {(0,912) (0.022,727) (0.005,400)};
+    \draw[thin, dashed] (axis cs:2.11,400) -- (axis cs:2.11,1148);
+    \node[fill=white, fill opacity=.85, text opacity=1, inner sep=1.2pt, font=\footnotesize] at (axis cs:3.6,1450) {liquide $L$};
+    \node[fill=white, fill opacity=.85, text opacity=1, inner sep=1.2pt, font=\footnotesize] at (axis cs:2.25,1250) {$L+\gamma$};
+    \node[fill=white, fill opacity=.85, text opacity=1, inner sep=1.2pt, font=\footnotesize] at (axis cs:0.88,1040) {$\gamma$};
+    \node[fill=white, fill opacity=.85, text opacity=1, inner sep=1.2pt, font=\footnotesize] at (axis cs:4.4,930) {$\gamma+\mathrm{Fe_3C}$};
+    \node[fill=white, fill opacity=.85, text opacity=1, inner sep=1.2pt, font=\footnotesize] at (axis cs:4.4,620) {$\alpha+\mathrm{Fe_3C}$};
+    \node[fill=white, fill opacity=.85, text opacity=1, inner sep=1.2pt, font=\footnotesize] at (axis cs:1.06,480) {aciers};
+    \node[fill=white, fill opacity=.85, text opacity=1, inner sep=1.2pt, font=\footnotesize] at (axis cs:4.4,480) {fontes};
+    \node[fill=white, fill opacity=.85, text opacity=1, inner sep=1.2pt, font=\footnotesize, fill opacity=1, anchor=west] (a) at (axis cs:.95,630) {$\alpha+\gamma$}; \draw[thin] (a.west) -- (axis cs:.25,775); \node[fill=white, fill opacity=.85, text opacity=1, inner sep=1.2pt, font=\footnotesize, anchor=west] (b) at (axis cs:.3,540) {$\alpha$}; \draw[thin] (b.west) -- (axis cs:.01,560); \node[fill=white, fill opacity=.85, text opacity=1, inner sep=1.2pt, font=\footnotesize, fill opacity=1] (c) at (axis cs:5.6,1360) {$L+\mathrm{Fe_3C}$}; \draw[thin] (c.south) -- (axis cs:6.1,1180);
+    \addplot[only marks, mark=*, mark size=1.7pt, dzDeux] coordinates {(.77,727) (2.11,1148) (4.3,1148)};
+  \end{axis}
+\end{tikzpicture}

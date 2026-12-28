@@ -1,0 +1,9 @@
+% Multiplier par i : un quart de tour ; les puissances de i reviennent tous les quatre rangs
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\R}{1.15}
+  \draw[axe] (-2.2,0) -- (2.8,0) node[below] {$\operatorname{Re}$}; \draw[axe] (0,-1.75) -- (0,1.85) node[left] {$\operatorname{Im}$};
+  \foreach \k in {0,90,180,270} {\draw[rayon, ->] (\k+10:\R) arc (\k+10:\k+79:\R); \node[point] at (\k:\R) {}; \node[dzUn] at (\k+45:\R+0.36) {$\times\ii$};}
+  \node[below right, inner sep=2pt] at (\R+0.08,0) {$\ii^0=1$}; \node[above right, inner sep=2pt] at (0.02,\R+0.06) {$\ii$}; \node[below left, inner sep=2pt] at (-\R-0.08,0) {$\ii^2=-1$}; \node[below right, inner sep=2pt] at (0.02,-\R-0.08) {$\ii^3=-\ii$};
+\end{tikzpicture}

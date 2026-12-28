@@ -1,0 +1,9 @@
+% Convention générateur : tension et courant de même sens
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \ctikzset{bipoles/length=1.5cm}
+    \draw (0,0) to[R] (3.4,0);
+    \draw[fleche courant] (-0.3,0) -- (0.6,0) node[midway, below=1mm] {$i$};
+    \draw[fleche tension] (0.5,0.65) -- (2.9,0.65) node[midway, above=0.5mm] {$U<o$};
+\end{tikzpicture}

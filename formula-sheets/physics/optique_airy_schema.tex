@@ -1,0 +1,11 @@
+% Diffraction par un trou de diamètre d : tache centrale de diamètre D, demi-angle theta = 1,22 lambda / d
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\L}{3.8}\pgfmathsetmacro{\t}{13}\pgfmathsetmacro{\h}{\L*tan(\t)}
+  \draw[axe optique] (-1.1,0) -- (\L+0.3,0); \foreach \y in {-0.08,0.08} \draw[rayon, fleche=0.4] (-1.0,\y) -- (0,\y);
+  \draw[very thick] (0,-1.4) -- (0,-0.11) (0,0.11) -- (0,1.4); \draw[trait] (\L,-1.4) -- (\L,1.4); \draw[rayon] (0,0.11) -- (\L,\h) (0,-0.11) -- (\L,-\h); \draw[line width=3.5pt, dzTrois, line cap=butt] (\L,-\h) -- (\L,\h);
+  \draw[thin] (1.9,0) arc[start angle=0, end angle=\t+1.3, radius=1.9]; \node at (2.15,0.22) {$\theta$};
+  \draw[thin, ->] (-0.35,0.6) -- (-0.35,0.11); \draw[thin, ->] (-0.35,-0.6) -- (-0.35,-0.11); \node[left] at (-0.35,0.45) {$d$};
+  \draw[cote] (\L+0.35,-\h) -- (\L+0.35,\h) node[midway, right] {$D$}; \draw[cote] (0,-1.6) -- (\L,-1.6) node[midway, below] {$L$};
+\end{tikzpicture}

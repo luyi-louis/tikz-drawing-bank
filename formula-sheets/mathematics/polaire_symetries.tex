@@ -1,0 +1,11 @@
+% Symétries en polaires : points de même rayon aux angles theta, -theta, pi - theta, theta + pi, pi/2 - theta ; première bissectrice en trait fin
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe] (-2.35,0) -- (2.5,0) node[below] {$x$}; \draw[axe] (0,-2.3) -- (0,2.45) node[left] {$y$}; \draw[aide] (0,0) circle (1.7); \draw[fin] (45:-2.2) -- (45:2.2);
+  \draw[thick, dzUn] (0,0) -- (27:1.7); \node[point, dzUn] at (27:1.7) {}; \node[dzUn, right, inner sep=4pt] at (27:1.7) {$\theta$};
+  \draw[thick, dzDeux] (0,0) -- (-27:1.7); \node[point, dzDeux] at (-27:1.7) {}; \node[dzDeux, right, inner sep=4pt] at (-27:1.7) {$-\theta$};
+  \draw[thick, dzTrois] (0,0) -- (153:1.7); \node[point, dzTrois] at (153:1.7) {}; \node[dzTrois, above left, inner sep=4pt] at (153:1.7) {$\pi-\theta$};
+  \draw[thick, dzQuatre] (0,0) -- (207:1.7); \node[point, dzQuatre] at (207:1.7) {}; \node[dzQuatre, below left, inner sep=4pt] at (207:1.7) {$\theta+\pi$};
+  \draw[thick, black] (0,0) -- (63:1.7); \node[point, black] at (63:1.7) {}; \node[black, above right, inner sep=4pt] at (63:1.7) {$\frac{\pi}{2}-\theta$};
+\end{tikzpicture}

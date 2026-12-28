@@ -1,0 +1,26 @@
+% Limite de Roche : satellite rond au-delà, étiré à la limite, en morceaux en deçà
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait, fill=dzMatiere] (0,0) circle (1.15); \fill (0,0) circle (1.4pt); \node[above left, inner sep=3pt] at (0,0) {$M$}; \draw[thick, dashed, dzTrois] (-38:3.3) arc[start angle=-38, end angle=38, radius=3.3] node[right, inner sep=7pt] {limite de Roche}; \draw[cote] (0,0) -- (-30:3.3) node[pos=0.7, below, inner sep=4pt] {$d$};
+  \draw[trait, fill=dzUn!25] (5.6,0) circle (0.36); \node[below, inner sep=2pt] at (5.6,-0.42) {rond}; \draw[trait, fill=dzUn!25] (3.62,0) ellipse (0.5 and 0.27); \node[below right, inner sep=2pt] at (3.45,-0.32) {étiré}; \draw[vecteur, dzTrois] (4.12,0) -- (4.62,0); \draw[vecteur, dzTrois] (3.12,0) -- (2.62,0);
+  \fill[dzUn] (-60.0:2.104) circle (1.80pt);
+  \fill[dzUn] (-53.0:1.977) circle (1.69pt);
+  \fill[dzUn] (-46.0:2.135) circle (1.33pt);
+  \fill[dzUn] (-39.0:1.960) circle (1.32pt);
+  \fill[dzUn] (-32.0:2.137) circle (1.69pt);
+  \fill[dzUn] (-25.0:1.972) circle (1.80pt);
+  \fill[dzUn] (-18.0:2.111) circle (1.61pt);
+  \fill[dzUn] (-11.0:2.010) circle (1.20pt);
+  \fill[dzUn] (-4.0:2.065) circle (1.45pt);
+  \fill[dzUn] (3.0:2.061) circle (1.75pt);
+  \fill[dzUn] (10.0:2.014) circle (1.77pt);
+  \fill[dzUn] (17.0:2.108) circle (1.51pt);
+  \fill[dzUn] (24.0:1.974) circle (1.13pt);
+  \fill[dzUn] (31.0:2.136) circle (1.55pt);
+  \fill[dzUn] (38.0:1.960) circle (1.79pt);
+  \fill[dzUn] (45.0:2.136) circle (1.72pt);
+  \fill[dzUn] (52.0:1.975) circle (1.40pt);
+  \fill[dzUn] (59.0:2.107) circle (1.26pt);
+  \node[left, inner sep=3pt] (N) at (0.7,1.95) {morceaux}; \draw[thin] (N) -- (62:2.0);
+\end{tikzpicture}

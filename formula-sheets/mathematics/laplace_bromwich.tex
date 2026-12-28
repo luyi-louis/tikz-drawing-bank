@@ -1,0 +1,12 @@
+% Contour de Bromwich : droite verticale d'abscisse c, à droite des pôles (croix), refermée par un grand arc à gauche pour t > 0
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \newcommand{\Pole}[2][dzTrois]{\draw[#1, very thick] #2 ++(-0.09,-0.09) -- ++(0.18,0.18) #2 ++(-0.09,0.09) -- ++(0.18,-0.18);}
+  \pgfmathsetmacro{\c}{0.8}\pgfmathsetmacro{\r}{1.95}\pgfmathsetmacro{\a}{acos(\c/\r)}
+  \draw[axe] (-2.3,0) -- (2.1,0) node[below] {$\operatorname{Re}p$}; \draw[axe] (0,-2.2) -- (0,2.35) node[left] {$\operatorname{Im}p$};
+  \draw[rayon, fleche=0.35, fleche=0.8] (\c,{-\r*sin(\a)}) -- (\c,{\r*sin(\a)});
+  \draw[rayon deux, dashed, fleche=0.3, fleche=0.75] (\a:\r) arc[start angle=\a, end angle={360-\a}, radius=\r];
+  \Pole{(-1.1,0)} \Pole{(-0.6,0.95)} \Pole{(-0.6,-0.95)} \Pole{(0.35,0)}
+  \node[below right, inner sep=2pt] at (\c,0) {$c$}; \node[right, align=left] at (0.85,1.2) {$c+\ii\omega$}; \node[anchor=south east] at (-1.45,1.5) {$t>0$}; \node at (-0.6,0.5) {pôles};
+\end{tikzpicture}

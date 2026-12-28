@@ -1,0 +1,8 @@
+% Miroir de Bragg : couches d'indices nH et nL, chacune d'épaisseur optique lambda_0/4 ; les ondes réfléchies sortent en phase
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \foreach \k in {0,1,2} { \fill[black!38] ({1.25*\k},0) rectangle ({1.25*\k+0.5},2.4); \fill[black!10] ({1.25*\k+0.5},0) rectangle ({1.25*\k+1.25},2.4); \draw[trait] ({1.25*\k},0) -- ({1.25*\k},2.4) ({1.25*\k+0.5},0) -- ({1.25*\k+0.5},2.4); }
+  \fill[pattern=north east lines, pattern color=black!40] (3.75,0) rectangle (4.6,2.4); \draw[trait] (3.75,0) -- (3.75,2.4); \draw[rayon, fleche=0.5] (-1.5,2.0) -- (0,2.0); \foreach \k/\x in {0/0,1/0.5,2/1.25,3/1.75} \draw[rayon deux, ->] (\x,{1.55-0.3*\k}) -- (-1.1,{1.55-0.3*\k});
+  \node at (0.25,2.62) {$n_H$}; \node at (0.88,2.62) {$n_L$}; \node[below] at (4.2,-0.05) {$n_s$}; \draw[cote] (1.25,-0.2) -- (1.75,-0.2); \draw[cote] (1.75,-0.2) -- (2.5,-0.2); \node[below] at (1.4,-0.22) {$\frac{\lambda_0}{4n_H}$}; \node[below] at (2.3,-0.22) {$\frac{\lambda_0}{4n_L}$};
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+% Deux fluides superposés entre une paroi fixe et une paroi mobile : vitesse continue, pente trois fois plus faible là où la viscosité est triple
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\fill[dzUn!24] (0,0) rectangle (4,1); \fill[dzUn!9] (0,1) rectangle (4,2); \draw[trait] (0,0) -- (4,0) (0,2) -- (4,2); \Hachures{(0,0)}{(4,0)} \draw[fin] (0,1) -- (4,1); \draw[fin] (0.3,0) -- (0.3,2);
+  \foreach \y in {0.4,0.75} \draw[thin, dzUn, ->] (0.3,\y) -- ({0.3+0.6*\y},\y); \foreach \y in {1.33,1.67} \draw[thin, dzUn, ->] (0.3,\y) -- ({0.9+1.8*(\y-1)},\y); \draw[rayon] (0.3,0) -- (0.9,1) -- (2.7,2);
+  \draw[vecteur, dzTrois] (0.3,2.2) -- (2.7,2.2) node[right, inner sep=3pt, yshift=4pt] {$\vv U$}; \node at (3.05,0.5) {$\eta_1=3\,\eta_2$}; \node at (3.05,1.4) {$\eta_2$};
+\end{tikzpicture}

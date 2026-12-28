@@ -1,0 +1,21 @@
+% Trous de Young : tache d'Airy d'un trou de 0,25 mm et franges de deux trous distants de 0,50 mm, lambda = 633 nm, D = 1 m ; luminosité en I^(1/4)
+% Copyright 2018-2026 ℓouis ; calculé avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, declare function={
+        terme(\u,\k) = sin(11.25*\k)^2*cos(57.29578*\u*cos(11.25*\k));
+        airy(\u) = (1+2*(terme(\u,1)+terme(\u,2)+terme(\u,3)+terme(\u,4)+terme(\u,5)+terme(\u,6)+terme(\u,7)))/8;}]% 2 J1(u) / u, par quadrature
+    \pgfmathsetmacro{\i}{1.266}% interfrange lambda D / a, en mm
+    \begin{scope}[x=0.275cm, y=0.275cm]
+        \clip (-10,-10) rectangle (10,10);
+        % diffraction par un trou : disques emboîtés, u = pi x diamètre x R / (lambda D) = 1,2407 R
+        \foreach \R in {14.2,14.1,...,0.1} {
+            \pgfmathtruncatemacro{\I}{100*(airy(1.2407*(\R-0.05))^2)^(1/4)}
+            \fill[white!\I!black] (0,0) circle[radius=\R];}
+        % franges : autour de chaque minimum, bandes noires emboîtées, dont les transmissions multipliées suivent cos^2 à la puissance 1/4
+        \foreach \k in {15,14,...,1} {
+            \pgfmathsetmacro{\voile}{1-sqrt(sin(6*(\k-0.5))/sin(min(90,6*(\k+0.5))))}
+            \foreach \n in {-8,...,7} \fill[black, fill opacity=\voile] ({(\n+0.5-\k/30)*\i},-10) rectangle ({(\n+0.5+\k/30)*\i},10);}
+    \end{scope}
+    \begin{axis}[graphetechnique, scale only axis, width=5.5cm, height=5.5cm, at={(0,0)}, anchor=center, grid=none, tick align=outside, tick pos=left, xmin=-10, xmax=10, ymin=-10, ymax=10, xtick distance=5, ytick distance=5,
+        xlabel={Position $x$ [mm]}, ylabel={Position $y$ [mm]}] \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+% États permis à une dimension, k_x = n pi/d avec n >= 1, pas de 1,15 cm ; k entre le quatrième et le cinquième
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \def\p{1.15}
+    \draw[axe] (0,0) -- (6.9,0) node[right] {$k_x$}; \draw[thin] (0,-0.1) -- (0,0.1) node[above] {$0$};
+    \foreach \n in {1,...,4} {\fill[dzUn] (\n*\p,0) circle (0.11);} \draw[thick, dzUn, fill=white] (5*\p,0) circle (0.11);
+    \draw[very thick, dzDeux] (4.5*\p,-0.45) -- (4.5*\p,0.45) node[above, black] {$k$};
+    \draw[aide] (\p,-0.12) -- (\p,-0.6) (2*\p,-0.12) -- (2*\p,-0.6); \draw[cote] (\p,-0.5) -- (2*\p,-0.5) node[midway, below] {$\pi/d$};
+\end{tikzpicture}

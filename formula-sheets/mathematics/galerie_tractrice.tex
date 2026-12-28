@@ -1,0 +1,7 @@
+% Tractrice a = 1,35 : le segment de tangente jusqu'à l'axe a la longueur a ; sa développée est la chaînette y = a ch(x/a)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe] (-2.4,0) -- (2.9,0) node[below] {$x$}; \draw[axe] (0,-0.3) -- (0,3.7) node[left] {$y$}; \draw[rayon deux] plot[domain=-2.2:2.2, samples=70] (\x,{0.675*(exp(\x/1.35)+exp(-\x/1.35))}); \draw[rayon] plot[domain=-2.75:2.75, samples=140, variable=\u] ({1.35*(\u-(exp(2*\u)-1)/(exp(2*\u)+1))},{2*1.35/(exp(\u)+exp(-\u))});
+  \draw[thick, dzTrois] (0.542,0.715) -- (1.688,0) node[midway, above right, inner sep=1pt] {$a$}; \draw[aide] (0.542,0.715) -- (1.688,2.549) node[midway, right, inner sep=3pt] {$R$}; \node[point] at (0.542,0.715) {}; \node[below left, inner sep=2pt] at (0.542,0.715) {$M$}; \node[point] at (1.688,2.549) {}; \node[right, inner sep=4pt] at (1.688,2.549) {$C$}; \node[above left, inner sep=2pt] at (0,1.35) {$a$}; \node[dzDeux, font=\footnotesize] at (-1.0,3.0) {développée};
+\end{tikzpicture}

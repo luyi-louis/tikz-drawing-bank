@@ -1,0 +1,11 @@
+% Jonction PN parallélépipédique de longueur d ; section S en gris
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \fill[dzMatiere] (2.4,0) -- (2.4,1.9) -- (4.5,2.65) -- (4.5,0.75) -- cycle;
+    \draw[aide] (0,0) -- (2.1,0.75) -- (7.1,0.75) (2.1,0.75) -- (2.1,2.65);
+    \draw[trait] (0,0) rectangle (5.0,1.9) (0,1.9) -- (2.1,2.65) -- (7.1,2.65) -- (5.0,1.9) (5.0,0) -- (7.1,0.75) -- (7.1,2.65);
+    \draw[trait] (2.4,0) -- (2.4,1.9) -- (4.5,2.65); \draw[aide] (2.4,0) -- (4.5,0.75) -- (4.5,2.65);
+    \node[font=\Large] at (1.2,0.95) {P}; \node[font=\Large] at (5.95,1.65) {N};
+    \draw[axe] (4.95,3.2) node[right] {$S$} to[bend right=25] (3.75,1.7); \draw[cote] (0,-0.45) -- (5.0,-0.45) node[midway, below] {$d$};
+\end{tikzpicture}

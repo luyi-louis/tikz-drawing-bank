@@ -1,0 +1,20 @@
+% Diagramme solide-liquide avec un composé défini AB à fusion congruente : deux eutectiques, calculés pour des liquides idéaux
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.82cm, height=3.60cm, height=4.0cm, xmin=0, xmax=1, ymin=500, ymax=1200, xtick distance=0.25, ytick distance=100, minor x tick num=4, minor y tick num=1, xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=2}, xlabel={Fraction molaire $x_B$ [--]}, ylabel={Température [K]}]
+    \addplot[dzUn, line width=1.2pt] coordinates {(0,900) (0.005954,896.7) (0.01191,893.3) (0.01786,890) (0.02381,886.7) (0.02977,883.4) (0.03572,880) (0.04167,876.7) (0.04763,873.4) (0.05358,870.1) (0.05954,866.8) (0.06549,863.5) (0.07144,860.2) (0.0774,857) (0.08335,853.7)};
+    \addplot[dzUn, line width=1.2pt] coordinates {(0.08335,853.7) (0.1158,895) (0.1482,927.1) (0.1806,953) (0.213,974.4) (0.2454,992.2) (0.2778,1007) (0.3102,1019) (0.3426,1029) (0.3751,1037) (0.4075,1043) (0.4399,1047) (0.4723,1049) (0.5047,1050) (0.5371,1049) (0.5695,1046) (0.6019,1041) (0.6343,1035) (0.6668,1027) (0.6992,1016) (0.7316,1003) (0.764,987.4) (0.7964,968.6) (0.8288,946) (0.8612,918.5)};
+    \addplot[dzUn, line width=1.2pt] coordinates {(0.8612,918.5) (0.8711,924.3) (0.881,930) (0.891,935.8) (0.9009,941.6) (0.9108,947.4) (0.9207,953.2) (0.9306,959) (0.9405,964.9) (0.9504,970.7) (0.9603,976.5) (0.9703,982.4) (0.9802,988.2) (0.9901,994.1) (1,1000)};
+    \addplot[dzDeux, line width=1pt] coordinates {(0,853.7) (0.5,853.7)}; \addplot[dzDeux, line width=1pt] coordinates {(0.5,918.5) (1,918.5)}; \draw[thick] (axis cs:0.5,500) -- (axis cs:0.5,1050); \fill (axis cs:0.083,853.7) circle (1.5pt) (axis cs:0.861,918.5) circle (1.5pt);
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:0.5,1130) {liquide};
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:0.24,560) {A+AB};
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:0.76,560) {AB+B};
+    \node[font=\footnotesize, below] at (axis cs:0.083,853.7) {$E_1$}; \node[font=\footnotesize, below] at (axis cs:0.861,918.5) {$E_2$};
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+% Ouverture rectangulaire de côtés a et b dans un écran opaque (gris) ; b = 1,5 a, comme pour sa transformée de Fourier
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\a}{1.6}\pgfmathsetmacro{\b}{1.5*\a}
+    \draw[matiere, even odd rule] (-3.2,-1.9) rectangle (3.2,1.9) (-\a/2,-\b/2) rectangle (\a/2,\b/2);
+    \draw[axe] (-3.7,0) -- (4,0) node[right] {$x_1$};
+    \draw[axe] (0,-2.3) -- (0,2.6) node[left] {$y_1$};
+    \draw[thin, dzAide] (-\a/2,-\b/2-.08) -- (-\a/2,-2.95) (\a/2,-\b/2-.08) -- (\a/2,-2.95) (-\a/2-.08,-\b/2) -- (-4.25,-\b/2) (-\a/2-.08,\b/2) -- (-4.25,\b/2);
+    \Cote[below]{(-\a/2,-2.8)}{(\a/2,-2.8)}{$a$}
+    \Cote[left]{(-4.1,-\b/2)}{(-4.1,\b/2)}{$b$}
+\end{tikzpicture}

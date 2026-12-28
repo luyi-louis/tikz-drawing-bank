@@ -1,0 +1,20 @@
+% Boule B de rayon R construite par couches : boule intermédiaire B_r de rayon r, couche C_r d'épaisseur dr
+% Copyright 2022-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\Ray}{2.6}\pgfmathsetmacro{\ri}{1.45}\pgfmathsetmacro{\ep}{0.26}% R, r, dr : couche épaissie pour être vue
+    \draw[trait] (0,0) circle[radius=\Ray];
+    \fill[dzMatiereDeux, even odd rule] (0,0) circle[radius=\ri] (0,0) circle[radius=\ri+\ep];
+    \draw[fin] (0,0) circle[radius=\ri+\ep];
+    \draw[trait] (0,0) circle[radius=\ri];
+    % rayons, du centre à chaque surface
+    \draw[vecteur, dzUn] (0,0) -- (0:\ri+\ep) node[pos=.42, above=1pt] {$r+dr$};
+    \draw[vecteur] (0,0) -- (-48:\ri) node[pos=.55, below left=-1pt] {$r$};
+    \draw[vecteur, dzAide] (0,0) -- (208:\Ray) node[pos=.84, above left=-2pt, black] {$R$};
+    \node[point] at (0,0) {};
+    % noms : la boule finale, la couche, la boule intermédiaire
+    \node[above=2pt] at (90:\Ray) {$\mathcal{B}$};
+    \node[inner sep=1.5pt] (C) at (62:.5*\ri+.5*\ep+.5*\Ray) {$\mathcal{C}_r$};
+    \draw[fin] (C) -- (62:\ri+.5*\ep); \fill (62:\ri+.5*\ep) circle[radius=.6pt];% le trait dit que C_r est la couche grise, pas la zone blanche
+    \node at (112:.62*\ri) {$\mathcal{B}_r$};
+\end{tikzpicture}

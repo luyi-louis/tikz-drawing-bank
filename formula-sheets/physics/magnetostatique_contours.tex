@@ -1,0 +1,14 @@
+% Contours d'Ampère : cercle autour d'un fil, rectangle à cheval sur un solénoïde infini, cercle dans un tore
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}
+    \draw[aide, thick, dzTrois, postaction={decorate, decoration={markings, mark=at position 0.12 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (0,0) circle (1.2); \VersNous{(0,0)} \node[below, inner sep=5pt] at (0,0) {$I$}; \draw[fin, ->] (0.13,0.06) -- (25:1.2) node[midway, above, inner sep=2pt] {$r$}; \foreach \u in {90,180,270} \draw[vecteur, dzUn, thick] (\u:1.2) -- ++({\u+90}:0.75); \node[dzUn, above] at (-0.7,1.2) {$\vv{B}$}; \node at (0,-1.75) {fil : $2\pi r\,B$};
+  \end{scope}
+  \begin{scope}[xshift=4.9cm]
+    \foreach \x in {-1.65,-1.35,...,1.7} {\draw[trait, fill=white] (\x,0.65) circle (0.12); \fill (\x,0.65) circle (0.04); \draw[trait, fill=white] (\x,-0.65) circle (0.12) ++(-45:0.12) -- ++(135:0.24) (\x,-0.65) ++(45:0.12) -- ++(-135:0.24);} \draw[aide, thick, dzTrois, postaction={decorate, decoration={markings, mark=at position 0.17 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (-0.9,0.05) -- (0.9,0.05) -- (0.9,1.2) -- (-0.9,1.2) -- cycle; \draw[vecteur, dzUn] (-1.7,-0.25) -- (1.9,-0.25) node[left, inner sep=2pt, pos=0] {$\vv{B}$}; \node[font=\small, fill=white, inner sep=1pt] at (0,1.2) {$\vv{B}=\vv{0}$}; \draw[cote] (-0.9,1.5) -- (0.9,1.5) node[midway, above, inner sep=2pt] {$\ell$}; \node at (0,-1.75) {solénoïde : $B\,\ell$};
+  \end{scope}
+  \begin{scope}[xshift=9.9cm]
+    \draw[trait, fill=dzMatiere, even odd rule] (0,0) circle (1.4) (0,0) circle (0.7); \foreach \u in {0,20,...,340} \draw[thick, dzDeux] (\u:0.66) -- (\u:1.44); \draw[aide, thick, dzTrois, postaction={decorate, decoration={markings, mark=at position 0.05 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (0,0) circle (1.05); \draw[fin, ->] (0,0) -- (150:1.05) node[pos=0.4, above right, inner sep=0.5pt] {$r$}; \draw[vecteur, dzUn] (270:1.05) -- ++(0.9,0); \node[dzUn] at (1.15,-1.3) {$\vv{B}$}; \node at (0,-1.75) {tore : $2\pi r\,B$};
+  \end{scope}
+\end{tikzpicture}

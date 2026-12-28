@@ -1,0 +1,22 @@
+% Deux réflexions, par P puis par P', plans à l'angle alpha : rotation de 2 alpha autour de la droite commune
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \filldraw[thin, dzDeux, fill=dzDeux!18] (0.000,0.000) -- (1.163,-1.126) -- (1.163,0.553) -- (0.000,1.679) -- cycle;
+  \filldraw[thin, dzUn, fill=dzUn!12, fill opacity=.85] (0.000,0.000) -- (-1.494,-0.996) -- (-1.494,0.683) -- (0.000,1.679) -- cycle;
+  \draw[thick] (0.000,0.000) -- (0.000,2.176);
+  \draw[aide] (-1.739,-0.261) -- (-0.157,-1.003) -- (1.631,-0.425);
+  \draw[thin, dzTrois, ->] plot[smooth] coordinates {(-2.732,-0.509) (-2.661,-0.616) (-2.577,-0.719) (-2.480,-0.818) (-2.371,-0.914) (-2.251,-1.005) (-2.119,-1.091) (-1.976,-1.172) (-1.824,-1.246) (-1.662,-1.315) (-1.493,-1.377) (-1.316,-1.433) (-1.132,-1.481) (-0.943,-1.522) (-0.750,-1.555) (-0.552,-1.581) (-0.352,-1.598) (-0.150,-1.608) (0.053,-1.610) (0.255,-1.604) (0.456,-1.590) (0.655,-1.568) (0.851,-1.539) (1.042,-1.501) (1.229,-1.457) (1.409,-1.405) (1.582,-1.346) (1.748,-1.280) (1.904,-1.208) (2.052,-1.130) (2.189,-1.047) (2.315,-0.958) (2.430,-0.865) (2.532,-0.767)};
+  \node[dzTrois, inner sep=0pt] at (-0.288,-1.838) {$2\alpha$};
+  \draw[thin, ->] plot[smooth] coordinates {(-0.598,-0.398) (-0.515,-0.433) (-0.426,-0.462) (-0.332,-0.486) (-0.234,-0.503) (-0.132,-0.515) (-0.030,-0.520) (0.074,-0.518) (0.176,-0.511) (0.276,-0.497) (0.373,-0.476) (0.465,-0.450)};
+  \node[inner sep=0pt] at (-0.047,-0.301) {$\alpha$};
+  \node[point] at (-1.739,-0.261) {};
+  \node[point, dzUn] at (-0.157,-1.003) {};
+  \node[point, dzDeux] at (1.631,-0.425) {};
+  \node[left, inner sep=6pt, yshift=2pt] at (-1.739,-0.261) {$M$};
+  \node[dzUn, below, inner sep=4pt] at (-0.157,-1.003) {$M_1$};
+  \node[dzDeux, right, inner sep=6pt, yshift=2pt] at (1.631,-0.425) {$M_2$};
+  \node[dzUn, above, inner sep=3pt] at (-1.494,0.683) {$P$};
+  \node[dzDeux, above right, inner sep=1.5pt] at (1.163,0.553) {$P'$};
+  \node[point] at (0.000,0.000) {};
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+% Mirage : couches d'indice décroissant vers le sol, n sin i constant à chaque passage, puis réflexion totale
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\h}{0.38}\pgfmathsetmacro{\k}{sin(50)}\pgfmathsetmacro{\x}{0}
+  \foreach \j/\c in {0/45,1/33,2/22,3/11,4/0} \fill[black!\c!white, opacity=0.6] (-0.3,{-(\j+1)*\h}) rectangle (5.2,{-\j*\h});
+  \foreach \j in {1,2,3,4} \draw[thin] (-0.3,{-\j*\h}) -- (5.2,{-\j*\h}); \Hachures{(-0.3,{-5*\h})}{(5.2,{-5*\h})} \draw[very thick] (-0.3,{-5*\h}) -- (5.2,{-5*\h});
+  \pgfmathsetmacro{\ta}{\h*tan(asin(\k))}\pgfmathsetmacro{\tb}{\ta+\h*tan(asin(\k/0.94))}\pgfmathsetmacro{\tc}{\tb+\h*tan(asin(\k/0.88))}\pgfmathsetmacro{\td}{\tc+\h*tan(asin(\k/0.82))}
+  \draw[rayon, fleche=0.2, fleche=0.8] (0,0) -- (\ta,-\h) -- (\tb,-2*\h) -- (\tc,-3*\h) -- (\td,-4*\h) -- (2*\td-\tc,-3*\h) -- (2*\td-\tb,-2*\h) -- (2*\td-\ta,-\h) -- (2*\td,0);
+  \draw[thick, dashed, dzDeux] (2*\td-\ta,-\h) -- ($(2*\td,0)!4.6!(2*\td-\ta,-\h)$);
+  \draw[axe] (5.55,{-5*\h}) -- (5.55,0) node[above] {$n$ croît}; \node[anchor=north] at (2.45,{-5*\h-0.15}) {sol chaud};
+\end{tikzpicture}

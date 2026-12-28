@@ -1,0 +1,9 @@
+% Trièdre de Frenet (T, N, B) en deux points d'une courbe de l'espace, ici une hélice de rayon 1,7 et de pas réduit 0,42
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-0.4226cm,-0.4255cm)}, y={(0.9063cm,-0.1984cm)}, z={(0cm,0.8829cm)}]
+  \draw[trait] plot[domain=-100:285, samples=120] ({1.7*cos(\x)},{1.7*sin(\x)},{0.42*\x*pi/180}) node[left] {$\mathcal{C}$};
+  \draw[vecteur, dzUn] (1.597,-0.581,-0.147) -- (1.946,0.376,0.105) node[below right, inner sep=2pt] {$\vv T$}; \draw[vecteur, dzDeux] (1.597,-0.581,-0.147) -- (0.611,-0.222,-0.147) node[above left, inner sep=2pt] {$\vv N$}; \draw[vecteur, dzTrois] (1.597,-0.581,-0.147) -- (1.511,-0.818,0.873) node[left, inner sep=2pt] {$\vv B$}; \node[point] at (1.597,-0.581,-0.147) {};
+  \draw[vecteur, dzUn] (0.148,1.694,0.623) -- (-0.867,1.782,0.875) node[above right, inner sep=2pt] {$\vv T$}; \draw[vecteur, dzDeux] (0.148,1.694,0.623) -- (0.057,0.648,0.623) node[above, inner sep=2pt] {$\vv N$}; \draw[vecteur, dzTrois] (0.148,1.694,0.623) -- (0.399,1.672,1.642) node[left, inner sep=2pt] {$\vv B$}; \node[point] at (0.148,1.694,0.623) {};
+  \node[below, inner sep=4pt] at (1.597,-0.581,-0.147) {$M_1$}; \node[below right, inner sep=3pt] at (0.148,1.694,0.623) {$M_2$};
+\end{tikzpicture}

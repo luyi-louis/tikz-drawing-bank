@@ -1,0 +1,22 @@
+% Dopage N : un atome de phosphore, à cinq électrons de valence, dans la maille de silicium ; le cinquième électron est libre
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \def\pas{2.6}\def\rel{0.72}% pas de la maille, distance d'un électron de valence à son noyau
+    \tikzset{electron/.style={circle, fill, inner sep=0pt, minimum size=2.7mm}, noyau/.style={draw, thick, circle, inner sep=0pt, minimum size=7.5mm}}
+    % liaisons entre voisins
+    \foreach \i in {0,1,2} \foreach \j in {0,1} {
+        \draw[trait] (\j*\pas+\rel,\i*\pas) -- (\j*\pas+\pas-\rel,\i*\pas);
+        \draw[trait] (\i*\pas,\j*\pas+\rel) -- (\i*\pas,\j*\pas+\pas-\rel);}
+    \foreach \a in {0,90,180,270} \draw[rayon trois, ultra thick] ($(\pas,\pas)+(\a:\rel)$) -- ($(\pas,\pas)+(\a:\pas-\rel)$);
+    % silicium : quatre électrons de valence
+    \foreach \i/\j in {0/0,1/0,2/0,0/1,2/1,0/2,1/2,2/2} {
+        \node[noyau] at (\i*\pas,\j*\pas) {$Si$};
+        \foreach \a in {0,90,180,270} \node[electron] at ($(\i*\pas,\j*\pas)+(\a:\rel)$) {};}
+    % phosphore : quatre électrons liés, un cinquième libre
+    \node[noyau, dzTrois, ultra thick, fill=dzTrois!22] at (\pas,\pas) {\textcolor{black}{$P$}};% dopant : fond clair et trait fort, pas la couleur seule
+    \foreach \a in {0,90,180,270} \node[electron, dzTrois] at ($(\pas,\pas)+(\a:\rel)$) {};
+    \node[electron, dzUn] (e) at ($(\pas,\pas)+(-0.95,0.95)$) {};
+    \draw[onde, dzUn] (e) -- ++(145:1.05);
+    \node[dzUn, below left=-1pt] at (e) {$e^-$};
+\end{tikzpicture}

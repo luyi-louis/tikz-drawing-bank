@@ -1,0 +1,9 @@
+% Étage de sortie symétrique : le NPN fournit le courant positif, le PNP le courant négatif
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw (0,0.95) node[npn] (A) {} (0,-0.95) node[pnp] (B) {}; \draw (A.C) -- ++(0,0.2) node[vcc] {$+V_{CC}$} (B.C) -- ++(0,-0.2) node[vee] {$-V_{CC}$} (A.E) -- (B.E) (A.B) -- (B.B) ($(A.B)!0.5!(B.B)$) node[circ] {} -- ++(-0.7,0) node[ocirc] (e) {} (A.E |- 0,0) node[circ] {} -- ++(1.5,0) coordinate (s) to[R, l=$R_c$] ++(0,-1.5) node[ground] {}; \draw (s) -- ++(0.7,0) node[ocirc] (o) {}; \node[circ] at (s) {}; \node[left] at (e) {$v_e$}; \node[right] at (o) {$v_s$};
+\end{tikzpicture}

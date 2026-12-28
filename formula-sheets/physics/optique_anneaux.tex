@@ -1,0 +1,12 @@
+% Anneaux d'égale inclinaison calculés : lambda = 589,3 nm, e = 1 mm environ, centre brillant, lentille f' = 1 m ; r_n = r_1 racine de n, r_1 = 24,3 mm
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+% éclairement
+\begin{tikzpicture}[dessin]
+  % éclairement cos^2(pi u), u = (r / r1)^2 : disques emboîtés, seize teintes par anneau ; échelle 0,035 cm par mm
+  \pgfmathsetmacro{\s}{0.035}\pgfmathsetmacro{\R}{24.276*\s}
+  \foreach \k in {104,103,...,1}{ \pgfmathsetmacro{\t}{100*cos(11.25*(\k-0.5))^2} \fill[white!\t!black] (0,0) circle ({\R*sqrt(\k/16)}); }
+  \draw[trait] (0,0) circle ({\R*sqrt(6.5)}); \draw[thin] (-70*\s,-2.4) -- (70*\s,-2.4);
+  \foreach \x in {-60,-40,-20,0,20,40,60} \draw[thin] (\x*\s,-2.4) -- ++(0,0.1); \foreach \x in {-60,-40,-20,0,20,40,60} \node[below] at (\x*\s,-2.4) {$\x$};
+  \node[below] at (0,-2.85) {\textbf{$x$ [mm]}};
+\end{tikzpicture}

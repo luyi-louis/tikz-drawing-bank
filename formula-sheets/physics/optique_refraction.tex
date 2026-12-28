@@ -1,0 +1,14 @@
+% Lois de Snell-Descartes, calculées pour i1 = 50 degrés, n1 = 1, n2 = 1,5
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\i}{50}\pgfmathsetmacro{\r}{asin(sin(\i)/1.5)}
+  \fill[dzMatiere] (-2.5,0) rectangle (2.5,-2.1); \draw[trait] (-2.5,0) -- (2.5,0);
+  \draw[aide] (0,-2.1) -- (0,2.0);
+  \draw[rayon, fleche] (90+\i:2.45) -- (0,0); \draw[rayon deux, fleche] (0,0) -- (90-\i:2.45); \draw[rayon trois, fleche] (0,0) -- (-90+\r:2.35);
+  \draw[thin] (90:0.75) arc[start angle=90, end angle=90+\i, radius=0.75]; \draw[thin] (90:0.75) arc[start angle=90, end angle=90-\i, radius=0.75];
+  \draw[thin] (-90:0.85) arc[start angle=-90, end angle=-90+\r, radius=0.85];
+  \node at (90+\i/2:1.05) {$i_1$}; \node at (90-\i/2:1.05) {$i_1'$}; \node at (-90+\r/2:1.15) {$i_2$};
+  \node[anchor=south] at (-1.6,1.6) {incident}; \node[anchor=south] at (1.6,1.6) {réfléchi}; \node[anchor=west] at (1.2,-1.75) {réfracté};
+  \Milieu{(-2.15,0.35)}{$n_1$} \Milieu{(-2.15,-0.4)}{$n_2$}
+\end{tikzpicture}

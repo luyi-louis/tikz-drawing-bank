@@ -1,0 +1,9 @@
+% Cercle de Mohr de l'état plan 50, -30, 30 MPa : centre 10 MPa, rayon 50 MPa ; la facette tournée de theta tourne de 2 theta sur le cercle
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (-1.9259259259259258,0) -- (2.888888888888889,0) node[below, inner sep=3pt] {$\sigma_n$}; \draw[axe] (0,-2.2222222222222223) -- (0,2.444444444444444) node[right, inner sep=3pt] {$\tau$}; \draw[rayon] (0.37037037037037035,0) circle (1.8518518518518516);
+  \draw[thick, dzTrois] (1.852,-1.111) -- (-1.111,1.111); \fill[dzTrois] (1.852,-1.111) circle (1.7pt) (-1.111,1.111) circle (1.7pt); \node[below right, inner sep=2pt] at (1.852,-1.111) {$X(\sigma_x\,;-\tau)$}; \node[above left, inner sep=2pt] at (-1.111,1.111) {$Y(\sigma_y\,;\tau)$};
+  \fill (2.222,0.000) circle (1.6pt) node[above right, inner sep=2pt] {$\sigma_1$} (-1.481,0.000) circle (1.6pt) node[above left, inner sep=2pt] {$\sigma_2$} (0.370,0.000) circle (1.5pt) node[below left, inner sep=2pt] {$C$}; \draw[thick, dzDeux, ->] (0.866,-0.372) arc[start angle=-36.87, end angle=0, radius=0.62]; \node[dzDeux, right, inner sep=2pt] at (0.99,-0.2) {$2\theta_p$}; \draw[aide] (1.852,-1.111) -- (1.852,0.000); \draw[thin, <->] (0.370,0.020) -- (1.210,1.650) node[midway, left, inner sep=2pt] {$R$};
+\end{tikzpicture}

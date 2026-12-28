@@ -1,0 +1,23 @@
+% Simulateur de bobine : l'entrée voit R1, R2 et l'inductance R1 R2 C en parallèle
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw (0,0) node[op amp] (ali) {};
+    \node at ([xshift=2mm]ali.center) {$\infty$};
+    \coordinate (A) at ($(ali.-)+(-0.7,0)$);
+    \coordinate (N) at ($(A)+(-2.8,0)$);
+    \coordinate (E) at ($(N)+(-1.2,0)$);
+    \coordinate (S) at ($(ali.out)+(0.35,0)$);
+    \draw (E) -- (N) -- ++(0.9,0) to[R, l=$R_1$] (A) -- (ali.-);
+    \draw (A) -- ++(0,1.2) coordinate (H) to[C, l=$C$] (H -| S);
+    \draw (N) -- ++(0,2.4) coordinate (K) to[R, l=$R_2$] (K -| A) -- (K -| S) -- (S);
+    \draw (ali.+) -- (ali.+ -| A) -- ++(0,-0.4) node[ground] {};
+    \draw (ali.out) -- (S) -- ++(0.6,0) coordinate (s);
+    \foreach \p in {A,N,S,H -| S} \node[circ] at (\p) {};
+    \node[ocirc] at (E) {}; \node[ocirc] at (s) {};
+    \draw[fleche courant] ($(E)+(0.2,0)$) -- ++(0.7,0) node[midway, above] {$i$};
+    \draw[fleche courant] ($(N)+(0.2,0)$) -- ++(0.7,0) node[midway, below] {$i_1$};
+    \draw[fleche courant] ($(N)+(0,0.2)$) -- ++(0,0.7) node[midway, right] {$i_2$};
+    \draw[fleche tension] ($(N)+(0,-1.4)$) -- ($(N)+(0,-0.15)$) node[midway, left] {$e$};
+    \draw[fleche tension] ($(s)+(0,-1.03)$) -- ($(s)+(0,-0.15)$) node[midway, right] {$s$};
+\end{tikzpicture}

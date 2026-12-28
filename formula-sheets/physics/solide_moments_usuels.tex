@@ -1,0 +1,35 @@
+% Moments d'inertie usuels : dix solides homogènes, chacun avec l'axe choisi
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, ax/.style={axe optique, dzTrois, thick}, nom/.style={font=\small, align=center}]
+  \begin{scope}
+    \draw[trait] (0,0) ellipse (0.95 and 0.32); \draw[ax] (0,-0.9) -- (0,1.05); \draw[fin, <->] (0,0) -- (0.95,0) node[right, inner sep=2pt] {$R$}; \node[nom] at (0,-1.55) {anneau\\ $m\,R^2$};
+  \end{scope}
+  \begin{scope}[xshift=2.75cm]
+    \draw[trait, fill=dzMatiere] (-0.8,-0.5) -- (-0.8,0.45) arc[start angle=180, end angle=0, x radius=0.8, y radius=0.25] -- (0.8,-0.5) arc[start angle=0, end angle=-180, x radius=0.8, y radius=0.25]; \draw[trait, fill=white] (0,0.45) ellipse (0.8 and 0.25); \draw[ax] (0,-0.95) -- (0,-0.77) (0,0.45) -- (0,1.05); \draw[fin, <->] (0,0.45) -- (0.8,0.45) node[right, inner sep=2pt] {$R$}; \node[nom] at (0,-1.55) {cylindre plein\\ $\frac12\,m\,R^2$};
+  \end{scope}
+  \begin{scope}[xshift=5.5cm]
+    \draw[trait, fill=dzMatiere, rounded corners=1pt] (-1,-0.06) rectangle (1,0.06); \draw[ax] (0,-0.8) -- (0,1.05); \draw[cote] (-1,-0.4) -- (1,-0.4) node[pos=0.25, below, inner sep=2pt] {$L$}; \node[nom] at (0,-1.55) {tige, milieu\\ $\frac1{12}\,m\,L^2$};
+  \end{scope}
+  \begin{scope}[xshift=8.25cm]
+    \draw[trait, fill=dzMatiere, rounded corners=1pt] (-1,-0.06) rectangle (1,0.06); \draw[ax] (-1,-0.8) -- (-1,1.05); \draw[cote] (-1,-0.4) -- (1,-0.4) node[midway, below, inner sep=2pt] {$L$}; \node[nom] at (0,-1.55) {tige, bout\\ $\frac13\,m\,L^2$};
+  \end{scope}
+  \begin{scope}[xshift=11cm]
+    \draw[trait, fill=dzMatiere] (0,0) circle (0.72); \draw[fin] (-0.72,0) arc[start angle=180, end angle=360, x radius=0.72, y radius=0.2]; \draw[aide] (-0.72,0) arc[start angle=180, end angle=0, x radius=0.72, y radius=0.2]; \draw[ax] (0,-0.95) -- (0,1.05); \draw[fin, <->] (0,0) -- (35:0.72) node[right, inner sep=2pt] {$R$}; \node[nom] at (0,-1.55) {boule\\ $\frac25\,m\,R^2$};
+  \end{scope}
+  \begin{scope}[yshift=-3.9cm]
+    \draw[trait] (0,0) circle (0.72); \draw[fin] (0,0) circle (0.66); \draw[ax] (0,-0.95) -- (0,1.05); \draw[fin, <->] (0,0) -- (35:0.7) node[right, inner sep=2pt] {$R$}; \node[nom] at (0,-1.55) {sphère creuse\\ $\frac23\,m\,R^2$};
+  \end{scope}
+  \begin{scope}[xshift=2.75cm, yshift=-3.9cm]
+    \draw[trait, fill=dzMatiere] (0,0) ellipse (0.95 and 0.32); \draw[ax] (-1.25,0) -- (1.25,0); \draw[fin, <->] (0,0) -- (0.95,0); \node[above, inner sep=1.5pt] at (0.42,0.26) {$R$}; \node[nom] at (0,-1.55) {disque, diamètre\\ $\frac14\,m\,R^2$};
+  \end{scope}
+  \begin{scope}[xshift=5.5cm, yshift=-3.9cm]
+    \draw[trait, fill=dzMatiere] (-0.8,0.4) arc[start angle=90, end angle=270, x radius=0.16, y radius=0.4] -- (0.8,-0.4) arc[start angle=-90, end angle=90, x radius=0.16, y radius=0.4] -- cycle; \draw[fin] (0.8,0.4) arc[start angle=90, end angle=270, x radius=0.16, y radius=0.4]; \draw[ax] (0,-0.95) -- (0,1.05); \draw[cote] (-0.8,-0.62) -- (0.8,-0.62) node[pos=0.78, below, inner sep=2pt] {$h$}; \node[nom] at (0,-1.55) {cylindre, transverse\\ $m\left(\frac{R^2}4+\frac{h^2}{12}\right)$};
+  \end{scope}
+  \begin{scope}[xshift=8.25cm, yshift=-3.9cm]
+    \draw[trait, fill=dzMatiere] (-0.8,-0.25) -- (0.3,-0.25) -- (0.3,0.25) -- (-0.8,0.25) -- cycle; \draw[trait, fill=dzMatiereDeux] (0.3,-0.25) -- (0.8,0.05) -- (0.8,0.55) -- (0.3,0.25) -- cycle; \draw[trait, fill=white] (-0.8,0.25) -- (-0.3,0.55) -- (0.8,0.55) -- (0.3,0.25) -- cycle; \draw[ax] (0,0.4) -- (0,1.1) (0,-0.28) -- (0,-0.95); \node[below, inner sep=2pt] at (-0.45,-0.25) {$a$}; \node[below right, inner sep=1pt] at (0.55,-0.1) {$b$}; \node[nom] at (0,-1.55) {pavé\\ $\frac1{12}\,m\,(a^2+b^2)$};
+  \end{scope}
+  \begin{scope}[xshift=11cm, yshift=-3.9cm]
+    \draw[trait, fill=dzMatiere] (-0.78,-0.45) -- (0,0.8) -- (0.78,-0.45) arc[start angle=0, end angle=-180, x radius=0.78, y radius=0.22]; \draw[aide] (-0.78,-0.45) arc[start angle=180, end angle=0, x radius=0.78, y radius=0.22]; \draw[ax] (0,-0.95) -- (0,1.05); \draw[fin, <->] (0,-0.45) -- (0.78,-0.45) node[right, inner sep=2pt] {$R$}; \node[nom] at (0,-1.55) {cône plein\\ $\frac3{10}\,m\,R^2$};
+  \end{scope}
+\end{tikzpicture}

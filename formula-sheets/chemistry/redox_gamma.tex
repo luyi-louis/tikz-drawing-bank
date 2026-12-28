@@ -1,0 +1,11 @@
+% Règle du gamma : l'oxydant du couple de plus haut potentiel réagit avec le réducteur du couple de plus bas potentiel
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (0,-0.3) -- (0,3.6) node[above] {$E^\circ$};
+  \draw[thick] (-0.12,2.6) -- (0.12,2.6); \node[left=3pt] at (-0.1,2.6) {$\mathrm{Ox_1}$}; \node[right=3pt] at (0.1,2.6) {$\mathrm{Red_1}$};
+  \draw[thick] (-0.12,0.6) -- (0.12,0.6); \node[left=3pt] at (-0.1,0.6) {$\mathrm{Ox_2}$}; \node[right=3pt] at (0.1,0.6) {$\mathrm{Red_2}$};
+  \draw[thick, dzTrois, ->] (-0.55,2.35) .. controls (-0.2,1.7) and (0.5,1.1) .. (0.35,0.75) .. controls (0.2,0.45) and (-0.2,0.45) .. (-0.3,0.8) .. controls (-0.4,1.2) and (0.2,1.7) .. (0.6,2.3);
+  \draw[cote] (1.6,0.6) -- (1.6,2.6) node[midway, right] {$E^\circ_1-E^\circ_2>0$}; \node at (0.7,-0.75) {$\mathrm{Ox_1+Red_2\to Red_1+Ox_2}$};
+\end{tikzpicture}

@@ -1,0 +1,25 @@
+% Plan (213) : il coupe les axes en a/2, b et c/3
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[aide] (0.000,0.000) -- (0.000,2.523);
+  \draw[aide] (0.000,0.000) -- (2.443,-0.215);
+  \draw[aide] (0.000,0.000) -- (-0.889,-0.591);
+  \filldraw[draw=dzUn, thick, fill=dzUn, fill opacity=0.25] (-0.445,-0.296) -- (2.443,-0.215) -- (0.000,0.841) -- cycle;
+  \draw[thin] (0.000,2.523) -- (2.443,2.308);
+  \draw[thin] (2.443,-0.215) -- (2.443,2.308);
+  \draw[thin] (0.000,2.523) -- (-0.889,1.932);
+  \draw[thin] (2.443,-0.215) -- (1.554,-0.806);
+  \draw[thin] (2.443,2.308) -- (1.554,1.717);
+  \draw[thin] (-0.889,-0.591) -- (-0.889,1.932);
+  \draw[thin] (-0.889,-0.591) -- (1.554,-0.806);
+  \draw[thin] (-0.889,1.932) -- (1.554,1.717);
+  \draw[thin] (1.554,-0.806) -- (1.554,1.717);
+  \draw[thin, ->] (-0.889,-0.591) -- (-1.085,-0.721) node[left, inner sep=1.5pt] {$\vv{a}$};
+  \draw[thin, ->] (2.443,-0.215) -- (2.981,-0.262) node[right, inner sep=1.5pt] {$\vv{b}$};
+  \draw[thin, ->] (0.000,2.523) -- (0.000,3.078) node[left, inner sep=1.5pt] {$\vv{c}$};
+  \fill[dzUn] (-0.445,-0.296) circle (.05); \draw[fin] (-0.445,-0.296) -- (-1.15,0.10) node[left, inner sep=1.5pt] {$a/2$};
+  \fill[dzUn] (2.443,-0.215) circle (.05) node[above right] {$b$};
+  \fill[dzUn] (0.000,0.841) circle (.05) node[left=1pt] {$c/3$};
+\end{tikzpicture}

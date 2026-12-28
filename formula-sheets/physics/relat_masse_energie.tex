@@ -1,0 +1,24 @@
+% Part de la masse changée en énergie, selon la réaction ; échelle logarithmique
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[black!40, line width=0.45pt] (3.600,0.15) -- (3.600,-3.35); \node[below, text=black!67] at (3.600,-3.35) {$10^{-10}$};
+  \draw[black!18, line width=0.3pt] (4.060,0.15) -- (4.060,-3.35);
+  \draw[black!40, line width=0.45pt] (4.520,0.15) -- (4.520,-3.35); \node[below, text=black!67] at (4.520,-3.35) {$10^{-8}$};
+  \draw[black!18, line width=0.3pt] (4.980,0.15) -- (4.980,-3.35);
+  \draw[black!40, line width=0.45pt] (5.440,0.15) -- (5.440,-3.35); \node[below, text=black!67] at (5.440,-3.35) {$10^{-6}$};
+  \draw[black!18, line width=0.3pt] (5.900,0.15) -- (5.900,-3.35);
+  \draw[black!40, line width=0.45pt] (6.360,0.15) -- (6.360,-3.35); \node[below, text=black!67] at (6.360,-3.35) {$10^{-4}$};
+  \draw[black!18, line width=0.3pt] (6.820,0.15) -- (6.820,-3.35);
+  \draw[black!40, line width=0.45pt] (7.280,0.15) -- (7.280,-3.35); \node[below, text=black!67] at (7.280,-3.35) {$10^{-2}$};
+  \draw[black!18, line width=0.3pt] (7.740,0.15) -- (7.740,-3.35);
+  \draw[black!40, line width=0.45pt] (8.200,0.15) -- (8.200,-3.35); \node[below, text=black!67] at (8.200,-3.35) {$10^{0}$};
+  \draw[black!18, line width=0.3pt] (3.6,-0.10) -- (8.2,-0.10); \node[left] at (3.5,-0.10) {chimie, $\mathrm{C}+\mathrm{O_2}$}; \fill[dzUn] (3.600,-0.10) circle (2.4pt); \node[right] at (8.3,-0.10) {$10^{-10}$};
+  \draw[black!18, line width=0.3pt] (3.6,-0.60) -- (8.2,-0.60); \node[left] at (3.5,-0.60) {liaison de l'hydrogène}; \fill[dzUn] (4.594,-0.60) circle (2.4pt); \node[right] at (8.3,-0.60) {$1{,}4\cdot10^{-8}$};
+  \draw[black!18, line width=0.3pt] (3.6,-1.10) -- (8.2,-1.10); \node[left] at (3.5,-1.10) {fission de l'uranium}; \fill[dzUn] (6.801,-1.10) circle (2.4pt); \node[right] at (8.3,-1.10) {$0{,}09\ \%$};
+  \draw[black!18, line width=0.3pt] (3.6,-1.60) -- (8.2,-1.60); \node[left] at (3.5,-1.60) {fusion D-T}; \fill[dzUn] (7.084,-1.60) circle (2.4pt); \node[right] at (8.3,-1.60) {$0{,}38\ \%$};
+  \draw[black!18, line width=0.3pt] (3.6,-2.10) -- (8.2,-2.10); \node[left] at (3.5,-2.10) {fusion $\mathrm{4\,H\to He}$}; \fill[dzUn] (7.212,-2.10) circle (2.4pt); \node[right] at (8.3,-2.10) {$0{,}71\ \%$};
+  \draw[black!18, line width=0.3pt] (3.6,-2.60) -- (8.2,-2.60); \node[left] at (3.5,-2.60) {chute vers un trou noir}; \fill[dzUn] (7.628,-2.60) circle (2.4pt); \node[right] at (8.3,-2.60) {$5{,}7\ \%$};
+  \draw[black!18, line width=0.3pt] (3.6,-3.10) -- (8.2,-3.10); \node[left] at (3.5,-3.10) {annihilation}; \fill[dzUn] (8.200,-3.10) circle (2.4pt); \node[right] at (8.3,-3.10) {$100\ \%$};
+  \draw[black!93, line width=0.8pt] (3.6,0.15) rectangle (8.2,-3.35); \node[below, text=black!80] at (5.9,-3.85) {$\Delta m/m$ [--]};
+\end{tikzpicture}

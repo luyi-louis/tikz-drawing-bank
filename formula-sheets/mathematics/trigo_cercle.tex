@@ -1,0 +1,12 @@
+% Cercle trigonométrique : cos a en abscisse, sin a en ordonnée, tan a sur la tangente en (1 ; 0) ; a = 50 degrés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\R}{1.75}\pgfmathsetmacro{\a}{50}\pgfmathsetmacro{\c}{\R*cos(\a)}\pgfmathsetmacro{\s}{\R*sin(\a)}\pgfmathsetmacro{\t}{\R*tan(\a)}
+  \draw[trait] (0,0) circle (\R); \draw[axe] (-2.1,0) -- (2.7,0) node[below] {$x$}; \draw[axe] (0,-2.1) -- (0,2.5) node[left] {$y$};
+  \draw[fin] (\R,-0.5) -- (\R,2.4); \draw[fin] (0,0) -- (1.08*\R,1.08*\t); \draw[aide] (\c,0) -- (\c,\s) -- (0,\s);
+  \draw[rayon, line width=1.6pt] (0,0) -- (\c,0) node[midway, below] {$\cos a$}; \draw[rayon deux, line width=1.6pt] (0,0) -- (0,\s) node[midway, left] {$\sin a$};
+  \draw[rayon trois, line width=1.6pt] (\R,0) -- (\R,\t) node[midway, right] {$\tan a$};
+  \draw[->, thin] (0.5,0) arc (0:\a:0.5); \node at (\a/2:0.72) {$a$}; \node[point] at (\c,\s) {}; \node at (\a+13:\R+0.24) {$M$};
+  \node[below left] at (0,0) {$O$}; \node[below right, inner sep=2pt] at (\R,0) {$1$};
+\end{tikzpicture}

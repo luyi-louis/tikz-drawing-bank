@@ -1,0 +1,7 @@
+% Partie magnétique de la force de Lorentz : champ vers le lecteur, vitesse vers la droite ; force vers le bas si q > 0, vers le haut si q < 0
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \foreach \x in {-0.55,0.75,2.05,3.35,4.65} \foreach \y in {-1.6,1.6} {\VersNous[dzUn]{(\x,\y)}} \node[dzUn, right, inner sep=5pt] at (4.65,1.6) {$\vv{B}$};
+  \foreach \x/\t/\g/\n in {0/+/-1/{q>0},3/-/1/{q<0}} {\draw[vecteur] (\x,0) -- ++(1.15,0) node[right, inner sep=2pt] {$\vv{v}$}; \draw[vecteur, dzTrois] (\x,0) -- ++(0,1.15*\g) node[pos=0.75, right, inner sep=3pt] {$q\vv{v}\wedge\vv{B}$}; \draw[trait, fill=dzMatiere] (\x,0) circle (0.2); \node at (\x,0) {$\t$}; \node[left=2.5mm] at (\x,0) {$\n$};}
+\end{tikzpicture}

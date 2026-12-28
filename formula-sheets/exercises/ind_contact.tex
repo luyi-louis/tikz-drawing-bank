@@ -1,0 +1,15 @@
+% Goutte posée, ligne triple
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzUn!25] (1.1,0) arc[start angle=40, end angle=140, radius=1.436] -- cycle;
+  \draw[thick, dzUn] (1.1,0) arc[start angle=40, end angle=140, radius=1.436];
+  \fill[pattern=north east lines] (-1.7,-.18) rectangle (2.4,0);
+  \draw[trait] (-1.7,0) -- (2.4,0);
+  \draw[vecteur, dzTrois] (1.1,0) -- (2.05,0) node[above] {$\gamma_{SG}$};
+  \draw[vecteur, dzQuatre] (1.1,0) -- (.35,0) node[below=5pt] {$\gamma_{SL}$};
+  \draw[vecteur, dzDeux] (1.1,0) -- (0.489,0.728) node[above right] {$\gamma$};
+  \draw[thin] (0.830,0.322) arc[start angle=130.00, end angle=180.00, radius=0.42];
+  \node[inner sep=2pt] at (0.846,0.118) {$\theta$};
+\end{tikzpicture}

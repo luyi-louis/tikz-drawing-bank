@@ -1,0 +1,7 @@
+% Échelle des niveaux sonores, du seuil d'audition à la douleur, valeurs repères à 1 kHz
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\draw[axe] (0,0) -- (14.6,0) node[right] {$L$ [dB]}; \foreach \n in {0,20,...,140} {\draw[trait] ({\n/10},-0.1) -- ({\n/10},0.1); \node[below, inner sep=4pt] at ({\n/10},-0.05) {$\n$};} \foreach \n in {10,30,...,130} \draw[fin] ({\n/10},-0.06) -- ({\n/10},0.06);
+  \foreach \n/\t in {0/{seuil\\d'audition}, 35/{bibliothèque}, 60/{conversation\\à 1 m}, 80/{rue\\passante}, 105/{concert}, 130/{douleur}} {\fill[dzUn] ({\n/10},0) circle (2pt); \draw[fin, dzUn] ({\n/10},0.12) -- ({\n/10},0.5); \node[above, align=center, inner sep=2pt] at ({\n/10},0.5) {\t};} \draw[line width=2.4pt, dzTrois] (8.5,-0.75) -- (14,-0.75) node[midway, below, inner sep=4pt] {danger pour l'oreille, selon la durée}; \draw[line width=2.4pt, dzTrois] (8.5,-0.62) -- (8.5,-0.88);
+\end{tikzpicture}

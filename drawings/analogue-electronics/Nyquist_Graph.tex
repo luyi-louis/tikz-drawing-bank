@@ -1,0 +1,21 @@
+% Diagramme de Nyquist de H = 1/(1+s) : cercle de rayon 1/2, même échelle sur les deux axes, et point critique -1
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}
+    \begin{axis}[graphetechnique, axis equal image,
+        width=15cm, height=10cm, xmin=-1.25, xmax=1.25, ymin=-0.7, ymax=0.7, xtick={-1,-0.5,...,1}, ytick={-0.6,-0.4,...,0.6}, minor x tick num=4, minor y tick num=1,
+        tick label style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1},
+        xlabel={Partie réelle $\Re(H)$ [--]}, ylabel={Partie imaginaire $\Im(H)$ [--]}, legend pos=north west]
+    % omega = tan(t) : Re = cos^2 t, Im = -sin t cos t
+    \addplot[courbea, domain=0:90, samples=91] ({cos(x)^2},{-sin(x)*cos(x)});
+    \addlegendentry{$H=1/(1+s)$, $\omega>0$}
+    \addplot[courbeb, domain=0:90, samples=91] ({cos(x)^2},{sin(x)*cos(x)});
+    \addlegendentry{$H=1/(1+s)$, $\omega<0$}
+    \addplot[only marks, mark=+, mark size=4pt, mark options={line width=1.2pt}, dzTrois] coordinates {(-1,0)};
+    \addlegendentry{point critique $-1$}
+    \addplot[only marks, mark=*, mark size=1.8pt, black, forget plot] coordinates {(1,0) (0.5,-0.5) (0,0)};
+    \node[anchor=east, font=\small, fill=white, inner sep=2pt] at (axis cs:0.96,0.05) {$\omega=0$};
+    \node[anchor=north, font=\small, fill=white, inner sep=2pt] at (axis cs:0.5,-0.54) {$\omega=1$ rad/s};
+    \node[anchor=east, font=\small, fill=white, inner sep=2pt] at (axis cs:-0.04,0.05) {$\omega\to\pm\infty$};
+    \end{axis}
+\end{tikzpicture}

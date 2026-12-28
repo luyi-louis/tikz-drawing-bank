@@ -1,0 +1,9 @@
+% Triangle des puissances : active P, réactive Qr, apparente S
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[vecteur, dzUn] (0,0) -- (3.2,0) node[midway, below] {$P=UI\cos\varphi$};
+  \draw[vecteur, dzDeux] (3.2,0) -- (3.2,1.7) node[midway, right] {$Q_r$};
+  \draw[vecteur] (0,0) -- (3.2,1.7) node[midway, above left] {$S=UI$};
+  \draw[thin] (0.95,0) arc[start angle=0, end angle={atan(1.7/3.2)}, radius=0.95]; \node at (14:1.2) {$\varphi$};
+\end{tikzpicture}

@@ -1,0 +1,9 @@
+% Méthode des coupures : poutre sur deux appuis, force F à la distance a ; on isole le tronçon de gauche
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[line width=2.2pt, black!65] (0,0) -- (4.4,0); \draw[trait, fill=white] (0.000,0.000) -- (-0.153,-0.252) -- (0.153,-0.252) -- cycle; \draw[thin] (-0.243,-0.252) -- (0.243,-0.252); \Hachures[1.4mm]{(-0.243,-0.252)}{(0.243,-0.252)}\draw[trait, fill=white] (4.400,-0.117) circle (0.117); \draw[thin] (4.157,-0.234) -- (4.643,-0.234); \Hachures[1.4mm]{(4.157,-0.234)}{(4.643,-0.234)}\draw[vecteur, dzTrois] (2.900,0.800) -- (2.900,0.050); \node[right, dzTrois, inner sep=2pt] at (2.900,0.800) {$F$}; \draw[thin, <->] (0,-0.75) -- (2.9,-0.75) node[midway, below=-1pt] {$a$}; \draw[thin, <->] (2.9,-0.75) -- (4.4,-0.75) node[midway, below=-1pt] {$b$}; \draw[thick, dzDeux, dashed] (1.7,-0.45) -- (1.7,0.5);
+  \begin{scope}[yshift=-2.5cm] \draw[line width=2.2pt, black!65] (0,0) -- (1.7,0); \draw[vecteur, dzTrois] (0,-0.9) -- (0,-0.05) node[pos=0, right, inner sep=3pt] {$\frac{F\,b}L$}; \draw[vecteur, dzUn] (1.7,0) -- (1.7,0.8) node[left, inner sep=3pt] {$T$}; \draw[vecteur, dzUn] (1.95,-0.5) arc[start angle=-60, end angle=60, radius=0.58]; \node[dzUn, right, inner sep=3pt] at (2.25,0) {$M_f$}; \draw[thin, <->] (0,0.25) -- (1.6,0.25) node[midway, above=-1pt] {$x$}; \end{scope}
+  \begin{scope}[yshift=-4.6cm] \draw[thin, fill=dzDeux!25] (0,0) -- (2.9,0.75) -- (4.4,0) -- cycle; \draw[thick, dzDeux] (0,0) -- (2.9,0.75) -- (4.4,0); \draw[thin] (-0.1,0) -- (4.5,0); \node[left, dzDeux, inner sep=2pt] at (-0.12,0.1) {$M_f$}; \node[above, inner sep=2pt] at (2.9,0.75) {$\frac{F\,a\,b}L$}; \end{scope}
+\end{tikzpicture}

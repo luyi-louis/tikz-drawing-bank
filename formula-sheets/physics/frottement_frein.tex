@@ -1,0 +1,14 @@
+% Frein à disque, deux plaquettes ; frein à sabot sur levier, sens de rotation qui serre
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}
+    \draw[trait, fill=dzMatiere] (0,0) circle (1.25); \draw[thin] (0,0) circle (0.42); \fill (0,0) circle (1.6pt); \fill[dzDeux!80] (40:0.72) arc[start angle=40, end angle=-0, radius=0.72] -- (0:1.2) arc[start angle=0, end angle=40, radius=1.2] -- cycle; \draw[trait] (40:0.72) arc[start angle=40, end angle=0, radius=0.72] -- (0:1.2) arc[start angle=0, end angle=40, radius=1.2] -- cycle;
+    \draw[fin, <->] (0,0) -- (20:0.96); \node at (0.58,0.03) {$r$}; \draw[thick, ->] (110:1.5) arc[start angle=110, end angle=160, radius=1.5]; \node[above left, inner sep=2pt] at (135:1.5) {$\omega$}; \node at (0,-1.7) {disque};
+  \end{scope}
+  \begin{scope}[xshift=4.2cm, yshift=-0.45cm]
+    \draw[trait, fill=dzMatiere] (0,0) circle (0.95); \fill (0,0) circle (1.6pt); \draw[thick, ->] (250:0.6) arc[start angle=250, end angle=430, radius=0.6]; \node at (0.32,0.2) {$\omega$}; \draw[trait, fill=dzDeux!80] (-0.35,{sqrt(0.95^2-0.35^2)}) arc[start angle={180-acos(0.35/0.95)}, end angle={acos(0.35/0.95)}, radius=0.95] -- (0.35,1.45) -- (-0.35,1.45) -- cycle;
+    \draw[trait, fill=dzMatiere] (-1.75,1.45) rectangle (2.0,1.62); \draw[trait, fill=white] (-1.6,1.535) circle (0.11); \draw[trait] (-1.6,1.42) -- (-1.8,1.05) -- (-1.4,1.05) -- cycle; \Hachures{(-1.9,1.05)}{(-1.3,1.05)} \draw[vecteur, dzUn] (1.85,2.5) -- (1.85,1.64) node[pos=0.2, left, inner sep=3pt] {$F$};
+    \draw[cote] (-1.6,2.15) -- (0,2.15) node[midway, above, inner sep=2pt] {$b$}; \draw[cote] (-1.6,2.7) -- (1.85,2.7) node[pos=0.4, above, inner sep=2pt] {$a$}; \draw[thin] (-1.6,1.7) -- (-1.6,2.8) (0,1.66) -- (0,2.25); \draw[cote] (2.3,0.95) -- (2.3,1.535) node[midway, right, inner sep=4pt] {$c$}; \draw[thin] (0.1,0.95) -- (2.4,0.95) (2.05,1.535) -- (2.4,1.535); \node at (0,-1.25) {sabot};
+  \end{scope}
+\end{tikzpicture}

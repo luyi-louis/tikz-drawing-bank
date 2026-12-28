@@ -1,0 +1,7 @@
+% Colonne de liquide de longueur L oscillant dans un tube en U : dénivelé 2x, force de rappel rho g S 2x
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\x}{0.55}\fill[dzUn!18] (-1.6,1.5-\x) -- (-1.6,0) arc[start angle=180, end angle=360, radius=1.6] -- (1.6,1.5+\x) -- (1.1,1.5+\x) -- (1.1,0) arc[start angle=360, end angle=180, radius=1.1] -- (-1.1,1.5-\x) -- cycle; \draw[trait] (-1.6,2.7) -- (-1.6,0) arc[start angle=180, end angle=360, radius=1.6] -- (1.6,2.7) (-1.1,2.7) -- (-1.1,0) arc[start angle=180, end angle=360, radius=1.1] -- (1.1,2.7); \draw[rayon] (-1.6,1.5-\x) -- (-1.1,1.5-\x) (1.1,1.5+\x) -- (1.6,1.5+\x); \draw[aide] (-2.1,1.5) -- (2.5,1.5); \draw[aide] (1.6,1.5+\x) -- (2.5,1.5+\x) (-1.1,1.5-\x) -- (0.55,1.5-\x) (1.1,1.5+\x) -- (0.2,1.5+\x);
+  \Cote[right]{(2.2,1.5)}{(2.2,1.5+\x)}{$x$} \Cote{(0.35,1.5-\x)}{(0.35,1.5+\x)}{} \node[left, inner sep=2pt] at (0.3,1.76) {$2x$}; \draw[axe optique, <->] (-1.35,1.5-\x) -- (-1.35,0) arc[start angle=180, end angle=360, radius=1.35] -- (1.35,1.5+\x); \node at (0,-0.85) {$L$}; \node[left, inner sep=2pt] at (-2.1,1.5) {repos};
+\end{tikzpicture}

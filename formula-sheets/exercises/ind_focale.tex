@@ -1,0 +1,15 @@
+% Focale image d'une lentille convergente
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe optique] (-1.7,0) -- (2.3,0);
+  \LentilleConvergente{(0,0)}{1.1}
+  \draw[rayon, fleche=0.55] (-1.700,0.700) -- (0.000,0.700);
+  \draw[rayon, fleche=0.55] (0.000,0.700) -- (2.200,-0.263);
+  \draw[rayon, fleche=0.55] (-1.700,-0.700) -- (0.000,-0.700);
+  \draw[rayon, fleche=0.55] (0.000,-0.700) -- (2.200,0.263);
+  \node[below left, inner sep=2pt] at (0.000,0.000) {$O$};
+  \draw[thin] (1.600,-.06) -- (1.600,.06) (1.600,0) node[above=2.5pt, inner sep=1pt] {$F'$};
+  \draw[cote] (0.000,-1.400) -- (1.600,-1.400) node[midway, below, inner sep=2pt] {$f'$};
+\end{tikzpicture}

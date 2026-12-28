@@ -1,0 +1,9 @@
+% Axe central : moment parallèle à la résultante sur l'axe, plus grand et plus penché en s'éloignant
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}]
+  \draw[axe optique] (0,0,-0.5) -- (0,0,3.0) node[above, inner sep=2pt] {axe central}; \draw[thin] plot[domain=0:360, samples=50] ({1.1*cos(\x)},{1.1*sin(\x)},0) plot[domain=0:360, samples=60] ({2.3*cos(\x)},{2.3*sin(\x)},0);
+  \foreach \d/\t in {1.1/-20,1.1/70,1.1/160,1.1/250,2.3/40,2.3/100,2.3/160,2.3/220,2.3/280,2.3/340} {\draw[thick, dzDeux, ->] ({\d*cos(\t)},{\d*sin(\t)},0) -- ++({-0.42*\d*sin(\t)},{0.42*\d*cos(\t)},0.62); \fill ({\d*cos(\t)},{\d*sin(\t)},0) circle (0.9pt);}
+  \draw[vecteur, dzUn] (0,0,0) -- (0,0,2.35) node[left, inner sep=3pt] {$\vv R$}; \draw[vecteur, dzDeux] (0,0,0) -- (0,0,0.62); \fill (0,0,0) circle (1.5pt); \node[left, inner sep=4pt] at (0,0,0.02) {$H$};
+  \node[dzDeux, below right, inner sep=2pt] at ({2.3*cos(40)-0.5*sin(40)},{2.3*sin(40)+0.5*cos(40)},0.32) {$\vv{\mathcal M_A}$}; \node[below, inner sep=3pt] at ({2.3*cos(40)},{2.3*sin(40)},0) {$A$};
+\end{tikzpicture}

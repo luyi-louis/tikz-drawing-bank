@@ -1,0 +1,7 @@
+% Distance de M0 à la droite D : hauteur du parallélogramme construit sur u et AM0
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[rotate=12] \fill[dzMatiere] (0,0) -- (2.2,0) -- (4.1,2) -- (1.9,2) -- cycle; \draw[aide] (2.2,0) -- (4.1,2) -- (1.9,2); \draw[trait] (-0.4,0) -- (4.6,0) node[right] {$D$}; \draw[trait] (0,0) -- (1.9,2);
+    \draw[vecteur, dzDeux] (0,0) -- (2.2,0) node[midway, below] {$\vv{u}$}; \draw[rayon] (1.9,2) -- (1.9,0) node[midway, right] {$d$}; \draw[fin] (1.7,0) -- (1.7,0.2) -- (1.9,0.2); \node[point] at (1.9,2) {}; \node[above] at (1.9,2) {$M_0$}; \node[point] at (0,0) {}; \node[above left, inner sep=2pt] at (0,0) {$A$}; \node[below] at (1.9,0) {$H$}; \end{scope}
+\end{tikzpicture}

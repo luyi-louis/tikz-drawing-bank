@@ -1,0 +1,8 @@
+% Une similitude répétée : carrés inscrits, angle 15 degrés, rapport 1/(cos 15 + sin 15) = 0,82
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\R}{2.05}\pgfmathsetmacro{\k}{1/(cos(15)+sin(15))}
+  \path (225:\R+0.1) (45:\R+0.1); \foreach \n in {0,...,12} {\pgfmathsetmacro{\r}{\R*\k^\n} \draw[thick, dzUn] ({45+15*\n}:\r) \foreach \j in {1,2,3} { -- ({45+15*\n+90*\j}:\r)} -- cycle;}
+  \draw[rayon deux] plot[domain=0:12, samples=13, mark=*, mark size=1pt] ({\R*\k^\x*cos(45+15*\x)},{\R*\k^\x*sin(45+15*\x)}); \node[above right, inner sep=2pt] at (45:\R) {$M_0$}; \node[above, inner sep=3pt] at (60:\R*\k) {$M_1$};
+\end{tikzpicture}

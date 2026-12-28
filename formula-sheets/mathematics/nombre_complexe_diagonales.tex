@@ -1,0 +1,9 @@
+% Parallélogramme : les diagonales sont z+z' et z-z', phi l'angle des deux vecteurs
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \coordinate (z) at (6:3.5); \coordinate (w) at (80:1.95); \coordinate (s) at ($(z)+(w)$);
+  \draw[aide] (z) -- (s) -- (w); \draw[vecteur, dzUn] (0,0) -- (z) node[midway, below] {$\abs{z}$}; \draw[vecteur, dzDeux] (0,0) -- (w) node[midway, left] {$\abs{z'}$};
+  \draw[thick, dzTrois] (0,0) -- (s) node[pos=0.38, above left, inner sep=1pt] {$\abs{z+z'}$}; \draw[thick, dzQuatre] (z) -- (w) node[pos=0.74, above right, inner sep=1pt] {$\abs{z-z'}$};
+  \draw[fin] (6:0.55) arc (6:80:0.55); \node at (19:0.78) {$\varphi$}; \node[point] at (0,0) {}; \node[below left, inner sep=2pt] at (0,0) {$O$};
+\end{tikzpicture}

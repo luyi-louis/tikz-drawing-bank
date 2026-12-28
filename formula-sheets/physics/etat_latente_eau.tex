@@ -1,0 +1,15 @@
+% Enthalpie de vaporisation de l'eau selon la température (IAPWS) ; loi linéaire valable loin du point critique
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.82cm, height=3.60cm, xmin=0, xmax=500, ymin=0, ymax=3000, xtick={0,100,...,500}, ytick={0,500,...,3000}, minor tick num=4, xlabel={$\theta$ [$^\circ$C]}, ylabel={$\ell_{\mathrm{vap}}$ [kJ$\cdot$kg$^{-1}$]}, legend pos=south west]
+    \addplot[dzUn, line width=1.2pt] coordinates {(0.01,2501) (7.737,2483) (15.46,2464) (23.19,2446) (30.92,2428) (38.65,2409) (46.37,2391) (54.1,2372) (61.83,2353) (69.55,2334) (77.28,2315) (85.01,2295) (92.73,2276) (100.5,2255) (108.2,2235) (115.9,2214) (123.6,2192) (131.4,2170) (139.1,2147) (146.8,2124) (154.6,2100) (162.3,2075) (170,2049) (177.7,2022) (185.5,1995) (193.2,1966) (200.9,1936) (208.6,1905) (216.4,1873) (224.1,1839) (231.8,1804) (239.5,1768) (247.3,1729) (255,1689) (262.7,1646) (270.5,1602) (278.2,1555) (285.9,1504) (293.6,1451) (301.4,1394) (309.1,1333) (316.8,1267) (324.5,1195) (332.3,1116) (340,1028) (345,963.7) (347.1,935.3) (349.2,905.5) (351.2,874.4) (353.3,841.5) (355.4,806.6) (357.5,769.5) (359.5,729.5) (361.6,686.2) (363.7,638.4) (365.8,584.6) (367.8,522.3) (369.9,446) (372,340.6) (372.5,305.6) (372.8,282.7) (373.1,256.2) (373.3,223.8) (373.6,179.9) (373.9,91.61) (373.9,0)}; \addlegendentry{eau}
+    \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt] coordinates {(0,2501) (250,1901)}; \addlegendentry{$2501-2{,}4\,\theta$}
+    \fill (axis cs:373.95,0) circle (1.6pt) node[above right=0pt] {$C$};
+  \end{axis}
+\end{tikzpicture}

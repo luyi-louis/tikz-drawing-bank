@@ -1,0 +1,16 @@
+% Fonction de transfert d'un Fabry-Perot actif : modes |s|^2/(1+M^2 sin^2(beta_R d)), source |s|^2 = 1-(pi^2/500) m^2, pertes à 0.65 ; M^2 = 100
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\begin{axis}[graphetechnique, width=14.00cm, height=9.26cm, xmin=-4.5, xmax=4.5, ymin=0, ymax=1.2, xtick={-4,...,4}, ytick={0,0.2,...,1.21}, minor x tick num=4, minor y tick num=3,
+    yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1},
+    xlabel={Phase $\beta_\Re d\,/\,\pi$, rapportée au mode central [--]}, ylabel={Grandeur normalisée [--]}, legend columns=3, legend style={at={(0.5,0.975)}, anchor=north}]
+    \addplot[dzUn, dash pattern=on 7pt off 4pt, line width=1.2pt, domain=-4.5:4.5, samples=61] {1-0.0197392*x^2};
+    \addlegendentry{source $|s|^2$}
+    \addplot[black!55, dash pattern=on 2pt off 3pt, line width=1.4pt, domain=-4.5:4.5, samples=2] {0.65};
+    \addlegendentry{pertes $L$}
+    % abscisse u = t - 0.95 sin(2 pi t)/(2 pi) : les points se resserrent sur les pics, en u entier
+    \addplot[black, line width=1.0pt, domain=-4.5:4.5, samples=505, variable=\t] ({\t-0.1512*sin(360*\t)},{(1-0.0197392*(\t-0.1512*sin(360*\t))^2)/(1+100*sin(180*(\t-0.1512*sin(360*\t)))^2)});
+    \addlegendentry{modes $H$, $M^2=100$}
+\end{axis}
+\end{tikzpicture}

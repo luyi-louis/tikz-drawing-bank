@@ -1,0 +1,15 @@
+% Caoutchouc néo-hookéen en traction : force divisée par la section initiale, selon l'élongation ; tiretés, loi de Hooke 3G
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma, /pgf/number format/1000 sep={\,},
+    legend style={font=\footnotesize, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.8},
+    trig format plots=rad, scale only axis, xlabel style={yshift=1mm}, ylabel style={yshift=-1mm},
+    width=5.50cm, height=3.40cm, xmin=0, xmax=4, ymin=-2, ymax=4, xtick={0,1,...,4}, ytick={-2,-1,...,4}, minor tick num=4, xlabel={Élongation $\lambda=L/L_0$ [--]}, ylabel={$F/(S_0\,G)$ [--]}, legend pos=south east]
+    \addplot[dzUn, line width=1.3pt] coordinates {(0.6576,-1.655) (0.7153,-1.239) (0.7729,-0.9012) (0.8305,-0.6193) (0.8881,-0.3796) (0.9458,-0.1722) (1.003,0.01014) (1.061,0.1727) (1.119,0.3195) (1.176,0.4535) (1.234,0.5771) (1.292,0.692) (1.349,0.7998) (1.407,0.9015) (1.464,0.9981) (1.522,1.09) (1.58,1.179) (1.637,1.264) (1.695,1.347) (1.753,1.427) (1.81,1.505) (1.868,1.581) (1.925,1.656) (1.983,1.729) (2.041,1.801) (2.098,1.871) (2.156,1.941) (2.214,2.009) (2.271,2.077) (2.329,2.144) (2.386,2.211) (2.444,2.277) (2.502,2.342) (2.559,2.407) (2.617,2.471) (2.675,2.535) (2.732,2.598) (2.79,2.661) (2.847,2.724) (2.905,2.787) (2.963,2.849) (3.02,2.911) (3.078,2.972) (3.136,3.034) (3.193,3.095) (3.251,3.156) (3.308,3.217) (3.366,3.278) (3.424,3.338) (3.481,3.399) (3.539,3.459) (3.597,3.519) (3.654,3.579) (3.712,3.639) (3.769,3.699) (3.827,3.759) (3.885,3.818) (3.942,3.878) (4,3.938)}; \addlegendentry{caoutchouc}
+    \addplot[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt] coordinates {(0.4,-1.8) (2.3,3.9)}; \addlegendentry{Hooke}
+  \end{axis}
+\end{tikzpicture}

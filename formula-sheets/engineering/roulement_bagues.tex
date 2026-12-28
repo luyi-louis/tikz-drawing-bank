@@ -1,0 +1,30 @@
+% Bague à monter serrée (en bleu) : l'intérieure si l'arbre tourne, l'extérieure si le moyeu tourne, la charge restant fixe
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \filldraw[fill=white, thick] (0,0) circle (1.4); \filldraw[thick, fill=dzMatiere!50] (0,0) circle (1.12); \filldraw[fill=dzUn!45, draw=dzUn, very thick] (0,0) circle (.78); \filldraw[thick, fill=dzMatiereDeux] (0,0) circle (.5);
+  \filldraw[thick, fill=white] (0.950,0.000) circle (.165);
+  \filldraw[thick, fill=white] (0.728,0.611) circle (.165);
+  \filldraw[thick, fill=white] (0.165,0.936) circle (.165);
+  \filldraw[thick, fill=white] (-0.475,0.823) circle (.165);
+  \filldraw[thick, fill=white] (-0.893,0.325) circle (.165);
+  \filldraw[thick, fill=white] (-0.893,-0.325) circle (.165);
+  \filldraw[thick, fill=white] (-0.475,-0.823) circle (.165);
+  \filldraw[thick, fill=white] (0.165,-0.936) circle (.165);
+  \filldraw[thick, fill=white] (0.728,-0.611) circle (.165);
+  \draw[thick, ->, dzDeux] (0.193,-0.230) arc[start angle=-50, end angle=230, radius=0.3];
+  \filldraw[fill=dzUn!45, draw=dzUn, very thick] (4.3,0) circle (1.4); \filldraw[thick, fill=dzMatiere!50] (4.3,0) circle (1.12); \filldraw[fill=white, thick] (4.3,0) circle (.78); \filldraw[thick, fill=dzMatiereDeux] (4.3,0) circle (.5);
+  \filldraw[thick, fill=white] (5.250,0.000) circle (.165);
+  \filldraw[thick, fill=white] (5.028,0.611) circle (.165);
+  \filldraw[thick, fill=white] (4.465,0.936) circle (.165);
+  \filldraw[thick, fill=white] (3.825,0.823) circle (.165);
+  \filldraw[thick, fill=white] (3.407,0.325) circle (.165);
+  \filldraw[thick, fill=white] (3.407,-0.325) circle (.165);
+  \filldraw[thick, fill=white] (3.825,-0.823) circle (.165);
+  \filldraw[thick, fill=white] (4.465,-0.936) circle (.165);
+  \filldraw[thick, fill=white] (5.028,-0.611) circle (.165);
+  \draw[thick, ->, dzDeux] (5.406,-1.318) arc[start angle=-50, end angle=50, radius=1.72];
+  \draw[vecteur] (0,2.55) -- (0,1.5) node[pos=0, right] {charge fixe}; \draw[vecteur] (4.3,2.55) -- (4.3,1.5) node[pos=0, right] {charge fixe};
+  \node[below, align=center] at (0,-1.55) {l'arbre tourne :\\intérieure serrée}; \node[below, align=center] at (4.3,-1.75) {le moyeu tourne :\\extérieure serrée};
+\end{tikzpicture}

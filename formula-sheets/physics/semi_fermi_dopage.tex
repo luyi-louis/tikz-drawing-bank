@@ -1,0 +1,15 @@
+% Niveau de Fermi du silicium à 300 K, compté depuis le niveau intrinsèque, selon le dopage
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=6.15cm, height=3.80cm, xmin=13, xmax=20, ymin=-0.8, ymax=0.8, xtick={13,14,...,20}, xticklabels={$10^{13}$,$10^{14}$,$10^{15}$,$10^{16}$,$10^{17}$,$10^{18}$,$10^{19}$,$10^{20}$}, xticklabel style={font=\footnotesize}, ytick={-0.8,-0.4,...,0.8}, minor x tick num=0, minor y tick num=3, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={Dopage [$\mathrm{cm^{-3}}$]}, ylabel={$E_F-E_i$ [eV]}, legend style={at={(0.5,0.5)}, anchor=center}]
+    \addplot[dzUn, line width=1.2pt] coordinates {(13,0.1746) (13.2,0.1865) (13.4,0.1984) (13.6,0.2103) (13.8,0.2223) (14,0.2342) (14.2,0.2461) (14.4,0.258) (14.6,0.2699) (14.8,0.2818) (15,0.2937) (15.2,0.3056) (15.4,0.3175) (15.6,0.3294) (15.8,0.3413) (16,0.3532) (16.2,0.3651) (16.4,0.377) (16.6,0.3889) (16.8,0.4009) (17,0.4128) (17.2,0.4247) (17.4,0.4366) (17.6,0.4486) (17.8,0.4606) (18,0.4726) (18.2,0.4847) (18.4,0.4969) (18.6,0.5093) (18.8,0.5219) (19,0.535) (19.2,0.5487) (19.4,0.5635) (19.6,0.58) (19.8,0.599) (20,0.6219)}; \addlegendentry{type N}
+    \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt] coordinates {(13,-0.1746) (13.2,-0.1865) (13.4,-0.1984) (13.6,-0.2103) (13.8,-0.2223) (14,-0.2342) (14.2,-0.2461) (14.4,-0.258) (14.6,-0.2699) (14.8,-0.2818) (15,-0.2937) (15.2,-0.3056) (15.4,-0.3175) (15.6,-0.3294) (15.8,-0.3413) (16,-0.3532) (16.2,-0.3651) (16.4,-0.377) (16.6,-0.3889) (16.8,-0.4009) (17,-0.4128) (17.2,-0.4247) (17.4,-0.4366) (17.6,-0.4486) (17.8,-0.4605) (18,-0.4726) (18.2,-0.4846) (18.4,-0.4968) (18.6,-0.5092) (18.8,-0.5217) (19,-0.5347) (19.2,-0.5483) (19.4,-0.5629) (19.6,-0.579) (19.8,-0.5975) (20,-0.6196)}; \addlegendentry{type P}
+    \draw[aide] (axis cs:13,0.559) -- (axis cs:20,0.559) (axis cs:13,-0.561) -- (axis cs:20,-0.561); \node[above, font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:14,0.579) {$E_c$}; \node[below, font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:14,-0.581) {$E_v$};
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+% Extremum lié : au maximum de f(x, y) = x + 2 y sur le cercle g = 0, les deux gradients sont colinéaires
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\R}{1.45}\pgfmathsetmacro{\px}{\R/sqrt(5)}\pgfmathsetmacro{\py}{2*\R/sqrt(5)}
+  \draw[axe] (-1.9,0) -- (2.7,0) node[below] {$x$}; \draw[axe] (0,-1.8) -- (0,2.7) node[left] {$y$};
+  \foreach \k in {-0.7,0,0.7} {\draw[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt, line width=0.8pt] ({\k*\px-1.8*2/sqrt(5)},{\k*\py+1.8/sqrt(5)}) -- ({\k*\px+1.8*2/sqrt(5)},{\k*\py-1.8/sqrt(5)});}
+  \draw[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt] ({\px-1.9*2/sqrt(5)},{\py+1.9/sqrt(5)}) -- ({\px+1.9*2/sqrt(5)},{\py-1.9/sqrt(5)}) ; \node[dzDeux, above, inner sep=2pt] at ({\px-1.6*2/sqrt(5)},{\py+1.9/sqrt(5)}) {$f=k$}; \draw[rayon] (0,0) circle (\R); \node[dzUn, below left] at (225:\R) {$g=0$};
+  \draw[vecteur, dzDeux] (\px,\py) -- ++({1.35/sqrt(5)},{2*1.35/sqrt(5)}) node[right] {$\overrightarrow{\mathrm{grad}}\,f$}; \draw[vecteur, dzUn] (\px,\py) -- ++({0.7/sqrt(5)},{2*0.7/sqrt(5)}) node[right, inner sep=5pt] {$\overrightarrow{\mathrm{grad}}\,g$};
+  \node[point] at (\px,\py) {}; \node[anchor=north east, inner sep=1pt, xshift=-1pt, yshift=-3pt, fill=white] at (\px,\py) {$M_0$};
+\end{tikzpicture}

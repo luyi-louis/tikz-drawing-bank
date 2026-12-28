@@ -1,0 +1,37 @@
+% Réseau et motif donnent le cristal ; en bleu une maille primitive, en magenta une maille double
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill (0.000,0.000) circle (.05);
+  \fill (0.350,0.720) circle (.05);
+  \fill (0.700,1.440) circle (.05);
+  \fill (0.950,0.000) circle (.05);
+  \fill (1.300,0.720) circle (.05);
+  \fill (1.650,1.440) circle (.05);
+  \fill (1.900,0.000) circle (.05);
+  \fill (2.250,0.720) circle (.05);
+  \fill (2.600,1.440) circle (.05);
+  \fill (2.850,0.000) circle (.05);
+  \fill (3.200,0.720) circle (.05);
+  \fill (3.550,1.440) circle (.05);
+  \draw[thick, dzUn] (0.000,0.000) -- (0.950,0.000) -- (1.300,0.720) -- (0.350,0.720) -- cycle;
+  \draw[thick, dzTrois, densely dashed] (1.300,0.720) -- (3.200,0.720) -- (3.550,1.440) -- (1.650,1.440) -- cycle; \draw[vecteur, dzUn] (0.000,0.000) -- (0.950,0.000) node[midway, below] {$\vv{a}$}; \draw[vecteur, dzUn] (0.000,0.000) -- (0.350,0.720) node[midway, left] {$\vv{b}$};
+  \node[align=center, below] at (1.60,-0.45) {réseau};
+  \node at (4.05,.75) {$+$}; \draw[thin, fill=gray!45] (4.55,.68) circle (.13); \draw[thin, fill=dzDeux!60] (4.930,0.850) circle (.09); \node at (5.3999999999999995,.75) {$=$};
+  \node[align=center, below] at (4.75,-0.45) {motif};
+  \draw[thin, fill=gray!45] (6.000,0.000) circle (.13); \draw[thin, fill=dzDeux!60] (6.380,0.170) circle (.09);
+  \draw[thin, fill=gray!45] (6.350,0.720) circle (.13); \draw[thin, fill=dzDeux!60] (6.730,0.890) circle (.09);
+  \draw[thin, fill=gray!45] (6.700,1.440) circle (.13); \draw[thin, fill=dzDeux!60] (7.080,1.610) circle (.09);
+  \draw[thin, fill=gray!45] (6.950,0.000) circle (.13); \draw[thin, fill=dzDeux!60] (7.330,0.170) circle (.09);
+  \draw[thin, fill=gray!45] (7.300,0.720) circle (.13); \draw[thin, fill=dzDeux!60] (7.680,0.890) circle (.09);
+  \draw[thin, fill=gray!45] (7.650,1.440) circle (.13); \draw[thin, fill=dzDeux!60] (8.030,1.610) circle (.09);
+  \draw[thin, fill=gray!45] (7.900,0.000) circle (.13); \draw[thin, fill=dzDeux!60] (8.280,0.170) circle (.09);
+  \draw[thin, fill=gray!45] (8.250,0.720) circle (.13); \draw[thin, fill=dzDeux!60] (8.630,0.890) circle (.09);
+  \draw[thin, fill=gray!45] (8.600,1.440) circle (.13); \draw[thin, fill=dzDeux!60] (8.980,1.610) circle (.09);
+  \draw[thin, fill=gray!45] (8.850,0.000) circle (.13); \draw[thin, fill=dzDeux!60] (9.230,0.170) circle (.09);
+  \draw[thin, fill=gray!45] (9.200,0.720) circle (.13); \draw[thin, fill=dzDeux!60] (9.580,0.890) circle (.09);
+  \draw[thin, fill=gray!45] (9.550,1.440) circle (.13); \draw[thin, fill=dzDeux!60] (9.930,1.610) circle (.09);
+  \draw[thick, dzUn] (6.000,0.000) -- (6.950,0.000) -- (7.300,0.720) -- (6.350,0.720) -- cycle;
+  \node[align=center, below] at (7.60,-0.45) {cristal};
+\end{tikzpicture}

@@ -1,0 +1,27 @@
+% Champ d'une impulsion brève en fonction du temps, phase spectrale cubique
+% Copyright 2021-2026 ℓouis ; recalculé et refait en TikZ avec Claude (Opus 5.6), 2026-12-28 (figure d'après R. Trebino, Frequency-Resolved Optical Gating, 2000, fig. 2.9b)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % impulsion gaussienne de 10 fs à 800 nm (mi-hauteur en intensité) ; phase spectrale beta_3 z (omega - omega_o)^3 / 3!, beta_3 z = -726 fs^3
+    % valeur : beta_n z = n! c / (2 pi)^n, où c (nu - nu_o)^n est la phase du livre, c = -3e4 rad fs^3
+    % champ E(t) = |A| cos(2 pi nu_o t - Phi), nu_o = 0,375 PHz ; phase constante ôtée : Phi(0) = 0
+    \pgfplotsset{impulsion/.style={graphetechnique, scale only axis, width=5.55cm, xmin=-75, xmax=50, xtick distance=25, minor x tick num=4,
+        label style={font=\fontsize{10.95}{13.6}\selectfont\bfseries, align=center}, tick label style={font=\fontsize{10.95}{13.6}\selectfont}, ylabel style={at={(axis description cs:-.185,.5)}, anchor=south}}}
+    \begin{axis}[impulsion, name=champ, height=7.1cm, ymin=-1.1, ymax=1.1, ytick={-1,-0.5,0,0.5,1}, minor y tick num=4, yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1}, xlabel={Time [fs]}, ylabel={Field [--]}]
+        % extrema du champ calculé, instant/valeur ; entre deux extrema, courbe de Bézier à tangentes horizontales (à moins de 0,03 mm du calcul)
+        \draw[black, line width=.7pt] (axis cs:-76,0.019) \foreach \t/\e [remember=\t as \ta (initially -76), remember=\e as \ea (initially 0.019)] in {
+            -74.71/-0.017, -73.49/0.008, -72.58/0, -71.78/0.007, -70.58/-0.018, -69.31/0.026, -68.02/-0.026, -66.75/0.018, -65.67/-0.004, -64.94/0.003, -63.87/-0.019, -62.62/0.034,
+            -61.33/-0.041, -60.03/0.037, -58.79/-0.021, -57.79/0.002, -57.03/-0.008, -55.91/0.033, -54.61/-0.053, -53.32/0.063, -52.03/-0.057, -50.76/0.036, -49.68/-0.007, -48.95/0.006,
+            -47.88/-0.041, -46.61/0.075, -45.31/-0.097, -44.02/0.1, -42.72/-0.082, -41.46/0.045, -40.48/-0.004, -39.72/0.019, -38.57/-0.074, -37.28/0.126, -35.99/-0.162, -34.67/0.174,
+            -33.35/-0.158, -32.08/0.112, -30.86/-0.045, -30.03/0, -29.15/-0.056, -27.93/0.145, -26.61/-0.23, -25.32/0.295, -24/-0.332, -22.68/0.334, -21.36/-0.296, -20.04/0.222,
+            -18.8/-0.116, -17.8/0.011, -17.04/-0.045, -15.89/0.186, -14.6/-0.343, -13.28/0.499, -11.96/-0.643, -10.64/0.768, -9.33/-0.868, -7.98/0.941, -6.67/-0.984, -5.32/1,
+            -4/-0.99, -2.66/0.957, -1.34/-0.907, 0/0.843, 1.32/-0.77, 2.66/0.692, 3.98/-0.612, 5.32/0.534, 6.64/-0.459, 7.98/0.389, 9.3/-0.326, 10.64/0.27,
+            11.96/-0.221, 13.31/0.179, 14.62/-0.143, 15.97/0.113, 17.31/-0.089, 18.63/0.069, 19.97/-0.053, 21.29/0.04, 22.63/-0.03, 23.95/0.023, 25.29/-0.017, 26.64/0.012,
+            27.95/-0.009, 29.3/0.007, 30.62/-0.005, 31.96/0.003, 33.28/-0.002, 34.62/0.002, 35.96/-0.001, 37.28/0.001, 38.62/-0.001, 39.94/0, 41.28/0, 42.6/0,
+            43.95/0, 45.29/0, 46.61/0, 47.95/0, 49.27/0, 50.61/0}
+            { .. controls (axis cs:{\ta+.3642*(\t-\ta)},\ea) and (axis cs:{\t-.3642*(\t-\ta)},\e) .. (axis cs:\t,\e)};
+    \end{axis}
+    \node[anchor=south, align=center, font=\fontsize{10.95}{13.6}\selectfont] at (champ.north) {10 fs, 800 nm input\\$\beta_3\cdot z=-726$ fs$^3$};
+    \node[anchor=south west, font=\fontsize{10.95}{13.6}\selectfont\bfseries] at ([xshift=-1.85cm]champ.north west) {(b)};
+    \path ([xshift=-1.85cm]champ.west) ([xshift=.35cm]champ.east);% même encombrement pour les huit graphes : cadres alignés
+\end{tikzpicture}

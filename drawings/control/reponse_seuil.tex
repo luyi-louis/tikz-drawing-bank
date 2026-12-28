@@ -1,0 +1,14 @@
+% Caractéristique d'un élément à seuil : s = 0 entre -e_m et e_m, pente k au-delà
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\em}{1.6}\pgfmathsetmacro{\k}{1}\pgfmathsetmacro{\fin}{3.5}% seuil, pente, bout des droites
+    \draw[axe] (-4.6,0) -- (4.8,0) node[right] {$e(t)$};
+    \draw[axe] (0,-2.3) -- (0,2.7) node[above] {$s(t)$};
+    \draw[rayon, very thick] (-\fin,{-\k*(\fin-\em)}) -- (-\em,0) -- (\em,0) -- (\fin,{\k*(\fin-\em)});
+    \foreach \x in {-\em,\em} \node[point, dzUn, inner sep=1.6pt] at (\x,0) {};
+    \node[below right=2pt and -1pt] at (-\em,0) {$-e_m$}; \node[below=2pt] at (\em,0) {$e_m$};
+    % pente
+    \draw[thin] (2.3,{\k*(2.3-\em)}) -- (3.1,{\k*(2.3-\em)}) node[midway, below] {$1$};
+    \draw[thin, ->] (3.1,{\k*(2.3-\em)}) -- (3.1,{\k*(3.1-\em)}) node[midway, right] {$k$};
+\end{tikzpicture}

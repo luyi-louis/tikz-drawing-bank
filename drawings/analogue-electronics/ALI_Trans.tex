@@ -1,0 +1,27 @@
+% Structure élémentaire d'un amplificateur linéaire intégré : paire différentielle 1-2, source de courant 3 à diode Zener, étage de sortie 4
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \def\haut{4.2}\def\bas{-5.6}% rails +VCC et -VCC
+    \draw (0,0) node[npn, scale=1.2] (T1) {} (2.6,0) node[npn, scale=1.2, xscale=-1] (T2) {} (1.3,-2.6) node[npn, scale=1.2, xscale=-1] (T3) {};
+    \coordinate (c2) at ($(T2.C)+(0,0.25)$);
+    \draw (8.2,0 |- c2) node[pnp, scale=1.2] (T4) {};
+    \coordinate (z) at (5.0,0);
+    % paire différentielle
+    \draw (T1.C) to[R, l=$R_1$] (T1.C |- 0,\haut) (T2.C) -- (c2) to[R, l=$R_2$] (T2.C |- 0,\haut);
+    \draw (T1.B) -- ++(-0.6,0) -- ++(0,-0.3) node[ground] {} (T2.B) -- ++(0.6,0) -- ++(0,-0.3) node[ground] {};
+    \draw (T1.E) -- (T1.E |- 0,-1.35) -- (T2.E |- 0,-1.35) -- (T2.E) (T3.C |- 0,-1.35) -- (T3.C);
+    % source de courant
+    \draw (T3.E) to[R, l_=$R_3$] (T3.E |- 0,\bas);
+    \draw (z |- 0,\haut) -- ($(z |- c2)+(0,0.16)$) arc[start angle=90, end angle=-90, radius=0.16] -- (z) to[R] (z |- T3.B) (z |- 0,\bas) to[zzD] (z |- T3.B) -- (T3.B);
+    % étage de sortie
+    \draw (c2) -- (T4.B) (T4.E) to[R, l_=$R_4$] (T4.E |- 0,\haut) (T4.C) -- (T4.C |- 0,-2.6) coordinate (s) to[R, l_=$R_5$] (s |- 0,\bas) (s) -- ++(1.6,0) node[ocirc] (S) {};
+    % rails
+    \draw (T1.C |- 0,\haut) -- (S |- 0,\haut) node[ocirc] {} node[right] {$+V_{CC}$};
+    \draw (T3.E |- 0,\bas) -- (S |- 0,\bas) node[ocirc] {} node[right] {$-V_{CC}$};
+    \draw[fleche tension] ($(S |- 0,\bas)+(0,0.2)$) -- ($(S)-(0,0.2)$) node[midway, right] {$V_S$};
+    % noeuds
+    \foreach \p in {(z |- 0,\haut), (z |- 0,\bas), (T2.C |- 0,\haut), (T4.E |- 0,\haut), (s), (s |- 0,\bas), (T3.C |- 0,-1.35)} \node[circ] at \p {};
+    \foreach \p/\a/\n in {T1.C/left/C_1, c2/left/C_2, T3.C/right/C_3, T4.C/right/C_4, T1.E/left/E_1, T2.E/right/E_2, T3.E/left/E_3, T4.E/right/E_4, T1.B/above/B_1, T2.B/above/B_2, T4.B/above/B_4, {z |- T3.B}/above left/B_3}
+        {\node[circ] at (\p) {}; \node[\a] at (\p) {$\n$};}
+\end{tikzpicture}

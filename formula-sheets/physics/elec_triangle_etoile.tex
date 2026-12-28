@@ -1,0 +1,19 @@
+% Triangle de résistances et étoile équivalente entre les bornes A, B, C
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85}
+  \begin{scope}
+    \coordinate (A) at (90:1.35); \coordinate (B) at (210:1.35); \coordinate (C) at (330:1.35);
+    \draw (A) to[R] (B) to[R] (C) to[R] (A);
+    \node[left] at ($(A)!0.5!(B)+(-0.18,0.12)$) {$R_{AB}$}; \node[right] at ($(A)!0.5!(C)+(0.18,0.12)$) {$R_{CA}$}; \node[below] at ($(B)!0.5!(C)+(0,-0.15)$) {$R_{BC}$};
+    \foreach \p/\d in {A/above, B/below left, C/below right} {\node[circ] at (\p) {}; \node[\d] at (\p) {$\p$};}
+  \end{scope}
+  \node at (0,-1.6) {$\Updownarrow$};
+  \begin{scope}[yshift=-3.6cm]
+    \coordinate (A) at (90:1.35); \coordinate (B) at (210:1.35); \coordinate (C) at (330:1.35);
+    \draw (0,0) to[R] (A) (0,0) to[R] (B) (0,0) to[R] (C); \node[right] at (0.15,0.675) {$r_A$}; \node at ($(B)!0.5!(0,0)+(-0.25,0.4)$) {$r_B$}; \node at ($(C)!0.5!(0,0)+(0.25,0.4)$) {$r_C$}; \node[circ] at (0,0) {};
+    \foreach \p/\d in {A/above, B/below left, C/below right} {\node[circ] at (\p) {}; \node[\d] at (\p) {$\p$};}
+  \end{scope}
+\end{tikzpicture}

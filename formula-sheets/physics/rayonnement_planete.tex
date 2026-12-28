@@ -1,0 +1,8 @@
+% Planète éclairée par le Soleil : elle intercepte le flux d'un disque de rayon R et émet par toute sa surface
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{scope} \clip (3.0,0) circle (0.9); \fill[black!12] (2,-1) rectangle (4,1); \fill[black!45] (3.0,-1) rectangle (4,1); \end{scope} \draw[trait] (3.0,0) circle (0.9); \foreach \y in {-0.9,-0.45,0,0.45,0.9} \draw[rayon deux, ->] (0.9,\y) -- (1.95,\y); \draw[trait, fill=dzDeux!25] (0.55,0) ellipse (0.2 and 0.9); \draw[aide] (0.55,0.9) -- (3.0,0.9) (0.55,-0.9) -- (3.0,-0.9);
+  \foreach \a in {25,60,95,130,-25,-60,-95,-130} \draw[thick, dzTrois, ->] ($(3.0,0)+(\a:0.98)$) -- ($(3.0,0)+(\a:1.45)$); \node at (2.6,0) {$T$}; \node[above] at (0.55,0.95) {$\pi R^2$}; \node[right] at (4.0,0.05) {$4\pi R^2$}; \node[below] at (1.0,-0.95) {$(1{-}A)F$}; \node[right] at (3.75,1.2) {$\sigma T^4$};
+\end{tikzpicture}

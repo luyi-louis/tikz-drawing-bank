@@ -1,0 +1,24 @@
+% Les quatre sous-espaces d'un endomorphisme de rang 2 en dimension 3 : Im f* orthogonal à Ker f, Ker f* orthogonal à Im f
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \filldraw[thin, fill=dzMatiere] (-0.772,0.884) -- (-2.267,-0.170) -- (0.772,-0.884) -- (2.267,0.170) -- cycle;
+  \draw[thin, dzDeux, dashed] (0.000,0.000) -- (0.000,-0.499);
+  \draw[rayon deux] (0.000,-0.499) -- (0.000,-1.128) (0.000,0.000) -- (0.000,1.841) node[above, inner sep=2pt] {$\Ker f$};
+  \draw[aide] (0.664,-0.431) -- (0.664,0.816) -- (0.000,1.247);
+  \draw[thin] (0.180,-0.042) -- (0.180,0.148) -- (0.000,0.190);
+  \draw[vecteur] (0.000,0.000) -- (0.664,0.816) node[above right, inner sep=2pt] {$x$};
+  \draw[vecteur, dzUn] (0.000,0.000) -- (0.664,-0.431) node[below, inner sep=4pt] {$x_1$};
+  \draw[vecteur, dzDeux] (0.000,0.000) -- (0.000,1.247) node[left, inner sep=3pt] {$x_0$};
+  \node[point] at (0.000,0.000) {};
+  \node[right] at (0.120,-1.250) {$\Img f^{*}=(\Ker f)^{\perp}$};
+  \filldraw[thin, fill=dzMatiere] (7.128,0.884) -- (5.633,-0.170) -- (8.672,-0.884) -- (10.167,0.170) -- cycle;
+  \draw[thin, dzTrois, dashed] (7.900,0.000) -- (7.900,-0.499);
+  \draw[rayon trois] (7.900,-0.499) -- (7.900,-1.128) (7.900,0.000) -- (7.900,1.841) node[above, inner sep=2pt] {$\Ker f^{*}=(\Img f)^{\perp}$};
+  \draw[thin] (8.080,-0.042) -- (8.080,0.148) -- (7.900,0.190);
+  \draw[vecteur, dzUn] (7.900,0.000) -- (8.931,-0.120) node[above, inner sep=4pt] {$f(x)$};
+  \node[point] at (7.900,0.000) {};
+  \node[right] at (8.020,-1.250) {$\Img f$};
+  \draw[thick, ->] (3.0,0.95) -- (4.9,0.95) node[midway, above, inner sep=3pt] {$f$};
+  \draw[thick, <-] (3.0,-0.85) -- (4.9,-0.85) node[midway, below, inner sep=3pt] {$f^{*}$};
+\end{tikzpicture}

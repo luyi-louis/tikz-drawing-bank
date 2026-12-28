@@ -1,0 +1,7 @@
+% Laser : milieu amplificateur pompé entre un miroir de fond et un miroir de sortie partiellement réfléchissant
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \Miroir{(0,0.7)}{(0,-0.7)} \filldraw[matiere] (0.7,-0.4) rectangle (3.0,0.4); \filldraw[trait, fill=dzMatiereDeux] (3.7,-0.7) rectangle (3.85,0.7); \draw[rayon deux, ->] (3.85,0) -- (5.1,0) node[above, text=black] {$P_s$}; \draw[rayon deux, <->] (0.05,0) -- (3.7,0);
+  \foreach \x in {1.1,1.85,2.6} \draw[thick, dzUn, ->] (\x,1.1) -- (\x,0.45); \node[above] at (1.85,1.1) {pompe}; \node[below] at (1.85,-0.42) {gain, longueur $\ell$}; \node[above] at (0,0.7) {$R_1\approx1$}; \node[above] at (3.78,0.7) {$R_2<1$}; \draw[cote] (0,-1.2) -- (3.78,-1.2) node[midway, below] {$L$};
+\end{tikzpicture}

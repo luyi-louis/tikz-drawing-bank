@@ -1,0 +1,12 @@
+% Pont diviseur de tension : Z et Z' traversées par le même courant, sortie à vide
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85}
+  \draw (0,2.8) node[ocirc] {} -- (1.4,2.8) to[R, l=$\underline{Z}$] (1.4,1.4) to[R, l=$\underline{Z}'$] (1.4,0) (0,0) node[ocirc] {} -- (3.2,0) node[ocirc] {} (1.4,1.4) -- (3.2,1.4) node[ocirc] {};
+  \draw[fleche courant] (2.1,1.4) -- (2.7,1.4) node[midway, above=1pt] {$i=0$};
+  \draw[fleche tension] (0,0.2) -- (0,2.6) node[midway, left] {$\underline{u}$};
+  \draw[fleche tension] (3.2,0.2) -- (3.2,1.2) node[midway, right] {$\underline{u}'$};
+  \node[circ] at (1.4,1.4) {}; \node[circ] at (1.4,0) {};
+\end{tikzpicture}

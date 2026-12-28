@@ -1,0 +1,26 @@
+% Onde polarisée perpendiculairement au plan d'incidence : champs E vers le lecteur, excitations H dans le plan
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % z vers la droite, x vers le haut, y vers le lecteur ; n2/n1 = 1,5, Snell-Descartes
+    \pgfmathsetmacro\i{45}\pgfmathsetmacro\n{1.5}\pgfmathsetmacro\t{asin(sin(\i)/\n)}\pgfmathsetmacro\L{2.3}\pgfmathsetmacro\e{1.25}
+    \fill[dzMatiere!60] (-3.6,-3.4) rectangle (3.4,0);
+    \draw[axe] (-3.6,0) -- (3.6,0) node[right] {$z$};
+    \draw[axe] (0,-3.4) -- (0,3.1) node[above] {$x$};
+    \coordinate (I) at (90+\i:\L); \coordinate (R) at (90-\i:\L); \coordinate (T) at (-90+\t:\L+0.3);
+    \draw[rayon, fleche=0.6] (I) -- (0,0) node[pos=0.5, below left=-2pt] {$\overrightarrow{k_i}$};
+    \draw[rayon deux, fleche=0.5] (0,0) -- (R) node[pos=0.5, below right=-2pt] {$\overrightarrow{k_r}$};
+    \draw[rayon trois, fleche=0.7] (0,0) -- (T) node[pos=0.55, right=2pt] {$\overrightarrow{k_t}$};
+    \draw[thin, dzUn] (0,1) arc[start angle=90, end angle=90+\i, radius=1]; \node[dzUn] at (90+\i/2:1.25) {$i$};
+    \draw[thin, dzDeux] (0,1) arc[start angle=90, end angle=90-\i, radius=1]; \node[dzDeux] at (90-\i/2:1.25) {$r$};
+    \draw[thin, dzTrois] (0,-1.2) arc[start angle=-90, end angle=-90+\t, radius=1.2]; \node[dzTrois] at (-90+\t/2:1.45) {$t$};
+    \Milieu{(-3.2,0.4)}{$n_1$} \Milieu{(-3.2,-0.4)}{$n_2$}
+    % E selon +y ; H = k x E : direction de k tournée de -90 degrés dans la feuille
+    \draw[vecteur, dzUn] (I) -- ++(180+\i:\e) node[above left=-3pt] {$\overrightarrow{H_{i\perp}}$};
+    \draw[vecteur, dzDeux] (R) -- ++(-\i:\e) node[above right=-3pt] {$\overrightarrow{H_{r\perp}}$};
+    \draw[vecteur, dzTrois] (T) -- ++(180+\t:\e) node[left=5pt] {$\overrightarrow{H_{t\perp}}$};
+    \VersNous[dzUn]{(I)} \VersNous[dzDeux]{(R)} \VersNous[dzTrois]{(T)}
+    \node[dzUn, above=4pt] at (I) {$\overrightarrow{E_{i\perp}}$};
+    \node[dzDeux, above=4pt] at (R) {$\overrightarrow{E_{r\perp}}$};
+    \node[dzTrois, right=5pt] at (T) {$\overrightarrow{E_{t\perp}}$};
+\end{tikzpicture}

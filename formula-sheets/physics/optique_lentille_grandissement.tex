@@ -1,0 +1,14 @@
+% Lentille mince convergente, f' = 1,3, OA = -2,9 : image réelle renversée, OA' et grandissement calculés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\f}{1.3}\pgfmathsetmacro{\A}{-2.9}\pgfmathsetmacro{\Ap}{1/(1/\f+1/\A)}\pgfmathsetmacro{\h}{0.9}\pgfmathsetmacro{\hp}{\Ap/(\A)*\h}
+  \draw[axe optique] (-3.1,0) -- (2.7,0); \LentilleConvergente{(0,0)}{1.35}
+  \draw[rayon, fleche] (\A,\h) -- (0,\h); \draw[rayon, fleche=0.4] (0,\h) -- (\Ap,\hp); \draw[rayon deux, fleche=0.3] (\A,\h) -- (\Ap,\hp);
+  \draw[rayon trois, fleche=0.35] (\A,\h) -- (0,\hp); \draw[rayon trois, fleche] (0,\hp) -- (\Ap,\hp);
+  \draw[vecteur] (\A,0) -- (\A,\h); \draw[vecteur] (\Ap,0) -- (\Ap,\hp);
+  \fill (-\f,0) circle (1.3pt) (\f,0) circle (1.3pt);
+  \node[below left=0pt and -2pt] at (-\f,0) {$F$}; \node[above right=0pt and -2pt] at (\f,0) {$F'$}; \node[above right=0pt and -1pt] at (0,0) {$O$};
+  \node[below] at (\A,0) {$A$}; \node[above] at (\A,\h) {$B$}; \node[above] at (\Ap,0) {$A'$}; \node[below] at (\Ap,\hp) {$B'$};
+  \draw[cote] (\A,-1.6) -- (0,-1.6) node[midway, below] {$-\overline{OA}$}; \draw[cote] (0,-1.6) -- (\Ap,-1.6) node[midway, below] {$\overline{OA'}$};
+\end{tikzpicture}

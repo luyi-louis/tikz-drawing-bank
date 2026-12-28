@@ -1,0 +1,16 @@
+% Deux lentilles séparées
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe optique] (-1.6,0) -- (2.4,0);
+  \LentilleConvergente{(0,0)}{1.1}
+  \LentilleConvergente{(1.0,0)}{1.1}
+  \draw[rayon, fleche=0.55] (-1.600,0.850) -- (0.000,0.850);
+  \draw[rayon, fleche=0.6] (0.000,0.850) -- (1.000,0.464);
+  \draw[rayon, fleche=0.35] (1.000,0.464) -- (2.250,-0.433);
+  \node[above, inner sep=2pt] at (0.000,1.150) {$V_1$};
+  \node[above, inner sep=2pt] at (1.000,1.150) {$V_2$};
+  \draw[thin] (1.646,-.06) -- (1.646,.06) (1.646,0) node[above right=2.5pt, inner sep=1pt] {$F'$};
+  \draw[cote] (0.000,-1.350) -- (1.000,-1.350) node[midway, below, inner sep=2pt] {$e$};
+\end{tikzpicture}

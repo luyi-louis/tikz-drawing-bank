@@ -1,0 +1,34 @@
+% Fluorescence paramétrique : accord de phase pour deux signaux, et éclairement calculé de l'écran, vu de face ; angles agrandis
+% Copyright 2020-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+% omega_s + omega_c = omega_p : à indice constant, k_s + k_c a la même valeur \somme pour les deux signaux ; avec k_s + k_c = k_p en vecteurs, l'angle de k_s s'en déduit
+\begin{tikzpicture}[dessin, declare function={anneau(\r,\ro) = exp(-min(9,((\r-0.01-\ro)/0.07)^2));}]
+    \def\kp{4} \def\somme{4.5} \def\ecran{4.2} \def\centre{8.05} \def\cote{3.45}
+    \foreach \k [count=\n] in {2.4, 2.9} {% k_s, plus long pour le vert ; rayons des anneaux sur l'écran : signal S, idler C
+        \pgfmathsetmacro{\angle}{acos((\kp^2-\somme^2+2*\somme*\k)/(2*\kp*\k))}
+        \pgfmathsetmacro{\Rs}{\ecran*tan(\angle)} \pgfmathsetmacro{\Rc}{\ecran*\k*sin(\angle)/(\kp-\k*cos(\angle))}
+        \expandafter\xdef\csname AS\n\endcsname{\angle} \expandafter\xdef\csname RS\n\endcsname{\Rs} \expandafter\xdef\csname RC\n\endcsname{\Rc}}
+    % éclairement : disques emboîtés, un tous les 0,02 ; anneaux et tache de pompe de profil gaussien, de même maximum ; blanc : clair, noir : sombre
+    \fill[black] (\centre-\cote,-\cote) rectangle (\centre+\cote,\cote);
+    \foreach \R in {3.44,3.42,...,0.02} {
+        \pgfmathtruncatemacro{\I}{100*min(1, anneau(\R,\csname RS1\endcsname)+anneau(\R,\csname RS2\endcsname)+anneau(\R,\csname RC1\endcsname)+anneau(\R,\csname RC2\endcsname)+anneau(\R,0))}
+        \fill[white!\I!black] (\centre,0) circle[radius=\R];}
+    \draw[trait] (\centre-\cote,-\cote) rectangle (\centre+\cote,\cote);
+    \draw[trait] (\ecran,-\cote) -- (\ecran,\cote) node[above] {écran}; \node[above] at (\centre,\cote) {écran vu de face};
+    \draw[axe optique] (0,0) -- (\centre-\cote,0); \draw[densely dotted, thick, dzUn!50!white] (\centre-\cote,0) -- (\centre,0);
+    \foreach \k/\c [count=\n] in {2.4/dzTrois, 2.9/dzQuatre} {
+        \edef\angle{\csname AS\n\endcsname} \edef\Rs{\csname RS\n\endcsname} \edef\Rc{\csname RC\n\endcsname}
+        \pgfmathsetmacro{\x}{\k*cos(\angle)} \pgfmathsetmacro{\y}{\k*sin(\angle)}
+        \draw[thin, \c] (\x,\y) -- (\ecran,\Rs);
+        \draw[thin, dashed, \c] (0,0) -- (\ecran,-\Rc);
+        \draw[densely dotted, thick, \c] (\ecran,\Rs) -- (\centre-\cote,\Rs) (\ecran,-\Rc) -- (\centre-\cote,-\Rc);
+        \draw[densely dotted, thick, \c!60!white] (\centre-\cote,\Rs) -- (\centre,\Rs) (\centre-\cote,-\Rc) -- (\centre,-\Rc);
+        \draw[vecteur, \c] (0,0) -- (\x,\y);
+        \draw[vecteur, \c] (\x,\y) -- (\kp,0);}
+    \draw[vecteur, dzUn] (0,0) -- (\kp,0) node[pos=0.5, below] {$\vec{k_p}$};
+    \node[dzTrois] at (0.85,0.8) {$\vec{k_s}$}; \node[dzQuatre] at (1.95,0.25) {$\vec{k_s}$};
+    \node[dzQuatre] at (3.62,0.68) {$\vec{k_c}$}; \node[dzTrois] at (2.8,0.25) {$\vec{k_c}$};
+    \foreach \y/\texte/\a/\b in {2/{cône idler infrarouge}/RC1/RC2, 0.3/{cône signal visible}/RS1/RS2} {
+        \node[right] at (11.75,\y) {\texte};
+        \foreach \R in {\a,\b} \draw[rayon deux, ->] (11.75,\y) -- ($(\centre,0)+({asin(\y/3.6)}:\csname\R\endcsname)$);}
+\end{tikzpicture}

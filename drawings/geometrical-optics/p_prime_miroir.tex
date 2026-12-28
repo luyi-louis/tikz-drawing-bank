@@ -1,0 +1,14 @@
+% Miroir sphérique : distance image p' en fonction de la distance objet p, asymptotes en f = f' = R/2
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\begin{axis}[graphetechnique, xmin=-6, xmax=6, ymin=-6, ymax=6, xtick distance=2, ytick distance=2, minor x tick num=3, minor y tick num=3,
+    xlabel={Distance objet $p$ [cm]}, ylabel={Distance image $p'$ [cm]}]
+% p' = pR/(2p - R) pour R = 1 cm, soit p/(2p - 1) ; f = f' = 0,5 cm
+\addplot[black, line width=1.2pt, domain=-6:0.4615, samples=400] {x/(2*x-1)};
+\addplot[black, line width=1.2pt, domain=0.5455:6, samples=400] {x/(2*x-1)};
+\draw[dash pattern=on 4pt off 3pt, line width=0.7pt] (axis cs:0.5,-6) -- (axis cs:0.5,6) (axis cs:-6,0.5) -- (axis cs:6,0.5);
+\node[fill=white, inner sep=2pt, font=\small, anchor=west] at (axis cs:0.75,-3) {$f=0.50$ cm};
+\node[fill=white, inner sep=2pt, font=\small, anchor=south west] at (axis cs:-5.8,0.75) {$f'=0.50$ cm};
+\end{axis}
+\end{tikzpicture}

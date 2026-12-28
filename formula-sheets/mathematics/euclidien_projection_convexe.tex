@@ -1,0 +1,13 @@
+% Projection sur un convexe fermé C : l'angle en p(x) entre x et tout y de C est au moins droit
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \filldraw[trait, fill=dzMatiere] (0,0) ellipse[x radius=1.75cm, y radius=1.05cm];
+  \draw[aide] (2.559,-0.539) -- (0.563,1.496);
+  \draw[vecteur, dzTrois] (1.508,0.532) -- (2.750,1.750) node[above right, inner sep=2pt] {$x$};
+  \draw[vecteur, dzUn] (1.508,0.532) -- (-0.550,-0.250) node[left, inner sep=3pt] {$y$};
+  \node[point] at (1.508,0.532) {};
+  \node[right, inner sep=6pt] at (1.508,0.532) {$p(x)$};
+  \node[] at (-1.000,0.350) {$C$};
+  \draw[thin] (1.758,0.777) arc[start angle=44.44, end angle=200.81, radius=.35];
+\end{tikzpicture}

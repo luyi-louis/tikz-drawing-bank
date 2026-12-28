@@ -1,0 +1,10 @@
+% Expérience de Stern et Gerlach : jet d'atomes d'argent, aimant à champ non uniforme, deux taches sur l'écran
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiereDeux] (0,-0.35) rectangle (0.7,0.35); \node[below] at (0.35,-0.4) {four}; \draw[trait] (1.05,0.12) -- (1.05,0.6) (1.05,-0.12) -- (1.05,-0.6);
+  \draw[trait, fill=dzTrois!20] (1.5,0.95) -- (3.1,0.95) -- (3.1,0.45) -- (1.5,0.45) -- cycle; \draw[trait, fill=dzUn!15] (1.5,-0.95) -- (3.1,-0.95) -- (3.1,-0.45) -- (1.5,-0.45) -- cycle; \node at (2.3,0.7) {N}; \node at (2.3,-0.7) {S}; \node[above] at (2.3,0.98) {$\partial B_z/\partial z\neq0$};
+  \draw[rayon deux] (0.7,0) -- (1.6,0); \draw[rayon deux] (1.6,0) .. controls (2.4,0.02) and (2.8,0.12) .. (3.1,0.22) -- (4.5,0.8); \draw[rayon deux] (1.6,0) .. controls (2.4,-0.02) and (2.8,-0.12) .. (3.1,-0.22) -- (4.5,-0.8);
+  \draw[very thick] (4.5,-1.2) -- (4.5,1.2); \fill[dzDeux] (4.5,0.8) circle (2pt) (4.5,-0.8) circle (2pt); \node[right] at (4.55,0.8) {$+\frac{\hbar}{2}$}; \node[right] at (4.55,-0.8) {$-\frac{\hbar}{2}$}; \draw[axe] (3.7,-1.45) -- (3.7,-0.85) node[left] {$z$};
+\end{tikzpicture}

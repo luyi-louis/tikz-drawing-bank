@@ -1,0 +1,11 @@
+% Valeurs remarquables sur le quart de cercle : 30, 45 et 60 degrés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\R}{4}
+  \draw[axe] (-0.2,0) -- (4.7,0) node[below] {$\cos$}; \draw[axe] (0,-0.2) -- (0,4.5) node[left] {$\sin$}; \draw[trait] (\R,0) arc (0:90:\R);
+  \foreach \a/\t/\k in {30/{\frac{\pi}{6}}/dzUn, 45/{\frac{\pi}{4}}/dzDeux, 60/{\frac{\pi}{3}}/dzTrois} {
+    \draw[thin, dashed, \k] ({\R*cos(\a)},0) -- (\a:\R) -- (0,{\R*sin(\a)}); \draw[thick, \k] (0,0) -- (\a:\R); \node[point, \k] at (\a:\R) {}; \node[\k] at (\a:\R+0.38) {$\t$};}
+  \node[below] at (0.5*\R,0) {$\frac12$}; \node[below] at (0.7071*\R,0) {$\frac{\sqrt2}{2}$}; \node[below] at (0.866*\R+0.05,0) {$\frac{\sqrt3}{2}$}; \node[below] at (\R+0.05,-0.02) {$1$};
+  \node[left] at (0,0.5*\R) {$\frac12$}; \node[left] at (0,0.69*\R) {$\frac{\sqrt2}{2}$}; \node[left] at (0,0.866*\R+0.08) {$\frac{\sqrt3}{2}$}; \node[left] at (0,\R+0.12) {$1$};
+\end{tikzpicture}

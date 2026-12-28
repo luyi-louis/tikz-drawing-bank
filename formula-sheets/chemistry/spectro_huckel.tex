@@ -1,0 +1,29 @@
+% Écart entre la plus haute orbitale occupée et la plus basse vacante, méthode de Hückel : il diminue quand la conjugaison s'allonge
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (-0.5,-2.1) -- (-0.5,2.2) node[left] {$E$};
+  \draw[aide] (-0.5,0) -- (5.1,0) node[pos=0, left, black] {$\alpha$};
+  \draw[very thick, dzUn] (0.100,-1.000) -- (0.800,-1.000);
+  \draw[very thick, black] (0.100,1.000) -- (0.800,1.000);
+  \draw[thick, ->, dzTrois] (0.450,-1.000) -- (0.450,1.000);
+  \node[right, inner sep=1pt, fill=white] at (0.530,0.220) {\footnotesize $2\,|\beta|$};
+  \node[inner sep=0pt] at (0.450,-2.350) {\footnotesize éthène};
+  \draw[very thick, dzUn] (1.900,-1.618) -- (2.600,-1.618);
+  \draw[very thick, dzUn] (1.900,-0.618) -- (2.600,-0.618);
+  \draw[very thick, black] (1.900,0.618) -- (2.600,0.618);
+  \draw[very thick, black] (1.900,1.618) -- (2.600,1.618);
+  \draw[thick, ->, dzTrois] (2.250,-0.618) -- (2.250,0.618);
+  \node[right, inner sep=1pt, fill=white] at (2.330,0.220) {\footnotesize $1{,}24\,|\beta|$};
+  \node[inner sep=0pt] at (2.250,-2.350) {\footnotesize butadiène};
+  \draw[very thick, dzUn] (3.700,-1.802) -- (4.400,-1.802);
+  \draw[very thick, dzUn] (3.700,-1.247) -- (4.400,-1.247);
+  \draw[very thick, dzUn] (3.700,-0.445) -- (4.400,-0.445);
+  \draw[very thick, black] (3.700,0.445) -- (4.400,0.445);
+  \draw[very thick, black] (3.700,1.247) -- (4.400,1.247);
+  \draw[very thick, black] (3.700,1.802) -- (4.400,1.802);
+  \draw[thick, ->, dzTrois] (4.050,-0.445) -- (4.050,0.445);
+  \node[right, inner sep=1pt, fill=white] at (4.130,0.220) {\footnotesize $0{,}89\,|\beta|$};
+  \node[inner sep=0pt] at (4.050,-2.350) {\footnotesize hexatriène};
+\end{tikzpicture}

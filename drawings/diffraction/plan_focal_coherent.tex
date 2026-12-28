@@ -1,0 +1,11 @@
+% Plan focal image de l'objectif, éclairage cohérent : les trois ordres de la mire dans la pupille de rayon R'
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\R}{2.6}\pgfmathsetmacro{\d}{1.45}% rayon de la pupille, écart entre ordres lambda f'_o f_mire
+    \draw[trait, fill=dzMatiere!45] (0,0) circle[radius=\R];
+    \draw[axe] (-\R-.3,0) -- (\R+.8,0) node[right] {$x_{f'_o}$};\draw[axe] (0,-\R-.3) -- (0,\R+.7) node[above] {$y_{f'_o}$};
+    \foreach \n/\t in {-1/{\delta_{f_x+f_\mathrm{mire}}}, 0/{\delta_{f_x}}, 1/{\delta_{f_x-f_\mathrm{mire}}}} {\fill[dzDeux] (\n*\d,0) circle[radius=2.6pt];\node[above right=1pt, fill=dzMatiere!45, inner sep=1pt] at (\n*\d-.28,.12) {$\t$};}
+    \draw[aide] (0,0) -- (0,-.75) (\d,0) -- (\d,-.75);\draw[cote] (0,-.62) -- (\d,-.62) node[midway, below right=1pt and -6mm] {$\lambda f'_o\cdot  f_\mathrm{mire}$};
+    \draw[<-] (140:\R) -- ++(140:.6) node[above left=-2pt] {$R'$};
+\end{tikzpicture}

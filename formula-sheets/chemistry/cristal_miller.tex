@@ -1,0 +1,57 @@
+% Plans réticulaires (100), (110) et (111) d'une maille cubique
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[aide] (0.000,0.000) -- (0.000,1.844);
+  \draw[aide] (0.000,0.000) -- (1.785,-0.157);
+  \draw[aide] (0.000,0.000) -- (-0.650,-0.432);
+  \draw[thin] (0.000,1.844) -- (1.785,1.686);
+  \draw[thin] (1.785,-0.157) -- (1.785,1.686);
+  \draw[thin] (0.000,1.844) -- (-0.650,1.412);
+  \draw[thin] (1.785,-0.157) -- (1.136,-0.589);
+  \draw[thin] (1.785,1.686) -- (1.136,1.254);
+  \draw[thin] (-0.650,-0.432) -- (-0.650,1.412);
+  \draw[thin] (-0.650,-0.432) -- (1.136,-0.589);
+  \filldraw[draw=dzUn, thick, fill=dzUn, fill opacity=0.25] (-0.650,-0.432) -- (1.136,-0.589) -- (1.136,1.254) -- (-0.650,1.412) -- cycle;
+  \draw[thin] (-0.650,1.412) -- (1.136,1.254);
+  \draw[thin] (1.136,-0.589) -- (1.136,1.254);
+  \draw[thin, ->] (-0.650,-0.432) -- (-0.832,-0.553) node[left, inner sep=1.5pt] {\footnotesize $\vv{a}$};
+  \draw[thin, ->] (1.785,-0.157) -- (2.285,-0.201) node[right, inner sep=1.5pt] {\footnotesize $\vv{b}$};
+  \draw[thin, ->] (0.000,1.844) -- (0.000,2.360) node[left, inner sep=1.5pt] {\footnotesize $\vv{c}$};
+  \node[align=center, below] at (0.57,-0.75) {$(100)$};
+  \draw[aide] (4.400,0.000) -- (4.400,1.844);
+  \draw[aide] (4.400,0.000) -- (6.185,-0.157);
+  \draw[aide] (4.400,0.000) -- (3.750,-0.432);
+  \draw[thin] (4.400,1.844) -- (6.185,1.686);
+  \draw[thin] (6.185,-0.157) -- (6.185,1.686);
+  \draw[thin] (4.400,1.844) -- (3.750,1.412);
+  \draw[thin] (6.185,-0.157) -- (5.536,-0.589);
+  \filldraw[draw=dzUn, thick, fill=dzUn, fill opacity=0.25] (3.750,-0.432) -- (6.185,-0.157) -- (6.185,1.686) -- (3.750,1.412) -- cycle;
+  \draw[thin] (6.185,1.686) -- (5.536,1.254);
+  \draw[thin] (3.750,-0.432) -- (3.750,1.412);
+  \draw[thin] (3.750,-0.432) -- (5.536,-0.589);
+  \draw[thin] (3.750,1.412) -- (5.536,1.254);
+  \draw[thin] (5.536,-0.589) -- (5.536,1.254);
+  \draw[thin, ->] (3.750,-0.432) -- (3.568,-0.553) node[left, inner sep=1.5pt] {\footnotesize $\vv{a}$};
+  \draw[thin, ->] (6.185,-0.157) -- (6.685,-0.201) node[right, inner sep=1.5pt] {\footnotesize $\vv{b}$};
+  \draw[thin, ->] (4.400,1.844) -- (4.400,2.360) node[left, inner sep=1.5pt] {\footnotesize $\vv{c}$};
+  \node[align=center, below] at (4.97,-0.75) {$(110)$};
+  \draw[aide] (8.800,0.000) -- (8.800,1.844);
+  \draw[aide] (8.800,0.000) -- (10.585,-0.157);
+  \draw[aide] (8.800,0.000) -- (8.150,-0.432);
+  \draw[thin] (8.800,1.844) -- (10.585,1.686);
+  \draw[thin] (10.585,-0.157) -- (10.585,1.686);
+  \filldraw[draw=dzUn, thick, fill=dzUn, fill opacity=0.25] (8.150,-0.432) -- (10.585,-0.157) -- (8.800,1.844) -- cycle;
+  \draw[thin] (8.800,1.844) -- (8.150,1.412);
+  \draw[thin] (10.585,-0.157) -- (9.936,-0.589);
+  \draw[thin] (10.585,1.686) -- (9.936,1.254);
+  \draw[thin] (8.150,-0.432) -- (8.150,1.412);
+  \draw[thin] (8.150,-0.432) -- (9.936,-0.589);
+  \draw[thin] (8.150,1.412) -- (9.936,1.254);
+  \draw[thin] (9.936,-0.589) -- (9.936,1.254);
+  \draw[thin, ->] (8.150,-0.432) -- (7.968,-0.553) node[left, inner sep=1.5pt] {\footnotesize $\vv{a}$};
+  \draw[thin, ->] (10.585,-0.157) -- (11.085,-0.201) node[right, inner sep=1.5pt] {\footnotesize $\vv{b}$};
+  \draw[thin, ->] (8.800,1.844) -- (8.800,2.360) node[left, inner sep=1.5pt] {\footnotesize $\vv{c}$};
+  \node[align=center, below] at (9.37,-0.75) {$(111)$};
+\end{tikzpicture}

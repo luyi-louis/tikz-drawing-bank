@@ -1,0 +1,15 @@
+% Mouton-pendule Charpy : lâcher à l'angle alpha, remontée à l'angle bêta, éprouvette entaillée au point bas
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[aide] (-1.992,1.150) arc[start angle=-210, end angle=-35, radius=2.3];
+  \draw[aide] (0,0) -- (0,-2.4499999999999997);
+  \draw[trait, line width=1.6pt] (0,0) -- (-1.992,1.150); \draw[trait, line width=1.6pt, black!45] (0,0) -- (1.884,-1.319);
+  \filldraw[fill=dzMatiereDeux, thick, rotate around={-120:(-1.992,1.150)}] (-2.292,0.930) rectangle ++(.6,.44); \filldraw[fill=dzMatiere, draw=black!45, thick, rotate around={55:(1.884,-1.319)}] (1.584,-1.539) rectangle ++(.6,.44);
+  \fill (0,0) circle (.08); \draw[thin, ->] (0,-.75) arc[start angle=-90, end angle=-210, radius=.75]; \draw[thin, ->] (0,-1.05) arc[start angle=-90, end angle=-35, radius=1.05];
+  \node at (-0.909,-0.525) {$\alpha$}; \node at (0.599,-1.176) {$\beta$}; \node[anchor=south west, inner sep=2pt] at (1.229,-0.860) {$L$};
+  \node[anchor=east] at (-2.412,1.150) {lâcher}; \node[anchor=west] at (2.264,-1.319) {remontée};
+  \filldraw[fill=dzUn!35, thick] (-.13,-2.46) rectangle (.13,-2.1399999999999997); \fill[white] (.14,-2.23) -- (.03,-2.3) -- (.14,-2.3699999999999997) -- cycle; \draw[thick] (.13,-2.23) -- (.03,-2.3) -- (.13,-2.3699999999999997);
+  \Hachures{(-.7,-2.7199999999999998)}{(.7,-2.7199999999999998)} \draw[trait] (-.7,-2.7199999999999998) -- (.7,-2.7199999999999998); \draw[trait] (-.13,-2.7199999999999998) -- (-.13,-2.46) (.13,-2.7199999999999998) -- (.13,-2.46); \node[anchor=west] at (.75,-2.6599999999999997) {éprouvette};
+\end{tikzpicture}

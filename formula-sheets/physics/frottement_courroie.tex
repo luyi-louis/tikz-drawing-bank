@@ -1,0 +1,9 @@
+% Courroie enroulée de theta = 210 degrés sur une poulie : brin tendu T, brin mou t
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\R}{1.1}\pgfmathsetmacro{\d}{15}
+  \draw[trait, fill=dzMatiere] (0,0) circle (\R); \fill (0,0) circle (1.6pt); \draw[line width=2.4pt, dzUn] (-\d:\R+0.045) arc[start angle=-\d, end angle=180+\d, radius=\R+0.045];
+  \draw[line width=2.4pt, dzUn] (-\d:\R+0.045) -- ++(-90-\d:0.9) (180+\d:\R+0.045) -- ++(-90+\d:0.55); \draw[vecteur, dzTrois] ($(-\d:\R+0.045)+(-90-\d:0.9)$) -- ++(-90-\d:1.15) node[right, inner sep=4pt] {$T$}; \draw[vecteur, dzDeux] ($(180+\d:\R+0.045)+(-90+\d:0.55)$) -- ++(-90+\d:0.55) node[left, inner sep=4pt] {$t$};
+  \draw[aide] (0,0) -- (-\d:\R) (0,0) -- (180+\d:\R); \draw[->, thin] (180+\d:0.45) arc[start angle=180+\d, end angle=-\d, radius=0.45]; \node at (0,0.68) {$\theta$}; \draw[->, thick] (40:\R+0.4) arc[start angle=40, end angle=80, radius=\R+0.4]; \node at (60:\R+0.68) {$C$};
+\end{tikzpicture}

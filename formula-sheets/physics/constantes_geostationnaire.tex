@@ -1,0 +1,8 @@
+% Orbite géostationnaire et Terre à la même échelle, vues du pôle Nord : rayon 42 164 km, altitude 35 786 km
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[rayon] (0,0) circle (2.35); \draw[trait, fill=dzMatiereDeux] (0,0) circle (0.3555); \fill[dzUn] (35:2.35) circle (2.4pt) node[above right=0pt, black] {satellite}; \draw[vecteur, dzDeux] (35:2.35) -- ++(125:0.9); \node[right, text=dzDeux] at (1.6,2.15) {$v$};
+  \draw[cote] (0,0) -- (-140:2.35) node[pos=0.62, above, sloped] {42 164 km}; \draw[cote] (0.3555,0) -- (2.35,0) node[midway, below] {35 786 km}; \draw[thin, ->] (100:0.55) arc[start angle=100, end angle=200, radius=0.55]; \node at (0,-0.65) {Terre};
+\end{tikzpicture}

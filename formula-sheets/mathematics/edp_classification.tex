@@ -1,0 +1,25 @@
+% Domaines de dépendance et d'influence d'un point M : équation hyperbolique, parabolique, elliptique
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[xshift=0cm, yshift=0cm]
+  \fill[dzUn!18] (1.9,1.3) -- (0.6,2.6) -- (3.2,2.6) -- cycle; \fill[dzDeux!25] (1.9,1.3) -- (0.6,0) -- (3.2,0) -- cycle;
+  \draw[rayon] (0.6,0) -- (3.2,2.6) (3.2,0) -- (0.6,2.6); \draw[very thick, dzDeux] (0.6,0) -- (3.2,0); \draw[axe] (0,0) -- (3.9,0) node[below] {$x$}; \draw[axe] (0,0) -- (0,2.9) node[left] {$t$};
+  \node[point] at (1.9,1.3) {}; \node[right] at (1.98,1.3) {$M$}; \node[font=\footnotesize] at (1.9,2.35) {influencé}; \node[align=center, font=\footnotesize] at (1.9,0.4) {influence\\$M$}; \node[anchor=west, font=\footnotesize] at (2.75,1.85) {pente $\frac1c$};
+  \end{scope}
+  \node[font=\small\bfseries] at (1.9,3.15) {\strut Hyperbolique};
+  \node[align=center] at (1.9,-0.85) {ondes : vitesse finie\\état et vitesse à $t=0$};
+  \begin{scope}[xshift=4.75cm, yshift=0cm]
+  \fill[dzUn!18] (0,1.3) rectangle (3.7,2.6); \fill[dzDeux!25] (0,0) rectangle (3.7,1.3);
+  \draw[rayon, dashed] (0,1.3) -- (3.7,1.3); \draw[very thick, dzDeux] (0,0) -- (3.7,0); \draw[axe] (0,0) -- (3.9,0) node[below] {$x$}; \draw[axe] (0,0) -- (0,2.9) node[left] {$t$};
+  \node[point] at (1.9,1.3) {}; \node[above right] at (1.9,1.26) {$M$}; \node at (1.9,2.2) {influencé, partout}; \node at (1.9,0.5) {influence $M$};
+  \end{scope}
+  \node[font=\small\bfseries] at (6.65,3.15) {\strut Parabolique};
+  \node[align=center] at (6.65,-0.85) {diffusion : sens du temps\\état à $t=0$ et bords};
+  \begin{scope}[xshift=9.5cm, yshift=0cm]
+  \draw[very thick, dzDeux, fill=dzDeux!25] plot[smooth cycle, tension=0.8] coordinates {(0.5,0.6) (1.9,0.25) (3.3,0.8) (3.35,2.0) (2.1,2.55) (0.7,2.1)};
+  \node[point] at (1.9,1.35) {}; \node[above] at (2.24,1.5) {$M$}; \foreach \x/\y in {0.42/1.35, 3.45/1.4, 1.5/0.3, 1.6/2.5, 3.0/0.62, 0.75/2.13} \draw[thin, dzUn, <->, shorten >=2pt, shorten <=4pt] (1.9,1.35) -- (\x,\y);
+  \end{scope}
+  \node[font=\small\bfseries] at (11.4,3.15) {\strut Elliptique};
+  \node[align=center] at (11.4,-0.85) {équilibre : tout le bord compte\\une donnée sur tout le bord};
+\end{tikzpicture}

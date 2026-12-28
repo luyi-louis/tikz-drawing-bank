@@ -1,0 +1,10 @@
+% Hydrogène, fondamental : spins de l'électron et du proton parallèles (F = 1, trois états) ou opposés (F = 0, un état) ; écart 5,87 micro-électronvolts, 1420,4 MHz, 21,1 cm
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[niveau, dzUn] (0,1.9) -- (2.4,1.9); \draw[niveau, dzUn] (0,0) -- (2.4,0); \node[left, font=\footnotesize] at (0,1.9) {$F=1$}; \node[left, font=\footnotesize] at (0,0) {$F=0$};
+  \draw[vecteur, dzDeux] (3.0,1.63) -- (3.0,2.17); \draw[vecteur, dzTrois] (3.5,1.63) -- (3.5,2.17); \draw[vecteur, dzDeux] (3.0,-0.27) -- (3.0,0.27); \draw[vecteur, dzTrois] (3.5,0.27) -- (3.5,-0.27);
+  \node[font=\footnotesize, dzDeux] at (3.0,2.42) {$e$}; \node[font=\footnotesize, dzTrois] at (3.5,2.42) {$p$};
+  \draw[onde] (1.75,1.85) -- (1.75,0.06); \node[left, font=\footnotesize, align=right] at (1.6,1.15) {$5{,}87$ µeV}; \node[left, font=\footnotesize] at (1.6,0.7) {$21{,}1$ cm};
+\end{tikzpicture}

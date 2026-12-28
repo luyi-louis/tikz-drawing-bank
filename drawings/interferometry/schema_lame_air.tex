@@ -1,0 +1,34 @@
+% Lame d'air équivalente au Michelson : S2 et S2' images de S par M2 et M1, (pi) plan d'onde, delta = 2 e cos(theta)
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\h}{2.6}\pgfmathsetmacro{\e}{0.75}\pgfmathsetmacro{\th}{27}% hauteur de M2 au-dessus de S, épaisseur, incidence
+    \coordinate (S) at (0,0); \coordinate (S2) at (0,2*\h); \coordinate (S2p) at (0,2*\h+2*\e);
+    \coordinate (I2) at ({\h*tan(\th)},\h); \coordinate (I1) at ({(\h+\e)*tan(\th)},\h+\e);
+    \coordinate (H) at ($(S2p)+(\th-90:{2*\e*cos(\th)})$);% pied de la perpendiculaire abaissée de S2
+    % miroirs
+    \Miroir{(3.1,\h)}{(0.5,\h)} \node[right] at (3.1,\h-0.2) {$M_2$};
+    \Miroir{(3.1,\h+\e)}{(0.5,\h+\e)} \node[right] at (3.1,\h+\e+0.2) {$M_1$};
+    \Cote[right]{(2.85,\h)}{(2.85,\h+\e)}{$e$}
+    % prolongements vers les images et vers la source à l'infini
+    \draw[aide] (I2) -- (S2) -- ++(90+\th:1.9) node[black, above] {$S_\infty$} (I1) -- (S2p) -- ++(90+\th:1.2) node[black, above] {$S_\infty$};
+    \draw[aide] (I2) -- ++(0,-1.5);
+    % rayons
+    \draw[rayon deux] (-0.03,0) -- (-0.03,2*\h);
+    \draw[rayon trois] (0.03,0) -- (0.03,2*\h+2*\e);
+    \draw[rayon, fleche] (S) -- (I2); \draw[rayon, fleche=0.65] (I2) -- (I1);
+    \draw[rayon deux, ->] (I2) -- ++(\th-90:2.4);
+    \draw[rayon trois, ->] (I1) -- ++(\th-90:2.6);
+    % angles
+    \draw[thin] (S2p) ++(-90:0.6) arc[start angle=-90, end angle=\th-90, radius=0.6]; \node at ($(S2p)+(0.5*\th-90:0.85)$) {$\theta$};
+    \draw[thin] (I2) ++(-90:0.85) arc[start angle=-90, end angle=-90-\th, radius=0.85]; \node at ($(I2)+(-90-0.5*\th:1.1)$) {$\theta$};
+    % plan d'onde et différence de marche
+    \draw[very thick] ($(S2)!-0.7!(H)$) -- ($(S2)!2.1!(H)$) node[right] {$\left(\pi\right)$};
+    \draw[aide] (S2p) -- ++(\th:0.95);
+    \draw[cote] ($(S2p)+(\th:0.8)$) -- ($(H)+(\th:0.8)$) node[midway, above right=-1pt] {$\delta$};
+    \draw[aide] (S2) -- ++(-1.2,0) (S2p) -- ++(-1.2,0);
+    \Cote[left]{(-1.05,2*\h)}{(-1.05,2*\h+2*\e)}{$2e$}
+    \node[point, dzUn, inner sep=1.8pt, label={left:$S$}] at (S) {};
+    \node[point, dzDeux, inner sep=1.8pt] at (S2) {}; \node[dzDeux] at ($(S2)+(-0.35,-0.6)$) {$S_2$};
+    \node[point, dzTrois, inner sep=1.8pt] at (S2p) {}; \node[dzTrois] at ($(S2p)+(0.3,0.5)$) {$S_2'$};
+\end{tikzpicture}

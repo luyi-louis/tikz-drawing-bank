@@ -1,0 +1,22 @@
+% Multiplexeur : quatre entrées, un interrupteur par entrée, ALI inverseur de gain -R'/R
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \ctikzset{bipoles/cuteswitch/thickness=0.15, bipoles/length=0.9cm}
+    \coordinate (A) at (3.35,-2.55);
+    \draw ($(A)+(0.1,0)$) node[op amp, anchor=-] (ali) {};
+    \node at ([xshift=1.5mm]ali.center) {$\infty$};
+    \foreach \k in {1,2,3,4} {
+        \coordinate (E\k) at (0,1.7-1.7*\k);
+        \draw (E\k) to[R, l=$R$] ++(1.4,0) to[cute open switch, l=$K_\k$] (2.75,1.7-1.7*\k);
+        \node[ocirc] at (E\k) {};
+        \draw[fleche tension] ($(E\k)+(0,-0.95)$) -- ($(E\k)+(0,-0.13)$) node[midway, right] {$e_\k$};}
+    \draw (2.75,0) -- (2.75,-5.1) (2.75,-2.55) -- (A) -- (ali.-);
+    \coordinate (S) at ($(ali.out)+(0.1,0)$);
+    \draw (A) -- ++(0,1.15) coordinate (H) to[R, l=$R'$] (H -| S) -- (S);
+    \draw (ali.+) -- (ali.+ -| A) -- ++(0,-0.35) node[ground] {};
+    \draw (ali.out) -- (S) -- ++(0.45,0) coordinate (s);
+    \foreach \p in {(2.75,-1.7),(2.75,-2.55),(2.75,-3.4),(A),(S)} \node[circ] at \p {};
+    \node[ocirc] at (s) {}; \node[above left, inner sep=2pt] at (A) {$A$};
+    \draw[fleche tension] ($(s)+(0,-1)$) -- ($(s)+(0,-0.13)$) node[midway, right] {$s$};
+\end{tikzpicture}

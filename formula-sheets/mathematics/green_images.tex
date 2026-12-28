@@ -1,0 +1,24 @@
+% Charge q à la distance d d'un plan conducteur à la masse : lignes de champ calculées, charge image -q
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \fill[dzMatiereDeux!70] (-0.22,-2) rectangle (0,2); \draw[trait] (0,-2) -- (0,2);
+  \draw[rayon, line width=0.8pt, fleche=0.5] plot coordinates {(1.178,0.010) (1.620,0.174) (1.980,0.316) (2.340,0.467) (2.700,0.629)};
+  \draw[rayon, line width=0.8pt, fleche=0.5] plot coordinates {(1.178,-0.010) (1.620,-0.174) (1.980,-0.316) (2.340,-0.467) (2.700,-0.629)};
+  \draw[rayon, line width=0.8pt, fleche=0.5] plot coordinates {(1.160,0.010) (1.435,0.290) (1.646,0.520) (1.832,0.740) (2.017,0.980) (2.183,1.220) (2.344,1.480) (2.487,1.740) (2.612,2.000)};
+  \draw[rayon, line width=0.8pt, fleche=0.5] plot coordinates {(1.160,-0.010) (1.435,-0.290) (1.646,-0.520) (1.832,-0.740) (2.017,-0.980) (2.183,-1.220) (2.344,-1.480) (2.487,-1.740) (2.612,-2.000)};
+  \draw[rayon, line width=0.8pt, fleche=0.5] plot coordinates {(1.155,0.010) (1.276,0.360) (1.351,0.610) (1.409,0.850) (1.449,1.090) (1.470,1.330) (1.471,1.560) (1.452,1.780) (1.413,2.000)};
+  \draw[rayon, line width=0.8pt, fleche=0.5] plot coordinates {(1.155,-0.010) (1.276,-0.360) (1.351,-0.610) (1.409,-0.850) (1.449,-1.090) (1.470,-1.330) (1.471,-1.560) (1.452,-1.780) (1.413,-2.000)};
+  \draw[rayon, line width=0.8pt, fleche=0.5] plot coordinates {(1.149,0.010) (1.103,0.440) (1.075,0.610) (1.040,0.763) (0.996,0.910) (0.947,1.040) (0.890,1.162) (0.820,1.283) (0.740,1.393) (0.650,1.493) (0.550,1.581) (0.450,1.649) (0.340,1.705) (0.230,1.744) (0.120,1.767) (0.000,1.776)};
+  \draw[rayon, line width=0.8pt, fleche=0.5] plot coordinates {(1.149,-0.010) (1.103,-0.440) (1.075,-0.610) (1.040,-0.763) (0.996,-0.910) (0.947,-1.040) (0.890,-1.162) (0.820,-1.283) (0.740,-1.393) (0.650,-1.493) (0.550,-1.581) (0.450,-1.649) (0.340,-1.705) (0.230,-1.744) (0.120,-1.767) (0.000,-1.776)};
+  \draw[rayon, line width=0.8pt, fleche=0.5] plot coordinates {(1.143,0.010) (0.980,0.288) (0.850,0.483) (0.730,0.634) (0.600,0.765) (0.460,0.872) (0.310,0.951) (0.160,0.998) (0.080,1.010) (0.000,1.014)};
+  \draw[rayon, line width=0.8pt, fleche=0.5] plot coordinates {(1.143,-0.010) (0.980,-0.288) (0.850,-0.483) (0.730,-0.634) (0.600,-0.765) (0.460,-0.872) (0.310,-0.951) (0.160,-0.998) (0.080,-1.010) (0.000,-1.014)};
+  \draw[rayon, line width=0.8pt, fleche=0.5] plot coordinates {(1.134,0.010) (0.760,0.264) (0.620,0.346) (0.490,0.411) (0.360,0.462) (0.240,0.497) (0.120,0.518) (0.000,0.525)};
+  \draw[rayon, line width=0.8pt, fleche=0.5] plot coordinates {(1.134,-0.010) (0.760,-0.264) (0.620,-0.346) (0.490,-0.411) (0.360,-0.462) (0.240,-0.497) (0.120,-0.518) (0.000,-0.525)};
+  \draw[rayon, line width=0.8pt, fleche=0.5] plot coordinates {(1.112,0.010) (0.728,0.110) (0.453,0.170) (0.220,0.204) (0.000,0.215)};
+  \draw[rayon, line width=0.8pt, fleche=0.5] plot coordinates {(1.112,-0.010) (0.728,-0.110) (0.453,-0.170) (0.220,-0.204) (0.000,-0.215)};
+  \draw[rayon, line width=0.8pt, fleche=0.5] (1.15,0) -- (0,0); \draw[rayon, line width=0.8pt, fleche=0.6] (1.15,0) -- (2.7,0); \draw[aide] (-1.15,0) -- (0,0);
+  \fill[dzTrois] (1.15,0) circle (0.13); \node[white, font=\scriptsize\bfseries, inner sep=0pt] at (1.15,0) {$+$}; \draw[dzUn, dashed, thick, fill=white] (-1.15,0) circle (0.13); \node[dzUn, font=\scriptsize\bfseries, inner sep=0pt] at (-1.15,0) {$-$};
+  \node[fill=white, inner sep=1pt] at (1.15,0.36) {$q$}; \node at (-1.15,0.36) {$-q$}; \node[align=center, font=\footnotesize] at (-1.25,1.45) {champ nul\\ici}; \node[align=center, font=\footnotesize] at (-1.25,-0.5) {image};
+  \draw[cote] (0,-2.2) -- (1.15,-2.2) node[midway, below] {$d$}; \draw[cote] (-1.15,-2.2) -- (0,-2.2) node[midway, below] {$d$};
+\end{tikzpicture}

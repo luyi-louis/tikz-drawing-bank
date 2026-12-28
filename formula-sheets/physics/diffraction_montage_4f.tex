@@ -1,0 +1,13 @@
+% Montage 4f : objet, première lentille, filtre dans le plan de Fourier, seconde lentille, image renversée ; focales égales
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe optique] (-0.6,0) -- (10.6,0); \LentilleConvergente{(2.5,0)}{1.9} \LentilleConvergente{(7.5,0)}{1.9}
+  \draw[vecteur] (0,0) -- (0,0.9); \draw[vecteur] (10,0) -- (10,-0.9); \draw[thin] (0,-1.5) -- (0,1.5) (10,-1.5) -- (10,1.5);
+  \draw[rayon, fleche] (0,0.9) -- (2.5,0.9); \draw[rayon, fleche=0.3] (2.5,0.9) -- (7.5,-0.9); \draw[rayon, fleche] (7.5,-0.9) -- (10,-0.9);
+  \draw[rayon, fleche] (0,0.9) -- (2.5,0); \draw[rayon, fleche=0.3] (2.5,0) -- (7.5,-1.8); \draw[rayon, fleche] (7.5,-1.8) -- (10,-0.9);
+  \draw[rayon deux, fleche=0.3] (0,0) -- (2.5,0.9); \draw[rayon deux, fleche=0.3] (2.5,0.9) -- (7.5,0.9); \draw[rayon deux, fleche] (7.5,0.9) -- (10,0);
+  \draw[line width=2.4pt, dzTrois] (5,1.2) -- (5,1.9) (5,-1.2) -- (5,-1.9);
+  \node[above] at (0,1.5) {objet}; \node[above] at (2.5,1.9) {$L_1$}; \node[above] at (5,1.9) {filtre}; \node[above] at (7.5,1.9) {$L_2$}; \node[above] at (10,1.5) {image};
+  \draw[cote] (0,-2.2) -- (2.5,-2.2) node[midway, below] {$f_1'$}; \draw[cote] (2.5,-2.2) -- (5,-2.2) node[midway, below] {$f_1'$}; \draw[cote] (5,-2.2) -- (7.5,-2.2) node[midway, below] {$f_2'$}; \draw[cote] (7.5,-2.2) -- (10,-2.2) node[midway, below] {$f_2'$};
+\end{tikzpicture}

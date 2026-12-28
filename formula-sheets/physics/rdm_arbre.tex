@@ -1,0 +1,8 @@
+% Arbre en flexion et torsion : au point le plus chargé de la surface, contrainte normale et cisaillement ensemble
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiere] (0,0.6) arc[start angle=90, end angle=270, x radius=0.22, y radius=0.6] -- (3.6,-0.6) arc[start angle=-90, end angle=90, x radius=0.22, y radius=0.6] -- cycle; \draw[trait, fill=dzMatiereDeux!60] (3.6,0) ellipse (0.22 and 0.6); \draw[vecteur, dzUn] (4.05,-0.5) arc[start angle=-60, end angle=60, x radius=0.26, y radius=0.6] node[right, inner sep=3pt] {$M_t$}; \draw[vecteur, dzTrois] (3.9,-0.95) arc[start angle=-90, end angle=-15, radius=0.75] node[right, inner sep=3pt] {$M_f$}; \draw[cote] (-0.5,-0.6) -- (-0.5,0.6) node[midway, left] {$d$};
+  \draw[trait, fill=white] (1.55,0.28) rectangle (1.85,0.52); \draw[aide] (1.55,0.52) -- (0.95,1.5) (1.85,0.52) -- (2.35,1.5); \draw[trait, fill=white] (0.95,1.5) rectangle (2.35,2.6); \draw[vecteur, dzTrois] (2.35,2.05) -- (3.1,2.05) node[right, inner sep=3pt] {$\sigma$}; \draw[vecteur, dzTrois] (0.95,2.05) -- (0.2,2.05); \draw[vecteur, dzUn] (2.22,1.65) -- (2.22,2.45) ; \node[dzUn, left, inner sep=2pt] at (2.2,2.05) {$\tau$}; \draw[vecteur, dzUn] (1.08,2.45) -- (1.08,1.65); \draw[vecteur, dzUn] (1.3,2.47) -- (2.0,2.47); \draw[vecteur, dzUn] (2.0,1.63) -- (1.3,1.63);
+\end{tikzpicture}

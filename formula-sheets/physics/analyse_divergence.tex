@@ -1,0 +1,7 @@
+% Divergence : flux sortant d'une petite surface fermée, source à gauche, puits à droite
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \foreach \u in {0,45,...,315} {\draw[vecteur, dzUn] (\u:0.25) -- (\u:1.15); \draw[vecteur, dzDeux] ($(3.1,0)+(\u:1.15)$) -- ($(3.1,0)+(\u:0.25)$);}
+  \draw[aide, thick] (0,0) circle (0.7) (3.1,0) circle (0.7); \node[point] at (0,0) {}; \node[point] at (3.1,0) {}; \node at (0,-1.55) {$\dive\vv{A}>0$}; \node at (3.1,-1.55) {$\dive\vv{A}<0$}; \node at (0,1.45) {source}; \node at (3.1,1.45) {puits};
+\end{tikzpicture}

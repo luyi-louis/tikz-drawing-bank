@@ -1,0 +1,9 @@
+% Pression osmotique : le solvant traverse la membrane semi-perméable vers la solution, jusqu'à la dénivellation h
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzUn!15] (0.3,0.3) rectangle (1.9,1.2) (0.3,1.0) rectangle (1.0,1.6); \fill[dzDeux!30] (1.9,0.3) rectangle (3.5,1.2) (2.8,1.0) rectangle (3.5,2.7); \draw[trait] (0.3,3.1) -- (0.3,0.3) -- (3.5,0.3) -- (3.5,3.1) (1.0,3.1) -- (1.0,1.2) -- (2.8,1.2) -- (2.8,3.1);
+  \draw[thin] (0.3,1.6) -- (1.0,1.6) (2.8,2.7) -- (3.5,2.7); \draw[thick, dashed] (1.9,0.3) -- (1.9,1.2); \draw[vecteur, dzUn] (1.35,0.75) -- (2.45,0.75); \draw[aide] (1.0,1.6) -- (2.2,1.6) (2.0,2.7) -- (2.8,2.7); \draw[cote] (2.15,1.6) -- (2.15,2.7) node[midway, left] {$h$};
+  \node[below] at (1.0,0.25) {solvant}; \node[below] at (2.8,0.25) {solution}; \draw[fin] (1.9,0.3) -- (1.9,-0.35); \node[below] at (1.9,-0.3) {membrane};
+\end{tikzpicture}

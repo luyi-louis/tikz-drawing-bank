@@ -1,0 +1,26 @@
+% Solide S déformé en S' : le point M vient en M', déplacement dr
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % sphère de rayon R écrasée selon x, à volume constant : facteur p selon x, 1/racine(p) selon y
+    \pgfmathsetmacro{\R}{1.55}\pgfmathsetmacro{\p}{0.5}\pgfmathsetmacro{\q}{1/sqrt(\p)}
+    \pgfmathsetmacro{\t}{202}% place de M sur le bord de S
+    \coordinate (O) at (0,0);
+    \coordinate (G) at (5.2,2.3);
+    \coordinate (M) at ($(G)+({\R*cos(\t)},{\R*sin(\t)})$);
+    \coordinate (N) at ($(G)+({\p*\R*cos(\t)},{\q*\R*sin(\t)})$);% M'
+    \draw[matiere] (G) circle[radius=\R];
+    \draw[thick, dashed] (G) ellipse[x radius=\p*\R, y radius=\q*\R];
+    \node[above left] at ($(G)+(135:\R)$) {$\mathcal{S}$};
+    \node[right] at ($(G)+({\p*\R*cos(58)},{\q*\R*sin(58)})+(0.05,0.12)$) {$\mathcal{S}'$};
+    % repère
+    \draw[axe] (O) -- (3.9,0) node[right] {$x$};
+    \draw[axe] (O) -- (0,2.4) node[above] {$y$};
+    \draw[axe] (O) -- (-1.2,-0.65) node[below left=-1pt] {$z$};
+    % positions et déplacement
+    \draw[vecteur, dzUn] (O) -- (M) node[pos=0.5, above left=-1pt] {$\vec{r}$};
+    \draw[vecteur, dzUn, dashed] (O) -- (N) node[pos=0.5, below right=-1pt] {$\vec{r}\,'$};
+    \draw[vecteur, dzDeux] (M) -- (N) node[midway, above=1pt] {$\overrightarrow{\mathrm{d}r}$};
+    \node[above left=-1pt] at (M) {$M$};
+    \node[right=1pt] at (N) {$M'$};
+\end{tikzpicture}

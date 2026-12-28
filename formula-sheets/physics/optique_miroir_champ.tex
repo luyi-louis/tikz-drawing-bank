@@ -1,0 +1,15 @@
+% Champ d'un miroir plan : cône de sommet O', symétrique de l'œil O, appuyé sur le bord du miroir ; largeur vue h (d + L) / d
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\d}{1.4}\pgfmathsetmacro{\L}{2.9}\pgfmathsetmacro{\yo}{0.15}\pgfmathsetmacro{\ma}{-0.45}\pgfmathsetmacro{\mb}{0.6}
+  \pgfmathsetmacro{\ya}{\yo+(\ma-\yo)*(\d+\L)/\d}\pgfmathsetmacro{\yb}{\yo+(\mb-\yo)*(\d+\L)/\d}
+  \fill[dzUn!15] (0,\ma) -- (0,\mb) -- (-\L,\yb) -- (-\L,\ya) -- cycle;
+  \draw[aide] (\d,\yo) -- (0,\mb) (\d,\yo) -- (0,\ma); 
+  \draw[rayon deux, fleche] (-\L,\yb) ++(0.0,0) -- (0,\mb); \draw[rayon deux, fleche] (0,\mb) -- (-\d,\yo); \draw[rayon deux, fleche] (-\L,\ya) -- (0,\ma); \draw[rayon deux, fleche] (0,\ma) -- (-\d,\yo);
+  \Miroir{(0,\ma)}{(0,\mb)} \draw[aide] (-\d,\yo) -- (\d,\yo);
+  \node[point] at (-\d,\yo) {}; \node[left] at (-\d,\yo) {$O$}; \node[point] at (\d,\yo) {}; \node[right] at (\d,\yo) {$O'$};
+  \draw[very thick] (-\L,\ya) -- (-\L,\yb); \node[anchor=south] at (-1.75,1.35) {champ};
+  \draw[cote] (0,-1.85) -- (\d,-1.85) node[midway, below] {$d$}; \draw[cote] (-\L,-1.85) -- (0,-1.85) node[midway, below] {$L$};
+  \draw[cote] (0.5,\ma) -- (0.5,\mb) node[pos=0.88, right] {$h$};
+\end{tikzpicture}

@@ -1,0 +1,20 @@
+% Puissance d'une éolienne de 3 MW et 110 m de diamètre selon le vent, et densité de probabilité du vent, moyenne 7 mètres par seconde
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{axis}[scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad,
+    width=5cm, xmin=0, xmax=30, xtick={0,5,...,30}, minor x tick num=4, height=2.6cm, name=a, xticklabels={}, ymin=0, ymax=4, ytick={0,1,...,4}, minor y tick num=4, ylabel={$\mathcal P$ [MW]}]
+    \addplot[dzUn, line width=1.3pt, forget plot] coordinates {(0,0) (3,0) (3,0.06601) (3.321,0.08955) (3.642,0.1181) (3.963,0.1522) (4.284,0.1923) (4.605,0.2388) (4.927,0.2923) (5.248,0.3533) (5.569,0.4222) (5.89,0.4995) (6.211,0.5857) (6.532,0.6813) (6.853,0.7868) (7.174,0.9027) (7.495,1.029) (7.816,1.167) (8.137,1.317) (8.458,1.479) (8.78,1.654) (9.101,1.843) (9.422,2.045) (9.743,2.261) (10.06,2.492) (10.38,2.738) (10.71,3) (25,3) (25,0) (30,0)};
+  \end{axis}
+  \begin{axis}[scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad,
+    width=5cm, xmin=0, xmax=30, xtick={0,5,...,30}, minor x tick num=4, height=2.4cm, at={(a.below south west)}, anchor=north west, yshift=-1.5mm, ymin=0, ymax=0.15, ytick={0,0.05,0.1,0.15}, minor y tick num=4, xlabel={$v$ [m/s]}, ylabel={$p_V$ [s/m]}, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=2}]
+    \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt, forget plot] coordinates {(0,0) (0.5,0.01596) (1,0.03155) (1.5,0.04638) (2,0.06013) (2.5,0.0725) (3,0.08325) (3.5,0.0922) (4,0.09922) (4.5,0.1043) (5,0.1074) (5.5,0.1086) (6,0.108) (6.5,0.1059) (7,0.1023) (7.5,0.09759) (8,0.09194) (8.5,0.08559) (9,0.07876) (9.5,0.07168) (10,0.06454) (10.5,0.0575) (11,0.0507) (11.5,0.04426) (12,0.03826) (12.5,0.03275) (13,0.02776) (13.5,0.02331) (14,0.01939) (14.5,0.01599) (15,0.01305) (15.5,0.01056) (16,0.008472) (16.5,0.006734) (17,0.005304) (17.5,0.004141) (18,0.003205) (18.5,0.002458) (19,0.001869) (19.5,0.001409) (20,0.001053) (20.5,0.0007803) (21,0.0005732) (21.5,0.0004174) (22,0.0003014) (22.5,0.0002158) (23,0.0001532) (23.5,0.0001078) (24,7.526e-05) (24.5,5.208e-05) (25,3.574e-05) (25.5,2.432e-05) (26,1.641e-05) (26.5,1.098e-05) (27,7.289e-06) (27.5,4.796e-06) (28,3.13e-06) (28.5,2.026e-06) (29,1.3e-06) (29.5,8.276e-07) (30,5.225e-07)};
+  \end{axis}
+\end{tikzpicture}

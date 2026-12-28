@@ -1,0 +1,11 @@
+% Les seize points entiers du cercle x^2 + y^2 = 65 : 65 = 1 + 64 = 16 + 49
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[scale=0.24]
+    \foreach \x in {-9,...,9} {\foreach \y in {-9,...,9} {\fill[black!45] (\x,\y) circle (1.6pt);}}
+    \draw[thin] (-9.6,0) -- (9.6,0) (0,-9.6) -- (0,9.6); \draw[trait, dzUn] (0,0) circle (8.0623);
+    \foreach \p in {(-8,-1),(-8,1),(-7,-4),(-7,4),(-4,-7),(-4,7),(-1,-8),(-1,8),(1,-8),(1,8),(4,-7),(4,7),(7,-4),(7,4),(8,-1),(8,1)} {\fill[dzDeux] \p circle (8pt);}
+    \node[right] at (9.4,8) {$(1\,;8)$}; \draw[thin] (1.4,8.1) -- (9.5,8.1); \node[right] at (9.4,4) {$(7\,;4)$}; \draw[thin] (7.4,4) -- (9.5,4);
+  \end{scope}
+\end{tikzpicture}

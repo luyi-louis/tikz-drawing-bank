@@ -1,0 +1,22 @@
+% Lame à retard : polarisation rectiligne à 45 degrés à l'entrée, composantes déphasées à la sortie ; ici quart d'onde
+% Copyright 2026 ℓouis ; écrit de zéro avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(0cm,0.970cm)}, y={(-0.469cm,-0.214cm)}, z={(0.883cm,-0.114cm)}]
+    \pgfmathsetmacro{\l}{2.4}\pgfmathsetmacro{\e}{2.4}\pgfmathsetmacro{\no}{1.5}\pgfmathsetmacro{\ne}{1.75}% (ne - no) e / lambda = 1/4, biréfringence très exagérée
+    \pgfmathsetmacro{\a}{1.05}\pgfmathsetmacro{\H}{1.6}
+    \draw[axe] (0,0,-5.3) -- (0,0,8.6) node[right] {$z$};
+    \draw[vecteur, <->] (-\a,-\a,-4.8) -- (\a,\a,-4.8);\node[above left=-1pt] at (\a,\a,-4.8) {$\vec E$};
+    \draw[rayon] plot[domain=-4.8:0, samples=81, variable=\z] ({\a*cos(360*\z/\l)},0,\z);
+    \draw[rayon deux] plot[domain=-4.8:0, samples=81, variable=\z] (0,{\a*cos(360*\z/\l)},\z);
+    \draw[aide] (-\H,-\H,0) -- (-\H,-\H,\e) (-\H,-\H,0) -- (\H,-\H,0) (-\H,-\H,0) -- (-\H,\H,0);
+    \draw[rayon] plot[domain=0:\e, samples=81, variable=\z] ({\a*cos(360*\no*\z/\l)},0,\z);
+    \draw[rayon deux] plot[domain=0:\e, samples=81, variable=\z] (0,{\a*cos(360*\ne*\z/\l)},\z);
+    \fill[dzMatiereDeux, fill opacity=.38] (-\H,\H,0) -- (\H,\H,0) -- (\H,-\H,0) -- (\H,-\H,\e) -- (-\H,-\H,\e) -- (-\H,\H,\e) -- cycle;
+    \draw[trait] (-\H,\H,0) -- (\H,\H,0) -- (\H,-\H,0) -- (\H,-\H,\e) -- (-\H,-\H,\e) -- (-\H,\H,\e) -- cycle (\H,\H,0) -- (\H,\H,\e) -- (\H,-\H,\e) (\H,\H,\e) -- (-\H,\H,\e);
+    \draw[rayon] plot[domain=\e:7.8, samples=81, variable=\z] ({\a*cos(360*(\no*\e+\z-\e)/\l)},0,\z);
+    \draw[rayon deux] plot[domain=\e:7.8, samples=81, variable=\z] (0,{\a*cos(360*(\ne*\e+\z-\e)/\l)},\z);
+    \draw[cote] (\H+.35,-\H,0) -- (\H+.35,-\H,\e) node[midway, above] {$e$};
+    \node[dzUn, anchor=west, align=left] at (2.3,-\H,3.2) {axe rapide, $n_\mathrm{o}$};
+    \node[dzDeux, anchor=west, align=left] at (1.72,-\H,3.2) {axe lent, $n_\mathrm{e}$};
+    \node[anchor=north] at (-2.5,0,1.6) {$\delta=\dfrac{2\pi}{\lambda}\,(n_\mathrm{e}-n_\mathrm{o})\,e$};
+\end{tikzpicture}

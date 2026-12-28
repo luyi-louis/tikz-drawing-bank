@@ -1,0 +1,14 @@
+% Énergie libre d'un fluide de van der Waals à 0,9 Tc, plus Psat V : deux minimums égaux, liquide et vapeur, à la pression de saturation
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.82cm, height=3.60cm, xmin=0.4, xmax=3.6, ymin=-20, ymax=100, xtick={0.4,1.2,...,3.6}, ytick={-20,0,...,100}, minor tick num=3, xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={$V/V_c$ [--]}, ylabel={$F+P_{\mathrm{sat}}V$ [$10^{-3}P_cV_c$]}]
+    \addplot[black, line width=1.2pt] coordinates {(0.5,63.34) (0.5125,44.2) (0.525,29.8) (0.5375,19.15) (0.55,11.47) (0.5625,6.157) (0.575,2.723) (0.5875,0.7848) (0.6,0.03309) (0.6125,0.2185) (0.625,1.139) (0.6375,2.63) (0.65,4.558) (0.6625,6.813) (0.675,9.307) (0.6875,11.97) (0.7,14.73) (0.7125,17.55) (0.725,20.39) (0.7375,23.21) (0.75,25.99) (0.7625,28.71) (0.775,31.36) (0.7875,33.91) (0.8,36.35) (0.83,41.78) (0.893,50.92) (0.9559,57.05) (1.019,60.52) (1.082,61.74) (1.145,61.15) (1.208,59.15) (1.271,56.09) (1.334,52.26) (1.397,47.91) (1.46,43.25) (1.522,38.43) (1.585,33.59) (1.648,28.86) (1.711,24.31) (1.774,20.03) (1.837,16.07) (1.9,12.48) (1.963,9.295) (2.026,6.551) (2.089,4.266) (2.152,2.459) (2.215,1.141) (2.278,0.3206) (2.341,0.004021) (2.404,0.1935) (2.467,0.8897) (2.53,2.091) (2.593,3.796) (2.656,5.999) (2.719,8.696) (2.782,11.88) (2.845,15.55) (2.908,19.69) (2.97,24.3) (3.033,29.37) (3.096,34.9) (3.159,40.87) (3.222,47.27) (3.285,54.11) (3.348,61.36) (3.411,69.03) (3.474,77.1) (3.537,85.57) (3.6,94.43)};
+    \draw[thick, dashed, dzUn] (axis cs:0.4,0) -- (axis cs:3.6,0); \fill[dzUn] (axis cs:0.6034,0) circle (1.8pt) (axis cs:2.3488,0) circle (1.8pt); \node[below] at (axis cs:0.643,0) {$L$}; \node[below] at (axis cs:2.349,0) {$V$}; \draw[dzDeux, thick, fill=white] (axis cs:0.7186,18.9350) circle (1.8pt) (axis cs:1.5285,37.9626) circle (1.8pt); \node[above] at (axis cs:1.5,65.7) {instable};
+  \end{axis}
+\end{tikzpicture}

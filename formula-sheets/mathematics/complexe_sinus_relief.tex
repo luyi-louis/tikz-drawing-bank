@@ -1,0 +1,14 @@
+% Relief de |sin z| : zéros en 0, ±pi sur l'axe réel, croissance exponentielle le long de l'axe imaginaire
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{scope}[shift={(0cm,0cm)}, x={(0.62cm,-0.12cm)}, y={(0.42cm,0.52cm)}, z={(0cm,0.8cm)}]
+    \draw[fin] (-3.6,-1.6,0) -- (3.6,-1.6,0) -- (3.6,1.6,0) -- (-3.6,1.6,0) -- cycle;
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(0.62cm,-0.12cm)}, y={(0.42cm,0.52cm)}, z={(0cm,0.8cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, colormap={blanc}{color(0cm)=(white) color(1cm)=(white)}, faceted color=dzUn!65, line width=0.25pt, domain=-3.6:3.6, y domain=-1.6:1.6, samples=37, samples y=15] ({x},{y},{sqrt(sin(x)^2+sinh(y)^2)});
+    \end{axis}
+    \draw[axe] (3.6,0,0) -- (4.7,0,0) node[right, inner sep=1pt] {$x$}; \draw[fin] (-3.6,-1.6,0) -- (-3.6,-1.6,2.4); \draw[axe] (-3.6,-1.6,2.45) -- (-3.6,-1.6,3.7) node[right, inner sep=3pt] {$\abs{\sin z}$}; \draw[axe] (3.6,1.6,0) -- (3.6,3,0) node[right, inner sep=2pt] {$y$};
+    \foreach \x/\t in {-3.14159/-\pi, 0/0, 3.14159/\pi} {\draw[fin] (\x,-1.6,0) -- (\x,-1.8,0) node[below, font=\footnotesize, inner sep=1.5pt] {$\t$};}
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+% Montage 4f : objet au foyer objet de la première lentille, foyers confondus, image au foyer image de la seconde
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, banc, scale=.95]
+    \pgfmathsetmacro{\L}{1.9}\pgfmathsetmacro{\fa}{2.7}\pgfmathsetmacro{\fb}{3.5}% plan 1 en z = 0 ; les deux focales sont positives et différentes
+    \pgfmathsetmacro{\a}{\L+\fa}\pgfmathsetmacro{\b}{\a+\fa+\fb}
+    \draw[axe optique, ->] (0,0,-.8) -- (0,0,\b+\fb+1.5) node[right] {$z$};
+    \BancPlan{0}{x_1}{y_1}\BancObjet{\L}{.95}\BancPlan{\L}{x_D}{y_D}\BancLentille{\a}{1.5}\BancPlan{\a}{x_a}{y_a}\BancLentille{\b}{1.5}\BancPlan{\b}{x_b}{y_b}\BancPlan{\b+\fb}{x_{f'_b}}{y_{f'_b}}
+    \node[anchor=south] at (2.45,0,-.4) {$U_o\cdot  e^{ikL}$};\node[anchor=south, dzQuatre] at (2.45,0,\L+.35) {$T_\mathrm{obj}(x_D,y_D)$};\node[anchor=south] at (2.45,0,\a) {$T_a$};\node[anchor=south] at (2.45,0,\b) {$T_b$};\node[anchor=south] at (2.45,0,\b+\fb) {$U(x_{f'_b},y_{f'_b})$};
+    \foreach \z in {\L,\a,\b,\b+\fb} \fill (0,0,\z) circle[radius=2pt];\fill[dzTrois] (0,0,\a+\fa) circle[radius=2pt] node[above] {$F'_a=F_b$};
+    \BancCote{0}{\L}{L}\BancCote{\L}{\a}{f'_a}\BancCote{\a}{\a+\fa}{f'_a}\BancCote{\a+\fa}{\b}{f'_b}\BancCote{\b}{\b+\fb}{f'_b}
+\end{tikzpicture}

@@ -1,0 +1,23 @@
+% Relation de dispersion b(V) des modes TE q = 0 à 6 d'un guide plan, symétrique et asymétrique
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % 2V.rac(1-b) = arctan(rac(b/(1-b))) + arctan(rac((b+delta)/(1-b))) + q.pi ; en posant b = sin²(t), la première arctangente vaut t
+    % delta = 0,1 : valeur qui redonne les tirets de la figure de départ (relevé des pixels : 0,102)
+    \pgfmathsetmacro\dl{0.1}
+    \begin{axis}[graphetechnique, width=13.6cm, height=9cm, xmin=0, xmax=10, ymin=0, ymax=1.2,
+        xtick distance=2, minor x tick num=3, ytick distance=0.2, minor y tick num=3,
+        yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1, /pgf/number format/use comma},
+        xlabel={Fréquence normalisée $V$ [–]}, ylabel={Constante normalisée $b$ [–]},
+        legend columns=2, legend style={at={(0.015,0.98)}, anchor=north west}, restrict x to domain=0:10.8, samples=140]
+        \foreach \q in {0,...,6} {
+            \edef\trace{\noexpand\addplot[courbea, forget plot, domain=0:85, variable=\noexpand\t] ({(\noexpand\t*pi/180+\q*pi/2)/cos(\noexpand\t)},{sin(\noexpand\t)^2});
+                \noexpand\addplot[courbeb, forget plot, domain=0:85, variable=\noexpand\t] ({(\noexpand\t*pi/180+atan(sqrt((sin(\noexpand\t)^2+\dl)/cos(\noexpand\t)^2))*pi/180+\q*pi)/2/cos(\noexpand\t)},{sin(\noexpand\t)^2});}\trace}
+        \addlegendimage{courbea}\addlegendentry{guide symétrique, $\delta=0$}
+        \addlegendimage{courbeb}\addlegendentry{guide asymétrique, $\delta=0{,}1$}
+        % ordre q, à gauche de chaque courbe : coin bas droit du nom posé sur la courbe pleine, en b = \y
+        \foreach \y/\q in {0.6/0, 0.5/1, 0.4/2, 0.3/3, 0.2/4, 0.1/5, 0.03/6} {
+            \pgfmathsetmacro\V{(asin(sqrt(\y))*pi/180+\q*pi/2)/sqrt(1-\y)}
+            \edef\nom{\noexpand\node[font=\noexpand\small, fill=white, inner sep=1pt, anchor=south east, xshift=-3pt] at (axis cs:\V,\y) {$q=\q$};}\nom}
+    \end{axis}
+\end{tikzpicture}

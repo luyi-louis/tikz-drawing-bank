@@ -1,0 +1,11 @@
+% Miroir plan tourné de alpha = 14 degrés : le rayon réfléchi tourne de 2 alpha
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\a}{14}\pgfmathsetmacro{\i}{125}
+  \Miroir{(-2.2,0)}{(2.2,0)}
+  \draw[very thick, dzTrois] (\a:2.2) -- (180+\a:2.2);
+  \draw[rayon, fleche] (\i:2.6) -- (0,0); \draw[rayon, fleche=0.7] (0,0) -- (180-\i:2.6); \draw[rayon trois, fleche=0.7] (0,0) -- (180-\i+2*\a:2.6);
+  \draw[thin, ->] (180-\i:1.75) arc[start angle=180-\i, end angle=180-\i+2*\a, radius=1.75]; \node at (180-\i+\a:2.1) {$2\alpha$};
+  \draw[thin, ->] (0:2.0) arc[start angle=0, end angle=\a, radius=2.0]; \node[right] at (\a/2:2.0) {$\alpha$};
+\end{tikzpicture}

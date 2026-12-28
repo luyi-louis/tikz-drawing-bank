@@ -1,0 +1,25 @@
+% Règle de Hund : couche externe du carbone, de l'azote et de l'oxygène en cases quantiques
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \node at (0.27,2.75) {$2s$}; \node at (2.0,2.75) {$2p$}; \node at (3.55,2.75) {\footnotesize célibataires};
+  \node[left] at (-0.05,2.17) {C};
+  \draw[trait] (0.00,1.9) rectangle (0.55,2.45); \draw[thick, dzUn, ->] (0.18,1.98) -- (0.18,2.37); \draw[thick, dzUn, ->] (0.37,2.37) -- (0.37,1.98);
+  \draw[trait] (1.17,1.9) rectangle (1.72,2.45); \draw[thick, dzUn, ->] (1.35,1.98) -- (1.35,2.37);
+  \draw[trait] (1.72,1.9) rectangle (2.27,2.45); \draw[thick, dzUn, ->] (1.90,1.98) -- (1.90,2.37);
+  \draw[trait] (2.27,1.9) rectangle (2.82,2.45);
+  \node at (3.55,2.17) {$2$};
+  \node[left] at (-0.05,1.32) {N};
+  \draw[trait] (0.00,1.0499999999999998) rectangle (0.55,1.5999999999999999); \draw[thick, dzUn, ->] (0.18,1.13) -- (0.18,1.52); \draw[thick, dzUn, ->] (0.37,1.52) -- (0.37,1.13);
+  \draw[trait] (1.17,1.0499999999999998) rectangle (1.72,1.5999999999999999); \draw[thick, dzUn, ->] (1.35,1.13) -- (1.35,1.52);
+  \draw[trait] (1.72,1.0499999999999998) rectangle (2.27,1.5999999999999999); \draw[thick, dzUn, ->] (1.90,1.13) -- (1.90,1.52);
+  \draw[trait] (2.27,1.0499999999999998) rectangle (2.82,1.5999999999999999); \draw[thick, dzUn, ->] (2.45,1.13) -- (2.45,1.52);
+  \node at (3.55,1.32) {$3$};
+  \node[left] at (-0.05,0.47) {O};
+  \draw[trait] (0.00,0.19999999999999996) rectangle (0.55,0.75); \draw[thick, dzUn, ->] (0.18,0.28) -- (0.18,0.67); \draw[thick, dzUn, ->] (0.37,0.67) -- (0.37,0.28);
+  \draw[trait] (1.17,0.19999999999999996) rectangle (1.72,0.75); \draw[thick, dzUn, ->] (1.35,0.28) -- (1.35,0.67); \draw[thick, dzUn, ->] (1.54,0.67) -- (1.54,0.28);
+  \draw[trait] (1.72,0.19999999999999996) rectangle (2.27,0.75); \draw[thick, dzUn, ->] (1.90,0.28) -- (1.90,0.67);
+  \draw[trait] (2.27,0.19999999999999996) rectangle (2.82,0.75); \draw[thick, dzUn, ->] (2.45,0.28) -- (2.45,0.67);
+  \node at (3.55,0.47) {$2$};
+\end{tikzpicture}

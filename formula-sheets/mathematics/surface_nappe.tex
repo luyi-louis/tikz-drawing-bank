@@ -1,0 +1,13 @@
+% Nappe paramétrée : lignes de coordonnées par M, vecteurs dérivés Mu et Mv, plan tangent P, normale n
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[shift={(0cm,0cm)}, x={(-0.6023cm,-0.3770cm)}, y={(0.8601cm,-0.2640cm)}, z={(0cm,0.9437cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(-0.6023cm,-0.3770cm)}, y={(0.8601cm,-0.2640cm)}, z={(0cm,0.9437cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!45, line width=0.25pt, domain=-1.6:1.8, y domain=-1.6:1.8, samples=15, samples y=15] ({x},{y},{1.0-0.2*x*x-0.13*y*y+0.1*x*y});
+    \end{axis}
+    \draw[thick, dzUn] plot[domain=-1.6:1.8, samples=40, variable=\u] (\u,0.35,{1.0-0.2*\u*\u-0.13*0.35^2+0.1*\u*0.35}); \draw[thick, dzDeux] plot[domain=-1.6:1.8, samples=40, variable=\u] (0.45,\u,{1.0-0.2*0.45^2-0.13*\u*\u+0.1*\u*0.45});
+    \draw[fin, dzAide, fill=dzMatiere, fill opacity=0.75] (-0.500,-0.600,1.141) -- (1.400,-0.600,0.865) -- (1.400,1.300,0.778) -- (-0.500,1.300,1.053) -- cycle; \node[font=\footnotesize, dzAide!60!black] at (1.000,1.700,0.817) {$P$};
+    \draw[vecteur, dzUn] (0.450,0.350,0.959) -- (1.600,0.350,0.793) node[left, inner sep=2pt, outer sep=2pt, fill=white] {$\vv{M_u}$}; \draw[vecteur, dzDeux] (0.450,0.350,0.959) -- (0.450,1.600,0.902) node[right, inner sep=2pt, outer sep=2pt, fill=white] {$\vv{M_v}$}; \draw[vecteur, dzTrois] (0.450,0.350,0.959) -- (0.629,0.407,2.195) node[right, inner sep=2pt] {$\vv n$}; \node[point] at (0.450,0.350,0.959) {}; \node[above left, inner sep=2pt] at (0.450,0.350,0.959) {$M$};
+  \end{scope}
+\end{tikzpicture}

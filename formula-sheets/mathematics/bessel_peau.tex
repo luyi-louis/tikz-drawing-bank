@@ -1,0 +1,156 @@
+% Courant alternatif dans un fil rond de rayon a : module de la densité de courant rapporté à celui du bord, en section (blanc = bord) et selon le rayon, pour a = delta, 3 delta, 10 delta ; résistance rapportée à celle du continu
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+% éclairement
+\begin{tikzpicture}[dessin]
+  \begin{scope}[shift={(0.9,0)}]
+  \fill[white!100!black] (0,0) circle (1.050);
+  \fill[white!99!black] (0,0) circle (1.024);
+  \fill[white!99!black] (0,0) circle (0.997);
+  \fill[white!98!black] (0,0) circle (0.971);
+  \fill[white!98!black] (0,0) circle (0.944);
+  \fill[white!98!black] (0,0) circle (0.918);
+  \fill[white!97!black] (0,0) circle (0.892);
+  \fill[white!97!black] (0,0) circle (0.865);
+  \fill[white!97!black] (0,0) circle (0.839);
+  \fill[white!96!black] (0,0) circle (0.813);
+  \fill[white!96!black] (0,0) circle (0.786);
+  \fill[white!96!black] (0,0) circle (0.760);
+  \fill[white!96!black] (0,0) circle (0.733);
+  \fill[white!95!black] (0,0) circle (0.707);
+  \fill[white!95!black] (0,0) circle (0.681);
+  \fill[white!95!black] (0,0) circle (0.654);
+  \fill[white!95!black] (0,0) circle (0.628);
+  \fill[white!95!black] (0,0) circle (0.601);
+  \fill[white!95!black] (0,0) circle (0.575);
+  \fill[white!95!black] (0,0) circle (0.549);
+  \fill[white!95!black] (0,0) circle (0.522);
+  \fill[white!95!black] (0,0) circle (0.496);
+  \fill[white!94!black] (0,0) circle (0.470);
+  \fill[white!94!black] (0,0) circle (0.443);
+  \fill[white!94!black] (0,0) circle (0.417);
+  \fill[white!94!black] (0,0) circle (0.390);
+  \fill[white!94!black] (0,0) circle (0.364);
+  \fill[white!94!black] (0,0) circle (0.338);
+  \fill[white!94!black] (0,0) circle (0.311);
+  \fill[white!94!black] (0,0) circle (0.285);
+  \fill[white!94!black] (0,0) circle (0.258);
+  \fill[white!94!black] (0,0) circle (0.232);
+  \fill[white!94!black] (0,0) circle (0.206);
+  \fill[white!94!black] (0,0) circle (0.179);
+  \fill[white!94!black] (0,0) circle (0.153);
+  \fill[white!94!black] (0,0) circle (0.127);
+  \fill[white!94!black] (0,0) circle (0.100);
+  \fill[white!94!black] (0,0) circle (0.074);
+  \fill[white!94!black] (0,0) circle (0.047);
+  \fill[white!94!black] (0,0) circle (0.021);
+  \draw[trait] (0,0) circle (1.05); \node[below] at (0,-1.05) {$a=\,\delta$};
+  \end{scope}
+  \begin{scope}[shift={(5.6,0)}]
+  \fill[white!100!black] (0,0) circle (1.050);
+  \fill[white!94!black] (0,0) circle (1.024);
+  \fill[white!88!black] (0,0) circle (0.997);
+  \fill[white!83!black] (0,0) circle (0.971);
+  \fill[white!78!black] (0,0) circle (0.944);
+  \fill[white!73!black] (0,0) circle (0.918);
+  \fill[white!69!black] (0,0) circle (0.892);
+  \fill[white!65!black] (0,0) circle (0.865);
+  \fill[white!61!black] (0,0) circle (0.839);
+  \fill[white!57!black] (0,0) circle (0.813);
+  \fill[white!54!black] (0,0) circle (0.786);
+  \fill[white!51!black] (0,0) circle (0.760);
+  \fill[white!48!black] (0,0) circle (0.733);
+  \fill[white!46!black] (0,0) circle (0.707);
+  \fill[white!43!black] (0,0) circle (0.681);
+  \fill[white!41!black] (0,0) circle (0.654);
+  \fill[white!39!black] (0,0) circle (0.628);
+  \fill[white!37!black] (0,0) circle (0.601);
+  \fill[white!35!black] (0,0) circle (0.575);
+  \fill[white!34!black] (0,0) circle (0.549);
+  \fill[white!32!black] (0,0) circle (0.522);
+  \fill[white!31!black] (0,0) circle (0.496);
+  \fill[white!30!black] (0,0) circle (0.470);
+  \fill[white!29!black] (0,0) circle (0.443);
+  \fill[white!28!black] (0,0) circle (0.417);
+  \fill[white!28!black] (0,0) circle (0.390);
+  \fill[white!27!black] (0,0) circle (0.364);
+  \fill[white!27!black] (0,0) circle (0.338);
+  \fill[white!26!black] (0,0) circle (0.311);
+  \fill[white!26!black] (0,0) circle (0.285);
+  \fill[white!26!black] (0,0) circle (0.258);
+  \fill[white!26!black] (0,0) circle (0.232);
+  \fill[white!25!black] (0,0) circle (0.206);
+  \fill[white!25!black] (0,0) circle (0.179);
+  \fill[white!25!black] (0,0) circle (0.153);
+  \fill[white!25!black] (0,0) circle (0.127);
+  \fill[white!25!black] (0,0) circle (0.100);
+  \fill[white!25!black] (0,0) circle (0.074);
+  \fill[white!25!black] (0,0) circle (0.047);
+  \fill[white!25!black] (0,0) circle (0.021);
+  \draw[trait] (0,0) circle (1.05); \node[below] at (0,-1.05) {$a=3\,\delta$};
+  \end{scope}
+  \begin{scope}[shift={(10.3,0)}]
+  \fill[white!100!black] (0,0) circle (1.050);
+  \fill[white!79!black] (0,0) circle (1.024);
+  \fill[white!62!black] (0,0) circle (0.997);
+  \fill[white!49!black] (0,0) circle (0.971);
+  \fill[white!39!black] (0,0) circle (0.944);
+  \fill[white!30!black] (0,0) circle (0.918);
+  \fill[white!24!black] (0,0) circle (0.892);
+  \fill[white!19!black] (0,0) circle (0.865);
+  \fill[white!15!black] (0,0) circle (0.839);
+  \fill[white!12!black] (0,0) circle (0.813);
+  \fill[white!9!black] (0,0) circle (0.786);
+  \fill[white!7!black] (0,0) circle (0.760);
+  \fill[white!6!black] (0,0) circle (0.733);
+  \fill[white!5!black] (0,0) circle (0.707);
+  \fill[white!4!black] (0,0) circle (0.681);
+  \fill[white!3!black] (0,0) circle (0.654);
+  \fill[white!2!black] (0,0) circle (0.628);
+  \fill[white!2!black] (0,0) circle (0.601);
+  \fill[white!1!black] (0,0) circle (0.575);
+  \fill[white!1!black] (0,0) circle (0.549);
+  \fill[white!1!black] (0,0) circle (0.522);
+  \fill[white!1!black] (0,0) circle (0.496);
+  \fill[white!1!black] (0,0) circle (0.470);
+  \fill[white!0!black] (0,0) circle (0.443);
+  \fill[white!0!black] (0,0) circle (0.417);
+  \fill[white!0!black] (0,0) circle (0.390);
+  \fill[white!0!black] (0,0) circle (0.364);
+  \fill[white!0!black] (0,0) circle (0.338);
+  \fill[white!0!black] (0,0) circle (0.311);
+  \fill[white!0!black] (0,0) circle (0.285);
+  \fill[white!0!black] (0,0) circle (0.258);
+  \fill[white!0!black] (0,0) circle (0.232);
+  \fill[white!0!black] (0,0) circle (0.206);
+  \fill[white!0!black] (0,0) circle (0.179);
+  \fill[white!0!black] (0,0) circle (0.153);
+  \fill[white!0!black] (0,0) circle (0.127);
+  \fill[white!0!black] (0,0) circle (0.100);
+  \fill[white!0!black] (0,0) circle (0.074);
+  \fill[white!0!black] (0,0) circle (0.047);
+  \fill[white!0!black] (0,0) circle (0.021);
+  \draw[trait] (0,0) circle (1.05); \node[below] at (0,-1.05) {$a=10\,\delta$};
+  \end{scope}
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.8},
+    scale only axis, xlabel={Rayon $r/a$ [--]}, ylabel={$\abs{j(r)}/\abs{j(a)}$ [--]}, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    width=4.6cm, height=3cm, xmin=0, xmax=1, ymin=0, ymax=2, xtick distance=0.2, ytick distance=0.5, minor x tick num=3, minor y tick num=4, at={(0cm,-5.0cm)}, legend style={at={(0.03,0.97)}, anchor=north west}, xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}]
+    \addplot[dzUn, line width=1.2pt] coordinates {(0,0.9425) (0.0125,0.9425) (0.025,0.9425) (0.0375,0.9425) (0.05,0.9425) (0.0625,0.9425) (0.075,0.9425) (0.0875,0.9425) (0.1,0.9425) (0.1125,0.9425) (0.125,0.9426) (0.1375,0.9426) (0.15,0.9426) (0.1625,0.9426) (0.175,0.9426) (0.1875,0.9426) (0.2,0.9426) (0.2125,0.9427) (0.225,0.9427) (0.2375,0.9427) (0.25,0.9428) (0.2625,0.9428) (0.275,0.9429) (0.2875,0.9429) (0.3,0.9430) (0.3125,0.9431) (0.325,0.9432) (0.3375,0.9433) (0.35,0.9434) (0.3625,0.9436) (0.375,0.9437) (0.3875,0.9439) (0.4,0.9440) (0.4125,0.9442) (0.425,0.9445) (0.4375,0.9447) (0.45,0.9449) (0.4625,0.9452) (0.475,0.9455) (0.4875,0.9459) (0.5,0.9462) (0.5125,0.9466) (0.525,0.9470) (0.5375,0.9474) (0.55,0.9479) (0.5625,0.9484) (0.575,0.9490) (0.5875,0.9495) (0.6,0.9501) (0.6125,0.9508) (0.625,0.9515) (0.6375,0.9522) (0.65,0.9530) (0.6625,0.9538) (0.675,0.9547) (0.6875,0.9556) (0.7,0.9566) (0.7125,0.9576) (0.725,0.9587) (0.7375,0.9598) (0.75,0.9610) (0.7625,0.9623) (0.775,0.9636) (0.7875,0.9650) (0.8,0.9664) (0.8125,0.9679) (0.825,0.9695) (0.8375,0.9712) (0.85,0.9729) (0.8625,0.9747) (0.875,0.9766) (0.8875,0.9785) (0.9,0.9806) (0.9125,0.9827) (0.925,0.9849) (0.9375,0.9872) (0.95,0.9895) (0.9625,0.9920) (0.975,0.9946) (0.9875,0.9972) (1,1.0000)};
+    \addplot[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt] coordinates {(0,0.2522) (0.0125,0.2522) (0.025,0.2522) (0.0375,0.2522) (0.05,0.2522) (0.0625,0.2522) (0.075,0.2522) (0.0875,0.2523) (0.1,0.2523) (0.1125,0.2524) (0.125,0.2525) (0.1375,0.2526) (0.15,0.2528) (0.1625,0.2531) (0.175,0.2534) (0.1875,0.2538) (0.2,0.2542) (0.2125,0.2548) (0.225,0.2554) (0.2375,0.2562) (0.25,0.2571) (0.2625,0.2582) (0.275,0.2594) (0.2875,0.2608) (0.3,0.2624) (0.3125,0.2641) (0.325,0.2661) (0.3375,0.2683) (0.35,0.2708) (0.3625,0.2735) (0.375,0.2765) (0.3875,0.2797) (0.4,0.2833) (0.4125,0.2872) (0.425,0.2914) (0.4375,0.2959) (0.45,0.3008) (0.4625,0.3060) (0.475,0.3116) (0.4875,0.3175) (0.5,0.3239) (0.5125,0.3306) (0.525,0.3378) (0.5375,0.3453) (0.55,0.3533) (0.5625,0.3617) (0.575,0.3705) (0.5875,0.3797) (0.6,0.3894) (0.6125,0.3996) (0.625,0.4102) (0.6375,0.4213) (0.65,0.4328) (0.6625,0.4448) (0.675,0.4573) (0.6875,0.4704) (0.7,0.4839) (0.7125,0.4979) (0.725,0.5125) (0.7375,0.5276) (0.75,0.5433) (0.7625,0.5595) (0.775,0.5764) (0.7875,0.5938) (0.8,0.6118) (0.8125,0.6305) (0.825,0.6498) (0.8375,0.6698) (0.85,0.6904) (0.8625,0.7118) (0.875,0.7339) (0.8875,0.7567) (0.9,0.7803) (0.9125,0.8047) (0.925,0.8299) (0.9375,0.8560) (0.95,0.8829) (0.9625,0.9107) (0.975,0.9395) (0.9875,0.9693) (1,1.0000)};
+    \addplot[dzTrois, dash pattern=on 2pt off 3pt, line width=1.2pt] coordinates {(0,0.0004) (0.0125,0.0004) (0.025,0.0004) (0.0375,0.0004) (0.05,0.0004) (0.0625,0.0004) (0.075,0.0004) (0.0875,0.0004) (0.1,0.0005) (0.1125,0.0005) (0.125,0.0005) (0.1375,0.0005) (0.15,0.0005) (0.1625,0.0006) (0.175,0.0006) (0.1875,0.0007) (0.2,0.0008) (0.2125,0.0008) (0.225,0.0009) (0.2375,0.0010) (0.25,0.0011) (0.2625,0.0012) (0.275,0.0014) (0.2875,0.0015) (0.3,0.0017) (0.3125,0.0019) (0.325,0.0021) (0.3375,0.0023) (0.35,0.0026) (0.3625,0.0029) (0.375,0.0032) (0.3875,0.0035) (0.4,0.0040) (0.4125,0.0044) (0.425,0.0049) (0.4375,0.0055) (0.45,0.0061) (0.4625,0.0069) (0.475,0.0077) (0.4875,0.0086) (0.5,0.0096) (0.5125,0.0107) (0.525,0.0120) (0.5375,0.0134) (0.55,0.0151) (0.5625,0.0169) (0.575,0.0189) (0.5875,0.0212) (0.6,0.0237) (0.6125,0.0266) (0.625,0.0299) (0.6375,0.0335) (0.65,0.0376) (0.6625,0.0422) (0.675,0.0473) (0.6875,0.0531) (0.7,0.0597) (0.7125,0.0670) (0.725,0.0753) (0.7375,0.0845) (0.75,0.0950) (0.7625,0.1067) (0.775,0.1199) (0.7875,0.1348) (0.8,0.1515) (0.8125,0.1704) (0.825,0.1916) (0.8375,0.2154) (0.85,0.2423) (0.8625,0.2725) (0.875,0.3066) (0.8875,0.3449) (0.9,0.3880) (0.9125,0.4366) (0.925,0.4914) (0.9375,0.5530) (0.95,0.6225) (0.9625,0.7007) (0.975,0.7888) (0.9875,0.8881) (1,1.0000)};
+    \legend{{$a=\delta$},{$a=3\,\delta$},{$a=10\,\delta$}}
+  \end{axis}
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.8},
+    scale only axis, xlabel={Rayon $a/\delta$ [--]}, ylabel={$R/R_0$ [--]}, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    width=4.6cm, height=3cm, xmin=0, xmax=10, ymin=0, ymax=6, xtick distance=2, ytick distance=1, minor x tick num=3, minor y tick num=4, at={(6.6cm,-5.0cm)}]
+    \addplot[black, line width=1.2pt] coordinates {(0.01,1.0000) (0.09325,1.0000) (0.1765,1.0000) (0.25975,1.0001) (0.343,1.0003) (0.42625,1.0007) (0.5095,1.0014) (0.59275,1.0026) (0.676,1.0043) (0.75925,1.0069) (0.8425,1.0104) (0.92575,1.0151) (1.009,1.0212) (1.0923,1.0290) (1.1755,1.0386) (1.2588,1.0502) (1.342,1.0641) (1.4253,1.0805) (1.5085,1.0994) (1.5917,1.1209) (1.675,1.1452) (1.7583,1.1721) (1.8415,1.2017) (1.9248,1.2337) (2.008,1.2680) (2.0913,1.3045) (2.1745,1.3427) (2.2577,1.3826) (2.341,1.4238) (2.4242,1.4660) (2.5075,1.5089) (2.5907,1.5524) (2.674,1.5963) (2.7572,1.6403) (2.8405,1.6842) (2.9238,1.7281) (3.007,1.7718) (3.0903,1.8152) (3.1735,1.8584) (3.2567,1.9012) (3.34,1.9438) (3.4232,1.9861) (3.5065,2.0281) (3.5897,2.0699) (3.673,2.1116) (3.7563,2.1530) (3.8395,2.1944) (3.9228,2.2356) (4.006,2.2768) (4.0892,2.3179) (4.1725,2.3590) (4.2557,2.4001) (4.339,2.4411) (4.4223,2.4822) (4.5055,2.5233) (4.5888,2.5645) (4.672,2.6056) (4.7553,2.6468) (4.8385,2.6881) (4.9218,2.7293) (5.005,2.7706) (5.0883,2.8119) (5.1715,2.8532) (5.2548,2.8946) (5.338,2.9359) (5.4212,2.9773) (5.5045,3.0187) (5.5877,3.0601) (5.671,3.1015) (5.7542,3.1429) (5.8375,3.1843) (5.9207,3.2258) (6.004,3.2672) (6.0873,3.3086) (6.1705,3.3501) (6.2538,3.3915) (6.337,3.4330) (6.4203,3.4744) (6.5035,3.5159) (6.5868,3.5573) (6.67,3.5988) (6.7533,3.6403) (6.8365,3.6817) (6.9198,3.7232) (7.003,3.7647) (7.0863,3.8061) (7.1695,3.8476) (7.2527,3.8891) (7.336,3.9306) (7.4192,3.9721) (7.5025,4.0136) (7.5857,4.0551) (7.669,4.0966) (7.7523,4.1381) (7.8355,4.1796) (7.9188,4.2211) (8.002,4.2626) (8.0853,4.3041) (8.1685,4.3456) (8.2517,4.3871) (8.335,4.4286) (8.4183,4.4701) (8.5015,4.5117) (8.5847,4.5532) (8.668,4.5947) (8.7513,4.6362) (8.8345,4.6778) (8.9177,4.7193) (9.001,4.7608) (9.0843,4.8023) (9.1675,4.8439) (9.2508,4.8854) (9.334,4.9270) (9.4173,4.9685) (9.5005,5.0100) (9.5838,5.0516) (9.667,5.0931) (9.7503,5.1347) (9.8335,5.1762) (9.9168,5.2178) (10,5.2593)};
+    \addplot[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt] coordinates {(1.5,1.0000) (10,5.2500)};
+    \node[font=\small, fill=white, fill opacity=0.85, text opacity=1, inner sep=1pt, text=dzDeux] at (axis cs:6.4,1.6) {$\dfrac{a}{2\delta}+\dfrac14$};
+  \end{axis}
+\end{tikzpicture}

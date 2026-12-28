@@ -1,0 +1,33 @@
+% Même départ triangulaire, extrémités à zéro : la chaleur efface, l'onde transporte ; sommes de 199 modes
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[xshift=0cm, yshift=0cm]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.8},
+    scale only axis, xlabel={$x/L$ [--]}, ylabel={$u/u_0$ [--]}, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    width=5.0cm, height=3.6cm, xmin=0, xmax=1, ymin=-1, ymax=1.5, xtick distance=0.2, ytick distance=0.5, minor x tick num=4, minor y tick num=4, legend style={at={(0.5,0.97)}, anchor=north, font=\footnotesize}, legend columns=4, xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}]
+    \addplot[black, line width=1.2pt] coordinates {(0,0.0000) (0.5,0.9980) (1,0.0000)}; \addlegendentry{$0$}
+    \addplot[dzUn, line width=1.2pt] coordinates {(0,0.0000) (0.11,0.2125) (0.18,0.3415) (0.24,0.4436) (0.3,0.5334) (0.35,0.5951) (0.4,0.6418) (0.45,0.6709) (0.48,0.6793) (0.5,0.6808) (0.52,0.6793) (0.55,0.6709) (0.6,0.6418) (0.65,0.5951) (0.7,0.5334) (0.76,0.4436) (0.82,0.3415) (0.89,0.2125) (1,0.0000)}; \addlegendentry{$0{,}02$}
+    \addplot[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt] coordinates {(0,0.0000) (0.09,0.0843) (0.16,0.1455) (0.22,0.1926) (0.28,0.2328) (0.34,0.2647) (0.39,0.2843) (0.45,0.2984) (0.5,0.3021) (0.55,0.2984) (0.61,0.2843) (0.66,0.2647) (0.72,0.2328) (0.78,0.1926) (0.84,0.1455) (0.91,0.0843) (1,0.0000)}; \addlegendentry{$0{,}1$}
+    \addplot[dzTrois, dash pattern=on 2pt off 3pt, line width=1.2pt] coordinates {(0,0.0000) (0.16,0.0542) (0.28,0.0868) (0.39,0.1059) (0.5,0.1126) (0.61,0.1059) (0.72,0.0868) (0.84,0.0542) (1,0.0000)}; \addlegendentry{$0{,}2$}
+  \end{axis}
+  \node[font=\small\bfseries] at (2.5,3.9) {\strut Chaleur, $Dt/L^2$};
+  \end{scope}
+  \begin{scope}[xshift=7.1cm, yshift=0cm]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.8},
+    scale only axis, xlabel={$x/L$ [--]}, ylabel={$u/u_0$ [--]}, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    width=5.0cm, height=3.6cm, xmin=0, xmax=1, ymin=-1, ymax=1.5, xtick distance=0.2, ytick distance=0.5, minor x tick num=4, minor y tick num=4, legend style={at={(0.5,0.97)}, anchor=north, font=\footnotesize}, legend columns=4, xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}]
+    \addplot[black, line width=1.2pt] coordinates {(0,0.0000) (0.5,0.9980) (1,0.0000)}; \addlegendentry{$0$}
+    \addplot[dzUn, line width=1.2pt] coordinates {(0,0.0000) (0.35,0.6990) (0.5,0.7000) (0.65,0.6990) (1,0.0000)}; \addlegendentry{$0{,}15$}
+    \addplot[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt] coordinates {(0,0.0000) (0.2,0.3990) (0.5,0.4000) (0.8,0.3990) (1,0.0000)}; \addlegendentry{$0{,}30$}
+    \addplot[dzTrois, dash pattern=on 2pt off 3pt, line width=1.2pt] coordinates {(0,0.0000) (0.25,-0.4990) (0.5,-0.5000) (0.75,-0.4990) (1,-0.0000)}; \addlegendentry{$0{,}75$}
+  \end{axis}
+  \node[font=\small\bfseries] at (2.5,3.9) {\strut Ondes, $ct/L$};
+  \end{scope}
+\end{tikzpicture}

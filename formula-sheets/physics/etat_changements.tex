@@ -1,0 +1,10 @@
+% Noms des six changements d'état entre solide, liquide et gaz
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \foreach \n/\a/\t in {S/210/solide,L/90/liquide,V/330/gaz} \node[draw, thick, fill=dzMatiere, circle, minimum size=12mm, inner sep=0pt] (\n) at (\a:2.0) {\t};
+  \draw[thick, dzDeux, ->] ([shift={(150:1.4mm)}]S.60) -- ([shift={(150:1.4mm)}]L.240) node[midway, sloped, above, text=black] {fusion}; \draw[thick, dzUn, ->] ([shift={(-30:1.4mm)}]L.240) -- ([shift={(-30:1.4mm)}]S.60) node[midway, sloped, below, text=black] {solidification};
+  \draw[thick, dzDeux, ->] ([shift={(30:1.4mm)}]L.300) -- ([shift={(30:1.4mm)}]V.120) node[midway, sloped, above, text=black] {vaporisation}; \draw[thick, dzUn, ->] ([shift={(210:1.4mm)}]V.120) -- ([shift={(210:1.4mm)}]L.300) node[midway, sloped, below, text=black] {liquéfaction};
+  \draw[thick, dzDeux, ->] ([yshift=-1.4mm]S.east) -- ([yshift=-1.4mm]V.west) node[midway, below, text=black] {sublimation}; \draw[thick, dzUn, ->] ([yshift=1.4mm]V.west) -- ([yshift=1.4mm]S.east) node[midway, above, text=black] {condensation};
+\end{tikzpicture}

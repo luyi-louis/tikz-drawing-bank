@@ -1,0 +1,23 @@
+% Arbre des isomères : constitution, conformation, configuration, énantiomères, diastéréoisomères
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \node[draw, thick, fill=gray!15, rounded corners=1.5pt, align=center, inner sep=3pt, font=\footnotesize, minimum width=2.6cm] (a) at (0,0) {Isomères\\même formule brute};
+  \node[draw, thick, fill=gray!15, rounded corners=1.5pt, align=center, inner sep=3pt, font=\footnotesize, minimum width=3.2cm] (b) at (-3.2,-1.6) {De constitution\\enchaînement différent};
+  \node[draw, thick, fill=gray!15, rounded corners=1.5pt, align=center, inner sep=3pt, font=\footnotesize, minimum width=3.2cm] (c) at (3.0,-1.6) {Stéréoisomères\\même enchaînement};
+  \node[draw, thick, fill=gray!15, rounded corners=1.5pt, align=center, inner sep=3pt, font=\footnotesize, minimum width=3.4cm] (d) at (0.3,-3.2) {De conformation\\rotation autour de C$-$C};
+  \node[draw, thick, fill=gray!15, rounded corners=1.5pt, align=center, inner sep=3pt, font=\footnotesize, minimum width=3.2cm] (e) at (5.0,-3.2) {De configuration\\liaisons à rompre};
+  \node[draw, thick, fill=gray!15, rounded corners=1.5pt, align=center, inner sep=3pt, font=\footnotesize, minimum width=3.2cm] (f) at (3.1,-4.8) {Énantiomères\\images dans un miroir};
+  \node[draw, thick, fill=gray!15, rounded corners=1.5pt, align=center, inner sep=3pt, font=\footnotesize, minimum width=3.2cm] (g) at (6.7,-4.8) {Diastéréoisomères\\tous les autres};
+  \draw[thick, ->] (a.south) -- (b.north);
+  \draw[thick, ->] (a.south) -- (c.north);
+  \draw[thick, ->] (c.south) -- (d.north);
+  \draw[thick, ->] (c.south) -- (e.north);
+  \draw[thick, ->] (e.south) -- (f.north);
+  \draw[thick, ->] (e.south) -- (g.north);
+  \node[inner sep=0pt] at (-3.200,-2.450) {\footnotesize butan-1-ol et butan-2-ol};
+  \node[inner sep=0pt] at (0.300,-4.050) {\footnotesize décalée et éclipsée};
+  \node[inner sep=0pt] at (3.100,-5.650) {\footnotesize $R$ et $S$};
+  \node[inner sep=0pt] at (6.700,-5.650) {\footnotesize $Z$ et $E$ ; $(R,R)$ et $(R,S)$};
+\end{tikzpicture}

@@ -1,0 +1,26 @@
+% Échelle de pKa de composés organiques, des hydrocarbures aux acides forts
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (0,-0.690) -- (0,3.300) node[above] {$\mathrm{p}K_a$};
+  \draw[thin] (-.08,-0.600) -- (.08,-0.600); \node[left, inner sep=1.5pt] at (-.2,-0.600) {\footnotesize $-10$};
+  \draw[thin] (-.08,0.000) -- (.08,0.000); \node[left, inner sep=1.5pt] at (-.2,0.000) {\footnotesize $0$};
+  \draw[thin] (-.08,0.600) -- (.08,0.600); \node[left, inner sep=1.5pt] at (-.2,0.600) {\footnotesize $10$};
+  \draw[thin] (-.08,1.200) -- (.08,1.200); \node[left, inner sep=1.5pt] at (-.2,1.200) {\footnotesize $20$};
+  \draw[thin] (-.08,1.800) -- (.08,1.800); \node[left, inner sep=1.5pt] at (-.2,1.800) {\footnotesize $30$};
+  \draw[thin] (-.08,2.400) -- (.08,2.400); \node[left, inner sep=1.5pt] at (-.2,2.400) {\footnotesize $40$};
+  \draw[thin] (-.08,3.000) -- (.08,3.000); \node[left, inner sep=1.5pt] at (-.2,3.000) {\footnotesize $50$};
+  \draw[very thick, dzUn] (0,2.880) -- (.3,2.880); \node[right, inner sep=2pt] at (.32,2.880) {\footnotesize $\mathrm{CH_4}$, alcane};
+  \draw[very thick, dzUn] (0,2.580) -- (-.2,2.580); \draw[thin, dzUn] (-.2,2.580) -- (-.85,2.580); \node[left, inner sep=2pt] at (-.85,2.580) {\footnotesize $\mathrm{C_6H_6}$, arène};
+  \draw[very thick, dzUn] (0,2.280) -- (.3,2.280); \node[right, inner sep=2pt] at (.32,2.280) {\footnotesize $\mathrm{NH_3}$, amine};
+  \draw[very thick, dzUn] (0,1.440) -- (-.2,1.440); \draw[thin, dzUn] (-.2,1.440) -- (-.85,1.440); \node[left, inner sep=2pt] at (-.85,1.440) {\footnotesize $\mathrm{HC{\equiv}CH}$, alcyne};
+  \draw[very thick, dzUn] (0,1.170) -- (.3,1.170); \node[right, inner sep=2pt] at (.32,1.170) {\footnotesize $\mathrm{CH_3COCH_3}$, cétone};
+  \draw[very thick, dzUn] (0,0.990) -- (-.2,0.990); \draw[thin, dzUn] (-.2,0.990) -- (-.85,0.990); \node[left, inner sep=2pt] at (-.85,0.990) {\footnotesize $\mathrm{C_2H_5OH}$, alcool};
+  \draw[very thick, dzUn] (0,0.780) -- (.3,0.780); \node[right, inner sep=2pt] at (.32,0.780) {\footnotesize $\mathrm{CH_2(COOR)_2}$};
+  \draw[very thick, dzUn] (0,0.600) -- (-.2,0.600); \node[left, inner sep=2pt] at (-.85,0.600) {\footnotesize $\mathrm{C_6H_5OH}$, phénol};
+  \draw[very thick, dzUn] (0,0.288) -- (.3,0.288); \node[right, inner sep=2pt] at (.32,0.288) {\footnotesize $\mathrm{CH_3COOH}$};
+  \draw[very thick, dzUn] (0,0.000) -- (-.2,0.000); \node[left, inner sep=2pt] at (-.85,0.000) {\footnotesize $\mathrm{H_3O^+}$};
+  \draw[very thick, dzUn] (0,-0.372) -- (.3,-0.372); \node[right, inner sep=2pt] at (.32,-0.372) {\footnotesize $\mathrm{RCOHR^+}$};
+  \draw[very thick, dzUn] (0,-0.540) -- (-.2,-0.540); \node[left, inner sep=2pt] at (-.85,-0.540) {\footnotesize $\mathrm{HBr}$};
+\end{tikzpicture}

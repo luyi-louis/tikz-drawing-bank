@@ -1,0 +1,35 @@
+% Biprisme de Fresnel : déviations calculées par Snell pour A = 25 degrés et un verre d'indice 1,5
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\A}{25}\pgfmathsetmacro{\D}{asin(1.5*sin(\A))-\A}% angle du prisme, déviation
+    \pgfmathsetmacro{\H}{4.1}\pgfmathsetmacro{\S}{\H*tan(\A)}% demi-hauteur ; abscisse du sommet, face d'entrée en x = 0
+    \pgfmathsetmacro{\y}{2.4}\pgfmathsetmacro{\fin}{\S+9.2}% rayon extrême, bord droit
+    \pgfmathsetmacro{\xe}{\S-\y*tan(\A)}% sortie du rayon extrême
+    \draw[matiere] (0,-\H) -- (0,\H) -- (\S,0) -- cycle;
+    % recouvrement des deux ondes, depuis le sommet
+    \pgfmathsetmacro{\xm}{0.5*(\S+\xe)+0.5*\y/tan(\D)}\pgfmathsetmacro{\ym}{(\xm-\S)*tan(\D)}\pgfmathsetmacro{\xf}{\xe+\y/tan(\D)}
+    \fill[dzDeux!30] (\S,0) -- (\xm,\ym) -- (\xf,0) -- (\xm,-\ym) -- cycle;
+    \foreach \s in {1,-1} \foreach \h in {\y,0.7,0.3} {
+        \pgfmathsetmacro{\x}{\S-\h*tan(\A)}
+        \draw[rayon, fleche] (-2.4,\s*\h) -- (0,\s*\h);
+        \draw[rayon] (0,\s*\h) -- (\x,\s*\h);
+        \draw[rayon, ->] (\x,\s*\h) -- (\fin,{\s*(\h-(\fin-\x)*tan(\D))});}
+    \node[left] at (-2.4,0) {$I_o$};
+    % angles : normale à la face de sortie, horizontale, rayon sorti
+    \foreach \s/\k in {1/1, -1/2} {
+        \begin{scope}[shift={(\xe,\s*\y)}, yscale=\s]
+            \draw[aide] (180+\A:0.7) -- (\A:2.3); \draw[aide] (0,0) -- (2.3,0);
+            \draw[thin, ->] (0:1.9) arc[start angle=0, end angle=-\D, radius=1.9];
+            \node at (-0.45*\D:2.25) {$D_\k$};
+            \node at (0.5*\A:2.3) {$A$};
+            \draw[vecteur, dzTrois] (-\D:2.7) -- (-\D:3.6) node[midway, above=1pt] {$\overrightarrow{k_\k}$};
+        \end{scope}}
+    \draw[thin, ->] (\xe,\y) ++(\A:1.9) arc[start angle=\A, end angle=0, radius=1.9];
+    \draw[thin, ->] (\xe,-\y) ++(0:1.9) arc[start angle=0, end angle=-\A, radius=1.9];
+    \draw[thin, ->] (0,\H) ++(-90+\A:1) arc[start angle=-90+\A, end angle=-90, radius=1]; \node at ($(0,\H)+(-90+0.46*\A:1.31)$) {$A$};
+    \node[point] at (\xm,0) {}; \node[left] at (\xm,0) {$O'$};
+    \node[point] at (\xm+0.6,0.08) {}; \node[right] at (\xm+0.6,0.06) {$M\left(x,y,z\right)$};
+    \Milieu{(-1.2,-1.5)}{$n_{\mathrm{air}}$} \draw[thin] (-0.7,-3.2) -- (0.2,-2.8); \Milieu{(-1.2,-3.2)}{$n_{\mathrm{verre}}$} \Milieu{(\xm,-2.4)}{$n_{\mathrm{air}}$}
+    \draw[axe] (\fin-1.6,2.6) -- ++(1,0) node[right] {$x$}; \draw[axe] (\fin-1.6,2.6) -- ++(0,1) node[above] {$y$};
+\end{tikzpicture}

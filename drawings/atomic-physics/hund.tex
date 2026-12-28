@@ -1,0 +1,12 @@
+% Règle de Hund, deux électrons dans une sous-couche p : même orbitale et spins opposés (énergie plus haute), orbitales différentes et spins parallèles (énergie la plus basse)
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, spin/.style={very thick, ->}]
+    \draw[trait] (0,0) rectangle (3,1) (1,0) -- (1,1) (2,0) -- (2,1); \draw[spin] (.33,.2) -- (.33,.8); \draw[spin] (.67,.8) -- (.67,.2);
+    \draw[very thick, dzTrois] (-.12,-.12) -- (1.12,1.12) (-.12,1.12) -- (1.12,-.12);
+    \node[dzTrois] at (1.5,-.45) {énergie plus haute};
+    \begin{scope}[shift={(5.5,0)}]
+        \draw[trait] (0,0) rectangle (3,1) (1,0) -- (1,1) (2,0) -- (2,1); \draw[spin] (.5,.2) -- (.5,.8); \draw[spin] (1.5,.2) -- (1.5,.8);
+        \node at (1.5,-.45) {énergie la plus basse};
+    \end{scope}
+\end{tikzpicture}

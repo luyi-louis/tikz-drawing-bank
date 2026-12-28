@@ -1,0 +1,16 @@
+% Encadrement : x sin(1/x) entre -|x| et |x| ; tracé pour |x| > 1/60
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.8, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=1.05},
+    trig format plots=rad, scale only axis, xlabel={$x$ [--]}, ylabel={$y$ [--]}, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    width=5.82cm, height=3.60cm, xmin=-0.4, xmax=0.4, ymin=-0.4, ymax=0.8, xtick distance=0.2, ytick distance=0.4, minor x tick num=3, minor y tick num=3, legend pos=north west]
+    \addplot[dzUn, line width=1.2pt, line width=0.8pt, domain=2.5:60, samples=500] ({1/x},{sin(x)/x}); \addlegendentry{$x\,\sin(1/x)$}
+    \addplot[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt, domain=-0.4:0.4, samples=3] {abs(x)}; \addlegendentry{$\pm\,|x|$}
+    \addplot[dzUn, line width=1.2pt, line width=0.8pt, domain=2.5:60, samples=500, forget plot] ({-1/x},{sin(x)/x});
+    \addplot[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt, domain=-0.4:0.4, samples=3, forget plot] {-abs(x)};
+  \end{axis}
+\end{tikzpicture}

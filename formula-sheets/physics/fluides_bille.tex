@@ -1,0 +1,6 @@
+% Viscosimètre à bille : bille à la vitesse limite entre deux repères distants de d ; poids, Archimède, frottement de Stokes
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\fill[dzUn!14] (0,0) rectangle (1.7,3.7); \draw[trait, dzUn] (0,3.7) -- (1.7,3.7); \draw[trait] (0,4.1) -- (0,0) -- (1.7,0) -- (1.7,4.1); \draw[rayon deux] (-0.15,3.0) -- (0.25,3.0) (-0.15,0.45) -- (0.25,0.45) (1.45,3.0) -- (1.85,3.0) (1.45,0.45) -- (1.85,0.45); \Cote[left]{(-0.35,0.45)}{(-0.35,3.0)}{$d$} \draw[trait, fill=dzMatiereDeux] (0.85,1.95) circle (0.24); \draw[vecteur, dzTrois] (0.85,1.95) -- ++(0,-1.15) node[right, inner sep=3pt] {$m\,\vv g$}; \draw[vecteur, dzUn] (0.76,1.95) -- ++(0,0.45) node[left, inner sep=2pt] {$\vv\Pi$}; \draw[vecteur, dzDeux] (0.94,1.95) -- ++(0,0.7) node[right, inner sep=2pt] {$\vv F$}; \draw[vecteur, black] (2.3,2.3) -- ++(0,-0.75) node[right, inner sep=3pt] {$\vv{v_\ell}$}; \node[right, inner sep=3pt] at (1.9,3.0) {départ}; \node[right, inner sep=3pt] at (1.9,0.45) {arrivée};
+\end{tikzpicture}

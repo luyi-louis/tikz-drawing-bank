@@ -1,0 +1,14 @@
+% Franges d'égale épaisseur calculées : lambda = 589,3 nm, alpha = 0,1 mrad, interfrange 2,95 mm, sur un miroir de 25 mm
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+% éclairement
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\i}{0.5893e-3/(2*1e-4)}
+  \begin{scope}[scale=0.16]
+    \begin{scope} \clip (0,0) circle (12.5); \fill[white] (-13,-13) rectangle (13,13);
+      \foreach \m in {-5,...,4} \foreach \w/\o in {0.5/0.008,0.4444/0.060,0.3889/0.120,0.3333/0.183,0.2778/0.255,0.2222/0.342,0.1667/0.457,0.1111/0.625,0.05556/0.887} \fill[black, opacity=\o] ({(\m+0.5-\w)*\i},-13) rectangle ({(\m+0.5+\w)*\i},13);
+    \end{scope}
+    \draw[trait] (0,0) circle (12.5); \draw[aide, black] (0,-12.5) -- (0,-15) (\i,-12.2) -- (\i,-15); \draw[thin, ->] (-2.8,-14.6) -- (0,-14.6); \draw[thin, ->] (\i+2.8,-14.6) -- (\i,-14.6); \node[below] at (\i/2,-14.8) {$i$};
+    \draw[very thick] (-15.5,-9) -- (-15.5,9); \node[rotate=90, above] at (-15.7,0) {arête}; \draw[axe] (-15.5,14.2) -- (-9,14.2) node[right] {$x$};
+  \end{scope}
+\end{tikzpicture}

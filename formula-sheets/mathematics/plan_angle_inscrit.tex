@@ -1,0 +1,10 @@
+% Angle inscrit AMB, moitié de l'angle au centre AOB
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\R}{1.9}\pgfmathsetmacro{\A}{215}\pgfmathsetmacro{\B}{325}\pgfmathsetmacro{\M}{110}\pgfmathsetmacro{\N}{55}
+  \draw[trait] (0,0) circle (\R); \draw[aide] (\A:\R) -- (\N:\R) -- (\B:\R); \draw[rayon] (\A:\R) -- (\M:\R) -- (\B:\R); \draw[rayon deux] (\A:\R) -- (0,0) -- (\B:\R); \draw[trait] (\A:\R) -- (\B:\R);
+  \pgfmathsetmacro{\deb}{(\A+\M)/2+90}\pgfmathsetmacro{\fin}{\deb+(\B-\A)/2}\pgfmathsetmacro{\mil}{(\deb+\fin)/2}
+  \draw[fin, dzUn] ($(\M:\R)+(\deb:0.55)$) arc (\deb:\fin:0.55); \node[dzUn] at ($(\M:\R)+(\mil:0.83)$) {$\alpha$}; \draw[fin, dzDeux] (\A:0.4) arc (\A:\B:0.4); \node[dzDeux] at (270:0.68) {$2\alpha$};
+  \node[below left] at (\A:\R) {$A$}; \node[below right] at (\B:\R) {$B$}; \node[above] at (\M:\R) {$M$}; \node[above right] at (\N:\R) {$N$}; \node[above right, inner sep=1.5pt] at (0,0) {$O$}; \foreach \p in {\A,\B,\M,\N} {\node[point] at (\p:\R) {};} \node[point] at (0,0) {};
+\end{tikzpicture}

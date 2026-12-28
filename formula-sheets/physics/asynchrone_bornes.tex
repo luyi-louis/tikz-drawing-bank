@@ -1,0 +1,16 @@
+% Plaque à bornes d'un moteur triphasé : barrettes en étoile, en triangle
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thin, rounded corners=2pt] (-0.4,-0.45) rectangle (2.75,1.65);
+  \draw[line width=3.5pt, dzUn] (0,0) -- (2,0); \draw[thick, fill=white] (0,1.2) circle (1.5mm) (0,0) circle (1.5mm); \draw[thick] (0,1.35) -- (0,2) node[above] {$L_1$}; \node[right, inner sep=1.5pt, font=\footnotesize] at (0.16,1.05) {$U_1$}; \node[right, inner sep=1.5pt, font=\footnotesize] at (0.16,0.3) {$W_2$};
+ \draw[thick, fill=white] (1,1.2) circle (1.5mm) (1,0) circle (1.5mm); \draw[thick] (1,1.35) -- (1,2) node[above] {$L_2$}; \node[right, inner sep=1.5pt, font=\footnotesize] at (1.16,1.05) {$V_1$}; \node[right, inner sep=1.5pt, font=\footnotesize] at (1.16,0.3) {$U_2$};
+ \draw[thick, fill=white] (2,1.2) circle (1.5mm) (2,0) circle (1.5mm); \draw[thick] (2,1.35) -- (2,2) node[above] {$L_3$}; \node[right, inner sep=1.5pt, font=\footnotesize] at (2.16,1.05) {$W_1$}; \node[right, inner sep=1.5pt, font=\footnotesize] at (2.16,0.3) {$V_2$};
+  \draw[thin, rounded corners=2pt] (4.199999999999999,-0.45) rectangle (7.35,1.65);
+  \draw[line width=3.5pt, dzUn] (4.6,0) -- (4.6,1.2);  \draw[line width=3.5pt, dzUn] (5.6,0) -- (5.6,1.2);  \draw[line width=3.5pt, dzUn] (6.6,0) -- (6.6,1.2); \draw[thick, fill=white] (4.6,1.2) circle (1.5mm) (4.6,0) circle (1.5mm); \draw[thick] (4.6,1.35) -- (4.6,2) node[above] {$L_1$}; \node[right, inner sep=1.5pt, font=\footnotesize] at (4.76,1.05) {$U_1$}; \node[right, inner sep=1.5pt, font=\footnotesize] at (4.76,0.3) {$W_2$};
+ \draw[thick, fill=white] (5.6,1.2) circle (1.5mm) (5.6,0) circle (1.5mm); \draw[thick] (5.6,1.35) -- (5.6,2) node[above] {$L_2$}; \node[right, inner sep=1.5pt, font=\footnotesize] at (5.76,1.05) {$V_1$}; \node[right, inner sep=1.5pt, font=\footnotesize] at (5.76,0.3) {$U_2$};
+ \draw[thick, fill=white] (6.6,1.2) circle (1.5mm) (6.6,0) circle (1.5mm); \draw[thick] (6.6,1.35) -- (6.6,2) node[above] {$L_3$}; \node[right, inner sep=1.5pt, font=\footnotesize] at (6.76,1.05) {$W_1$}; \node[right, inner sep=1.5pt, font=\footnotesize] at (6.76,0.3) {$V_2$};
+
+  \node[align=center] at (1.15,-1.1) {étoile : $V=\frac{U}{\sqrt3}$\\par enroulement}; \node[align=center] at (5.75,-1.1) {triangle : $U$\\par enroulement};
+\end{tikzpicture}

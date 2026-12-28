@@ -1,0 +1,34 @@
+% Approximation paraxiale dans l'espace des k : sphère de rayon k, étendues Delta k_x et Delta k_z d'un faisceau de demi-angle theta ; plan k_z = o puis plan k_z = k
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \def\k{2.3}\def\t{32}% rayon de la sphère, angle theta
+    \pgfmathsetmacro{\kx}{\k*sin(\t)}\pgfmathsetmacro{\kz}{\k*cos(\t)}
+    \foreach \cas/\X in {1/0, 2/7.5} {\begin{scope}[banc, shift={(0,0,\X)}]% x : k_x, y : k_y, z : k_z
+        \pgfmathsetmacro{\plan}{\cas==1 ? 0 : \k}
+        % sphère : contour, puis équateur k_x = o : arrière en tirets, avant en trait plein
+        \draw[trait] plot[domain=0:360, samples=121, variable=\u] ({\k*sin(\u)},0,{\k*cos(\u)}) -- cycle;
+        \draw[thin, dashed] plot[domain=180:360, samples=61, variable=\u] ({-.26*\k*sin(\u)},0,{\k*cos(\u)});\draw[thin] plot[domain=0:180, samples=61, variable=\u] ({-.26*\k*sin(\u)},0,{\k*cos(\u)});
+        \draw[thin, dzAide, fill=dzMatiereDeux, fill opacity=.45] (3,2,\plan) -- (3,-2,\plan) -- (-3,-2,\plan) -- (-3,2,\plan) -- cycle;
+        \ifnum\cas=1 % moitié k_z > o, devant le plan
+            \draw[trait] plot[domain=-90:90, samples=61, variable=\u] ({\k*sin(\u)},0,{\k*cos(\u)});
+            \draw[thin, dashed] plot[domain=270:360, samples=61, variable=\u] ({-.26*\k*sin(\u)},0,{\k*cos(\u)});\draw[thin] plot[domain=0:90, samples=61, variable=\u] ({-.26*\k*sin(\u)},0,{\k*cos(\u)});
+        \fi
+        \draw[axe] (0,0,0) -- (2.75,0,0) node[right] {$k_x$};
+        \draw[axe] (0,0,0) -- (0,2.75,0) node[below] {$k_y$};
+        \draw[axe] (0,0,0) -- (0,0,\k+1.4) node[right] {$k_z$};
+        \draw[vecteur] (0,0,0) -- (\kx,0,\kz);\node at (1.33,0,1.15) {$\vec{k}$};
+        \draw[thin] plot[domain=0:\t, samples=21, variable=\u] ({.95*sin(\u)},0,{.95*cos(\u)});\node at ({1.2*sin(\t/2)},0,{1.2*cos(\t/2)}) {$\theta$};
+        \ifnum\cas=1
+            \draw[line width=2.4pt, dzUn] plot[domain=-\t:\t, samples=41, variable=\u] ({\k*sin(\u)},0,{\k*cos(\u)});
+            \draw[thin, dzAide] (\kx,0,\kz+.12) -- (\kx,0,\k+.75) (-\kx,0,\kz+.12) -- (-\kx,0,\k+.75);
+            \draw[cote, dzUn] (-\kx,0,\k+.6) -- (\kx,0,\k+.6) node[pos=.78, right] {$\Delta k_x$};
+        \else
+            \draw[aide] (-1.9,0,\k) -- (2.4,0,\k) (0,-1.1,\k) -- (0,1.1,\k);
+            \draw[thin, dzAide] (\kx+.1,0,\kz) -- (2.05,0,\kz);
+            \draw[thin, dzDeux, ->] (1.9,0,\k+1.1) -- (1.9,0,\k);\draw[thin, dzDeux, ->] (1.9,0,\kz-.55) -- (1.9,0,\kz);\draw[thin, dzDeux] (1.9,0,\kz) -- (1.9,0,\k);
+            \node[dzDeux, anchor=west] at (1.9,0,\k+1.1) {$\Delta k_z=k_z-k$};
+        \fi
+        \node[anchor=north] at (-3.05,2,\plan) {plan $k_z=\ifnum\cas=1 o\else k\fi$};
+    \end{scope}}
+\end{tikzpicture}

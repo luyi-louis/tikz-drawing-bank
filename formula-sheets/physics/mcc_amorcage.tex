@@ -1,0 +1,17 @@
+% Amorçage d'une génératrice shunt : f.é.m. à vide et droites de l'inducteur, sous, à et au-dessus de la résistance critique
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{axis}[scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad,
+    width=6.31cm, height=3.90cm, xmin=0, xmax=1.2, ymin=0, ymax=300, xtick={0,0.2,...,1.2}, ytick={0,50,...,300}, minor x tick num=3, minor y tick num=4, xlabel={$I_e$ [A]}, ylabel={$E,\ R_t\,I_e$ [V]}, legend style={at={(0.98,0.03)}, anchor=south east}, xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}]
+    \addplot[dzUn, line width=1.3pt] coordinates {(0,8) (0.025,17.73) (0.05,27.43) (0.075,37.07) (0.1,46.62) (0.125,56.05) (0.15,65.33) (0.175,74.45) (0.2,83.37) (0.225,92.08) (0.25,100.6) (0.275,108.8) (0.3,116.7) (0.325,124.4) (0.35,131.8) (0.375,139) (0.4,145.8) (0.425,152.3) (0.45,158.6) (0.475,164.6) (0.5,170.2) (0.525,175.6) (0.55,180.7) (0.575,185.6) (0.6,190.2) (0.625,194.5) (0.65,198.6) (0.675,202.5) (0.7,206.1) (0.725,209.5) (0.75,212.8) (0.775,215.8) (0.8,218.7) (0.825,221.3) (0.85,223.9) (0.875,226.2) (0.9,228.5) (0.925,230.6) (0.95,232.5) (0.975,234.4) (1,236.1) (1.025,237.8) (1.05,239.3) (1.075,240.7) (1.1,242.1) (1.125,243.4) (1.15,244.6) (1.175,245.8) (1.2,246.8)}; \addlegendentry{$E(I_e)$}
+    \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt] coordinates {(0,0) (1.071,300)}; \addlegendentry{$R_t<R_c$}
+    \addplot[dzTrois, dash pattern=on 2pt off 2pt, line width=1.3pt] coordinates {(0,0) (0.5,300)}; \addlegendentry{$R_t>R_c$}
+    \addplot[black, line width=0.6pt, forget plot] coordinates {(0,0) (0,8) (0.02857,8) (0.02857,19.12) (0.06828,19.12) (0.06828,34.49) (0.1232,34.49) (0.1232,55.36) (0.1977,55.36) (0.1977,82.56) (0.2949,82.56) (0.2949,115.1) (0.4112,115.1) (0.4112,148.8) (0.5313,148.8) (0.5313,176.9) (0.6319,176.9) (0.6319,195.7) (0.6988,195.7)};
+    \node[point] at (axis cs:0.768,214.9) {};
+  \end{axis}
+\end{tikzpicture}

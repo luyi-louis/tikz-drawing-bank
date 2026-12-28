@@ -1,0 +1,10 @@
+% Où part le couple de serrage d'une vis M10 (pas 1,5 mm, frottement 0,15) : tension, frottement des filets, frottement sous la tête
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \filldraw[thick, fill=dzUn!45] (0.000,0) rectangle (0.840,.75); \node at (0.420,.375) {12\,\%}; \node[above] at (0.420,.75) {pas};
+  \filldraw[thick, fill=dzMatiere] (0.840,0) rectangle (3.589,.75); \node at (2.214,.375) {39\,\%}; \node[above] at (2.214,.75) {filets};
+  \filldraw[thick, fill=dzMatiereDeux] (3.589,0) rectangle (7.000,.75); \node at (5.294,.375) {49\,\%}; \node[above] at (5.294,.75) {sous la tête};
+  \draw[decorate, decoration={brace, mirror, amplitude=4pt}] (0,-.1) -- (0.840,-.1) node[midway, below=4pt] {tend la vis}; \draw[decorate, decoration={brace, mirror, amplitude=4pt}] (0.890,-.1) -- (7,-.1) node[midway, below=4pt] {frottement};
+\end{tikzpicture}

@@ -1,0 +1,26 @@
+% Tétraèdre inscrit dans un cube : quatre sommets alternés, le centre du cube au milieu
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-0.42cm,-0.30cm)}, y={(0.92cm,-0.13cm)}, z={(0cm,0.95cm)}]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \coordinate (tO) at (1,1,1); \coordinate (tC) at (0,0,2); \coordinate (tA) at (2,0,0);
+  \draw[aide] (0,0,0) -- (2,0,0);
+  \draw[aide] (0,0,0) -- (0,2,0);
+  \draw[aide] (0,0,0) -- (0,0,2);
+  \draw[thin, black!60] (2,0,0) -- (2,2,0) -- (0,2,0);
+  \draw[thin, black!60] (2,0,0) -- (2,0,2) -- (2,2,2) -- (2,2,0);
+  \draw[thin, black!60] (2,2,2) -- (0,2,2) -- (0,2,0);
+  \draw[thin, black!60] (0,2,2) -- (0,0,2) -- (2,0,2);
+  \draw[thin, dashed, dzUn] (2,0,0) -- (0,2,0);
+  \draw[thin, dashed, dzUn] (2,0,0) -- (0,0,2);
+  \draw[thin, dashed, dzUn] (2,0,0) -- (2,2,2);
+  \draw[thin, dashed, dzUn] (0,2,0) -- (0,0,2);
+  \draw[thin, dashed, dzUn] (0,2,0) -- (2,2,2);
+  \draw[thin, dashed, dzUn] (0,0,2) -- (2,2,2);
+  \draw[very thick] (1,1,1) -- (2,0,0); \draw[thick, fill=dzUn!40] (2,0,0) circle (1.5mm);
+  \draw[very thick] (1,1,1) -- (0,2,0); \draw[thick, fill=dzUn!40] (0,2,0) circle (1.5mm);
+  \draw[very thick] (1,1,1) -- (0,0,2); \draw[thick, fill=dzUn!40] (0,0,2) circle (1.5mm);
+  \draw[very thick] (1,1,1) -- (2,2,2); \draw[thick, fill=dzUn!40] (2,2,2) circle (1.5mm);
+  \pic[draw=dzTrois, thick, angle radius=5.5mm] {angle = tC--tO--tA};
+  \draw[thick, fill=black] (1,1,1) circle (1.3mm); \draw[fin, dzTrois] ($(tO)+(170:5.5mm)$) -- (2,-0.55,1.25); \node[text=dzTrois, left] at (2,-0.5,1.25) {$109{,}47^\circ$};
+\end{tikzpicture}

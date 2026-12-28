@@ -1,0 +1,12 @@
+% Coordonnées cartésiennes : base, volume élémentaire dx dy dz au point M
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-0.5917cm,-0.4340cm)}, y={(1.2688cm,-0.2023cm)}, z={(0cm,1.3156cm)}]
+  \pgfmathsetmacro{\a}{1.5}\pgfmathsetmacro{\b}{1.75}\pgfmathsetmacro{\c}{1.4}\pgfmathsetmacro{\d}{0.75}
+  \draw[axe] (0,0,0) -- (3.1,0,0) node[left] {$x$}; \draw[axe] (0,0,0) -- (0,3.5,0) node[right] {$y$}; \draw[axe] (0,0,0) -- (0,0,2.8) node[left] {$z$}; \node[above left, inner sep=2pt] at (0,0,0) {$O$};
+  \draw[aide] (\a,0,0) -- (\a,\b,0) -- (0,\b,0) (0,0,0) -- (\a,\b,0) -- (\a,\b,\c); \node[left] at (\a,0,0) {$x$}; \node[above right, inner sep=1pt] at (0,\b,0) {$y$}; \node[right, inner sep=2pt] at (\a,\b,0.3*\c) {$z$};
+  \draw[trait, fill=dzMatiere] (\a+\d,\b,\c) -- (\a+\d,\b+\d,\c) -- (\a+\d,\b+\d,\c+\d) -- (\a+\d,\b,\c+\d) -- cycle; \draw[trait, fill=dzMatiereDeux] (\a+\d,\b+\d,\c) -- (\a,\b+\d,\c) -- (\a,\b+\d,\c+\d) -- (\a+\d,\b+\d,\c+\d) -- cycle; \draw[trait, fill=white] (\a+\d,\b,\c+\d) -- (\a+\d,\b+\d,\c+\d) -- (\a,\b+\d,\c+\d) -- (\a,\b,\c+\d) -- cycle;
+  \draw[aide] (\a,\b,\c) -- (\a+\d,\b,\c) (\a,\b,\c) -- (\a,\b+\d,\c) (\a,\b,\c) -- (\a,\b,\c+\d);
+  \node[below, inner sep=3pt] at (\a+\d,\b+0.68*\d,\c) {$\mathrm{d}y$}; \node[below right, inner sep=1pt] at (\a+0.5*\d,\b+\d,\c) {$\mathrm{d}x$}; \node[right, inner sep=2pt] at (\a,\b+\d,\c+0.5*\d) {$\mathrm{d}z$}; \node[point] at (\a,\b,\c) {}; \node[above right, inner sep=2pt] at (\a,\b,\c) {$M$};
+  \draw[vecteur, dzUn] (0,0,0) -- (0.8,0,0) node[below right, inner sep=1pt] {$\vv{u_x}$}; \draw[vecteur, dzDeux] (0,0,0) -- (0,0.8,0) node[above, inner sep=2pt] {$\vv{u_y}$}; \draw[vecteur, dzTrois] (0,0,0) -- (0,0,0.8) node[left] {$\vv{u_z}$};
+\end{tikzpicture}

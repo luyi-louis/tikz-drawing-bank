@@ -1,0 +1,21 @@
+% Miroir sphérique concave : tracé de l'image A'B' par les rayons passant par le sommet S, le centre C et le foyer F
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % 1/AS + 1/A'S = 2/R et gamma = -A'S/AS : pour AS = 1,5 R, A'S = 0,75 R et gamma = -1/2
+    \pgfmathsetmacro\R{4.5}\pgfmathsetmacro\p{1.5*\R}\pgfmathsetmacro\pp{1/(2/\R-1/\p)}\pgfmathsetmacro\y{1.7}\pgfmathsetmacro\yp{-\y*\pp/\p}
+    \pgfmathsetmacro\s{atan(\y/(\p-\R))}% pente du rayon par C, normal au miroir
+    \coordinate (S) at (0,0); \coordinate (C) at (-\R,0); \coordinate (F) at (-\R/2,0);
+    \coordinate (A) at (-\p,0); \coordinate (B) at (-\p,\y); \coordinate (Ap) at (-\pp,0); \coordinate (Bp) at (-\pp,\yp);
+    \coordinate (J) at ({sqrt(\R*\R-\yp*\yp)-\R},\yp); \coordinate (K) at ($(C)+(-\s:\R)$);
+    \draw[axe optique, ->] (-\p-0.6,0) -- (1,0);
+    \MiroirSpherique{(C)}{\R}{-42}{42}
+    \draw[rayon, fleche=0.35] (B) -- (S); \draw[rayon, fleche=0.3] (S) -- (Bp); \draw[rayon, ->] (Bp) -- ($(S)!2!(Bp)$);
+    \draw[rayon deux, fleche=0.3] (B) -- (C); \draw[rayon deux, fleche=0.62] (C) -- (K); \draw[rayon deux, fleche=0.3] (K) -- (Bp);
+    \draw[rayon trois, fleche=0.4] (B) -- (F); \draw[rayon trois, fleche=0.6] (F) -- (J); \draw[rayon trois, fleche=0.45] (J) -- (Bp); \draw[rayon trois, ->] (Bp) -- ($(J)!2!(Bp)$);
+    \draw[vecteur] (A) -- (B); \draw[vecteur] (Ap) -- (Bp);
+    \pic[draw, thin, <-, angle radius=17mm, angle eccentricity=1.17, "$a$"] {angle=B--S--A};
+    \foreach \q in {A,C,Ap,F,S} \node[point] at (\q) {};
+    \node[below=2pt] at (A) {A}; \node[above=1pt] at (B) {B}; \node[below left=1pt and -1pt] at (C) {C}; \node[below right=0pt and 1pt] at (Ap) {$\mathrm{A'}$}; \node[below=2pt] at (F) {F};
+    \node[below right=1pt and 7pt] at (S) {S}; \node[below left=1pt and 0pt] at (Bp) {$\mathrm{B'}$};
+\end{tikzpicture}

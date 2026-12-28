@@ -1,0 +1,20 @@
+% Diagramme isobare eau et toluène, non miscibles, sous 1 atm : hétéroazéotrope
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.82cm, height=3.60cm, height=4.0cm, xmin=0, xmax=1, ymin=70, ymax=115, xtick distance=0.2, ytick distance=10, minor x tick num=1, minor y tick num=4, xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={Fraction molaire en toluène [--]}, ylabel={Température [$^\circ\mathrm{C}$]}]
+    \addplot[dzDeux, line width=1.2pt] coordinates {(0.44453,84.364) (0.42276,85.341) (0.40027,86.318) (0.37706,87.296) (0.3531,88.273) (0.32837,89.25) (0.30285,90.227) (0.27653,91.205) (0.24938,92.182) (0.22138,93.159) (0.19251,94.136) (0.16275,95.114) (0.13209,96.091) (0.10049,97.068) (0.06794,98.045) (0.034413,99.023) (-0.00011364,100)};
+    \addplot[dzDeux, line width=1.2pt] coordinates {(0.44453,84.364) (0.46952,86.004) (0.49563,87.643) (0.52289,89.283) (0.55134,90.923) (0.58101,92.563) (0.61195,94.202) (0.64418,95.842) (0.67775,97.482) (0.7127,99.122) (0.74907,100.76) (0.78689,102.4) (0.82621,104.04) (0.86706,105.68) (0.9095,107.32) (0.95356,108.96) (0.99928,110.6)};
+    \addplot[dzUn, line width=1.2pt] coordinates {(0,84.36) (1,84.36)}; \fill (axis cs:0.445,84.36) circle (1.6pt);
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:0.445,87.76379075383981) {$H$};
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:0.55,105) {vapeur};
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:0.155,88) {V+eau};
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:0.8,89) {V+tol.};
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:0.5,77) {eau + toluène liquides};
+  \end{axis}
+\end{tikzpicture}

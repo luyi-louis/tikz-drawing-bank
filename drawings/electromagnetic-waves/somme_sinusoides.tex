@@ -1,0 +1,17 @@
+% Somme de deux sinusoïdes de fréquences voisines, cos(x) + cos(1,2 x) : enveloppe et période T du battement
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % enveloppe 2 |cos((1,2 - 1) x / 2)| ; battement T = 2 pi / 0,2 = 10 pi
+    \begin{axis}[graphetechnique, scale only axis, width=13.6cm, height=4.4cm, xmin=-35, xmax=35, ymin=-2.4, ymax=4.4,
+        xtick={-30,-20,...,30}, ytick={-2,0,2,4}, minor x tick num=4, minor y tick num=3,
+        xlabel={Phase $x$ [rad]}, ylabel={Amplitude $s/S_o$ [–]},
+        legend style={at={(0.01,0.97)}, anchor=north west, legend columns=2}]
+        \addplot[courbea, domain=-35:35, samples=561] {cos(deg(x))+cos(deg(1.2*x))};
+        \addplot[courbeb, domain=-35:35, samples=281] {2*abs(cos(deg(0.1*x)))};
+        \addplot[courbeb, domain=-35:35, samples=281] {-2*abs(cos(deg(0.1*x)))};
+        \legend{$\cos(x)+\cos(1{,}2x)$,$\pm2\left|\cos(0{,}1x)\right|$}
+        \draw[thin, dashed] (axis cs:0,2) -- (axis cs:0,3.0) (axis cs:{10*pi},2) -- (axis cs:{10*pi},3.0);
+        \draw[cote] (axis cs:0,2.75) -- (axis cs:{10*pi},2.75) node[midway, above, fill=white, inner sep=1.5pt, outer sep=2pt] {$T=10\pi\approx31{,}42$ rad};
+    \end{axis}
+\end{tikzpicture}

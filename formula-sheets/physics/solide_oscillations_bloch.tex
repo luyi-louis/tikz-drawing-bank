@@ -1,0 +1,10 @@
+% Bande d'un cristal inclinée par un champ constant : l'électron, d'énergie constante, va et vient entre les deux bords
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzMatiere] (0,-0.200) -- (4.7,2.714) -- (4.7,3.864) -- (0,0.950) -- cycle; \draw[thick, dzUn] (0,-0.200) -- (4.7,2.714) (0,0.950) -- (4.7,3.864);
+  \draw[thick, dzTrois, <->] (1.550,1.911) -- (3.405,1.911); \fill[dzTrois] (2.477,1.911) circle (2pt);
+  \draw[aide] (1.550,1.911) -- (1.550,-0.62) (3.405,1.911) -- (3.405,-0.62); \draw[cote] (1.550,-0.55) -- (3.405,-0.55) node[midway, below] {$\Delta x$}; \draw[cote] (0.35,0.017) -- (0.35,1.167) node[midway, right, inner sep=2pt] {$\Delta E$};
+  \draw[axe] (-0.25,-1.15) -- (5.0,-1.15) node[below] {$x$}; \draw[axe] (-0.25,-1.15) -- (-0.25,3.65) node[above] {$E$}; \draw[vecteur, dzDeux] (0.5,3.1) -- (1.5,3.1) node[midway, above] {$\vv{\mathcal E}$};
+\end{tikzpicture}

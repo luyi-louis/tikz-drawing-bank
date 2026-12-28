@@ -1,0 +1,26 @@
+% Dopage P : un atome de bore, à trois électrons de valence, dans la maille de silicium ; il capte un électron voisin, qui laisse un trou
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \def\pas{2.6}\def\rel{0.72}% pas de la maille, distance d'un électron de valence à son noyau
+    \tikzset{electron/.style={circle, fill, inner sep=0pt, minimum size=2.7mm}, noyau/.style={draw, thick, circle, inner sep=0pt, minimum size=7.5mm}}
+    \coordinate (trou) at (2*\pas,2*\pas-\rel); \coordinate (lie) at (\pas+\rel,\pas);
+    % liaisons entre voisins, sauf celle que l'électron a quittée
+    \foreach \i in {0,1,2} \foreach \j in {0,1} {
+        \draw[trait] (\j*\pas+\rel,\i*\pas) -- (\j*\pas+\pas-\rel,\i*\pas);
+        \ifnum\numexpr10*\i+\j\relax=21 \else \draw[trait] (\i*\pas,\j*\pas+\rel) -- (\i*\pas,\j*\pas+\pas-\rel);\fi}
+    \foreach \a in {90,180,270} \draw[rayon trois, ultra thick] ($(\pas,\pas)+(\a:\rel)$) -- ($(\pas,\pas)+(\a:\pas-\rel)$);
+    \draw[rayon] (lie) -- (2*\pas-\rel,\pas);
+    % silicium : quatre électrons de valence
+    \foreach \i/\j in {0/0,1/0,2/0,0/1,2/1,0/2,1/2,2/2} {
+        \node[noyau] at (\i*\pas,\j*\pas) {$Si$};
+        \foreach \a in {0,90,180,270} \node[electron] at ($(\i*\pas,\j*\pas)+(\a:\rel)$) {};}
+    % bore : trois électrons
+    \node[noyau, dzTrois, ultra thick, fill=dzTrois!22] at (\pas,\pas) {\textcolor{black}{$B$}};% dopant : fond clair et trait fort, pas la couleur seule
+    \foreach \a in {90,180,270} \node[electron, dzTrois] at ($(\pas,\pas)+(\a:\rel)$) {};
+    % électron capté à un silicium voisin, et trou laissé à sa place
+    \draw[rayon, ->] (trou) to[bend right=22] coordinate[pos=0.33] (u) coordinate[pos=0.63] (v) ($(lie)+(65:0.2)$);
+    \node[electron, dzUn!35] at (u) {}; \node[electron, dzUn!60] at (v) {}; \node[electron, dzUn] at (lie) {};
+    \node[electron, draw=dzDeux, thick, densely dashed, fill=white] at (trou) {};
+    \node[dzDeux, right] at ($(trou)+(0.12,0)$) {$h^+$};
+\end{tikzpicture}

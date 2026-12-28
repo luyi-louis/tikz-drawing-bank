@@ -1,0 +1,14 @@
+% version corrigée : I_t/I_o = 1/(1 + M sin^2(phase/2)), M = 4 r/(1 - r)^2 avec r = r21 r23 = 0,80 ; 0,40 ; 0,30, celles de la figure d'origine
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \begin{axis}[graphetechnique, minor x tick num=4, minor y tick num=4, trig format plots=rad, xmin=-10, xmax=10, ymin=0, ymax=1.6,
+        xtick distance=5, ytick={0,0.5,1,1.5}, y tick label style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1},
+        xlabel={Phase $k\delta$ [rad]}, ylabel={Intensité $I_t/I_o$ [--]}, legend pos=north west]
+        \addplot[courbea, domain=-10:10, samples=1001] {1/(1+80*sin(x/2)^2)}; \addlegendentry{$r_{21}r_{23}=0.80$}
+        \addplot[courbeb, domain=-10:10, samples=201] {1/(1+4.44444*sin(x/2)^2)}; \addlegendentry{$r_{21}r_{23}=0.40$}
+        \addplot[courbec, domain=-10:10, samples=201] {1/(1+2.44898*sin(x/2)^2)}; \addlegendentry{$r_{21}r_{23}=0.30$}
+        \draw[<->, line width=0.7pt] (axis cs:0,1.08) -- node[above, inner sep=2pt, font=\small] {$\Delta\psi_{\text{ISL}}=2\pi$} (axis cs:6.28319,1.08);
+        \draw[line width=0.9pt] (axis cs:-0.22407,0.5) -- (axis cs:0.22407,0.5); \draw[line width=0.4pt] (axis cs:0.22407,0.5) -- (axis cs:2.4,0.7) node[anchor=west, inner sep=1.5pt, font=\small] {$\delta\psi$};
+    \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,26 @@
+% Module d'Young en fonction de la masse volumique, ordres de grandeur à 20 °C ; tireté : même rapport E/rho que l'acier
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma, /pgf/number format/1000 sep={\,},
+    legend style={font=\footnotesize, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.8},
+    trig format plots=rad, scale only axis, xlabel style={yshift=1mm}, ylabel style={yshift=-1mm},
+    xmode=log, ymode=log, width=10.36cm, height=6.40cm, xmin=400, xmax=20000, ymin=0.01, ymax=3000, xtick={500,1000,2000,5000,10000,20000}, xticklabels={$500$,$1\,000$,$2\,000$,$5\,000$,$10\,000$,$20\,000$}, extra x ticks={}, minor xtick={400,600,700,800,900,3000,4000,6000,7000,8000,9000}, ytick={0.01,0.1,1,10,100,1000}, yticklabels={$0{,}01$,$0{,}1$,$1$,$10$,$100$,$1\,000$}, xlabel={Masse volumique $\rho$ [kg/m$^3$]}, ylabel={Module d'Young $E$ [GPa]}]
+    \addplot[dzDeux, dashed, line width=1pt, forget plot] coordinates {(400,10.7) (20000,535)}; \node[dzDeux, font=\footnotesize, inner sep=2pt, rotate=11.4, below] at (axis cs:1250,33.5) {$E/\rho=27$ MJ/kg};
+    \addplot[only marks, mark=*, mark size=1.7pt, dzUn, forget plot] coordinates {(7850,210)}; \node[above left, inner sep=2.5pt, font=\footnotesize] at (axis cs:7850,210) {acier};
+    \addplot[only marks, mark=*, mark size=1.7pt, dzUn, forget plot] coordinates {(7200,110)}; \node[below, inner sep=2.5pt, font=\footnotesize] at (axis cs:7200,110) {fonte};
+    \addplot[only marks, mark=*, mark size=1.7pt, dzUn, forget plot] coordinates {(8960,115)}; \node[below right, inner sep=2.5pt, font=\footnotesize] at (axis cs:8960,115) {cuivre};
+    \addplot[only marks, mark=*, mark size=1.7pt, dzUn, forget plot] coordinates {(4430,114)}; \draw[thin] (axis cs:4430,135) -- (axis cs:4100,265); \node[above, inner sep=1.5pt, font=\footnotesize] at (axis cs:4000,265) {titane};
+    \addplot[only marks, mark=*, mark size=1.7pt, dzUn, forget plot] coordinates {(2700,69)}; \node[below right, inner sep=2.5pt, font=\footnotesize] at (axis cs:2700,69) {aluminium};
+    \addplot[only marks, mark=*, mark size=1.7pt, dzUn, forget plot] coordinates {(2350,71)}; \draw[thin] (axis cs:2350,85) -- (axis cs:2350,175); \node[above, inner sep=1.5pt, font=\footnotesize] at (axis cs:2350,175) {verre, silice};
+    \addplot[only marks, mark=*, mark size=1.7pt, dzUn, forget plot] coordinates {(2400,30)}; \node[below right, inner sep=2.5pt, font=\footnotesize] at (axis cs:2400,30) {béton};
+    \addplot[only marks, mark=*, mark size=1.7pt, dzUn, forget plot] coordinates {(600,11)}; \node[below, inner sep=3pt, font=\footnotesize] at (axis cs:600,11) {bois};
+    \addplot[only marks, mark=*, mark size=1.7pt, dzUn, forget plot] coordinates {(1140,3)}; \node[right, inner sep=2.5pt, font=\footnotesize] at (axis cs:1140,3) {polyamide};
+    \addplot[only marks, mark=*, mark size=1.7pt, dzUn, forget plot] coordinates {(1600,140)}; \node[left, inner sep=4pt, font=\footnotesize] at (axis cs:1600,140) {carbone-époxyde};
+    \addplot[only marks, mark=*, mark size=1.7pt, dzUn, forget plot] coordinates {(3500,1050)}; \node[right, inner sep=2.5pt, font=\footnotesize] at (axis cs:3500,1050) {diamant};
+    \addplot[only marks, mark=*, mark size=1.7pt, dzUn, forget plot] coordinates {(950,0.03)}; \node[right, inner sep=2.5pt, font=\footnotesize] at (axis cs:950,0.03) {caoutchouc};
+  \end{axis}
+\end{tikzpicture}

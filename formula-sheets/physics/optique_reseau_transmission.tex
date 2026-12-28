@@ -1,0 +1,13 @@
+% Réseau en transmission, incidence 30 degrés, diffraction 15 degrés ; la lentille rassemble en P les rayons d'un même ordre
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\to}{30}\pgfmathsetmacro{\t}{15}\pgfmathsetmacro{\e}{0.75}\pgfmathsetmacro{\L}{3.6}\pgfmathsetmacro{\f}{4.0}\pgfmathsetmacro{\yp}{\f*tan(\t)}
+  \draw[axe optique] (-3.0,0) -- (\L+\f+0.4,0);
+  \foreach \y in {-1.875,-1.125,-0.375,0.375,1.125,1.875} \draw[very thick] (0,\y-0.32) -- (0,\y+0.32);
+  \LentilleConvergente{(\L,0)}{2.4} \draw[trait] (\L+\f,-1.6) -- (\L+\f,2.4) node[above] {plan focal image};
+  \foreach \y/\c in {\e/dzTrois,0/dzUn,-\e/black}{ \draw[thick, \c, fleche] (180+\to:2.7) ++(0,\y) -- (0,\y); \draw[thick, \c, fleche] (0,\y) -- (\L,{\y+\L*tan(\t)}); \draw[thick, \c, fleche] (\L,{\y+\L*tan(\t)}) -- (\L+\f,\yp);}
+  \draw[aide] ($(\L,0)+(180+\t:1.6)$) -- (\L+\f,\yp); \node[point] at (\L+\f,\yp) {}; \node[right] at (\L+\f,\yp) {$P$};
+  \draw[thin] (180:1.25) arc[start angle=180, end angle=180+\to, radius=1.25]; \node at (180+\to/2:1.6) {$\theta_0$}; \draw[thin] (0:1.5) arc[start angle=0, end angle=\t, radius=1.5]; \node at (\t/2:1.8) {$\theta$};
+  \node[below] at (0,-2.3) {réseau}; \draw[cote] (\L,-1.9) -- (\L+\f,-1.9) node[midway, below] {$f'$}; \node[below right] at (\L,-0.0) {$O$};
+\end{tikzpicture}

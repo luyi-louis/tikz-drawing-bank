@@ -1,0 +1,21 @@
+% Enveloppe des droites x/t + y/(1-t) = 1 : arc de parabole, racine(x) + racine(y) = 1 ; unité 4 cm
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[fin, dzAide!80] (0.250,0) -- (0,3.750);
+  \draw[fin, dzAide!80] (0.500,0) -- (0,3.500);
+  \draw[fin, dzAide!80] (0.750,0) -- (0,3.250);
+  \draw[fin, dzAide!80] (1.000,0) -- (0,3.000);
+  \draw[fin, dzAide!80] (1.250,0) -- (0,2.750);
+  \draw[fin, dzAide!80] (1.500,0) -- (0,2.500);
+  \draw[fin, dzAide!80] (1.750,0) -- (0,2.250);
+  \draw[fin, dzAide!80] (2.000,0) -- (0,2.000);
+  \draw[fin, dzAide!80] (2.250,0) -- (0,1.750);
+  \draw[fin, dzAide!80] (2.500,0) -- (0,1.500);
+  \draw[fin, dzAide!80] (2.750,0) -- (0,1.250);
+  \draw[fin, dzAide!80] (3.000,0) -- (0,1.000);
+  \draw[fin, dzAide!80] (3.250,0) -- (0,0.750);
+  \draw[fin, dzAide!80] (3.500,0) -- (0,0.500);
+  \draw[fin, dzAide!80] (3.750,0) -- (0,0.250);
+  \draw[axe] (-0.3,0) -- (4.6,0) node[below] {$x$}; \draw[axe] (0,-0.3) -- (0,4.5) node[left] {$y$}; \draw[rayon trois, very thick] plot[domain=0:1, samples=60, variable=\u] ({4*\u*\u},{4*(1-\u)^2}); \draw[rayon] (2.250,0) -- (0,1.750); \node[point] at (1.266,0.766) {}; \node[above right, inner sep=3pt] at (1.266,0.766) {$M(t)$}; \node[dzUn, below, inner sep=3pt] at (2.250,0) {$t$}; \node[dzUn, left, inner sep=3pt] at (0,1.750) {$1-t$};
+\end{tikzpicture}

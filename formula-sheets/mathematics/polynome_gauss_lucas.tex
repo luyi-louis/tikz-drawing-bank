@@ -1,0 +1,12 @@
+% Degré 3 : les deux racines de P' sont dans le triangle des racines de P ; ce sont les foyers de l'ellipse tangente aux milieux des côtés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \fill[dzUn!10] (-1.7000,-0.9000) -- (1.9000,-0.7000) -- (0.1000,1.9000) -- cycle; \draw[trait, dzUn] (-1.7000,-0.9000) -- (1.9000,-0.7000) -- (0.1000,1.9000) -- cycle;
+  \draw[thin, dash pattern=on 4pt off 2pt] (0.1000,0.1000) ellipse [x radius=1.0454, y radius=0.8947, rotate=12.114];
+  \foreach \p in {(0.1000,-0.8000),(1.0000,0.6000),(-0.8000,0.5000)} {\draw[fin, fill=white] \p circle (1.3pt);}
+  \foreach \p in {(-1.7000,-0.9000),(1.9000,-0.7000),(0.1000,1.9000)} {\fill[dzUn] \p circle (2pt);}
+  \foreach \p in {(0.6287,0.2135),(-0.4287,-0.0135)} {\fill[dzDeux] \p circle (2pt);} \fill (0.1000,0.1000) circle (1.3pt);
+  \node[below left, inner sep=2pt] at (-1.7000,-0.9000) {$x_1$}; \node[below right, inner sep=2pt] at (1.9000,-0.7000) {$x_2$}; \node[above] at (0.1000,1.9000) {$x_3$};
+  \node[font=\footnotesize, below] at (0.1000,0.1000) {$G$}; \draw[fin] (0.6287,0.2135) -- (1.75,0.62) node[right, inner sep=2pt, align=left] {racines\\de $P'$};
+\end{tikzpicture}

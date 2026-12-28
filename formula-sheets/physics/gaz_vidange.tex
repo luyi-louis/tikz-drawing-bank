@@ -1,0 +1,13 @@
+% Vidange d'une bouteille d'air par un trou sonique : pression selon le temps, à température constante ou sans échange de chaleur
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma, /pgf/number format/1000 sep={\,},
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.9},
+    trig format plots=rad, scale only axis, xlabel style={yshift=1mm}, ylabel style={yshift=-1mm}, width=5.99cm, height=3.70cm, xmin=0, xmax=4, ymin=0, ymax=1, xtick distance=1, ytick distance=0.2, minor x tick num=4, minor y tick num=3, xlabel={$t/\tau$ [--]}, ylabel={$p/p_i$ [--]}, legend pos=north east, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}]
+    \addplot[dzUn, line width=1.3pt, domain=0:4, samples=60] {exp(-x)}; \addlegendentry{lente}
+    \addplot[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt, domain=0:4, samples=60] {(1+0.2*x)^(-7)}; \addlegendentry{rapide}
+  \end{axis}
+\end{tikzpicture}

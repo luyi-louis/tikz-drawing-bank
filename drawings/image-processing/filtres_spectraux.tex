@@ -1,0 +1,45 @@
+% Filtres spectraux carrés d'une image de 256 x 256 pixels (taille 41, couronne de largeur 20) et module de leur transformée de Fourier, calculé
+% Copyright 2020-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+% Un carré de n pixels de côté a pour TF le produit de deux noyaux de Dirichlet : D_n(k) D_n(l), D_n(k) = sin(pi n k / 256) / sin(pi k / 256).
+% Passe bas : D_41 D_41. Passe haut : son opposé, sauf au centre, 256^2 - 41^2. Passe bande : D_81 D_81 - D_41 D_41.
+\ifdefined\dzQuartA\else\newsavebox{\dzQuartA}\newsavebox{\dzQuartB}\fi
+\def\dzPixel#1#2{\pgfpathrectangle{\pgfpointxy{#1}{#2}}{\pgfpoint{1.25cm}{1.25cm}}}% un pixel, qui déborde sous le suivant : pas de filet clair entre deux pixels ; couche de base de pgf : dix fois moins de mémoire
+\def\dzQuart#1{\begin{tikzpicture}[scale=3.5/65]% #1 : 0 pour D_41 D_41, 1 pour D_81 D_81 - D_41 D_41 ; un pixel de la TF par unité
+    \foreach \k in {0,...,32} {
+        \pgfmathsetmacro{\d}{\k==0 ? 41 : sin(41*\k/256*180)/sin(max(\k,1)/256*180)}\expandafter\xdef\csname dzD\k\endcsname{\d}
+        \pgfmathsetmacro{\d}{\k==0 ? 81 : sin(81*\k/256*180)/sin(max(\k,1)/256*180)}\expandafter\xdef\csname dzE\k\endcsname{\d}}
+    \foreach \k in {0,...,32} \foreach \l in {\k,...,32} {
+        \pgfmathtruncatemacro{\g}{100*log10(abs(#1*\csname dzE\k\endcsname*\csname dzE\l\endcsname-\csname dzD\k\endcsname*\csname dzD\l\endcsname)+1)/4.805}% 4,805 : la plus grande valeur, au centre du passe haut
+        \pgfsetfillcolor{white!\g!black}\dzPixel{\k}{\l}\dzPixel{\l}{\k}\pgfusepath{fill}}
+\end{tikzpicture}}
+\sbox{\dzQuartA}{\dzQuart{0}}\sbox{\dzQuartB}{\dzQuart{1}}
+\begin{tikzpicture}[dessin]
+    \def\cote{3.5}\def\pas{4}% côté d'une carte et pas des colonnes, en cm
+    \pgfmathsetmacro{\s}{\cote/65}\pgfmathsetmacro{\S}{\s+0.004}% un pixel de la TF ; léger recouvrement
+    \pgfplotsset{carte/.style={graphetechnique, scale only axis, width=\cote cm, height=\cote cm, axis on top, grid=none, tick align=outside, tick pos=left, y dir=reverse, title style={font=\small\bfseries, yshift=-1.5mm}, /pgf/number format/use comma},
+        filtre/.style={carte, xmin=-0.5, xmax=0.5, ymin=-0.5, ymax=0.5, xtick={-0.4,0,0.4}, ytick={-0.4,-0.2,...,0.4}, minor x tick num=3, minor y tick num=1, yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1}, xticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1}},
+        tf/.style={carte, xmin=-32.5, xmax=32.5, ymin=-32.5, ymax=32.5, xtick={-20,0,20}, ytick={-20,0,20}, minor tick num=3},
+        echelle/.style={graphetechnique, scale only axis, width=0.35cm, height=\cote cm, axis on top, grid=none, xmin=0, xmax=1, xtick=\empty, ymin=0, tick align=outside, tick pos=right, yticklabel pos=right, ylabel near ticks, ylabel style={font=\small\bfseries, text=black!80}, /pgf/number format/use comma}}
+    % filtres : gain 1 en blanc, 0 en noir ; demi-côtés 20,5 et 40,5 pixels sur 256
+    \begin{scope}[shift={(0,5.8)}]
+        \foreach \c/\fond/\bande/\centre in {0/black/black/white, 1/white/white/black, 2/black/white/black} {
+            \fill[\fond] (\c*\pas,0) rectangle ++(\cote,\cote);
+            \fill[\bande] ({\c*\pas+\cote*(0.5-40.5/256)},{\cote*(0.5-40.5/256)}) rectangle ++({\cote*81/256},{\cote*81/256});
+            \fill[\centre] ({\c*\pas+\cote*(0.5-20.5/256)},{\cote*(0.5-20.5/256)}) rectangle ++({\cote*41/256},{\cote*41/256});}
+        \begin{axis}[filtre, at={(0,0)}, title={Filtre passe bas}, ylabel={Fréquence verticale\\{}[cycle/pixel]}, ylabel style={align=center}]\end{axis}
+        \begin{axis}[filtre, at={(\pas cm,0)}, yticklabels=\empty, title={Filtre passe haut}, xlabel={Fréquence horizontale [cycle/pixel]}]\end{axis}
+        \begin{axis}[filtre, at={(2*\pas cm,0)}, yticklabels=\empty, title={Filtre passe bande}]\end{axis}
+    \end{scope}
+    % TF, symétriques en k et en l : un quart, 33 x 33 pixels, tracé dans une boîte (\dzQuartA : D_41 D_41 ; \dzQuartB : D_81 D_81 - D_41 D_41), puis posé quatre fois
+    \foreach \c/\q in {0/\dzQuartA, 1/\dzQuartA, 2/\dzQuartB} \foreach \a in {-1,1} \foreach \b in {-1,1} {
+        \begin{scope}[shift={(\c*\pas+\cote/2,\cote/2)}, xscale=\a, yscale=\b]\node[transform shape, inner sep=0pt, outer sep=0pt, anchor=south west] at (-\s/2,-\s/2) {\usebox{\q}};\end{scope}}
+    \fill[white] ({\pas+32*\s},{32*\s}) rectangle ++(\S,\S);% centre du passe haut : log10(63855 + 1) = 4,805
+    \begin{axis}[tf, at={(0,0)}, title={TF, passe bas}, ylabel={Décalage vertical\\{}[pixel]}, ylabel style={align=center}]\end{axis}
+    \begin{axis}[tf, at={(\pas cm,0)}, yticklabels=\empty, title={TF, passe haut}, xlabel={Décalage horizontal [pixel]}]\end{axis}
+    \begin{axis}[tf, at={(2*\pas cm,0)}, yticklabels=\empty, title={TF, passe bande}]\end{axis}
+    % échelles de gris
+    \foreach \y in {0,5.8} \foreach \n in {0,...,99} \fill[white!\n!black] ({2*\pas+\cote+0.35},{\y+\n*\cote/100}) rectangle ++(0.35,{\cote/100+(\n<99)*0.004});
+    \begin{axis}[echelle, at={(2*\pas cm+\cote cm+0.35cm,5.8cm)}, ymax=1, ytick={0,0.5,1}, minor y tick num=4, yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1}, ylabel={Gain [--]}]\end{axis}
+    \begin{axis}[echelle, at={(2*\pas cm+\cote cm+0.35cm,0)}, ymax=4.805, ytick={0,...,4}, minor y tick num=4, ylabel={log$\mathbf{_{10}}$(|TF| + 1) [--]}]\end{axis}
+\end{tikzpicture}

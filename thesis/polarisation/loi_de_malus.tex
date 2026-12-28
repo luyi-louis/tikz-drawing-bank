@@ -1,0 +1,27 @@
+% Loi de Malus : lumière non polarisée, polariseur, analyseur tourné de theta ; champs et éclairements
+% Copyright 2026 ℓouis ; écrit de zéro avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(0cm,0.970cm)}, y={(-0.469cm,-0.214cm)}, z={(0.883cm,-0.114cm)}]
+    \newcommand{\Polariseur}[4]{% #1 position sur z, #2 angle de l'axe passant depuis x vers y, #3 couleur de l'axe, #4 rayon
+        \draw[trait, fill=dzMatiere, fill opacity=.85] plot[domain=0:360, samples=73, variable=\t] ({#4*cos(\t)},{#4*sin(\t)},#1) -- cycle;
+        \draw[very thick, #3, <->] ({-.88*#4*cos(#2)},{-.88*#4*sin(#2)},#1) -- ({.88*#4*cos(#2)},{.88*#4*sin(#2)},#1);}
+    \newcommand{\Naturelle}[2]{% #1 position sur z, #2 demi-longueur : lumière non polarisée
+        \foreach \a in {0,45,90,135} \draw[thick, <->] ({-#2*cos(\a)},{-#2*sin(\a)},#1) -- ({#2*cos(\a)},{#2*sin(\a)},#1);}
+    \pgfmathsetmacro{\t}{40}\pgfmathsetmacro{\E}{1.15}% angle entre les deux axes passants, champ après le polariseur ; ensuite E cos(theta)
+    \draw[axe optique] (0,0,-3.2) -- (0,0,0);
+    \Naturelle{-2.4}{.8}\node[below=9mm] at (0,0,-2.4) {non polarisée};
+    \Polariseur{0}{0}{dzUn}{1.5}
+    \draw[axe optique] (0,0,0) -- (0,0,4.4);
+    \draw[vecteur, dzUn, <->] (-\E,0,2.2) -- (\E,0,2.2) node[above] {$\vec E_0$};\node[below=12mm] at (0,0,2.2) {$I_0$};
+    \Polariseur{4.4}{\t}{dzDeux}{1.5}
+    \draw[aide] (-1.4,0,4.4) -- (1.4,0,4.4);
+    \draw[rayon trois] plot[domain=0:\t, samples=20, variable=\a] ({.8*cos(\a)},{.8*sin(\a)},4.4);
+    \node[dzTrois] at ({1.08*cos(\t/2)},{1.08*sin(\t/2)},4.4) {$\theta$};
+    \draw[axe optique, ->] (0,0,4.4) -- (0,0,9.4) node[right] {$z$};
+    \pgfmathsetmacro{\Et}{\E*cos(\t)}
+    \draw[aide] (0,0,7) -- (\E,0,7) -- ({\Et*cos(\t)},{\Et*sin(\t)},7);
+    \draw[vecteur, dzDeux, <->] ({-\Et*cos(\t)},{-\Et*sin(\t)},7) -- ({\Et*cos(\t)},{\Et*sin(\t)},7) node[left=1pt] {$\vec E$};
+    \draw[aide, ->] (0,0,7) -- (\E,0,7) node[above] {$\vec E_0$};
+    \node[below=12mm] at (0,0,7.4) {$E=E_0\cos\theta\qquad I=I_0\cos^2\theta$};
+    \node[above=2pt] at (1.5,0,0) {polariseur};\node[above=2pt] at (1.5,0,4.4) {analyseur};
+\end{tikzpicture}

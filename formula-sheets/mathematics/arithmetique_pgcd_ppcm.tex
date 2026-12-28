@@ -1,0 +1,9 @@
+% Facteurs premiers de 60 et de 126 : communs dans l'intersection (pgcd 6), tous dans la réunion (ppcm 1260)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \fill[dzUn, fill opacity=0.14] (-0.75,0) circle (1.35); \fill[dzDeux, fill opacity=0.18] (0.75,0) circle (1.35); \draw[trait, dzUn] (-0.75,0) circle (1.35); \draw[trait, dzDeux] (0.75,0) circle (1.35);
+  \node at (-1.35,0.3) {$2$}; \node at (-1.35,-0.3) {$5$}; \node at (0,0.3) {$2$}; \node at (0,-0.3) {$3$}; \node at (1.35,0.3) {$3$}; \node at (1.35,-0.3) {$7$};
+  \node at (-1.35,1.65) {$60=2^2\cdot3\cdot5$}; \node at (1.35,1.65) {$126=2\cdot3^2\cdot7$};
+  \node[align=center] at (0,-2) {commun : pgcd $=2\cdot3=6$\\[0.5mm]tout : ppcm $=1260$};
+\end{tikzpicture}

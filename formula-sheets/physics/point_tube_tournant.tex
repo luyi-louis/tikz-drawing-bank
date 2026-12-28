@@ -1,0 +1,7 @@
+% Bille dans un tube horizontal qui tourne, vue de dessus, référentiel du tube
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[rotate=25] \draw[trait] (0.15,0.2) -- (4.2,0.2) (0.15,-0.2) -- (4.2,-0.2); \draw[axe] (0,0) -- (5.0,0); \coordinate (M) at (2.6,0); \fill[dzMatiereDeux, draw=black, thick] (M) circle (0.19); \draw[vecteur, dzUn] (M) -- ++(1.35,0); \draw[vecteur, dzTrois] (M) -- ++(0,-1.15); \draw[vecteur, dzDeux] (M) -- ++(0,1.15); \node[dzUn] at (3.55,0.95) {$m\,\omega^2\,\vv{OM}$}; \draw[vecteur] (0.95,0.5) -- (1.65,0.5) node[midway, above left, inner sep=1pt] {$\vv{v_r}$}; \end{scope}
+  \node[dzDeux, above left, inner sep=2pt] at ($(M)+(115:1.15)$) {$\vv N$}; \node[dzTrois, below, inner sep=3pt] at ($(M)+(-65:1.15)$) {$\vv{f_{ic}}$}; \draw[aide] (0,0) -- (1.9,0); \draw[->, thick] (1.35,0) arc[start angle=0, end angle=19, radius=1.35]; \node at (10:1.72) {$\omega$}; \fill (0,0) circle (2pt); \node[below left, inner sep=2pt] at (0,0) {$O$};
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+% Flux échangés par rayonnement à la surface d'un corps : incident, réfléchi, transmis, absorbé, émis
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiere] (0,0) rectangle (4.4,1.0); \draw[rayon deux, ->] (0.35,2.4) -- (1.5,1.03); \draw[rayon deux, ->] (1.5,1.03) -- (2.65,2.4); \draw[rayon deux, ->, dashed] (1.5,0.97) -- (2.45,-0.55); \draw[rayon trois, ->] (3.6,1.03) -- (3.6,2.3);
+  \node[left] at (0.75,1.75) {$\varphi_i$}; \node[right] at (2.3,1.85) {$\varphi_r$}; \node[right] at (2.35,-0.35) {$\varphi_t$}; \node[right] at (3.6,1.8) {$\varphi_{\text{ém}}$}; \node at (0.95,0.5) {$\varphi_a$}; \node at (3.5,0.5) {corps à $T$};
+\end{tikzpicture}

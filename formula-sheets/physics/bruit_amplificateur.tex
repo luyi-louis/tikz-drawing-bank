@@ -1,0 +1,14 @@
+% Facteur de bruit d'un amplificateur de 4 nV et 1 pA par racine de hertz en fonction de la résistance de la source : minimum à 4 kilohms, 1,8 dB
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{axis}[scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad,
+    width=4.6cm, height=2.8cm, xmode=log, xmin=0.1, xmax=100, ymin=0, ymax=15, xtick={0.1,1,10,100}, ytick={0,5,10,15}, minor x tick num=8, minor y tick num=4, xlabel={$R_s$ [k$\mathrm{\Omega}$]}, ylabel={$F$ [dB]}]
+    \addplot[dzUn, line width=1.3pt, forget plot] coordinates {(0.1,10.41) (0.109,10.07) (0.1189,9.737) (0.1296,9.404) (0.1413,9.075) (0.154,8.749) (0.1679,8.427) (0.183,8.109) (0.1995,7.796) (0.2175,7.487) (0.2371,7.183) (0.2585,6.885) (0.2818,6.592) (0.3073,6.305) (0.335,6.024) (0.3652,5.75) (0.3981,5.483) (0.434,5.223) (0.4732,4.971) (0.5158,4.726) (0.5623,4.49) (0.6131,4.262) (0.6683,4.042) (0.7286,3.832) (0.7943,3.631) (0.866,3.439) (0.9441,3.258) (1.029,3.086) (1.122,2.924) (1.223,2.772) (1.334,2.63) (1.454,2.499) (1.585,2.379) (1.728,2.269) (1.884,2.17) (2.054,2.081) (2.239,2.003) (2.441,1.936) (2.661,1.88) (2.901,1.834) (3.162,1.799) (3.447,1.775) (3.758,1.762) (4.097,1.76) (4.467,1.768) (4.87,1.788) (5.309,1.817) (5.788,1.858) (6.31,1.91) (6.879,1.972) (7.499,2.045) (8.175,2.129) (8.913,2.223) (9.716,2.329) (10.59,2.445) (11.55,2.571) (12.59,2.708) (13.72,2.855) (14.96,3.012) (16.31,3.18) (17.78,3.358) (19.39,3.545) (21.13,3.742) (23.04,3.948) (25.12,4.163) (27.38,4.388) (29.85,4.62) (32.55,4.861) (35.48,5.11) (38.68,5.367) (42.17,5.631) (45.97,5.902) (50.12,6.18) (54.64,6.464) (59.57,6.754) (64.94,7.05) (70.79,7.352) (77.18,7.658) (84.14,7.97) (91.73,8.286) (100,8.606)};
+    \draw[aide] (axis cs:4,0) -- (axis cs:4,15);
+  \end{axis}
+\end{tikzpicture}

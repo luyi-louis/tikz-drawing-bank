@@ -1,0 +1,8 @@
+% Rotation locale d'un petit flotteur : rotation en bloc, cisaillement, vortex irrotationnel
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, flot/.pic={\draw[line width=1.6pt, dzTrois] (-0.3,0) -- (0.3,0); \draw[line width=1.6pt, black] (0,-0.3) -- (0,0.3); \fill (0,0) circle (1.4pt);}]
+  \begin{scope}\draw[aide] (0,0) circle (1.25); \draw[->, thick, dzUn] (-40:0.55) arc[start angle=-40, end angle=230, radius=0.55]; \fill (0,0) circle (1.3pt); \foreach \a in {0,45,90,180} {\pic[rotate=\a] at (\a:1.25) {flot};} \node[align=center] at (0,-2.15) {rotation en bloc\\[1mm] $\vv\Omega=\vv\omega$};\end{scope}
+  \begin{scope}[xshift=4.6cm]\draw[trait] (-1.6,-1.25) -- (1.7,-1.25); \Hachures{(-1.6,-1.25)}{(1.7,-1.25)} \foreach \y in {-0.75,-0.25,0.25,0.75,1.25} {\draw[thin, ->, dzUn] (-1.5,\y) -- ({-1.5+0.42*(\y+1.25)},\y);} \draw[fin, dzUn] (-1.5,-1.25) -- (-0.45,1.25); \draw[aide] (-0.35,0) -- (1.5,0); \pic at (0.15,0) {flot}; \pic[rotate=-40] at (1.2,0) {flot}; \node[align=center] at (0,-2.15) {cisaillement\\[1mm] $\Omega=-k/2$};\end{scope}
+  \begin{scope}[xshift=9.2cm]\draw[aide] (0,0) circle (1.25); \draw[->, thick, dzUn] (-40:0.4) arc[start angle=-40, end angle=230, radius=0.4]; \fill (0,0) circle (1.3pt); \foreach \a in {0,45,90,180} {\pic at (\a:1.25) {flot};} \node[align=center] at (0,-2.15) {vortex\\[1mm] $\vv\Omega=\vv 0$};\end{scope}
+\end{tikzpicture}

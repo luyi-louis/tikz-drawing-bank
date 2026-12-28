@@ -1,0 +1,8 @@
+% Machine ditherme Sigma : travail W et transferts thermiques Q_c et Q_f, comptés positifs quand la machine les reçoit
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \node[draw, thick, circle, fill=dzMatiere, minimum size=1.6cm] (S) at (0,0) {$\Sigma$};
+    \draw[vecteur, dzDeux] (-3.1,0) node[left, text=black] {$W$} -- (S.180);
+    \draw[vecteur, dzTrois] (3.0,1.25) node[right, text=black] {$Q_c$} -- (S.22); \draw[vecteur, dzUn] (3.0,-1.25) node[right, text=black] {$Q_f$} -- (S.-22);
+\end{tikzpicture}

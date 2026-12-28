@@ -1,0 +1,22 @@
+% Intensité, fréquence instantanée et phase temporelle d'une impulsion brève en fonction du temps, phase spectrale quadratique
+% Copyright 2021-2026 ℓouis ; recalculé et refait en TikZ avec Claude (Opus 5.6), 2026-12-28 (figure d'après R. Trebino, Frequency-Resolved Optical Gating, 2000, fig. 2.8a)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % impulsion gaussienne de 3 fs à 800 nm (mi-hauteur en intensité) ; phase spectrale beta_2 z (omega - omega_o)^2 / 2!, beta_2 z = +14.7 fs^2
+    % valeur : beta_n z = n! c / (2 pi)^n, où c (nu - nu_o)^n est la phase du livre, c = 290 rad fs^2
+    % soit une intensité de 13,9 fs à mi-hauteur et une phase Phi = -0,0325 t^2
+    % enveloppe A = sqrt(I) exp(-i Phi), nu_o = 0,375 PHz ; phase constante ôtée : Phi(0) = 0
+    \pgfplotsset{impulsion/.style={graphetechnique, scale only axis, width=5.55cm, height=2.2cm, xmin=-50, xmax=50, xtick distance=20, minor x tick num=3,
+        label style={font=\fontsize{10.95}{13.6}\selectfont\bfseries, align=center}, tick label style={font=\fontsize{10.95}{13.6}\selectfont}, ylabel style={at={(axis description cs:-.16,.5)}, anchor=south}}}
+    \begin{axis}[impulsion, name=intensite, ymin=0, ymax=1.1, ytick={0,0.5,1}, minor y tick num=4, yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1}, xticklabels={}, ylabel={Intensity\\{}[--]}]
+        \addplot[black, line width=1pt, no marks, domain=-50:50, samples=201] {exp(-4*ln(2)*(x/13.9)^2)};
+    \end{axis}
+    \begin{axis}[impulsion, name=frequence, at={($(intensite.south west)+(0,-2.5mm)$)}, anchor=north west, ymin=0, ymax=0.8, ytick={0.2,0.4,0.6}, minor y tick num=1, yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1}, xticklabels={}, ylabel={Frequency\\$\nu_{inst}$ [PHz]}]
+        \addplot[black, line width=1pt, no marks, domain=-50:50, samples=2] {0.375+0.0325*x/pi};% nu_inst = nu_o - (dPhi/dt) / (2 pi)
+    \end{axis}
+    \begin{axis}[impulsion, at={($(frequence.south west)+(0,-2.5mm)$)}, anchor=north west, ymin=-40, ymax=5, ytick={-40,-20,0}, minor y tick num=3, xlabel={Time [fs]}, ylabel={Phase\\$\Phi$ [rad]}]
+        \addplot[black, line width=1pt, no marks, domain=-38:38, samples=77] {-0.0325*x^2};
+    \end{axis}
+    \node[anchor=south, align=center, font=\fontsize{10.95}{13.6}\selectfont] at (intensite.north) {3 fs, 800 nm input\\$\beta_2\cdot z=+14.7$ fs$^2$};
+    \path ([xshift=-1.85cm]intensite.west) ([xshift=.35cm]intensite.east);% même encombrement pour les huit graphes : cadres alignés
+\end{tikzpicture}

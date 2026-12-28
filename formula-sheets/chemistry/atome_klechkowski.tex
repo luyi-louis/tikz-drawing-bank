@@ -1,0 +1,55 @@
+% Règle de Klechkowski : ordre de remplissage des sous-couches ; bleu, même n + l ; orange, passage à la valeur suivante
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (-0.55,0.3) -- (4.6,0.3) node[below left] {$\ell$}; \draw[axe] (-0.55,0.3) -- (-0.55,6.15) node[left] {$n$};
+  \node[left] at (-0.55,0.78) {$1$};
+  \node[left] at (-0.55,1.56) {$2$};
+  \node[left] at (-0.55,2.34) {$3$};
+  \node[left] at (-0.55,3.12) {$4$};
+  \node[left] at (-0.55,3.90) {$5$};
+  \node[left] at (-0.55,4.68) {$6$};
+  \node[left] at (-0.55,5.46) {$7$};
+  \node[below] at (0.00,0.3) {$0$};
+  \node[below] at (1.28,0.3) {$1$};
+  \node[below] at (2.56,0.3) {$2$};
+  \node[below] at (3.84,0.3) {$3$};
+  \node[inner sep=2pt] (o1s) at (0.00,0.78) {$1s$};
+  \node[inner sep=2pt] (o2s) at (0.00,1.56) {$2s$};
+  \node[inner sep=2pt] (o2p) at (1.28,1.56) {$2p$};
+  \node[inner sep=2pt] (o3s) at (0.00,2.34) {$3s$};
+  \node[inner sep=2pt] (o3p) at (1.28,2.34) {$3p$};
+  \node[inner sep=2pt] (o4s) at (0.00,3.12) {$4s$};
+  \node[inner sep=2pt] (o3d) at (2.56,2.34) {$3d$};
+  \node[inner sep=2pt] (o4p) at (1.28,3.12) {$4p$};
+  \node[inner sep=2pt] (o5s) at (0.00,3.90) {$5s$};
+  \node[inner sep=2pt] (o4d) at (2.56,3.12) {$4d$};
+  \node[inner sep=2pt] (o5p) at (1.28,3.90) {$5p$};
+  \node[inner sep=2pt] (o6s) at (0.00,4.68) {$6s$};
+  \node[inner sep=2pt] (o4f) at (3.84,3.12) {$4f$};
+  \node[inner sep=2pt] (o5d) at (2.56,3.90) {$5d$};
+  \node[inner sep=2pt] (o6p) at (1.28,4.68) {$6p$};
+  \node[inner sep=2pt] (o7s) at (0.00,5.46) {$7s$};
+  \node[inner sep=2pt] (o5f) at (3.84,3.90) {$5f$};
+  \node[inner sep=2pt] (o6d) at (2.56,4.68) {$6d$};
+  \node[inner sep=2pt] (o7p) at (1.28,5.46) {$7p$};
+  \draw[thin, ->, dzDeux] (o1s) -- (o2s);
+  \draw[thin, ->, dzDeux] (o2s) -- (o2p);
+  \draw[thin, ->, dzUn] (o2p) -- (o3s);
+  \draw[thin, ->, dzDeux] (o3s) -- (o3p);
+  \draw[thin, ->, dzUn] (o3p) -- (o4s);
+  \draw[thin, ->, dzDeux] (o4s) -- (o3d);
+  \draw[thin, ->, dzUn] (o3d) -- (o4p);
+  \draw[thin, ->, dzUn] (o4p) -- (o5s);
+  \draw[thin, ->, dzDeux] (o5s) -- (o4d);
+  \draw[thin, ->, dzUn] (o4d) -- (o5p);
+  \draw[thin, ->, dzUn] (o5p) -- (o6s);
+  \draw[thin, ->, dzDeux] (o6s) -- (o4f);
+  \draw[thin, ->, dzUn] (o4f) -- (o5d);
+  \draw[thin, ->, dzUn] (o5d) -- (o6p);
+  \draw[thin, ->, dzUn] (o6p) -- (o7s);
+  \draw[thin, ->, dzDeux] (o7s) -- (o5f);
+  \draw[thin, ->, dzUn] (o5f) -- (o6d);
+  \draw[thin, ->, dzUn] (o6d) -- (o7p);
+\end{tikzpicture}

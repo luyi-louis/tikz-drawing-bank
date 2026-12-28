@@ -1,0 +1,17 @@
+% Résonance d'un oscillateur de Duffing, beta = 1, Q = 20, force 0,008 et 0,032 : courbe penchée, branche instable, sauts
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.8},
+    scale only axis, xlabel={$\omega/\omega_0$ [--]}, ylabel={Amplitude $A$ [--]}, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    width=6.80cm, height=4.20cm, xmin=0.8, xmax=1.3, ymin=0, ymax=1, xtick distance=0.1, ytick distance=0.2, minor x tick num=4, minor y tick num=4, legend pos=north west, legend style={font=\footnotesize}, xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}]
+    \addplot[dzTrois, dash pattern=on 2pt off 3pt, line width=1.2pt] coordinates {(0.1497,0.0082) (0.44543,0.0100) (0.64114,0.0136) (0.7698,0.0195) (0.81585,0.0237) (0.85212,0.0288) (0.88039,0.0348) (0.90333,0.0419) (0.92289,0.0509) (0.93947,0.0620) (0.9534,0.0751) (0.96595,0.0912) (0.9752,0.1062) (0.99414,0.1417) (1.0013,0.1531) (1.0069,0.1582) (1.0096,0.1585) (1.0125,0.1567) (1.0127,0.1564) (1.0177,0.1468) (1.0289,0.1125) (1.0362,0.0945) (1.0451,0.0784) (1.0557,0.0649) (1.0697,0.0527) (1.0869,0.0425) (1.1083,0.0342) (1.1335,0.0276) (1.1664,0.0219) (1.2062,0.0174) (1.3164,0.0109) (1.4811,0.0067) (1.7315,0.0040)}; \addlegendentry{force faible}
+    \addplot[dzUn, line width=1.2pt] coordinates {(0.058269,0.0321) (0.26974,0.0345) (0.45225,0.0402) (0.58899,0.0488) (0.64488,0.0545) (0.69275,0.0611) (0.73351,0.0685) (0.77031,0.0775) (0.80181,0.0877) (0.82936,0.0993) (0.85379,0.1128) (0.87603,0.1286) (0.89602,0.1468) (0.91472,0.1683) (0.91496,0.1686) (0.93256,0.1937) (0.94983,0.2233) (0.96772,0.2588) (0.98848,0.3049) (0.98861,0.3052) (1.0469,0.4414) (1.047,0.4417) (1.0756,0.5041) (1.0987,0.5495) (1.1073,0.5639) (1.1132,0.5717) (1.1166,0.5731) (1.1177,0.5687)}; \addlegendentry{force forte}
+    \addplot[dzUn, line width=1.2pt, forget plot] coordinates {(2.9998,0.0040) (2.3618,0.0070) (1.9464,0.0115) (1.6562,0.0183) (1.5435,0.0231) (1.4524,0.0288) (1.3768,0.0357) (1.3116,0.0443) (1.2594,0.0545) (1.2152,0.0670) (1.1794,0.0820) (1.1638,0.0906) (1.15,0.0999) (1.1376,0.1101) (1.1263,0.1214) (1.1163,0.1337) (1.1075,0.1471) (1.1073,0.1474) (1.1001,0.1612) (1.0939,0.1761) (1.0886,0.1922) (1.0844,0.2093) (1.0787,0.2472) (1.0768,0.2902)};
+    \addplot[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt] coordinates {(1.0768,0.2902) (1.0776,0.3216) (1.0802,0.3553) (1.0844,0.3912) (1.0905,0.4294) (1.0905,0.4297) (1.0988,0.4731) (1.1146,0.5475) (1.1177,0.5687)}; \addlegendentry{instable}
+    \draw[thick, black, -{Stealth[length=2.4mm, width=1.8mm]}] (axis cs:1.1177,0.5687) -- (axis cs:1.1177,0.1319); \draw[thick, black, -{Stealth[length=2.4mm, width=1.8mm]}] (axis cs:1.0768,0.2902) -- (axis cs:1.0768,0.5065);
+  \end{axis}
+\end{tikzpicture}

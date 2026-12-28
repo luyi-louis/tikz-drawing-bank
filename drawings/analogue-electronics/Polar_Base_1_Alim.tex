@@ -1,0 +1,13 @@
+% Polarisation par la base à une alimentation, transistor NPN
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw (0,0) node[npn, scale=1.3] (T) {};
+    \coordinate (h) at ($(T.C)+(0,2.2)$);
+    \draw (h) to[R, l=$R_C$] (T.C) (T.E) -- ++(0,-0.4) node[ground] {};
+    \draw (T.B) to[R, l=$R_B$] ++(-2.2,0) -- ++(-0.4,0) coordinate (b) -- (b |- h) -- (h);
+    \coordinate (a) at ($(b |- h)!0.5!(h)$);
+    \draw (a) to[european voltage source, name=G] ++(0,-1.8) node[ground] {};
+    \node[circ] at (a) {};
+    \draw[fleche tension] ($(G.center)+(0.55,-0.6)$) -- ($(G.center)+(0.55,0.6)$) node[midway, right] {$V_{CC}$};
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+% Asymptotes de f(x) = a x + b + c/(x-x0) : verticale x = x0, oblique y = a x + b ; a = 0,45, b = 0,2, c = 0,55, x0 = 0,7
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathdeclarefunction*{fasy}{1}{\pgfmathparse{0.45*#1+0.2+0.55/(#1-0.7)}}
+  \draw[axe] (-0.4,0) -- (4.7,0) node[below] {$x$}; \draw[axe] (0,-0.4) -- (0,3.7) node[left] {$y$};
+  \draw[rayon trois, dash pattern=on 7pt off 4pt] (0.7,-0.3) -- (0.7,3.5); \node[below left, inner sep=2pt] at (0.7,0) {$x_0$};
+  \draw[rayon deux, dash pattern=on 7pt off 4pt] (-0.4,{0.2-0.4*0.45}) -- (4.5,{0.2+4.5*0.45}) node[pos=0.82, below, sloped] {$y=a\,x+b$};
+  \draw[rayon] plot[domain=0.885:4.5, samples=90] (\x,{fasy(\x)}); \node[right, dzUn] at (1.05,3) {$y=f(x)$};
+  \draw[aide] (1.9,0) -- (1.9,{0.45*1.9+0.2}); \draw[thick, <->] (1.9,{0.45*1.9+0.2}) -- (1.9,{fasy(1.9)}); \node[right, inner sep=1.5pt] at (2.35,0.5) {$f(x)-(a\,x+b)$}; \node[below] at (1.9,0) {$x$};
+  \draw[fin] (1.9,{(0.45*1.9+0.2+fasy(1.9))/2}) -- (2.4,0.68);
+\end{tikzpicture}

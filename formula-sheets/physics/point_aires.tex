@@ -1,0 +1,10 @@
+% Loi des aires : e = 0,5 ; deux secteurs balayés en un huitième de période, bornes tirées de l'équation de Kepler, donc d'aires égales
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\a}{2.6}\pgfmathsetmacro{\e}{0.5}\pgfmathsetmacro{\b}{\a*sqrt(1-\e*\e)}\pgfmathsetmacro{\p}{41.472}\pgfmathsetmacro{\q}{164.942}
+  \begin{scope}[shift={(-\a*\e,0)}]
+    \draw[trait, fill=dzUn!25] (\a*\e,0) -- plot[domain=-\p:\p, samples=40] ({\a*cos(\x)},{\b*sin(\x)}) -- cycle; \draw[trait, fill=dzDeux!25] (\a*\e,0) -- plot[domain=\q:360-\q, samples=30] ({\a*cos(\x)},{\b*sin(\x)}) -- cycle; \draw[trait] (0,0) ellipse (\a cm and \b cm);
+    \draw[aide] (-\a,0) -- (\a,0); \node[dzUn] at (1.95,-0.35) {$\mathcal A$}; \node[dzDeux] at (-1.75,-0.24) {$\mathcal A$}; \fill (\a*\e,0) circle (2.4pt); \node[above left, inner sep=4pt] at (\a*\e,0.1) {$S$}; \draw[vecteur, dzUn] ({\a*cos(\p)},{\b*sin(\p)}) -- ++({-1.25*sin(\p)},{1.25*\b/\a*cos(\p)}) node[above, inner sep=2pt] {$\vv v$}; \draw[vecteur, dzDeux] ({\a*cos(360-\q)},{\b*sin(360-\q)}) -- ++({0.137},{-0.441}) node[below left, inner sep=2pt] {$\vv v$}; \Cote[below]{(0,-2.55)}{(\a,-2.55)}{$a$} \draw[aide] (0,0) -- (0,-2.6) (\a,0) -- (\a,-2.6);
+  \end{scope}
+\end{tikzpicture}

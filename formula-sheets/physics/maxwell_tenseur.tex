@@ -1,0 +1,6 @@
+% Tenseur de Maxwell : le long des lignes de champ une tension, en travers une pression, de même valeur u
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \foreach \y in {-1.05,-0.7,...,1.1} \draw[rayon, postaction={decorate, decoration={markings, mark=at position 0.93 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (-2.3,\y) -- (2.3,\y); \draw[trait, fill=dzMatiere, fill opacity=0.85] (-0.85,-0.55) rectangle (0.85,0.55); \draw[vecteur, dzTrois] (0.85,0.18) -- ++(0.85,0) node[above, pos=0.55, inner sep=2pt, fill=white] {$u$}; \draw[vecteur, dzTrois] (-0.85,0.18) -- ++(-0.85,0) node[above, pos=0.55, inner sep=2pt, fill=white] {$u$}; \foreach \x in {-0.45,0.45} {\draw[vecteur, dzDeux] (\x,1.4) -- (\x,0.58); \draw[vecteur, dzDeux] (\x,-1.4) -- (\x,-0.58);} \node[dzDeux, fill=white, inner sep=1pt] at (0,1.25) {$u$}; \node[dzDeux, fill=white, inner sep=1pt] at (0,-1.25) {$u$}; \node[dzUn, right] at (2.3,0) {$\vv{E}$ ou $\vv{B}$};
+\end{tikzpicture}

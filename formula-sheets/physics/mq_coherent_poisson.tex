@@ -1,0 +1,13 @@
+% Nombre de quanta mesuré dans un état cohérent de moyenne 4 : loi de Poisson
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=4.2cm, height=2.6cm, xmin=-0.7, xmax=12.7, ymin=0, ymax=0.25, xtick={0,2,...,12}, ytick={0,0.05,...,0.25}, minor y tick num=4, minor x tick num=1, xmajorgrids=false, xminorgrids=false, scaled y ticks=false, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=2}, xlabel={$n$ [--]}, ylabel={$\mathbb{P}(N=n)$ [--]}, ybar, bar width=5pt]
+    \addplot[draw=black, fill=dzUn!45] coordinates {(0,0.01832) (1,0.07326) (2,0.1465) (3,0.1954) (4,0.1954) (5,0.1563) (6,0.1042) (7,0.05954) (8,0.02977) (9,0.01323) (10,0.005292) (11,0.001925) (12,0.0006415)};
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,15 @@
+% Diagramme solide-liquide cuivre-nickel, miscibilité totale, deux solutions idéales : liquidus et solidus
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=6.47cm, height=4.00cm, xmin=0, xmax=1, xtick={0,0.2,...,1.01}, minor x tick num=3, ymin=1300, ymax=1800, ytick={1300,1400,...,1800}, minor y tick num=4, xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={Fraction molaire en nickel [--]}, ylabel={Température $T$ [K]}, legend pos=north west]
+    \addplot[dzUn, line width=1.2pt] coordinates {(0,1357.8) (0.020479,1367.1) (0.04121,1376.3) (0.062189,1385.6) (0.083417,1394.8) (0.10489,1404.1) (0.12661,1413.3) (0.14857,1422.6) (0.17077,1431.8) (0.19321,1441.1) (0.21589,1450.3) (0.23881,1459.6) (0.26196,1468.9) (0.28534,1478.1) (0.30896,1487.4) (0.3328,1496.6) (0.35688,1505.9) (0.38118,1515.1) (0.40571,1524.4) (0.43047,1533.6) (0.45544,1542.9) (0.48064,1552.2) (0.50606,1561.4) (0.5317,1570.7) (0.55756,1579.9) (0.58364,1589.2) (0.60993,1598.4) (0.63643,1607.7) (0.66315,1616.9) (0.69008,1626.2) (0.71722,1635.5) (0.74458,1644.7) (0.77214,1654) (0.7999,1663.2) (0.82788,1672.5) (0.85606,1681.7) (0.88444,1691) (0.91303,1700.2) (0.94182,1709.5) (0.97081,1718.7) (1,1728)}; \addlegendentry{liquidus}
+    \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt] coordinates {(0,1357.8) (0.028237,1367.1) (0.056236,1376.3) (0.084004,1385.6) (0.11155,1394.8) (0.13888,1404.1) (0.166,1413.3) (0.19291,1422.6) (0.21964,1431.8) (0.24617,1441.1) (0.27251,1450.3) (0.29868,1459.6) (0.32468,1468.9) (0.3505,1478.1) (0.37617,1487.4) (0.40167,1496.6) (0.42703,1505.9) (0.45224,1515.1) (0.4773,1524.4) (0.50223,1533.6) (0.52702,1542.9) (0.55167,1552.2) (0.57621,1561.4) (0.60062,1570.7) (0.62491,1579.9) (0.64908,1589.2) (0.67315,1598.4) (0.6971,1607.7) (0.72095,1616.9) (0.7447,1626.2) (0.76835,1635.5) (0.7919,1644.7) (0.81536,1654) (0.83872,1663.2) (0.86201,1672.5) (0.8852,1681.7) (0.90832,1691) (0.93135,1700.2) (0.95431,1709.5) (0.97719,1718.7) (1,1728)}; \addlegendentry{solidus}
+    \node[fill=white, inner sep=1pt] at (axis cs:0.78,1370) {solide}; \node[fill=white, inner sep=1pt] at (axis cs:0.25,1580) {liquide};
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,33 @@
+% Lois binomiale, géométrique et de Poisson : P(X=k), bâtons légèrement décalés pour la lecture
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.8, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.6},
+    trig format plots=rad, scale only axis, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, at={(0cm,0cm)}, width=3.7cm, height=3.6cm, xmin=-1, xmax=21, ymin=0, ymax=0.4, xtick distance=5, ytick distance=0.1, minor x tick num=4, minor y tick num=4, legend pos=north east, title={Binomiale, $n=20$}, title style={font=\small, yshift=-2mm}, xlabel={$k$ [--]}, ylabel={$\mathbb{P}(X=k)$ [--]}]
+    \addplot[ycomb, dzUn, line width=0.9pt, mark=*, mark size=1.2pt] coordinates {(-0.15,0.1216) (0.85,0.2702) (1.85,0.2852) (2.85,0.1901) (3.85,0.08978) (4.85,0.03192) (5.85,0.008867) (6.85,0.00197) (7.85,0.0003558) (8.85,5.271e-05) (9.85,6.442e-06) (10.85,6.507e-07) (11.85,5.423e-08) (12.85,3.708e-09) (13.85,2.06e-10) (14.85,9.155e-12) (15.85,3.179e-13) (16.85,8.311e-15) (17.85,1.539e-16) (18.85,1.8e-18) (19.85,1e-20)}; \addlegendentry{$p=0{,}1$}
+    \addplot[ycomb, dzDeux, line width=0.9pt, mark=square*, mark size=1.2pt] coordinates {(0.15,9.537e-07) (1.15,1.907e-05) (2.15,0.0001812) (3.15,0.001087) (4.15,0.004621) (5.15,0.01479) (6.15,0.03696) (7.15,0.07393) (8.15,0.1201) (9.15,0.1602) (10.15,0.1762) (11.15,0.1602) (12.15,0.1201) (13.15,0.07393) (14.15,0.03696) (15.15,0.01479) (16.15,0.004621) (17.15,0.001087) (18.15,0.0001812) (19.15,1.907e-05) (20.15,9.537e-07)}; \addlegendentry{$p=0{,}5$}
+  \end{axis}
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.8, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.6},
+    trig format plots=rad, scale only axis, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, at={(4.7cm,0cm)}, width=3.7cm, height=3.6cm, xmin=0, xmax=13, ymin=0, ymax=0.6, xtick distance=2, ytick distance=0.2, minor x tick num=1, minor y tick num=3, legend pos=north east, title={Géométrique}, title style={font=\small, yshift=-2mm}, xlabel={$k$ [--]}]
+    \addplot[ycomb, dzUn, line width=0.9pt, mark=*, mark size=1.2pt] coordinates {(0.875,0.5) (1.875,0.25) (2.875,0.125) (3.875,0.0625) (4.875,0.03125) (5.875,0.01562) (6.875,0.007812) (7.875,0.003906) (8.875,0.001953) (9.875,0.0009766) (10.88,0.0004883) (11.88,0.0002441)}; \addlegendentry{$p=0{,}5$}
+    \addplot[ycomb, dzDeux, line width=0.9pt, mark=square*, mark size=1.2pt] coordinates {(1.125,0.2) (2.125,0.16) (3.125,0.128) (4.125,0.1024) (5.125,0.08192) (6.125,0.06554) (7.125,0.05243) (8.125,0.04194) (9.125,0.03355) (10.12,0.02684) (11.12,0.02147) (12.12,0.01718)}; \addlegendentry{$p=0{,}2$}
+  \end{axis}
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.8, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.6},
+    trig format plots=rad, scale only axis, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, at={(9.4cm,0cm)}, width=3.7cm, height=3.6cm, xmin=-1, xmax=16, ymin=0, ymax=0.4, xtick distance=5, ytick distance=0.1, minor x tick num=4, minor y tick num=4, legend pos=north east, title={Poisson}, title style={font=\small, yshift=-2mm}, xlabel={$k$ [--]}]
+    \addplot[ycomb, dzUn, line width=0.9pt, mark=*, mark size=1.2pt] coordinates {(-0.25,0.3679) (0.75,0.3679) (1.75,0.1839) (2.75,0.06131) (3.75,0.01533) (4.75,0.003066) (5.75,0.0005109) (6.75,7.299e-05) (7.75,9.124e-06) (8.75,1.014e-06) (9.75,1.014e-07) (10.75,9.216e-09) (11.75,7.68e-10) (12.75,5.908e-11) (13.75,4.22e-12) (14.75,2.813e-13)}; \addlegendentry{$\lambda=1$}
+    \addplot[ycomb, dzDeux, line width=0.9pt, mark=square*, mark size=1.2pt] coordinates {(0,0.01832) (1,0.07326) (2,0.1465) (3,0.1954) (4,0.1954) (5,0.1563) (6,0.1042) (7,0.05954) (8,0.02977) (9,0.01323) (10,0.005292) (11,0.001925) (12,0.0006415) (13,0.0001974) (14,5.64e-05) (15,1.504e-05)}; \addlegendentry{$\lambda=4$}
+    \addplot[ycomb, dzTrois, line width=0.9pt, mark=triangle*, mark size=1.2pt] coordinates {(0.25,0.0001234) (1.25,0.001111) (2.25,0.004998) (3.25,0.01499) (4.25,0.03374) (5.25,0.06073) (6.25,0.09109) (7.25,0.1171) (8.25,0.1318) (9.25,0.1318) (10.25,0.1186) (11.25,0.09702) (12.25,0.07277) (13.25,0.05038) (14.25,0.03238) (15.25,0.01943)}; \addlegendentry{$\lambda=9$}
+  \end{axis}
+\end{tikzpicture}

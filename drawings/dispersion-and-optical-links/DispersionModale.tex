@@ -1,0 +1,15 @@
+% Gain |H(omega)| d'une fibre multimode : N modes de même poids, régulièrement espacés de Delta tau ; |H| = |sin(N x / 2) / (N sin(x / 2))|, x = omega Delta tau
+% Copyright 2020-2026 ℓouis ; recalculé et refait en TikZ avec Claude (Opus 5.6), 2026-12-28 (figure d'après C. Peucheret, ENSSAT)
+% SPDX-License-Identifier: Apache-2.0
+\tikzset{every picture/.style={}}% sans l'agrandissement de 1,2 du chapitre 3
+\begin{tikzpicture}[dessin, declare function={module(\n,\x) = max(1e-6, abs(sin(deg(\n*\x/2))/(\n*sin(deg(\x/2))))); serre(\n,\u) = \u-sin(deg(\n*\u))/\n;}]
+    % zéros exacts en 2 k pi / N : la courbe y descend sans limite, le cadre s'arrête à 1e-4 ; x = u - sin(N u) / N y resserre les points
+    \begin{semilogyaxis}[graphetechnique, width=12cm, height=8cm, xmin=0, xmax=5, ymin=1e-4, ymax=10, xtick distance=1, minor x tick num=4,
+        ytick={1e-4,1e-3,1e-2,1e-1,1,10}, xlabel={Pulsation $\omega\cdot\Delta\tau$ [rad]}, ylabel={Gain $\left|H(\omega)\right|$ [--]},
+        no marks, restrict y to domain=-20:20, legend columns=4, legend pos=north west]
+        \addplot[black, line width=1.2pt, domain=0:5, samples=2] {1}; \addlegendentry{1 mode}
+        \addplot[courbea, domain=0.25:5.3, samples=401, variable=\u] ({serre(2,\u)},{module(2,serre(2,\u))}); \addlegendentry{2 modes}
+        \addplot[courbeb, domain=0.19:5.3, samples=401, variable=\u] ({serre(3,\u)},{module(3,serre(3,\u))}); \addlegendentry{3 modes}
+        \addplot[courbec, domain=0.155:5.3, samples=401, variable=\u] ({serre(4,\u)},{module(4,serre(4,\u))}); \addlegendentry{4 modes}
+    \end{semilogyaxis}
+\end{tikzpicture}

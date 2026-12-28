@@ -1,0 +1,9 @@
+% Appuis plans : appui simple, articulation, encastrement et ce que chacun transmet
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{scope} \draw[line width=2.4pt, black!65] (0,0) -- (1.8,0); \draw[trait, fill=white] (0.900,-0.156) circle (0.156); \draw[thin] (0.576,-0.312) -- (1.224,-0.312); \Hachures[1.4mm]{(0.576,-0.312)}{(1.224,-0.312)} \draw[vecteur, dzTrois] (0.9,0) -- (0.9,0.95) node[right, inner sep=3pt] {$Y$}; \node[align=center] at (0.9,-1.0) {appui simple}; \end{scope}
+  \begin{scope}[xshift=3.6cm] \draw[line width=2.4pt, black!65] (0,0) -- (1.8,0); \draw[trait, fill=white] (0.900,0.000) -- (0.696,-0.336) -- (1.104,-0.336) -- cycle; \draw[thin] (0.576,-0.336) -- (1.224,-0.336); \Hachures[1.4mm]{(0.576,-0.336)}{(1.224,-0.336)} \draw[vecteur, dzTrois] (0.9,0) -- (0.9,0.95) node[right, inner sep=3pt] {$Y$}; \draw[vecteur, dzTrois] (0.9,0) -- (1.75,0) node[above, inner sep=3pt] {$X$}; \node[align=center] at (0.9,-1.0) {articulation}; \end{scope}
+  \begin{scope}[xshift=7.6cm] \draw[line width=2.4pt, black!65] (0,0) -- (1.8,0); \draw[thin, decorate, decoration={border, segment length=1.5mm, amplitude=1.7mm, angle=-50}] (0.000,0.500) -- (0.000,-0.500); \draw[trait] (0.000,0.500) -- (0.000,-0.500); \draw[vecteur, dzTrois] (0,0) -- (0,0.95) node[right, inner sep=3pt] {$Y$}; \draw[vecteur, dzTrois] (0,0) -- (0.9,0) node[above, inner sep=3pt] {$X$}; \draw[vecteur, dzUn] (-0.35,-0.55) arc[start angle=230, end angle=325, radius=0.55] node[right, inner sep=2pt] {$M$}; \node[align=center] at (0.9,-1.0) {encastrement}; \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,9 @@
+% Tube de Venturi : même altitude, la vitesse augmente et la pression baisse au col
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \def\ra#1{(0.36+0.17*(1-tanh(2.6*(#1-1.75)))+0.17*(1+tanh(2.0*(#1-3.75))))}
+  \fill[dzUn!14] plot[domain=0:5.3, samples=80] (\x,{\ra{\x}}) -- plot[domain=5.3:0, samples=80] (\x,{-\ra{\x}}) -- cycle; \foreach \x/\y in {0.7/2.35, 2.75/1.35} {\fill[dzUn!14] (\x-0.1,{\ra{\x}-0.05}) rectangle (\x+0.1,\y); \draw[trait] (\x-0.1,{\ra{\x}}) -- (\x-0.1,2.75) (\x+0.1,{\ra{\x}}) -- (\x+0.1,2.75); \draw[rayon] (\x-0.1,\y) -- (\x+0.1,\y);}
+  \draw[trait] plot[domain=0:5.3, samples=80] (\x,{-\ra{\x}}) plot[domain=0:0.6, samples=6] (\x,{\ra{\x}}) plot[domain=0.8:2.65, samples=40] (\x,{\ra{\x}}) plot[domain=2.85:5.3, samples=50] (\x,{\ra{\x}}); \draw[aide] (0.8,2.35) -- (3.7,2.35) (2.85,1.35) -- (3.7,1.35); \Cote[right]{(3.55,1.35)}{(3.55,2.35)}{$\frac{p_1-p_2}{\rho g}$}
+  \draw[vecteur, dzTrois] (0.35,0) -- ++(0.55,0) node[right, inner sep=2pt] {$\vv{v_1}$}; \draw[vecteur, dzTrois] (2.35,0) -- ++(1.05,0) node[right, inner sep=2pt] {$\vv{v_2}$}; \node[below, inner sep=2pt] at (0.7,-0.75) {$S_1$}; \node[below, inner sep=2pt] at (2.75,-0.42) {$S_2$};
+\end{tikzpicture}

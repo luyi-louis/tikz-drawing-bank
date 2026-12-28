@@ -1,0 +1,12 @@
+% Coin d'air du Michelson : miroirs inclinés de alpha = 16 degrés, rayon réfléchi tourné de 2 alpha, épaisseur e(M) = alpha x
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\a}{16}\pgfmathsetmacro{\b}{64}\pgfmathsetmacro{\x}{2.75}
+  \coordinate (O) at (0,0); \coordinate (M) at (\x,0); \coordinate (N1) at (\a:5); \coordinate (Mb) at ($(M)+(\b:5)$); \coordinate (N) at (intersection of O--N1 and M--Mb);
+  \Miroir{(\a:4.7)}{(0,0)} \draw[very thick] (0,0) -- (4.8,0);
+  \draw[rayon, fleche] ($(M)+(180+\b:1.9)$) -- (M); \draw[rayon trois, fleche=0.7] (M) -- ++(-\b:1.9); \draw[rayon, fleche] (M) -- (N); \draw[rayon, fleche=0.75] (N) -- ++(2*\a-\b:2.3);
+  \draw[thin] (0:1.1) arc[start angle=0, end angle=\a, radius=1.1]; \node at (\a/2:1.33) {$\alpha$};
+  \draw[cote] (\x-0.12,0) -- ({\x-0.12},{(\x-0.12)*tan(\a)}); \node[anchor=east, inner sep=1pt] at (\x-0.17,0.22) {$e(M)$}; \node[below left=0pt and 1pt] at (M) {$M$}; \node[below] at (0,0) {arête};
+  \draw[cote] (0,-1.75) -- (\x,-1.75) node[midway, below] {$x$}; \draw[aide] (0,-0.5) -- (0,-1.75) (M) -- (\x,-1.75);
+\end{tikzpicture}

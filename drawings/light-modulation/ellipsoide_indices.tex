@@ -1,0 +1,41 @@
+% Ellipsoïde des indices : section par le plan normal à la direction de propagation u, demi-axes D' et D''
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % projection orthogonale : vue d'azimut \az et d'élévation \el ; unité 1,75 cm
+    \pgfmathsetmacro\az{20}\pgfmathsetmacro\el{18}\pgfmathsetmacro\U{1.75}
+    \pgfmathsetmacro\rx{-\U*sin(\az)}\pgfmathsetmacro\ry{\U*cos(\az)}
+    \pgfmathsetmacro\wx{-\U*sin(\el)*cos(\az)}\pgfmathsetmacro\wy{-\U*sin(\el)*sin(\az)}\pgfmathsetmacro\wz{\U*cos(\el)}
+    \begin{scope}[x={(\rx cm,\wx cm)}, y={(\ry cm,\wy cm)}, z={(0cm,\wz cm)}]
+    \pgfmathsetmacro\nx{1}\pgfmathsetmacro\ny{1.3}\pgfmathsetmacro\nz{2}
+    % direction u unitaire, puis les deux indices n vus par l'onde (équation de Fresnel) et les vecteurs D associés, de composantes ni^2 ui/(n^2-ni^2)
+    \pgfmathsetmacro\N{sqrt(0.8^2+0.3^2+0.7^2)}\pgfmathsetmacro\ux{0.8/\N}\pgfmathsetmacro\uy{-0.3/\N}\pgfmathsetmacro\uz{0.7/\N}
+    \pgfmathsetmacro\A{(\nx*\ux)^2+(\ny*\uy)^2+(\nz*\uz)^2}
+    \pgfmathsetmacro\B{(\ny^2+\nz^2)*(\nx*\ux)^2+(\nx^2+\nz^2)*(\ny*\uy)^2+(\nx^2+\ny^2)*(\nz*\uz)^2}
+    \pgfmathsetmacro\R{sqrt(\B^2-4*\A*(\nx*\ny*\nz)^2)}
+    \pgfmathsetmacro\na{sqrt((\B+\R)/2/\A)}\pgfmathsetmacro\nb{sqrt((\B-\R)/2/\A)}
+    \foreach \n/\i in {\na/a,\nb/b} {
+        \pgfmathsetmacro\dx{\nx^2*\ux/(\n^2-\nx^2)}\pgfmathsetmacro\dy{\ny^2*\uy/(\n^2-\ny^2)}\pgfmathsetmacro\dz{\nz^2*\uz/(\n^2-\nz^2)}
+        \pgfmathsetmacro\k{(\dy<0?-1:1)*\n/sqrt(\dx*\dx+\dy*\dy+\dz*\dz)}
+        \pgfmathparse{\dx*\k}\expandafter\xdef\csname X\i\endcsname{\pgfmathresult}
+        \pgfmathparse{\dy*\k}\expandafter\xdef\csname Y\i\endcsname{\pgfmathresult}
+        \pgfmathparse{\dz*\k}\expandafter\xdef\csname Z\i\endcsname{\pgfmathresult}}
+    % contour apparent : ellipse de matrice M diag(ni^2) M^T
+    \pgfmathsetmacro\Sa{sqrt((\rx*\nx)^2+(\ry*\ny)^2)}
+    \pgfmathsetmacro\Sb{(\rx*\wx*\nx^2+\ry*\wy*\ny^2)/\Sa}
+    \pgfmathsetmacro\Sc{sqrt((\wx*\nx)^2+(\wy*\ny)^2+(\wz*\nz)^2-\Sb*\Sb)}
+    \fill[dzMatiereDeux] plot[domain=0:360, samples=121, variable=\t] ({\Xa*cos(\t)+\Xb*sin(\t)},{\Ya*cos(\t)+\Yb*sin(\t)},{\Za*cos(\t)+\Zb*sin(\t)}) -- cycle;
+    % axes propres : tiretés dans l'ellipsoïde, pleins au-dehors
+    \draw[aide] (-\nx,0,0) -- (\nx,0,0) (0,-\ny,0) -- (0,\ny,0) (0,0,-\nz) -- (0,0,\nz);
+    \draw[axe] (\nx,0,0) -- (1.9,0,0) node[left] {$x$}; \draw[axe] (0,\ny,0) -- (0,1.75,0) node[right] {$y$}; \draw[axe] (0,0,\nz) -- (0,0,2.4) node[right] {$z$};
+    \draw[fin] plot[domain=0:360, samples=121, variable=\t] ({\nx*cos(\t)},{\ny*sin(\t)},0) -- cycle;
+    \draw[trait, x=1cm, y={(0cm,1cm)}] plot[domain=0:360, samples=121, variable=\t] ({\Sa*cos(\t)},{\Sb*cos(\t)+\Sc*sin(\t)}) -- cycle;
+    \draw[rayon trois] plot[domain=0:360, samples=121, variable=\t] ({\Xa*cos(\t)+\Xb*sin(\t)},{\Ya*cos(\t)+\Yb*sin(\t)},{\Za*cos(\t)+\Zb*sin(\t)}) -- cycle;
+    \draw[aide, black] (0,0,0) -- (-\Xa,-\Ya,-\Za);
+    \draw[vecteur] (0,0,0) -- (1.5*\ux,1.5*\uy,1.5*\uz) node[above] {$\hat{u}$};
+    \draw[vecteur, dzUn] (0,0,0) -- (\Xa,\Ya,\Za) node[right=4pt] {$\vec{\mathcal{D}}'$};
+    \draw[vecteur, dzDeux] (0,0,0) -- (\Xb,\Yb,\Zb) node[below right=-2pt and -1pt] {$\vec{\mathcal{D}}''$};
+    \node[point] at (0,0,0) {}; \path (0,0,0) ++(197:0.5cm) node {$O$};
+    \node at (0,0.45,-1.45) {$(\mathcal{E})$};
+    \end{scope}
+\end{tikzpicture}

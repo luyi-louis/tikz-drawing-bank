@@ -1,0 +1,8 @@
+% Projeté orthogonal H et symétrique M' du point M sur la droite (AB)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \coordinate (A) at (0,0); \coordinate (B) at (20:2.6); \coordinate (M) at (62:2.5); \coordinate (H) at ($(A)!(M)!(B)$); \coordinate (N) at ($(M)!2!(H)$);
+  \draw[trait] (20:-0.6) -- (20:4); \draw[rayon] (A) -- (M); \draw[rayon deux] (M) -- (N); \draw[thin] ($(H)!0.17cm!(B)$) -- ($($(H)!0.17cm!(B)$)+($(H)!0.17cm!(M)$)-(H)$) -- ($(H)!0.17cm!(M)$);
+  \foreach \p in {A,B,M,H,N} {\node[point] at (\p) {};} \node[below] at (A) {$A$}; \node[below right, inner sep=2pt] at (B) {$B$}; \node[above] at (M) {$M$}; \node[below right, inner sep=3pt] at (H) {$H$}; \node[below] at (N) {$M'$};
+\end{tikzpicture}

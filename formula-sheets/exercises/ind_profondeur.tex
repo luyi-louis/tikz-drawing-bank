@@ -1,0 +1,17 @@
+% Colonne de liquide
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzUn!25] (-1.4,0) rectangle (1.4,2);
+  \draw[thin] (-1.4,2) -- (1.4,2);
+  \draw[trait] (-1.4,2.4) -- (-1.4,0) -- (1.4,0) -- (1.4,2.4);
+  \node[above, inner sep=2pt] at (0.000,2.050) {$p_0$};
+  \node[inner sep=2pt] at (-0.750,1.600) {$\rho$};
+  \node[point] at (.3,.6) {};
+  \node[below right, inner sep=2pt] at (0.300,0.600) {$p$};
+  \draw[aide] (-0.100,0.600) -- (0.300,0.600);
+  \draw[cote] (0.000,0.600) -- (0.000,2.000) node[midway, left, inner sep=2pt] {$h$};
+  \draw[axe] (1.9,0) -- (1.9,2.5) node[right, inner sep=3pt] {$z$};
+  \draw[vecteur, dzTrois] (2.6,1.6) -- (2.6,.9) node[right, midway] {$\vec g$};
+\end{tikzpicture}

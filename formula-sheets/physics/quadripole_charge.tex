@@ -1,0 +1,10 @@
+% Quadripôle entre une source d'impédance interne Zg et une charge Zc
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw (0,0) to[european voltage source] (0,1.4) to[R, l=$Z_g$] (1.6,1.4) -- (1.9,1.4) (0,0) -- (1.9,0) (3.3,1.4) -- (4.3,1.4) to[R, l=$Z_c$] (4.3,0) -- (3.3,0); \draw[thick, fill=gray!15] (1.9,-0.2) rectangle (3.3,1.6); \node at (2.6,0.7) {$A\ \ B$}; \node at (2.6,0.3) {$C\ \ D$}; \draw[fleche tension] (-0.45,0.3) -- (-0.45,1.1) node[midway, left] {$e$};
+  \draw[thick, ->, dzTrois] (1.5,0.5) -- (1.85,0.5); \node[dzTrois, left, inner sep=1pt] at (1.5,0.5) {$Z_e$}; \draw[thick, ->, dzTrois] (3.75,0.5) -- (3.35,0.5); \node[dzTrois, below, inner sep=3pt] at (3.65,0.5) {$Z_s$}; \draw[fleche tension] (5.05,0.1) -- (5.05,1.3) node[midway, right] {$v_2$};
+\end{tikzpicture}

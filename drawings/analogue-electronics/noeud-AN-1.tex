@@ -1,0 +1,12 @@
+% Pont diviseur de courant au nœud A(N-1) : le reste du réseau, à droite, vaut 2R
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw (0,-2.4) node[ground] {} to[european voltage source] (0,0) -- (0.7,0) to[R, l=$R$] (2.3,0) -- (2.6,0) coordinate (A) -- (2.8,0) to[R, l=$2R$] (4.4,0) -- (5.2,0) -- ++(0,-0.4) node[ground] {};
+    \draw (A) to[R, l_=$2R$] ++(0,-1.6) -- ++(0,-0.8) node[ground] {};
+    \node[circ] at (A) {}; \node[above] at (A) {$A_{N-1}$};
+    \draw[fleche courant] (0.1,0) -- (0.8,0) node[midway, above] {$i_{REF}$};
+    \draw[fleche courant] (4.3,0) -- (5,0) node[midway, above] {$i^{'}_{N-1}$};
+    \draw[fleche courant] ($(A)+(0,-1.45)$) -- ($(A)+(0,-2.15)$) node[midway, right] {$i_{N-1}$};
+    \draw[fleche tension] (-0.6,-1.9) -- (-0.6,-0.5) node[midway, left] {$V_{REF}$};
+\end{tikzpicture}

@@ -1,0 +1,21 @@
+% Forme linéaire phi : ses hyperplans de niveau sont orthogonaux au vecteur a et espacés de 1/norme de a ; x dans l'hyperplan phi = 1
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \filldraw[thin, fill=dzMatiere, fill opacity=1] (-0.982,0.841) -- (-2.282,-0.075) -- (0.982,-0.841) -- (2.282,0.075) -- cycle;
+  \node[right, inner sep=5pt] at (2.282,0.075) {$\varphi=0$};
+  \draw[very thick, dzUn] (0.000,0.000) -- (0.000,1.128);
+  \draw[very thick] (0.000,0.000) -- (0.723,0.624);
+  \node[point] at (0.000,0.000) {};
+  \node[left, inner sep=4pt] at (0.000,0.000) {$0_E$};
+  \filldraw[thin, fill=dzMatiere, fill opacity=0.72] (-0.982,1.969) -- (-2.282,1.054) -- (0.982,0.287) -- (2.282,1.203) -- cycle;
+  \node[right, inner sep=5pt] at (2.282,1.203) {$\varphi=1$};
+  \draw[aide] (0.000,1.128) -- (0.777,0.671);
+  \draw[thin] (0.000,1.306) -- (0.111,1.241) -- (0.111,1.063);
+  \draw[vecteur] (0.715,0.617) -- (0.777,0.671) node[right, inner sep=3pt] {$x$};
+  \draw[very thick, dzUn] (0.000,1.128) -- (0.000,2.256);
+  \filldraw[thin, fill=dzMatiere, fill opacity=0.72] (-0.982,3.098) -- (-2.282,2.182) -- (0.982,1.415) -- (2.282,2.331) -- cycle;
+  \node[right, inner sep=5pt] at (2.282,2.331) {$\varphi=2$};
+  \draw[vecteur, dzUn] (0.000,2.256) -- (0.000,3.385) node[left, inner sep=3pt] {$a$};
+  \draw[cote, dzTrois] (-2.282,-0.075) -- (-2.282,1.054) node[midway, left, inner sep=3pt] {$\frac{1}{\lVert a\rVert}$};
+\end{tikzpicture}

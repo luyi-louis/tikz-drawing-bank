@@ -1,0 +1,9 @@
+% Aimant qui tombe dans un tube conducteur : courants induits de sens opposés au-dessus et au-dessous, force vers le haut
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \fill[dzMatiereDeux] (-1.05,-2.1) rectangle (-0.85,2.1) (0.85,-2.1) rectangle (1.05,2.1); \draw[trait] (-1.05,-2.1) -- (-1.05,2.1) (-0.85,-2.1) -- (-0.85,2.1) (0.85,-2.1) -- (0.85,2.1) (1.05,-2.1) -- (1.05,2.1);
+  \draw[thick, dzDeux, postaction={decorate, decoration={markings, mark=at position 0.76 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (0,1.35) ellipse[x radius=0.85, y radius=0.24]; \draw[thick, dzDeux, postaction={decorate, decoration={markings, mark=at position 0.74 with {\arrowreversed{Stealth[length=2.4mm, width=1.8mm]}}}}] (0,-1.35) ellipse[x radius=0.85, y radius=0.24]; \node[dzDeux, right] at (1.1,1.35) {$i$}; \node[dzDeux, right] at (1.1,-1.35) {$i$};
+  \draw[trait, fill=white] (-0.35,0) rectangle (0.35,0.5); \draw[trait, fill=dzMatiereDeux] (-0.35,-0.5) rectangle (0.35,0); \node at (0,0.25) {N}; \node at (0,-0.25) {S};
+  \draw[vecteur, dzTrois] (0,0.5) -- (0,1.02) node[pos=0.45, right, inner sep=2pt] {$\vv{F}$}; \draw[vecteur] (0,-0.5) -- (0,-1.02) node[pos=0.45, right, inner sep=2pt] {$M\vv{g}$}; \draw[vecteur] (1.55,0.45) -- (1.55,-0.45) node[midway, right] {$\vv{v}$}; \draw[vecteur, dzUn] (-1.45,-0.35) -- (-1.45,0.45) node[midway, left] {$\vv{m}$}; \draw[aide] (0,-1.7) -- (0,-2.35); \draw[cote] (0,-2.3) -- (0.85,-2.3) node[midway, below, inner sep=2pt] {$a$}; \draw[thin] (1.05,1.9) -- (1.4,2.1) node[right, inner sep=1pt] {$e$, $\gamma$};
+\end{tikzpicture}

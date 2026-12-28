@@ -1,0 +1,7 @@
+% Écoulement dans un coin : lignes de courant 2xy = cte et équipotentielles x^2 - y^2 = cte, perpendiculaires
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\begin{scope}\clip (0,0) rectangle (3.7,3.7); \foreach \c in {0.5,1.5,3,5,7.5,10.5} {\draw[rayon, fleche=0.7] plot[domain={\c/7.4}:3.7, samples=60] ({\x},{\c/(2*\x)});} \foreach \c in {0.5,2,4.5,8} {\draw[rayon deux, thin, dashed] plot[domain=0:3.7, samples=40] ({sqrt(\c+\x*\x)},\x); \draw[rayon deux, thin, dashed] plot[domain=0:3.7, samples=40] (\x,{sqrt(\c+\x*\x)});} \draw[rayon deux, thin, dashed] (0,0) -- (3.7,3.7);\end{scope}
+  \draw[trait] (0,3.7) -- (0,0) -- (3.7,0); \Hachures{(0,3.7)}{(0,0)} \Hachures{(0,0)}{(3.7,0)} \node[dzUn, right, inner sep=3pt] at (3.7,1.0) {$\psi=\text{cte}$}; \node[dzDeux, right, inner sep=3pt] at (3.7,3.0) {$\phi=\text{cte}$};
+\end{tikzpicture}

@@ -1,0 +1,16 @@
+% Écart quadratique relatif entre une fonction et sa somme partielle sur les polynômes de Legendre, selon le degré N : signe de x, valeur absolue de x, exponentielle, sur [-1 ; 1]
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.8},
+    scale only axis, xlabel={Degré $N$ [--]}, ylabel={Écart relatif [--]}, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    width=5.82cm, height=3.60cm, xmin=0, xmax=20, ymin=1e-8, ymax=1.5, xtick distance=5, ytick distance=1, minor x tick num=4, minor y tick num=4, at={(0cm,0cm)}, legend style={at={(0.97,0.03)}, anchor=south east}, ymode=log, ytick distance=100, ytick={1,1e-2,1e-4,1e-6,1e-8}, yminorticks=true]
+    \addplot[dzUn, line width=1.2pt, mark=*, mark size=1.4pt] coordinates {(1,0.500000) (3,0.375000) (5,0.312500) (7,0.273438) (9,0.246094) (11,0.225586) (13,0.209473) (15,0.196381) (17,0.185471) (19,0.176197)};
+    \addplot[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt, mark=square*, mark size=1.3pt, mark options={solid}] coordinates {(0,0.500000) (2,0.125000) (4,0.062500) (6,0.039063) (8,0.027344) (10,0.020508) (12,0.016113) (14,0.013092) (16,0.010910) (18,0.009274) (20,0.008009)};
+    \addplot[dzTrois, dash pattern=on 2pt off 3pt, line width=1.2pt, mark=triangle*, mark size=1.7pt, mark options={solid}] coordinates {(0,0.488268209) (1,0.120488670) (2,0.019929770) (3,0.002479012) (4,0.000247052) (5,0.000020536) (6,0.000001464) (7,0.000000091) (8,0.000000005)};
+    \legend{{$\operatorname{sgn}x$, saut},{$\abs{x}$, pointe},{$\e^{x}$, lisse}}
+  \end{axis}
+\end{tikzpicture}

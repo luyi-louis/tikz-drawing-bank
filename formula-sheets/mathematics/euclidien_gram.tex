@@ -1,0 +1,14 @@
+% Volume bâti sur u1, u2, x : aire de la base fois distance de x à F = Vect(u1, u2)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \filldraw[thin, fill=dzMatiere] (0.000,0.000) -- (-0.668,-0.636) -- (1.445,-1.068) -- (2.113,-0.433) -- cycle;
+  \draw[thin, dzAide] (0.465,1.210) -- (-0.203,0.575) -- (1.910,0.142) -- (2.579,0.778) -- (0.465,1.210) (-0.668,-0.636) -- (-0.203,0.575) (1.445,-1.068) -- (1.910,0.142) (2.113,-0.433) -- (2.579,0.778);
+  \draw[rayon trois] (0.465,1.210) -- (0.465,-0.331) node[pos=.34, right, inner sep=1pt, xshift=.6mm] {$d(x,F)$};
+  \draw[thin] (0.465,-0.159) -- (0.296,-0.124) -- (0.296,-0.297);
+  \draw[vecteur, dzUn] (0.000,0.000) -- (-0.668,-0.636) node[below left, inner sep=2pt] {$u_1$};
+  \draw[vecteur, dzDeux] (0.000,0.000) -- (2.113,-0.433) node[right, inner sep=3pt] {$u_2$};
+  \draw[vecteur] (0.000,0.000) -- (0.465,1.210) node[above, inner sep=3pt] {$x$};
+  \node[point] at (0.000,0.000) {};
+  \node[] at (1.319,-0.749) {$F$};
+\end{tikzpicture}

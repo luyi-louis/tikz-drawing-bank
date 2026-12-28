@@ -1,0 +1,8 @@
+% Bloc comprimé dans une enceinte rigide : les parois exercent une contrainte latérale
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiereDeux] (-1.5,1.35) -- (-1.5,-1.2) -- (1.5,-1.2) -- (1.5,1.35) -- (1.15,1.35) -- (1.15,-0.85) -- (-1.15,-0.85) -- (-1.15,1.35) -- cycle; \fill[dzMatiere] (-1.13,-0.83) rectangle (1.13,0.75); \draw[trait, fill=black!45] (-1.13,0.75) rectangle (1.13,1.0); \draw[thin, dashed, dzAide] (-1.13,1.15) -- (1.13,1.15);
+  \foreach \x in {-0.8,0,0.8} { \draw[vecteur, dzTrois] (\x,1.85) -- (\x,1.02); } \node[dzTrois, right, inner sep=3pt] at (0.85,1.7) {$\sigma_{xx}$}; \foreach \y in {-0.45,0.35} { \draw[vecteur, dzUn] (-1.12,\y) -- (-0.45,\y); \draw[vecteur, dzUn] (1.12,\y) -- (0.45,\y); } \node[dzUn] at (0,-0.05) {$\sigma_{yy}$}; \draw[axe] (2.1,0.4) -- (2.1,-0.4) node[below, inner sep=2pt] {$x$}; \draw[axe] (2.1,0.4) -- (2.8,0.4) node[right, inner sep=2pt] {$y$};
+\end{tikzpicture}

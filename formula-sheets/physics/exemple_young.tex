@@ -1,0 +1,12 @@
+% Trous d'Young : deux trous distants de a, point M à la hauteur x sur l'écran à la distance D
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\a}{1.0}\pgfmathsetmacro{\D}{4.2}\pgfmathsetmacro{\x}{1.1}
+  \draw[axe optique] (-0.6,0) -- (\D+0.5,0);
+  \draw[very thick] (0,-1.3) -- (0,-\a/2-0.05) (0,-\a/2+0.05) -- (0,\a/2-0.05) (0,\a/2+0.05) -- (0,1.3);
+  \draw[very thick] (\D,-1.3) -- (\D,1.6);
+  \draw[rayon, fleche] (0,\a/2) -- (\D,\x); \draw[rayon deux, fleche] (0,-\a/2) -- (\D,\x);
+  \node[point, label=right:$M$] at (\D,\x) {};
+  \node[left] at (0,\a/2) {$T_1$}; \node[left] at (0,-\a/2) {$T_2$};
+  \Cote[left]{(-0.75,-\a/2)}{(-0.75,\a/2)}{$a$} \Cote[right]{(\D+0.25,0)}{(\D+0.25,\x-0.12)}{$x$} \Cote[below]{(0,-1.5)}{(\D,-1.5)}{$D$}
+\end{tikzpicture}

@@ -1,0 +1,18 @@
+% Cylindre de directrice Gamma et de direction u ; cône de sommet S et de directrice Gamma
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[shift={(0cm,0cm)}, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!70, line width=0.25pt, domain=0:2*pi, y domain=0:2.4, samples=33, samples y=2] ({(0.95*cos(x)+0.18*cos(2*x))+0.15*y},{(0.8*sin(x)+0.12*cos(3*x))+0.35*y},{y});
+    \end{axis}
+    \draw[rayon trois] plot[domain=-75:110, samples=60] ({1*(0.95*cos(\x)+0.18*cos(2*\x))},{1*(0.8*sin(\x)+0.12*cos(3*\x))},0) node[right, inner sep=5pt] {$\Gamma$}; \draw[aide, dzTrois] plot[domain=110:285, samples=60] ({1*(0.95*cos(\x)+0.18*cos(2*\x))},{1*(0.8*sin(\x)+0.12*cos(3*\x))},0); \draw[vecteur, dzDeux] (0,2.2,0.6) -- (0.17,2.59,1.7) node[right, inner sep=2pt] {$\vv u$}; \node at (0,0.2,-1.15) {cylindre};
+  \end{scope}
+  \begin{scope}[shift={(5.6cm,0cm)}, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!70, line width=0.25pt, domain=0:2*pi, y domain=0:0.4, samples=33, samples y=2] ({(-1.15*y)*(0.95*cos(x)+0.18*cos(2*x))},{(-1.15*y)*(0.8*sin(x)+0.12*cos(3*x))},{1.8+1.8*y});
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!70, line width=0.25pt, domain=0:2*pi, y domain=0:1, samples=33, samples y=2] ({(1.15*y)*(0.95*cos(x)+0.18*cos(2*x))},{(1.15*y)*(0.8*sin(x)+0.12*cos(3*x))},{1.8-1.8*y});
+    \end{axis}
+    \draw[rayon trois] plot[domain=-75:110, samples=60] ({1.15*(0.95*cos(\x)+0.18*cos(2*\x))},{1.15*(0.8*sin(\x)+0.12*cos(3*\x))},0) node[right, inner sep=5pt] {$\Gamma$}; \draw[aide, dzTrois] plot[domain=110:285, samples=60] ({1.15*(0.95*cos(\x)+0.18*cos(2*\x))},{1.15*(0.8*sin(\x)+0.12*cos(3*\x))},0); \node[point] at (0,0,1.8) {}; \node[right, inner sep=5pt] at (0,0,1.8) {$S$}; \node at (0,0,-1.15) {cône};
+  \end{scope}
+\end{tikzpicture}

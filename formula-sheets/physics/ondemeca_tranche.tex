@@ -1,0 +1,6 @@
+% Tranche de barre entre x et x + dx : tractions exercées par la gauche et par la droite, déplacement u
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \fill[dzMatiere] (0,0) rectangle (5.4,1); \fill[dzUn!35] (2,0) rectangle (3.2,1); \draw[trait] (0,0) -- (5.4,0) (0,1) -- (5.4,1); \draw[trait, dzUn] (2,0) -- (2,1) (3.2,0) -- (3.2,1); \draw[vecteur, dzDeux] (2,0.5) -- (0.95,0.5) node[left, inner sep=2pt] {$N(x)$}; \draw[vecteur, dzDeux] (3.2,0.5) -- (4.25,0.5); \node[dzDeux, right, inner sep=2pt] at (3.45,1.3) {$N(x+\dd x)$}; \draw[thin, dzDeux] (3.95,1.12) -- (3.85,0.6); \draw[vecteur, dzTrois] (2.6,1.25) -- (3.2,1.25); \node[dzTrois, above, inner sep=2pt] at (2.75,1.3) {$u$}; \draw[aide] (2,0) -- (2,-0.4) (3.2,0) -- (3.2,-0.4); \draw[cote] (2,-0.3) -- (3.2,-0.3) node[midway, below, inner sep=2.5pt] {$\dd x$}; \node[below, inner sep=4pt] at (0.55,0) {$\rho$, $E$, $S$};
+\end{tikzpicture}

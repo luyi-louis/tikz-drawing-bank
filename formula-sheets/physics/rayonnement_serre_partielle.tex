@@ -1,0 +1,8 @@
+% Atmosphère d'émissivité epsilon : elle laisse passer la part 1 - epsilon de l'infrarouge du sol, absorbe le reste et émet autant vers le haut que vers le bas
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzMatiereDeux] (0,-0.3) rectangle (5.0,0); \draw[trait] (0,0) -- (5.0,0); \fill[dzUn!15] (0,1.5) rectangle (5.0,2.0); \draw[thin] (0,1.5) -- (5.0,1.5) (0,2.0) -- (5.0,2.0); \node[below] at (2.5,-0.3) {sol noir, $T_s$}; \node at (0.95,1.75) {$T_a$, $\varepsilon$};
+  \draw[rayon deux, ->] (0.35,3.0) -- (0.35,0.04) node[pos=0.1, right, text=black] {$\varphi_0$}; \draw[rayon trois, ->] (1.75,0.04) -- (1.75,3.0); \node[right] at (1.75,0.75) {$\sigma T_s^4$}; \node[right] at (1.72,2.65) {$(1{-}\varepsilon)\sigma T_s^4$}; \draw[rayon, ->] (4.1,1.5) -- (4.1,0.04) node[midway, left, text=black] {$\varepsilon\sigma T_a^4$}; \draw[rayon, ->] (4.1,2.0) -- (4.1,3.0) node[midway, right, text=black] {$\varepsilon\sigma T_a^4$};
+\end{tikzpicture}

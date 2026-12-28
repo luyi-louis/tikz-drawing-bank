@@ -1,0 +1,8 @@
+% Système en contact avec un thermostat : entropie échangée à travers la frontière, entropie créée à l'intérieur
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=gray!15] (0,-0.3) rectangle (4.6,0.5); \node at (2.3,0.1) {thermostat $T_{\mathrm{ext}}$}; \draw[trait, fill=dzMatiere!60, rounded corners=8pt] (0.7,1.6) rectangle (3.9,3.2);
+  \draw[vecteur, dzTrois] (1.6,0.5) -- (1.6,1.95); \node[right] at (1.6,1.05) {$\delta Q,\quad \delta S_e=\dfrac{\delta Q}{T_{\mathrm{ext}}}$}; \node at (2.85,2.5) {$\delta S_c\geq0$}; \draw[thick, dzUn, ->] (1.75,2.4) arc[start angle=-150, end angle=150, radius=0.22]; \node[above] at (2.3,3.2) {système : $\mathrm dS=\delta S_e+\delta S_c$};
+\end{tikzpicture}

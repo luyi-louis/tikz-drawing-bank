@@ -1,0 +1,6 @@
+% Cercle circonscrit au triangle ABC, de centre Omega
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope} \pgfmathsetmacro{\r}{1.5} \draw[rayon] (0,0) circle (\r); \draw[trait] (200:\r) -- (330:\r) -- (75:\r) -- cycle; \foreach \a/\p/\n in {200/left/A, 330/right/B, 75/above/C} {\draw[aide] (0,0) -- (\a:\r); \node[point] at (\a:\r) {}; \node[\p] at (\a:\r) {$\n$};} \node[point, dzDeux] at (0,0) {}; \node[dzDeux, below, inner sep=4pt] at (0,0) {$\Omega$}; \end{scope}
+\end{tikzpicture}

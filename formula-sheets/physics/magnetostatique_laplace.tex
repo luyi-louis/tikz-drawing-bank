@@ -1,0 +1,7 @@
+% Force de Laplace sur une tige : champ vers le lecteur, courant vers la droite, force vers le bas
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \foreach \x in {0,1.15,2.3,3.45} \foreach \y in {-1.15,0,1.15} {\ifdim\y pt=0pt\else\VersNous[dzUn]{(\x,\y)}\fi} \node[dzUn, right, inner sep=5pt] at (3.45,1.15) {$\vv{B}$};
+  \draw[line width=2.4pt, black!65] (-0.3,0) -- (3.75,0); \draw[vecteur, dzDeux] (0.35,0.22) -- ++(1.0,0) node[above, inner sep=2pt] {$I$}; \draw[vecteur, dzTrois] (1.72,0) -- ++(0,-1.45) node[right, inner sep=3pt] {$\vv{F_L}$}; \Cote[below]{(-0.3,-1.75)}{(3.75,-1.75)}{$\ell$}
+\end{tikzpicture}

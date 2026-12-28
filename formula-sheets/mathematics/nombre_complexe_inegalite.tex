@@ -1,0 +1,9 @@
+% Quand l'argument de z' varie, z+z' décrit un cercle de centre z : module entre la différence et la somme des modules
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\r}{2.5}\pgfmathsetmacro{\s}{1.15}\pgfmathsetmacro{\t}{22}\pgfmathsetmacro{\p}{120} \coordinate (z) at (\t:\r);
+  \draw[aide] (z) circle (\s); \draw[thin] (0,0) -- (\t:\r+\s); \draw[vecteur, dzUn] (0,0) -- (z) node[pos=0.36, below right, inner sep=1pt] {$z$}; \draw[vecteur, dzDeux] (z) -- +(\p:\s) node[midway, right] {$z'$};
+  \draw[vecteur, dzTrois] (0,0) -- ($(z)+(\p:\s)$) node[pos=0.62, above left, inner sep=1pt] {$z+z'$}; \foreach \q in {\r-\s, \r+\s} {\node[point] at (\t:\q) {};} \node[point] at (0,0) {}; \node[left] at (0,0) {$O$};
+  \node[below right, inner sep=1.5pt] at (\t:\r-\s) {min}; \node[right] at (\t:\r+\s) {max};
+\end{tikzpicture}

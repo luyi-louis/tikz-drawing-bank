@@ -1,0 +1,10 @@
+% Équation polaire d'une droite : H pied de la perpendiculaire issue de O, OH = d, angle phi ; M à l'angle theta
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\f}{55}\pgfmathsetmacro{\d}{2.3}\pgfmathsetmacro{\t}{20}\pgfmathsetmacro{\r}{\d/cos(\t-\f)}
+  \draw[axe] (-0.3,0) -- (4.5,0) node[below] {$x$}; \draw[axe] (0,-0.3) -- (0,3.3); \node[below left] at (0,0) {$O$};
+  \draw[trait] ($(\f:\d)+(\f+90:1.4)$) -- ($(\f:\d)+(\f-90:2.4)$) node[right] {$D$}; \draw[rayon] (0,0) -- (\f:\d) node[midway, above left, inner sep=1pt] {$d$}; \draw[rayon deux] (0,0) -- (\t:\r) node[pos=0.72, below] {$\rho$};
+  \draw[fin, shift={(\f:\d)}, rotate=\f+180] (0.2,0) -- (0.2,0.2) -- (0,0.2); \node[point] at (\f:\d) {}; \node[above right] at (\f:\d) {$H$}; \node[point] at (\t:\r) {}; \node[above right] at (\t:\r) {$M$};
+  \draw[->, fin] (0.6,0) arc (0:\f:0.6); \node at (\f*0.7:0.82) {$\varphi$}; \draw[->, fin] (1.35,0) arc (0:\t:1.35); \node at (\t/2:1.58) {$\theta$};
+\end{tikzpicture}

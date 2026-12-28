@@ -1,0 +1,26 @@
+% Part de chaque atome qui appartient à une maille cubique : sommet 1/8, arête 1/4, face 1/2, intérieur 1
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[aide] (0.000,0.000) -- (0.000,2.814);
+  \draw[aide] (0.000,0.000) -- (2.725,-0.240);
+  \draw[aide] (0.000,0.000) -- (-0.992,-0.659);
+  \draw[thin] (0.000,2.814) -- (2.725,2.574);
+  \draw[thin] (2.725,-0.240) -- (2.725,2.574);
+  \draw[thin] (0.000,2.814) -- (-0.992,2.155);
+  \draw[thin] (2.725,-0.240) -- (1.733,-0.899);
+  \draw[thin, fill=dzTrois!50] (0.867,0.957) circle (0.19cm);
+  \draw[thin] (2.725,2.574) -- (1.733,1.915);
+  \draw[thin] (-0.992,-0.659) -- (-0.992,2.155);
+  \draw[thin] (-0.992,-0.659) -- (1.733,-0.899);
+  \draw[thin, fill=dzDeux!60] (0.371,-0.779) circle (0.19cm);
+  \draw[thin] (-0.992,2.155) -- (1.733,1.915);
+  \draw[thin] (1.733,-0.899) -- (1.733,1.915);
+  \draw[thin, fill=dzUn!45] (0.371,0.628) circle (0.19cm);
+  \draw[thin, fill=gray!45] (1.733,1.915) circle (0.19cm);
+  \node[above left=3pt] at (1.733,1.915) {$\frac18$};
+  \node[below=6pt] at (0.371,-0.779) {$\frac14$};
+  \node[left=8pt] at (0.371,0.628) {$\frac12$};
+  \node[right=6pt] at (0.867,0.957) {$1$};
+\end{tikzpicture}

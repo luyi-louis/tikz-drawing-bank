@@ -1,0 +1,7 @@
+% Diffusion à angle droit : lumière naturelle incidente, diffusée polarisée perpendiculairement au plan de diffusion
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[rayon, fleche] (-2.6,0) -- (0,0); \draw[rayon, ->] (0,0) -- (2.3,0); \draw[rayon deux, ->] (0,0) -- (0,-1.75) node[left] {vers l'œil}; \fill (0,0) circle (3pt); \node[above] at (0,0.12) {molécule};
+  \draw[dzTrois, thick, {Stealth[length=1.2mm, width=1.1mm]}-{Stealth[length=1.2mm, width=1.1mm]}] (-1.95,-0.250) -- (-1.95,0.250); \draw[dzTrois, thick, {Stealth[length=1.2mm, width=1.1mm]}-{Stealth[length=1.2mm, width=1.1mm]}] (1.30,-0.250) -- (1.30,0.250); \fill[dzTrois] (-2.25,0.000) circle (1.5pt); \fill[dzTrois] (1.60,0.000) circle (1.5pt); \fill[dzTrois] (0,-0.75) circle (1.8pt) (0,-1.25) circle (1.8pt); \node[above] at (-1.95,0.2) {naturelle}; \draw[thin] (0.4,0) arc[start angle=0, end angle=-90, radius=0.4]; \node at (0.72,-0.4) {$90^\circ$}; \node[right] at (0.12,-1.05) {polarisée};
+\end{tikzpicture}

@@ -1,0 +1,21 @@
+% Flux de photons dans un cylindre de section S : tranche comprise entre z et z + dz
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro\R{1.45}\pgfmathsetmacro\e{0.5}% demi-axes de l'ellipse d'une section vue de biais
+    \def\L{10.4}\def\za{4.2}\def\zb{6.0}
+    % tranche de volume S dz : surface latérale, puis section d'entrée
+    \fill[dzMatiere!60] (\za,\R) -- (\zb,\R) arc[start angle=90, end angle=-90, x radius=\e, y radius=\R] -- (\za,-\R) -- cycle;
+    \draw[aide, fill=dzMatiereDeux] (\za,0) ellipse[x radius=\e, y radius=\R];
+    \draw[aide] (\zb,0) ellipse[x radius=\e, y radius=\R];
+    \node at (\za,-0.75) {$S$};
+    % cylindre
+    \draw[trait] (0,0) ellipse[x radius=\e, y radius=\R];
+    \draw[trait] (0,\R) -- (\L,\R) arc[start angle=90, end angle=-90, x radius=\e, y radius=\R] -- (0,-\R);
+    % flux qui entre et flux qui sort
+    \draw[vecteur, dzUn] (1.7,0) -- (\za,0) node[pos=0.42, above] {$\Phi\left(t,z\right)$};
+    \draw[vecteur, dzUn] (\zb,0) -- (9.2,0) node[pos=0.57, above] {$\Phi\left(t,z+dz\right)$};
+    % axe
+    \draw[axe] (0,-2.0) -- (11.6,-2.0);
+    \foreach \z/\t in {\za/z, \zb/z+dz} {\draw[aide] (\z,-\R) -- (\z,-2.0); \draw[thin] (\z,-1.93) -- (\z,-2.07) node[below, text height=1.6ex, text depth=0.4ex] {$\t$};}
+\end{tikzpicture}

@@ -1,0 +1,20 @@
+% Exponentielle : le quadrillage de la bande -pi < y <= pi donne des cercles (x constant) et des rayons (y constant)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\h}{0.55}\pgfmathsetmacro{\l}{1.1}\pgfmathsetmacro{\u}{0.72}
+  \begin{scope}
+    \fill[dzMatiere!45] (-\l,-3.14159*\h) rectangle (\l,3.14159*\h);
+    \foreach \k in {-3,...,4} {\draw[thin, dzDeux] (-\l,{\k*0.785398*\h}) -- (\l,{\k*0.785398*\h});} \draw[thin, dashed, dzDeux] (-\l,-3.14159*\h) -- (\l,-3.14159*\h);
+    \foreach \x in {-1,-0.5,0.5,1} {\draw[thin, dzUn] (\x*\l,-3.14159*\h) -- (\x*\l,3.14159*\h);}
+    \draw[axe] (-1.7,0) -- (1.9,0) node[below] {$x$}; \draw[axe] (0,-2.1) -- (0,2.3) node[left] {$y$}; \draw[dzUn, line width=1.6pt] (0,-3.14159*\h) -- (0,3.14159*\h); \draw[dzDeux, line width=1.6pt] (-\l,0) -- (\l,0);
+    \node[left] at (-\l,3.14159*\h) {$\pi$}; \node[left] at (-\l,-3.14159*\h) {$-\pi$}; \node at (0,-2.55) {$z=x+\ii\,y$};
+  \end{scope}
+  \draw[transition] (2.3,0.4) to[bend left=20] node[above] {$\e^z$} (3.7,0.4);
+  \begin{scope}[shift={(6.3,0)}]
+    \fill[dzMatiere!45, even odd rule] (0,0) circle ({\u*exp(1)}) circle ({\u*exp(-1)});
+    \foreach \x in {-1,-0.5,0.5,1} {\draw[thin, dzUn] (0,0) circle ({\u*exp(\x)});} 
+    \draw[axe] (-2.3,0) -- (2.6,0) node[below] {$\operatorname{Re}$}; \draw[axe] (0,-2.2) -- (0,2.4) node[left] {$\operatorname{Im}$}; \foreach \k in {-3,...,4} {\draw[thin, dzDeux] (45*\k:{\u*exp(-1)}) -- (45*\k:{\u*exp(1)});} \draw[dzUn, line width=1.6pt] (0,0) circle (\u); \draw[dzDeux, line width=1.6pt] ({\u*exp(-1)},0) -- ({\u*exp(1)},0);
+    \node at (0,-2.55) {$\e^z=\e^x\,\e^{\ii y}$};
+  \end{scope}
+\end{tikzpicture}

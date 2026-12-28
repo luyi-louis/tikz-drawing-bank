@@ -1,0 +1,9 @@
+% Racines de z^2+bz+c, c positif fixé, b réel croissant depuis 0 : le cercle de rayon racine de c, puis l'axe réel
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\R}{1.4}
+  \draw[aide] (0,-\R) arc (-90:90:\R); \draw[axe] (-3.3,0) -- (2,0) node[below] {$\operatorname{Re}$}; \draw[axe] (0,-1.9) -- (0,2.1) node[left] {$\operatorname{Im}$};
+  \draw[rayon, fleche=0.6] (0,\R) arc (90:180:\R); \draw[rayon, fleche=0.6] (0,-\R) arc (270:180:\R); \draw[rayon deux, fleche=0.65, line width=1.6pt] (-\R,0) -- (0,0); \draw[rayon deux, fleche=0.65, line width=1.6pt] (-\R,0) -- (-3.1,0);
+  \foreach \p in {(0,\R),(0,-\R),(-\R,0)} {\node[point] at \p {};} \node[above right, inner sep=2pt] at (0,\R) {$\ii\sqrt c$}; \node[below right, inner sep=2pt] at (0,-\R) {$-\ii\sqrt c$}; \node[above left, inner sep=3pt] at (-\R,0) {$-\sqrt c$};
+\end{tikzpicture}

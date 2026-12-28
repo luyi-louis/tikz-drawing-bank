@@ -1,0 +1,11 @@
+% Bloc sur un plan incliné : poids décomposé, réaction normale et frottement
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\a}{27}\coordinate (O) at (0,0); \coordinate (B) at (4.6,0); \coordinate (S) at (4.6,{4.6*tan(\a)}); \draw[trait] (O) -- (B) -- (S) -- cycle; \draw[->, fin] (1.05,0) arc[start angle=0, end angle=\a, radius=1.05]; \node at (\a/2:1.32) {$\alpha$};
+  \begin{scope}[rotate=\a, shift={(2.95,0)}]
+    \draw[trait, fill=dzMatiere] (-0.62,0) rectangle (0.62,0.72); \coordinate (G) at (0,0.36); \draw[vecteur, dzUn] (0,0) -- (0,1.75) node[above, inner sep=2pt] {$\vv N$}; \draw[vecteur, dzDeux] (0,0) -- (0.92,0) node[below right, inner sep=2pt] {$\vv T$};
+    \draw[vecteur, dzTrois] (G) -- ++(-90-\a:1.95) node[left, inner sep=4pt] {$m\,\vv g$}; \draw[aide] (G) -- ++(0,{-1.95*cos(\a)}) -- ++({-1.95*sin(\a)},0);
+    \draw[->, fin] ($(G)+(0,-0.95)$) arc[start angle=-90, end angle=-90-\a, radius=0.95]; \node at ($(G)+(-90-\a/2:1.17)$) {$\alpha$};
+  \end{scope}
+\end{tikzpicture}

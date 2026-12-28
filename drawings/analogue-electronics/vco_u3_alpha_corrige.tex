@@ -1,0 +1,13 @@
+% Commande en tension : U_3 = alpha/(1 + alpha) U_4 si U_4 > 0, (1 - alpha)/(2 - alpha) U_4 sinon ; U_4 = +-15 V
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}    \begin{axis}[graphetechnique,
+        height=7.40cm, xmin=0, xmax=1, ymin=-10, ymax=10, xtick={0,0.2,...,1}, ytick={-10,-5,...,10}, minor x tick num=3, minor y tick num=4,
+        xticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1},
+        xlabel={Paramètre $\alpha$ [--]}, ylabel={Tension $U_3$ [V]}, legend pos=south east]
+    \addplot[courbea, domain=0:1, samples=100] {-15*(1-x)/(2-x)};
+    \addlegendentry{$U_4=-15~V$}
+    \addplot[courbeb, domain=0:1, samples=100] {15*x/(1+x)};
+    \addlegendentry{$U_4=+15~V$}
+    \end{axis}
+\end{tikzpicture}

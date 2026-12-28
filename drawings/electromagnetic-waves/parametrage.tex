@@ -1,0 +1,16 @@
+% Paramétrage de la propagation : point source B dans le plan de A, point M dans le plan de N, à la distance D
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, banc]
+    % x vers le haut, y vers l'avant, z vers la droite ; A et N sur l'axe, plans distants de D
+    \pgfmathsetmacro\D{6.6}
+    \draw[axe] (0,0,-0.45) -- (0,0,{\D+2.1}) node[right] {$z$};
+    \foreach \z in {0,\D} {\draw[axe] (-0.9,0,\z) -- (2.2,0,\z) node[above] {$x$}; \draw[axe] (0,-1.7,\z) -- (0,2.3,\z) node[below left=-2pt] {$y$};}
+    \draw[thin, densely dotted] (1.3,0,0) -- (1.3,1.5,0) -- (0,1.5,0) (1.2,0,\D) -- (1.2,-1.3,\D) -- (0,-1.3,\D);
+    \draw[rayon, fleche=0.6] (1.3,1.5,0) -- (1.2,-1.3,\D) node[pos=0.42, above] {$r$};
+    \node[point] at (0,0,0) {}; \node[below right=1pt] at (0,0,0) {$A$};
+    \node[point] at (0,0,\D) {}; \node[below right=1pt] at (0,0,\D) {$N$};
+    \node[point, dzDeux] at (1.3,1.5,0) {}; \node[dzDeux, left=2pt] at (1.3,1.5,0) {$B\begin{pmatrix}x_B\\y_B\\z_B\end{pmatrix}$};
+    \node[point, dzDeux] at (1.2,-1.3,\D) {}; \node[dzDeux, right=2pt] at (1.2,-1.3,\D) {$M\begin{pmatrix}x_M\\y_M\\z_M\end{pmatrix}$};
+    \BancCote[-1.7]{0}{\D}{D}
+\end{tikzpicture}

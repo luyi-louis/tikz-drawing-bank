@@ -1,0 +1,14 @@
+% Un petit carré de côté h devient un carré tourné de arg f'(z) et agrandi de |f'(z)| ; dessin pour f'(z) = 1,4 e^{i 35°}
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfmathsetmacro{\a}{35}\pgfmathsetmacro{\k}{1.4}
+  \draw[trait, fill=dzMatiere] (0,0) rectangle (0.9,0.9); \draw[vecteur, dzUn] (0,0) -- (0.9,0); \draw[vecteur, dzDeux] (0,0) -- (0,0.9);
+  \node[anchor=north] at (0.45,-0.05) {$h$}; \node[anchor=east] at (-0.02,0.45) {$\mathrm{i}h$}; \node[anchor=north east, inner sep=2pt] at (0,0) {$z$}; \fill (0,0) circle (1.4pt);
+  \draw[transition] (1.35,0.55) to[bend left=25] node[midway, above] {$f$} (2.35,0.55);
+  \begin{scope}[shift={(3.4,-0.15)}]
+    \draw[trait, fill=dzMatiere] (0,0) -- (\a:0.9*\k) -- ++({\a+90}:0.9*\k) -- ({\a+90}:0.9*\k) -- cycle; \draw[vecteur, dzUn] (0,0) -- (\a:0.9*\k); \draw[vecteur, dzDeux] (0,0) -- ({\a+90}:0.9*\k);
+    \draw[aide] (0,0) -- (1.35,0); \draw[thin] (0.6,0) arc[start angle=0, end angle=\a, radius=0.6]; \node[font=\footnotesize, anchor=west, inner sep=1pt] at (0.68,0.2) {$\arg f'(z)$}; \node[anchor=north] at (0,-0.03) {$f(z)$}; \fill (0,0) circle (1.4pt); \node[anchor=west, inner sep=2pt] at (1.02,0.8) {$f'(z)\,h$};
+  \end{scope}
+\end{tikzpicture}

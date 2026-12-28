@@ -1,0 +1,7 @@
+% Ressaut hydraulique, Froude amont 3 : hauteurs conjuguées à l'échelle, h2/h1 = 3.77
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\fill[dzUn!14] (0,0) -- (0,0.55) -- (1.5,0.55) .. controls (2.0,0.65) and (2.6,1.72) .. (3.5,2.04) -- (5.5,2.075) -- (5.5,0) -- cycle; \draw[rayon] (0,0.55) -- (1.5,0.55) .. controls (2.0,0.65) and (2.6,1.72) .. (3.5,2.04) -- (5.5,2.075); \draw[trait] (0,0) -- (5.5,0); \Hachures{(0,0)}{(5.5,0)} \foreach \x/\y/\r in {2.35/0.86/0.14,2.8/1.12/0.19,3.35/1.38/0.24} \draw[thick, dzDeux, ->] (\x,\y) ++(60:\r) arc[start angle=60, end angle=350, radius=\r];
+  \draw[vecteur, dzTrois] (0.55,0.28) -- ++(1.6,0) node[right, inner sep=3pt] {$\vv{v_1}$}; \draw[vecteur, dzTrois] (4.0,0.75) -- ++(0.42,0) node[right, inner sep=3pt] {$\vv{v_2}$}; \draw[cote] (0.3,0) -- (0.3,0.55) node[above, inner sep=3pt] {$h_1$}; \draw[cote] (5.2,0) -- (5.2,2.075) node[above, inner sep=3pt] {$h_2$}; \node[dzDeux, above, inner sep=3pt] at (2.0,1.65) {rouleau};
+\end{tikzpicture}

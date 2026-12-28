@@ -1,0 +1,14 @@
+% Passe bande du second ordre : gain, -10 log(1 + Q^2 (x - 1/x)^2)
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}    \begin{semilogxaxis}[graphetechnique,
+        width=12.00cm, height=8.02cm, xlabel={Pulsation réduite $x=\omega/\omega_o$ [--]}, xmin=0.01, xmax=100, ymin=-60, ymax=10, ytick={-60,-40,...,0}, minor y tick num=3,
+        ylabel={Gain $G_{dB}$ [dB]}, legend columns=3, legend style={at={(0.5,0.04)}, anchor=south}]
+    \addplot[courbea, domain=0.01:100, samples=401] {-10*log10(1+0.1^2*(x-1/x)^2)};
+    \addlegendentry{$Q=0.1$}
+    \addplot[courbec, domain=0.01:100, samples=401] {-10*log10(1+0.5^2*(x-1/x)^2)};
+    \addlegendentry{$Q=0.5$}
+    \addplot[courbeb, domain=0.01:100, samples=401] {-10*log10(1+10^2*(x-1/x)^2)};
+    \addlegendentry{$Q=10$}
+    \end{semilogxaxis}
+\end{tikzpicture}

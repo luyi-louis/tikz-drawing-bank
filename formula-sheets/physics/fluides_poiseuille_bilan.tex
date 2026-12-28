@@ -1,0 +1,7 @@
+% Équilibre d'un cylindre de fluide de rayon r dans une conduite : pressions aux deux bouts, frottement visqueux sur le côté
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\fill[dzUn!10] (0,-1.1) rectangle (4.6,1.1); \fill[dzUn!32] (0.7,-0.6) rectangle (3.9,0.6); \draw[trait] (0,1.1) -- (4.6,1.1) (0,-1.1) -- (4.6,-1.1); \Hachures{(4.6,1.1)}{(0,1.1)} \Hachures{(0,-1.1)}{(4.6,-1.1)} \draw[trait, dzUn, dashed] (0.7,-0.6) rectangle (3.9,0.6); \draw[axe optique] (-0.2,0) -- (4.9,0) node[right, inner sep=2pt] {$z$}; \draw[vecteur, dzTrois] (0.0,0.3) -- (0.65,0.3); \node[dzTrois, left, inner sep=2pt] at (0,0.35) {$p_1$}; \draw[vecteur, dzTrois] (4.45,0.3) -- (3.95,0.3); \node[dzTrois, right, inner sep=2pt] at (4.6,0.35) {$p_2$};
+  \foreach \x in {1.3,2.5} {\draw[vecteur, dzDeux] (\x+0.75,0.72) -- ++(-0.75,0); \draw[vecteur, dzDeux] (\x+0.75,-0.72) -- ++(-0.75,0);} \node[dzDeux, right, inner sep=3pt] at (3.3,0.83) {$\eta\left|\frac{\dd v}{\dd r}\right|$}; \draw[cote] (2.9,0) -- (2.9,0.6) node[midway, right, inner sep=2pt] {$r$}; \draw[cote] (0.45,0) -- (0.45,-1.1) node[midway, left, inner sep=2pt] {$R$}; \draw[cote] (0.7,-1.55) -- (3.9,-1.55) node[midway, below] {$L$};
+\end{tikzpicture}

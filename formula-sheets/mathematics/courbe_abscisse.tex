@@ -1,0 +1,17 @@
+% Abscisse curviligne : courbe orientée graduée de 0,6 en 0,6 à partir de M0 ; y = 0,75 sin(1,15 x) + 0,16 x
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[rayon] plot[domain=0:5, samples=90, variable=\u] (\u,{0.75*sin(deg(1.15*\u))+0.16*\u}) node[right] {$\mathcal{C}$};
+  \draw[thick] (0.344,0.344) ++(133.7:0.09) -- ++(-46.3:0.18);
+  \draw[thick] (0.804,0.728) ++(124.2:0.09) -- ++(-55.8:0.18);
+  \draw[thick] (1.350,0.966) ++(100.0:0.09) -- ++(-80.0:0.18);
+  \draw[thick] (1.939,0.903) ++(69.8:0.09) -- ++(-110.2:0.18);
+  \draw[thick] (2.467,0.620) ++(56.5:0.09) -- ++(-123.5:0.18);
+  \draw[thick] (2.961,0.279) ++(56.1:0.09) -- ++(-123.9:0.18);
+  \draw[thick] (3.483,-0.013) ++(68.2:0.09) -- ++(-111.8:0.18);
+  \draw[thick] (4.071,-0.098) ++(97.6:0.09) -- ++(-82.4:0.18);
+  \draw[thick] (4.623,0.122) ++(123.0:0.09) -- ++(-57.0:0.18);
+  \node[point] at (1.350,0.966) {}; \node[above, inner sep=5pt] at (1.350,0.966) {$M_0,\ s=0$}; \node[point] at (3.483,-0.013) {}; \node[below left, inner sep=4pt] at (3.483,-0.013) {$M,\ s>0$}; \node[left, inner sep=5pt] at (0.344,0.344) {$s<0$};
+  \draw[vecteur, dzTrois] (3.483,-0.013) -- ++(-21.8:1.05) node[below, inner sep=3pt] {$\vv T$}; \draw[thick, dzDeux, ->] (2.078,1.175) .. controls +(-8:0.5) and +(140:0.5) .. (3.119,0.637) node[midway, above right, inner sep=1pt] {sens de parcours};
+\end{tikzpicture}

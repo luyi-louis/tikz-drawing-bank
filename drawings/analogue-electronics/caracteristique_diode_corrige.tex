@@ -1,0 +1,13 @@
+% Caractéristique d'une diode : loi de Shockley, I_s = 1 nA, k_B T / q = 26 mV ; tension de seuil à 0.55 V
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}    \begin{axis}[graphetechnique,
+        height=7.40cm, xmin=0, xmax=0.65, ymin=-1, ymax=12, xtick={0,0.1,...,0.6}, ytick={0,2,...,12}, minor x tick num=4, minor y tick num=3,
+        xticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1},
+        xlabel={Tension $V_a$ [V]}, ylabel={Courant $I$ [A]}, legend pos=north west]
+    \addplot[black, line width=1.2pt, domain=0:0.6, samples=300] {1e-9*(exp(x/0.026)-1)};
+    \addlegendentry{$I_s=1$~nA, $k_B\cdot T/q=26$~mV}
+    \addplot[only marks, mark=*, mark size=2.6pt, dzTrois] coordinates {(0.55,0)};
+    \addlegendentry{tension de seuil $V_o=0.55$~V}
+    \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+% Chaîne de Markov à deux états, probabilités de passage a et b
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \node[draw, thick, circle, fill=gray!15, minimum size=9mm] (A) at (0,0) {$1$}; \node[draw, thick, circle, fill=gray!15, minimum size=9mm] (B) at (2.7,0) {$2$};
+  \draw[trait, dzUn, ->] (A) to[bend left=35] node[midway, above, black] {$a$} (B); \draw[trait, dzDeux, ->] (B) to[bend left=35] node[midway, below, black] {$b$} (A);
+  \draw[trait, ->] (A) to[out=125, in=55, looseness=7] node[midway, above] {$1-a$} (A); \draw[trait, ->] (B) to[out=125, in=55, looseness=7] node[midway, above] {$1-b$} (B);
+\end{tikzpicture}

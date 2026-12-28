@@ -1,0 +1,34 @@
+% Diagramme de Grotrian de l'hydrogène, n = 1 à 4 : niveaux -13,60/n^2 eV, échelle coupée, les 14 transitions qui changent l d'une unité
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw[thin] (-1.6,-12) -- (-1.6,-9.95); \draw[axe] (-1.6,-9.75) -- (-1.6,1) node[left] {$E$ [eV]}; \draw[thin] (-1.75,-10.03) -- (-1.45,-9.87) (-1.75,-9.83) -- (-1.45,-9.67);
+    \node at (-1.1,.55) {$n$};
+    \draw[thin] (-1.7,-11.200) -- (-1.5,-11.200); \node[left] at (-1.75,-11.200) {$-13{,}60$}; \node at (-1.1,-11.200) {$1$};
+    \draw[thin] (-1.7,-8.504) -- (-1.5,-8.504); \node[left] at (-1.75,-8.504) {$-3{,}40$}; \node at (-1.1,-8.504) {$2$};
+    \draw[thin] (-1.7,-3.779) -- (-1.5,-3.779); \node[left] at (-1.75,-3.779) {$-1{,}51$}; \node at (-1.1,-3.779) {$3$};
+    \draw[thin] (-1.7,-2.126) -- (-1.5,-2.126); \node[left] at (-1.75,-2.126) {$-0{,}85$}; \node at (-1.1,-2.126) {$4$};
+    \draw[thin] (-1.7,0) -- (-1.5,0); \node[left] at (-1.75,0) {$0$}; \node at (-1.1,0) {$\infty$};
+    \node at (0.00,.55) {s}; \draw[thick, dashed] (-0.75,0) -- (0.75,0); \draw[niveau] (-0.75,-11.200) -- (0.75,-11.200); \draw[niveau] (-0.75,-8.504) -- (0.75,-8.504); \draw[niveau] (-0.75,-3.779) -- (0.75,-3.779); \draw[niveau] (-0.75,-2.126) -- (0.75,-2.126);
+    \node at (3.60,.55) {p}; \draw[thick, dashed] (2.85,0) -- (4.35,0); \draw[niveau] (2.85,-8.504) -- (4.35,-8.504); \draw[niveau] (2.85,-3.779) -- (4.35,-3.779); \draw[niveau] (2.85,-2.126) -- (4.35,-2.126);
+    \node at (7.20,.55) {d}; \draw[thick, dashed] (6.45,0) -- (7.95,0); \draw[niveau] (6.45,-3.779) -- (7.95,-3.779); \draw[niveau] (6.45,-2.126) -- (7.95,-2.126);
+    \node at (10.80,.55) {f}; \draw[thick, dashed] (10.05,0) -- (11.55,0); \draw[niveau] (10.05,-2.126) -- (11.55,-2.126);
+    \draw[rayon, ->] (3.60,-8.504) -- (0.55,-11.200);
+    \draw[rayon, ->] (3.15,-3.779) -- (0.20,-11.200);
+    \draw[rayon, ->] (3.15,-2.126) -- (-0.15,-11.200);
+    \draw[rayon deux, dash pattern=on 5pt off 1.6pt, ->] (3.00,-3.779) -- (0.40,-8.504);
+    \draw[rayon deux, dash pattern=on 5pt off 1.6pt, ->] (3.35,-2.126) -- (0.00,-8.504);
+    \draw[rayon deux, dash pattern=on 5pt off 1.6pt, ->] (0.00,-3.779) -- (3.10,-8.504);
+    \draw[rayon deux, dash pattern=on 5pt off 1.6pt, ->] (7.20,-3.779) -- (4.10,-8.504);
+    \draw[rayon deux, dash pattern=on 5pt off 1.6pt, ->] (0.20,-2.126) -- (3.40,-8.504);
+    \draw[rayon deux, dash pattern=on 5pt off 1.6pt, ->] (7.00,-2.126) -- (3.80,-8.504);
+    \draw[rayon trois, dash pattern=on 1.6pt off 1.4pt, ->] (3.00,-2.126) -- (0.30,-3.779);
+    \draw[rayon trois, dash pattern=on 1.6pt off 1.4pt, ->] (0.50,-2.126) -- (3.20,-3.779);
+    \draw[rayon trois, dash pattern=on 1.6pt off 1.4pt, ->] (6.70,-2.126) -- (4.00,-3.779);
+    \draw[rayon trois, dash pattern=on 1.6pt off 1.4pt, ->] (4.10,-2.126) -- (6.90,-3.779);
+    \draw[rayon trois, dash pattern=on 1.6pt off 1.4pt, ->] (10.80,-2.126) -- (7.50,-3.779);
+    \draw[rayon, ->] (5.3,-9.9) -- ++(1,0) node[right, black] {vers $n=1$ (Lyman)};
+    \draw[rayon deux, dash pattern=on 5pt off 1.6pt, ->] (5.3,-10.5) -- ++(1,0) node[right, black] {vers $n=2$ (Balmer)};
+    \draw[rayon trois, dash pattern=on 1.6pt off 1.4pt, ->] (5.3,-11.1) -- ++(1,0) node[right, black] {vers $n=3$ (Paschen)};
+    \node[right] at (5.2,-11.7) {transitions dipolaires électriques, $\Delta\ell=\pm1$};
+\end{tikzpicture}

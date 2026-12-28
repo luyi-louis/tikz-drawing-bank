@@ -1,0 +1,20 @@
+% Mélange à trois ondes, échange d'énergie entre photons : doublage, somme, différence (amplification paramétrique)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[niveau] (0.0,0) -- (2.3,0); \draw[thin, dashed] (0.0,2.0) -- (2.3,2.0) (0.0,1.0) -- (1.25,1.0);
+  \draw[transition, dzTrois] (0.6,0.0) -- (0.6,1.0) node[midway, left, black] {$\omega$};
+  \draw[transition, dzTrois] (0.6,1.0) -- (0.6,2.0) node[midway, left, black] {$\omega$};
+  \draw[transition, dzUn] (1.7,2.0) -- (1.7,0) node[midway, right, black] {$2\omega$};
+  \node[font=\small\bfseries] at (1.15,2.4) {\strut Doublage};
+  \draw[niveau] (3.7,0) -- (6.0,0); \draw[thin, dashed] (3.7,2.0) -- (6.0,2.0) (3.7,0.8) -- (4.95,0.8);
+  \draw[transition, dzTrois] (4.3,0.0) -- (4.3,0.8) node[midway, left, black] {$\omega_1$};
+  \draw[transition, dzDeux] (4.3,0.8) -- (4.3,2.0) node[midway, left, black] {$\omega_2$};
+  \draw[transition, dzUn] (5.4,2.0) -- (5.4,0) node[midway, right, black] {$\omega_3$};
+  \node[font=\small\bfseries] at (4.85,2.4) {\strut Somme};
+  \draw[niveau] (7.4,0) -- (9.7,0); \draw[thin, dashed] (7.4,2.0) -- (9.7,2.0) (7.4,0.8) -- (8.65,0.8);
+  \draw[transition, dzTrois] (8.0,0.77) -- (8.0,0) node[midway, left, black] {$\omega_1$};
+  \draw[transition, dzDeux] (8.0,1.97) -- (8.0,0.8) node[midway, left, black] {$\omega_2$};
+  \draw[transition, dzUn] (9.1,0) -- (9.1,2.0) node[midway, right, black] {$\omega_3$};
+  \node[font=\small\bfseries] at (8.55,2.4) {\strut Différence};
+\end{tikzpicture}

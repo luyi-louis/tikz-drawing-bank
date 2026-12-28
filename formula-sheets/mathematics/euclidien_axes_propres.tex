@@ -1,0 +1,16 @@
+% Matrice (2 1 1 ; 1 2 1 ; 1 1 2), vue avec l'axe E4 vertical : droite propre E4 selon (1 ; 1 ; 1), plan propre E1 qui lui est orthogonal, base orthonormée P1, P2, P3
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[thin, dzTrois] (0.000,-1.850) -- (0.000,-0.850);
+  \filldraw[thin, fill=dzMatiere] (-0.734,0.947) -- (-2.871,-0.559) -- (0.961,-1.458) -- (3.098,0.047) -- cycle;
+  \draw[thin, dzTrois, dashed] (0.000,-0.850) -- (0.000,0.000);
+  \draw[thin, dzTrois] (0.000,0.000) -- (0.000,2.398) node[right, inner sep=3pt] {$E_4$};
+  \draw[thin] (-0.185,-0.096) -- (0.052,-0.171) -- (0.236,-0.075);
+  \draw[thin] (0.000,0.274) -- (0.236,0.199) -- (0.236,-0.075);
+  \draw[vecteur, dzTrois] (0.000,0.000) -- (0.000,1.713) node[left, inner sep=3pt] {$P_1$};
+  \draw[vecteur, dzUn] (0.000,0.000) -- (-1.154,-0.601) node[left, inner sep=3pt] {$P_2$};
+  \draw[vecteur, dzDeux] (0.000,0.000) -- (1.478,-0.470) node[below, inner sep=4pt] {$P_3$};
+  \node[point] at (0.000,0.000) {};
+  \node[] at (-0.412,0.625) {$E_1$};
+\end{tikzpicture}

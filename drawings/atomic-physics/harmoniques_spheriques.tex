@@ -1,0 +1,24 @@
+% Densité de probabilité angulaire |Y_lm|^2 en coordonnées polaires, plan méridien, l = 0 à 3 ; chaque courbe a son maximum pour unité
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \def\dx{2.0}\def\dy{2.62}\def\ray{0.88}
+    % #1 l, #2 |m|, #3 rayon en fonction de \t = theta, maximum 1 : un quart de courbe calculé, le reste par symétrie ; même courbe pour m, à gauche, et -m
+    \newcommand{\Lobes}[3]{\def\quart{}%
+        \foreach \t in {0,3,...,90} {\pgfmathsetmacro{\r}{\ray*(#3)}\pgfmathsetmacro{\px}{\r*sin(\t)}\pgfmathsetmacro{\py}{\r*cos(\t)}\xdef\quart{\quart(\px,\py)}}
+        \ifnum#2=0 \def\listem{0}\else\def\listem{#2,-#2}\fi
+        \foreach \m in \listem {\begin{scope}[shift={({-1*\m*\dx},{-#1*\dy})}]
+            \foreach \sx/\sy in {1/1,1/-1,-1/-1,-1/1} {\begin{scope}[xscale=\sx, yscale=\sy]
+                \edef\tracer{\noexpand\fill[dzMatiereDeux] plot coordinates {\quart} -- (0,0) -- cycle;\noexpand\draw[trait] plot coordinates {\quart};}\tracer\end{scope}}
+            \draw[fin] (-.96,0) -- (.96,0) (0,-.96) -- (0,.96); \node[below] at (0,-.96) {$m=\m$};\end{scope}}}
+    \Lobes{0}{0}{1}
+    \Lobes{1}{0}{cos(\t)^2}\Lobes{1}{1}{sin(\t)^2}
+    \Lobes{2}{0}{((3*cos(\t)^2-1)/2)^2}\Lobes{2}{1}{sin(2*\t)^2}\Lobes{2}{2}{sin(\t)^4}
+    \Lobes{3}{0}{((5*cos(\t)^3-3*cos(\t))/2)^2}\Lobes{3}{1}{(sin(\t)*(5*cos(\t)^2-1)/1.3771)^2}\Lobes{3}{2}{(sin(\t)^2*cos(\t)/0.3849)^2}\Lobes{3}{3}{sin(\t)^6}
+    \foreach \l/\e in {0/s, 1/p, 2/d, 3/f} \node[anchor=west, align=left] at ({(\l+.52)*\dx},-\l*\dy) {$\ell=\l$\\électron \e};
+    % repère : axe Z, point M, angle theta
+    \draw[axe] (0,0) -- (0,1.75) node[above] {$Z$};
+    \draw[fin] (0,0) -- (50:1.35); \node[point] at (50:\ray) {}; \node[right=2pt] at (47:.91) {$M$}; \node[below right=-1pt] at (0,0) {$O$};
+    \draw[thin, ->] (90:1.25) arc[start angle=90, end angle=50, radius=1.25]; \node at (70:1.48) {$\theta$};
+    \node[align=left, anchor=north west] at (-3.45*\dx,1.6) {$OM\propto\left|Y_{\ell,m}\left(\theta,\varphi\right)\right|^2$, plan méridien\\[2pt] maximum pris pour unité};
+\end{tikzpicture}

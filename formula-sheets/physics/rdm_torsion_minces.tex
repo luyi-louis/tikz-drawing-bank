@@ -1,0 +1,8 @@
+% Tube mince fermé et tube fendu en torsion : le flux de cisaillement fait le tour du premier, revient dans l'épaisseur du second
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{scope} \draw[trait, fill=dzMatiereDeux] (0,0) circle (1.05); \draw[trait, fill=white] (0,0) circle (0.8); \fill[dzUn!18] (0,0) circle (0.78); \node at (0,0) {$A$}; \draw[thick, dzTrois, ->] (20:1.25) arc[start angle=20, end angle=130, radius=1.25]; \draw[thick, dzTrois, ->] (200:1.25) arc[start angle=200, end angle=310, radius=1.25]; \node[dzTrois] at (75:1.5) {$\tau$}; \draw[thin, ->] (-32:0.45) -- (-32:0.8); \draw[thin, <-] (-32:1.05) -- (-32:1.45) node[right, inner sep=2pt] {$e$}; \node[below] at (0,-1.35) {fermé}; \end{scope}
+  \begin{scope}[xshift=3.4cm] \draw[trait, fill=dzMatiereDeux] (4:1.05) arc[start angle=4, end angle=356, radius=1.05] -- (356:0.8) arc[start angle=356, end angle=4, radius=0.8] -- cycle; \draw[thick, dzTrois, ->] (20:1.25) arc[start angle=20, end angle=340, radius=1.25]; \draw[thick, dzTrois, <-] (20:0.62) arc[start angle=20, end angle=340, radius=0.62]; \node[below] at (0,-1.35) {fendu}; \end{scope}
+\end{tikzpicture}

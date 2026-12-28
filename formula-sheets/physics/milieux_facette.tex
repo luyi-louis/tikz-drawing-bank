@@ -1,0 +1,8 @@
+% Facette de normale n : vecteur contrainte T, décomposé en contrainte normale et contrainte tangentielle
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiere] plot[smooth cycle, tension=0.8] coordinates {(-1.9,0) (-1.6,-1.25) (0,-1.6) (1.5,-1.2) (1.9,0)}; \draw[trait, fill=dzMatiereDeux!70] (0,0) ellipse (1.92 and 0.42); \draw[trait, fill=white] (0,0) ellipse (0.55 and 0.13); \node[below, inner sep=2pt] at (0.75,-0.05) {$\dd S$};
+  \draw[vecteur] (0,0) -- (0,0.95) node[left, inner sep=3pt] {$\vv n$}; \draw[vecteur, dzUn] (0,0) -- (1.35,1.75) node[above, inner sep=3pt] {$\vv T$}; \draw[vecteur, dzTrois] (0.0,0.95) -- (0,1.75) node[left, inner sep=3pt] {$\sigma_n$}; \draw[aide] (0,1.75) -- (1.35,1.75) -- (1.35,0); \draw[vecteur, dzDeux] (0,0) -- (1.35,0) node[right, inner sep=3pt] {$\tau$}; \fill (0,0) circle (1.4pt); \node at (-0.7,-1.0) {partie 1}; \node at (-1.35,1.1) {partie 2};
+\end{tikzpicture}

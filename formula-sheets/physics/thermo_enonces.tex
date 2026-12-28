@@ -1,0 +1,14 @@
+% Machines interdites par le second principe : Clausius, transfert spontané du froid au chaud ; Kelvin, moteur à une seule source
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \node[draw, thick, fill=dzTrois!15, minimum width=14mm, minimum height=5.5mm] (c) at (0,1.9) {$T_c$};
+  \node[draw, thick, fill=dzUn!15, minimum width=14mm, minimum height=5.5mm] (f) at (0,-1.9) {$T_f$};
+  \node[draw, thick, fill=dzMatiere, circle, minimum size=8mm] (m) at (0,0) {};
+  \draw[vecteur, dzUn] (f) -- (m) node[midway, right, black] {$Q$}; \draw[vecteur, dzTrois] (m) -- (c) node[midway, right, black] {$Q$}; \node at (0,-2.6) {Clausius};
+  \node[draw, thick, fill=dzTrois!15, minimum width=14mm, minimum height=5.5mm] (s) at (2.8,1.9) {$T_0$};
+  \node[draw, thick, fill=dzMatiere, circle, minimum size=8mm] (k) at (2.8,0) {};
+  \draw[vecteur, dzTrois] (s) -- (k) node[midway, right, black] {$Q$}; \draw[vecteur, dzDeux] (k) -- (4.1,0) node[midway, above, black] {$Q$}; \node[right, inner sep=1pt] at (4.1,0) {travail}; \node at (2.8,-2.6) {Kelvin};
+  \foreach \x in {0,2.8} \draw[dzTrois, line width=1.6pt, opacity=0.55] (\x-0.75,-0.75) -- (\x+0.75,0.75) (\x-0.75,0.75) -- (\x+0.75,-0.75);
+\end{tikzpicture}

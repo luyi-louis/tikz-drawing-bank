@@ -1,0 +1,23 @@
+% Loi de la réfraction par le principe de Fermat : trajet CBA à travers un dioptre plan (axe y)
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % n1 = 1,5 et n2 = 1 ; r = 42 degrés, i par Snell
+    \pgfmathsetmacro\r{42}\pgfmathsetmacro\i{asin(sin(\r)/1.5)}
+    \pgfmathsetmacro\yb{3}\pgfmathsetmacro\xa{\yb/tan(\r)}\pgfmathsetmacro\xc{-3.4}\pgfmathsetmacro\yc{\yb-\xc*tan(\i)}
+    \coordinate (O) at (0,0); \coordinate (B) at (0,\yb); \coordinate (A) at (\xa,0); \coordinate (C) at (\xc,\yc);
+    \coordinate (Hc) at (\xc,\yb); \coordinate (Ha) at (\xa,\yb);
+    \fill[dzMatiere] (-4.9,-0.8) rectangle (0,5.5);
+    \draw[axe] (-1.2,0) -- (5.6,0) node[right] {$x$};
+    \draw[axe] (0,5.5) -- (0,6.1) node[left] {$y$}; \draw[very thick] (0,-0.8) -- (0,5.5);
+    \draw[aide] (Hc) -- (Ha) (C) -- (Hc) (A) -- (Ha);
+    \draw[rayon, fleche] (C) -- (B); \draw[rayon, fleche] (B) -- (A);
+    \pic[draw, thin, angle radius=13mm, angle eccentricity=1.14, "$i$"] {angle=C--B--Hc};
+    \pic[draw, thin, angle radius=9mm, angle eccentricity=1.2, "$r$"] {angle=A--B--Ha};
+    \foreach \p in {O,A,B,C,Hc,Ha} \node[point] at (\p) {};
+    \node[below right] at (O) {O};
+    \node[above=2pt] at (C) {$\mathrm{C}(x_\mathrm{C},y_\mathrm{C})$}; \node[below=2pt] at (Hc) {$\mathrm{H_C}(x_\mathrm{C},y_\mathrm{B})$};
+    \node[above right] at (B) {$\mathrm{B}(0,y_\mathrm{B})$}; \node[above=2pt] at (Ha) {$\mathrm{H_A}(x_\mathrm{A},y_\mathrm{B})$};
+    \node[below=2pt] at (A) {$\mathrm{A}(x_\mathrm{A},0)$};
+    \Milieu{(-0.8,1.1)}{$n_1$} \Milieu{(0.8,1.1)}{$n_2$}
+\end{tikzpicture}

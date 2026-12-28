@@ -1,0 +1,26 @@
+% version corrigée : u J_{l-1}(u) K_l(v) + v K_{l-1}(v) J_l(u), nc 1,5, Delta 0,001, lambda 1,55 um, R 30 um (V = 8,158)
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\newcommand{\graphedispersion}[2]{% #1 : ordre ; #2 : modes
+\begin{tikzpicture}
+    \begin{axis}[name=cadre, graphetechnique, width=7.90cm, height=5.49cm, minor x tick num=3, minor y tick num=4,
+        xmin=0, xmax=1, ymin=-10, ymax=10, xtick distance=0.2, ytick distance=5,
+        x tick label style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1},
+        label style={font=\footnotesize\bfseries}, tick label style={font=\footnotesize},
+        xlabel={Constante de propagation normalisée $b$ [--]}, ylabel={$y\cdot J_\ell(u)\cdot K_\ell(v)$ [$10^{-3}$]}, ylabel style={yshift=-1mm}]
+        \draw[black, dash pattern=on 4pt off 2pt, line width=0.5pt] (axis cs:0,0) -- (axis cs:1,0);
+        \addplot[black, line width=1.2pt, unbounded coords=jump] table[x=b, y=y]{drawings/optical-fibres/data/dispersion_l#1.dat};
+        \node[anchor=north east, fill=white, inner sep=2pt, font=\small] at (axis cs:0.98,9.3) {$\ell=\ifnum#1=0 o\else#1\fi$};
+        #2
+    \end{axis}
+    \pgfresetboundingbox\path[use as bounding box] ([xshift=-1.35cm,yshift=-1.05cm]cadre.south west) rectangle ([xshift=0.25cm,yshift=0.15cm]cadre.north east);
+\end{tikzpicture}}
+% point du mode : #1 abscisse, #2 indices, #3 position de l'étiquette
+\newcommand{\modeLP}[3]{\addplot[only marks, mark=*, mark size=1.8pt, black, forget plot] coordinates {(#1,0)};
+    \node[#3, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt, align=center, font=\scriptsize] at (axis cs:#1,0) {$\mathrm{LP}_{#2}$\\$b=#1$};}
+\graphedispersion{0}{\modeLP{0.931}{o1}{below left=3mm and -4mm}\modeLP{0.642}{o2}{below left=3mm and -3mm}\modeLP{0.157}{o3}{below right=1.5mm and 0mm}}\hfill
+\graphedispersion{1}{\modeLP{0.826}{11}{below right=2.8mm and -4mm}\modeLP{0.430}{12}{above right=1mm and 0mm}}%
+
+\smallskip
+\graphedispersion{2}{\modeLP{0.689}{21}{below right=1.5mm and 0mm}\modeLP{0.194}{22}{above right=1mm and 1mm}}\hfill
+\graphedispersion{3}{\modeLP{0.523}{31}{below right=1.5mm and 0mm}}%

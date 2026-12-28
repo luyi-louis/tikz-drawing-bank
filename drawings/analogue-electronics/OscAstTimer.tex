@@ -1,0 +1,38 @@
+% Astable à NE555 : deux comparateurs, bascule RS, inverseur, transistor de décharge
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\xRC}{1.3}\pgfmathsetmacro{\xV}{3}\pgfmathsetmacro{\xD}{4.4}\pgfmathsetmacro{\yCC}{3.6}\pgfmathsetmacro{\yM}{-3.6}
+    % comparateurs
+    \draw (6.3,1.6) node[op amp, noinv input up] (c1) {} (6.3,-1.6) node[op amp, noinv input up] (c2) {};
+    \node at ([xshift=2.5mm]c1.center) {$\infty$}; \node at ([xshift=-1mm]c1.center) {$1$};
+    \node at ([xshift=2.5mm]c2.center) {$\infty$}; \node at ([xshift=-1mm]c2.center) {$2$};
+    % pont R', R', R' : seuils 2/3 et 1/3 de V_CC
+    \coordinate (h) at (\xD,0 |- c1.-); \coordinate (b) at (\xD,0 |- c2.+); \coordinate (g) at (\xD,\yM);
+    \draw (\xD,\yCC) to[R, l=$R'$] (\xD,2.3) -- (h) to[R, l=$R'$] (b) -- (\xD,-2.2) to[R, l_=$R'$] (g) -- ++(0,-0.2) node[ground] {};
+    \draw (h) -- (c1.-) (b) -- (c2.+);
+    % charge R1, R2, C
+    \coordinate (A) at (\xRC,1.9); \coordinate (K) at (\xRC,0);
+    \draw (\xRC,\yCC) to[R, l=$R_1$] (A) -- ++(0,-0.5) to[R, l=$R_2$] (K) to[C, l_=$C$] ++(0,-1.8) node[ground] {};
+    \draw (K) -- (\xV,0);
+    \foreach \c in {c1.+, c2.-} \draw (\xV,0) |- (\xD-0.16,0 |- \c) arc[start angle=180, end angle=0, radius=0.16] -- (\c);
+    % bascule
+    \node[draw, thick, minimum width=30mm, minimum height=46mm] (rs) at (10,0) {};
+    \draw (c1.out) -- (c1.out -| rs.west) node[right] {$R$} (c2.out) -- (c2.out -| rs.west) node[right] {$S$};
+    \node[below] at (rs.north) {$H$}; \node[left] at (rs.east) {$\overline{Q}$};
+    \draw (\xRC,\yCC) -- (\xD,\yCC) -- (rs.north |- 0,\yCC) -- (rs.north);
+    \draw[fleche tension] (\xD,\yCC) -- ++(0,0.7) node[above] {$+V_{CC}$};
+    % inverseur
+    \coordinate (q) at ($(rs.east)+(0.9,0)$);
+    \draw (rs.east) -- (q) -- ++(0.5,0) coordinate (n);
+    \draw[thick] ($(n)+(0.08,0)$) circle (0.08) ($(n)+(0.16,-0.4)$) -- ++(0,0.8) -- ++(0.75,-0.4) coordinate (o) -- cycle;
+    \draw (o) -- ++(0.45,0) coordinate (s) node[ocirc] {};
+    % transistor de décharge : émetteur à la masse, collecteur en A
+    \draw (q) to[R, l=$r$] ++(0,-2) -- ++(0,-1.15) node[npn, rotate=-90, anchor=B] (T) {};
+    \draw (T.E) -- (T.E -| g) (T.C) -- ++(0.3,0) |- (0,-4.9) |- (A);
+    \foreach \p in {h,b,A,K,q} \node[circ] at (\p) {}; \node[circ] at (T.E -| g) {}; \node[circ] at (\xV,0) {}; \node[circ] at (\xD,\yCC) {};
+    \node[above left] at (A) {$A$}; \node at ($(T.B)+(0.4,0)$) {$T$};
+    \draw[fleche courant] ($(A)+(0,-0.05)$) -- ++(0,-0.5) node[midway, left] {$i_1$};
+    \draw[fleche tension] ($(K)+(0.75,-1.6)$) -- ($(K)+(0.75,-0.15)$) node[midway, right] {$V_C$};
+    \draw[fleche tension] ($(s)+(0,-1.2)$) -- ($(s)+(0,-0.15)$) node[midway, right] {$s$};
+\end{tikzpicture}

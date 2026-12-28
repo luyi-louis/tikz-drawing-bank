@@ -1,0 +1,14 @@
+% Niveau selon la distance pour un train de 200 m vu de son milieu, rapporté au niveau à 10 m
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\begin{semilogxaxis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma, /pgf/number format/1000 sep={\,},
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.9},
+    trig format plots=rad, scale only axis, xlabel style={yshift=1mm}, ylabel style={yshift=-1mm}, width=6.47cm, height=4.00cm, xmin=1, xmax=1000, ymin=-40, ymax=20, ytick distance=10, minor y tick num=4, xlabel={distance $r$ [m]}, ylabel={$L(r)-L(10\ \mathrm m)$ [dB]}, legend pos=south west]
+    \addplot[dzUn, line width=1.3pt] coordinates {(1,10.257) (1.1242,9.745) (1.2638,9.2327) (1.4208,8.7198) (1.5973,8.2064) (1.7957,7.6924) (2.0188,7.1777) (2.2695,6.6622) (2.5514,6.1458) (2.8683,5.6284) (3.2246,5.1099) (3.6251,4.5901) (4.0754,4.0689) (4.5816,3.5461) (5.1507,3.0214) (5.7904,2.4946) (6.5097,1.9656) (7.3182,1.4338) (8.2272,0.89905) (9.2491,0.36089) (10.398,-0.18114) (11.69,-0.72754) (13.141,-1.2789) (14.774,-1.836) (16.609,-2.3994) (18.672,-2.9701) (20.991,-3.549) (23.598,-4.1373) (26.529,-4.7362) (29.825,-5.3469) (33.529,-5.9711) (37.694,-6.6102) (42.376,-7.2659) (47.639,-7.94) (53.557,-8.634) (60.209,-9.3496) (67.688,-10.088) (76.095,-10.851) (85.547,-11.638) (96.172,-12.45) (108.12,-13.286) (121.55,-14.145) (136.64,-15.027) (153.62,-15.929) (172.7,-16.849) (194.15,-17.785) (218.26,-18.736) (245.38,-19.698) (275.85,-20.67) (310.12,-21.651) (348.64,-22.639) (391.94,-23.633) (440.62,-24.631) (495.35,-25.633) (556.88,-26.638) (626.05,-27.645) (703.81,-28.655) (791.23,-29.666) (889.51,-30.678) (1000,-31.691)}; \addlegendentry{train de 200 m}
+    \addplot[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt] coordinates {(1,10.285) (1000,-19.715)}; \addlegendentry{route, $-3$ dB}
+    \addplot[dzTrois, dash pattern=on 2pt off 3pt, line width=1.3pt] coordinates {(20,2.3029) (1000,-31.677)}; \addlegendentry{point, $-6$ dB}
+  \end{semilogxaxis}
+\end{tikzpicture}

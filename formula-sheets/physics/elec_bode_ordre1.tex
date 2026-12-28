@@ -1,0 +1,17 @@
+% Diagrammes de Bode des filtres du premier ordre, passe-bas et passe-haut, H0 = 1, avec leurs asymptotes
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, at={(0cm,0cm)}, xmode=log, xmin=0.01, xmax=100, xtick={0.01,0.1,1,10,100}, minor x tick num=8, width=4.3cm, height=3cm, ymin=-40, ymax=10, ytick={-40,-30,-20,-10,0,10}, minor y tick num=4, xticklabels={}, ylabel={$G$ [dB]}, legend style={at={(0.5,0.04)}, anchor=south}]
+    \addplot[thin, black, forget plot] coordinates {(0.01,0) (1,0) (100,-40)}; \addplot[thin, black, forget plot] coordinates {(0.01,-40) (1,0) (100,0)};
+    \addplot[dzUn, line width=1.2pt, domain=0.01:100, samples=121] {-10*ln(1+x^2)/ln(10)}; \addlegendentry{passe-bas}
+    \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt, domain=0.01:100, samples=121] {-10*ln(1+1/x^2)/ln(10)}; \addlegendentry{passe-haut}
+  \end{axis}
+  \begin{axis}[graphetechnique, at={(0cm,-2.75cm)}, xmode=log, xmin=0.01, xmax=100, xtick={0.01,0.1,1,10,100}, minor x tick num=8, width=4.3cm, height=2.5cm, ymin=-90, ymax=90, ytick={-90,-45,0,45,90}, minor y tick num=2, ylabel={$\varphi$ [\textdegree]}, xlabel={$x=\omega/\omega_c$ [--]}]
+    \addplot[dzUn, line width=1.2pt, domain=0.01:100, samples=121] {-atan(x)*180/pi}; \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt, domain=0.01:100, samples=121] {90-atan(x)*180/pi};
+  \end{axis}
+\end{tikzpicture}

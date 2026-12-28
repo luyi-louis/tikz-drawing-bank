@@ -1,0 +1,14 @@
+% Dioptre sphérique : distance image p' en fonction de la distance objet p, asymptotes en f et f'
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\begin{axis}[graphetechnique, xmin=-15, xmax=15, ymin=-10, ymax=15, xtick distance=5, ytick distance=5, minor x tick num=4, minor y tick num=4,
+    xlabel={Distance objet $p$ [cm]}, ylabel={Distance image $p'$ [cm]}]
+% p' = n'pR/((n'-n)p + nR) pour n = 1, n' = 1,5 et R = 1 cm, soit 3p/(p+2) ; f = -2 cm, f' = 3 cm, f'/f = -n'/n
+\addplot[black, line width=1.2pt, domain=-15:-2.5, samples=200] {3*x/(x+2)};
+\addplot[black, line width=1.2pt, domain=-1.5385:15, samples=300] {3*x/(x+2)};
+\draw[dash pattern=on 4pt off 3pt, line width=0.7pt] (axis cs:-2,-10) -- (axis cs:-2,15) (axis cs:-15,3) -- (axis cs:15,3);
+\node[fill=white, inner sep=2pt, font=\small, anchor=west] at (axis cs:-1.6,11.5) {$f=-2.00$ cm};
+\node[fill=white, inner sep=2pt, font=\small, anchor=south east] at (axis cs:14.5,3.5) {$f'=3.00$ cm};
+\end{axis}
+\end{tikzpicture}

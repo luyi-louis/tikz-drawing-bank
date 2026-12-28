@@ -1,0 +1,11 @@
+% Convertisseur d'impédance d'Antoniou : avec un condensateur à la place 4, l'entrée se comporte comme une inductance ; signes des entrées contrôlés par un calcul de stabilité
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw (0,0) node[ocirc] {} -- (0.4,0) to[R, l=$R_1$] (1.8,0) to[R, l=$R_2$] (3.2,0) to[R, l=$R_3$] (4.6,0) to[C, l=$C$] (6,0) to[R, l=$R_5$] (6,-1.4) node[ground] {}; \foreach \x in {0.4,1.8,3.2,4.6,6} \node[circ] at (\x,0) {};
+  \draw (1.8,1.5) node[op amp, xscale=-1, rotate=0, noinv input up, anchor=out] (a) {} (3.65,-1.6) node[op amp, noinv input up] (b) {}; \node at ([xshift=-1.5mm]a.center) {$\infty$}; \node at ([xshift=1.5mm]b.center) {$\infty$};
+  \draw (a.out) -| (1.8,0) (a.-) -- (3.2,1.27 |- a.-) -- (3.2,0) (b.out) -| (4.6,0) (b.+) -| (2.75,-0.6) -- (3.2,-0.6) -- (3.2,0); \draw (a.+) -- ++(0.35,0) -- ++(0,0.55) -| (0.4,0) (b.-) -- ++(-0.35,0) -- ++(0,-0.65) -| (6.85,0.5) -| (6,0); \node[left] at (0,0) {};
+\end{tikzpicture}

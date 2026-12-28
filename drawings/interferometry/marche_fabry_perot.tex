@@ -1,0 +1,38 @@
+% Cavité de Fabry-Pérot : deux ondes transmises successives, leur différence de marche 2 BC - BH
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % n1 sin i = n2 sin alpha = n3 sin theta, avec n1 = 1 ; n2 = 1,5 ; n3 = 1,25
+    \def\ep{3.4}\def\angi{40}
+    \pgfmathsetmacro{\anga}{asin(sin(\angi)/1.5)}
+    \pgfmathsetmacro{\angt}{asin(sin(\angi)/1.25)}
+    \pgfmathsetmacro{\pas}{\ep*tan(\anga)}
+    \coordinate (A) at (0,0); \coordinate (B) at (\ep,\pas); \coordinate (C) at (0,{2*\pas}); \coordinate (D) at (\ep,{3*\pas});
+    \coordinate (H) at ($(B)+(\angt:{2*\pas*sin(\angt)})$); % projeté de D sur le rayon issu de B
+    \fill[dzMatiere] (0,-1.3) rectangle (\ep,{3*\pas+1});
+    \draw[very thick] (0,-1.3) -- (0,{3*\pas+1}) (\ep,-1.3) -- (\ep,{3*\pas+1});
+    % normales aux faces et plan d'onde DH
+    \draw[aide] ($(A)+(-2,0)$) -- ($(A)+(1.9,0)$) ($(B)+(-1.9,0)$) -- ($(B)+(2,0)$) ($(D)+(-1.5,0)$) -- ($(D)+(2,0)$);
+    \draw[aide, black] ($(D)!-0.25!(H)$) -- ($(D)!1.35!(H)$);
+    % trajets
+    \draw[trait, fleche=0.4] (180+\angi:2.6) node[point] {} node[left=2pt] {$S$} -- (A);
+    \draw[trait, fleche] (A) -- (B);
+    \draw[rayon, fleche] (B) -- (C);
+    \draw[rayon, fleche] (C) -- (D);
+    \draw[rayon, ->] (D) -- ++(\angt:3.6) node[right] {$M_\infty$};
+    \draw[rayon deux, ->] (B) -- ++(\angt:4.2) node[right] {$M_\infty$};
+    % angles
+    \draw[thin] ($(A)+(180:1.1)$) arc[start angle=180, end angle=180+\angi, radius=1.1] node[pos=0.5, left] {$i$};
+    \draw[thin] ($(A)+(0:1.2)$) arc[start angle=0, end angle=\anga, radius=1.2] node[pos=0.5, right] {$\alpha$};
+    \draw[thin] ($(B)+(180:1.2)$) arc[start angle=180, end angle=180-\anga, radius=1.2] node[pos=0.5, left] {$\alpha$};
+    \draw[thin] ($(B)+(0:1)$) arc[start angle=0, end angle=\angt, radius=1] node[pos=0.5, right] {$\theta$};
+    \draw[thin] ($(D)+(0:1.2)$) arc[start angle=0, end angle=\angt, radius=1.2] node[pos=0.5, right] {$\theta$};
+    \draw[thin] ($(D)+(-90:0.9)$) arc[start angle=-90, end angle=\angt-90, radius=0.9] node[pos=0.5, below] {$\theta$};
+    \draw[thin] ($(H)+(\angt+90:0.2)$) -- ++(\angt:0.2) -- ++(\angt-90:0.2); % angle droit
+    \foreach \p/\o in {A/125, B/-50, C/180, D/62, H/-14} {\node[point] at (\p) {}; \node at ($(\p)+(\o:0.46)$) {$\p$};}
+    % milieux et épaisseur
+    \node at (-1.4,{\pas+0.2}) {$n_1$};
+    \node at ({0.35*\ep},{3*\pas+0.4}) {$n_2$};
+    \node at ({\ep+2.6},0.4) {$n_3$};
+    \draw[cote] (0,-1.6) -- (\ep,-1.6) node[midway, below] {$e$};
+\end{tikzpicture}

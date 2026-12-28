@@ -1,0 +1,16 @@
+% Mouvements : au tour la pièce tourne et l'outil avance ; à la fraiseuse l'outil tourne et la pièce avance
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \filldraw[thick, fill=dzMatiereDeux] (-.55,-1.15) rectangle (0,1.15); \filldraw[thick, fill=dzUn!18] (0,-.8) rectangle (1.6,.8); \filldraw[thick, fill=dzUn!18] (1.6,-.55) rectangle (3.4,.55);
+  \draw[axe optique] (-.9,0) -- (3.9,0); \filldraw[thick, fill=dzDeux!55] (1.62,-.55) -- (1.95,-1.35) -- (2.3,-1.35) -- (2.3,-.98) -- cycle;
+  \draw[vecteur, dzDeux] (1.75,-1.6) -- (.75,-1.6) node[midway, below=3pt] {avance}; \draw[thick, ->, dzUn] (3.62,-.42) arc[start angle=-70, end angle=70, x radius=.2, y radius=.45]; \node[dzUn, anchor=west] at (3.85,.35) {la pièce tourne};
+  \draw[thin] (.8,-.8) -- (.8,.8); \node[above] at (-.28,1.15) {mandrin}; \node[anchor=west, dzDeux!80!black] at (2.35,-1.2) {outil};
+  \begin{scope}[xshift=7.6cm]
+    \filldraw[thick, fill=dzUn!18] (-1.2,-1.35) -- (3,-1.35) -- (3,-.1) -- (1.05,-.1) -- (1.05,-.55) -- (-1.2,-.55) -- cycle;
+    \filldraw[thick, fill=dzDeux!55] (.25,-.55) rectangle (1.05,.75); \filldraw[thick, fill=dzMatiereDeux] (.4,.75) rectangle (.9,1.35); \draw[thin] (.25,-.35) -- (1.05,.1) (.25,.05) -- (1.05,.5) (.25,.45) -- (.75,.75);
+    \draw[axe optique] (.65,-.75) -- (.65,1.75); \draw[thick, ->, dzDeux] (.2,1.52) arc[start angle=200, end angle=-20, x radius=.48, y radius=.16]; \node[dzDeux!80!black, anchor=west] at (1.2,1.5) {l'outil tourne};
+    \draw[vecteur, dzUn] (2.6,-1.65) -- (1.4,-1.65) node[midway, below] {avance de la pièce};
+  \end{scope}
+\end{tikzpicture}

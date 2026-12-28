@@ -1,0 +1,12 @@
+% Circuit RLC série : sorties passe haut sur L, passe bande sur R, passe bas sur C
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \ctikzset{inductor=american}
+    \draw (0,0) to[L, l_=$L$, o-] (2.4,0) to[R, l_=$R$] (4.8,0) to[C, l_=$C$] (4.8,-2.2) node[ground] {};
+    \draw (4.8,0) -- (5.8,0) node[ocirc] {}; \node[circ] at (4.8,0) {};
+    \draw[fleche tension] (2,0.5) -- (0.4,0.5) node[midway, above] {$s_L$};
+    \draw[fleche tension] (4.4,0.5) -- (2.8,0.5) node[midway, above] {$s_R$};
+    \draw[fleche tension] (0,-2.2) -- (0,-0.15) node[midway, left] {$e$};
+    \draw[fleche tension] (5.8,-2.2) -- (5.8,-0.15) node[midway, right] {$s_C$};
+\end{tikzpicture}

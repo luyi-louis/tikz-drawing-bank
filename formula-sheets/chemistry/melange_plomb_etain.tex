@@ -1,0 +1,25 @@
+% Diagramme plomb-étain, à miscibilité partielle à l'état solide ; eutectique à 183 °C et 61,9 % d'étain en masse ; allure lissée entre les points repères
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.82cm, height=3.60cm, height=4.2cm, xmin=0, xmax=100, ymin=50, ymax=350, xtick distance=20, ytick distance=50, minor x tick num=1, minor y tick num=1, xlabel={Étain, en masse [\%]}, ylabel={Température [$^\circ\mathrm{C}$]}]
+    \addplot[dzUn, line width=1.2pt] coordinates {(0,327.5) (4.421,316.5) (8.843,305.8) (13.26,295.4) (17.69,285.2) (22.11,275.4) (26.53,266.2) (30.95,257.2) (35.37,248.1) (39.79,238.5) (44.21,228.2) (48.64,217.5) (53.06,206.4) (57.48,194.9) (61.9,183)};
+    \addplot[dzUn, line width=1.2pt] coordinates {(61.9,183) (64.62,186.2) (67.34,189.4) (70.06,192.6) (72.79,196) (75.51,199.3) (78.23,202.8) (80.95,206.2) (83.67,209.7) (86.39,213.3) (89.11,216.9) (91.84,220.6) (94.56,224.3) (97.28,228.1) (100,231.9)};
+    \addplot[dzUn, line width=1.2pt] coordinates {(0,327.5) (1.371,321.3) (2.743,314.4) (4.114,306.8) (5.486,298.6) (6.857,289.8) (8.229,280.6) (9.6,270.9) (10.97,260.7) (12.34,249.6) (13.71,237.7) (15.09,225) (16.46,211.6) (17.83,197.6) (19.2,183)};
+    \addplot[dzUn, line width=1.2pt] coordinates {(97.5,183) (98,195.1) (98.5,206) (99,215.6) (99.5,224.3) (100,231.9)};
+    \addplot[dzUn, line width=1.2pt] coordinates {(2.5,50) (3.055,62.09) (3.713,74.18) (4.482,86.27) (5.37,98.36) (6.42,110.5) (7.699,122.5) (9.216,134.6) (10.98,146.7) (13.14,158.8) (15.96,170.9) (19.2,183)};
+    \addplot[dzUn, line width=1.2pt] coordinates {(99.89,50) (99.79,62.09) (99.68,74.18) (99.55,86.27) (99.42,98.36) (99.26,110.5) (99.06,122.5) (98.81,134.6) (98.52,146.7) (98.21,158.8) (97.86,170.9) (97.5,183)};
+    \addplot[dzDeux, line width=1.2pt] coordinates {(19.2,183) (97.5,183)}; \fill (axis cs:61.9,183) circle (1.6pt);
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:65,280) {liquide};
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:7,170) {$\alpha$};
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:27,220) {L+$\alpha$};
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:89,197) {L+$\beta$};
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:55,115) {$\alpha+\beta$};
+    \node[font=\footnotesize, below] at (axis cs:61.9,183) {$E$}; \draw[thin] (axis cs:99.2,150) -- (axis cs:90,140) node[left, font=\footnotesize, inner sep=1pt, fill=white] {$\beta$};
+  \end{axis}
+\end{tikzpicture}

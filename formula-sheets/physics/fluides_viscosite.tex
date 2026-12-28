@@ -1,0 +1,7 @@
+% Viscosité : profil de vitesse, forces opposées que s'exercent deux couches voisines
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\draw[trait] (0,0) -- (5.3,0); \Hachures{(0,0)}{(5.3,0)} \draw[axe] (0.3,0) -- (0.3,3.1) node[left] {$y$}; \draw[rayon] plot[domain=0:2.75, samples=40] ({0.3+2.6*(1-exp(-\x/1.6))/0.8206},\x); \foreach \y in {0.4,0.8,1.6,2,2.4,2.75} {\draw[thin, ->, dzUn] (0.3,\y) -- ({0.3+2.6*(1-exp(-\y/1.6))/0.8206},\y);} \node[dzUn, above, inner sep=2pt] at (2.6,2.8) {$\vv v=v(y)\,\vv{u_x}$};
+  \draw[aide] (0.3,1.2) -- (3.3,1.2); \draw[line width=2pt] (3.3,1.2) -- (4.7,1.2); \node[right, inner sep=3pt] at (5.05,1.2) {$S$}; \draw[vecteur, dzTrois] (4,1.28) -- ++(-1.05,0); \node[dzTrois, above, inner sep=4pt, font=\footnotesize] at (4.15,1.28) {bas sur haut}; \draw[vecteur, dzDeux] (4,1.12) -- ++(1.05,0); \node[dzDeux, below, inner sep=4pt, font=\footnotesize] at (4.15,1.12) {haut sur bas};
+\end{tikzpicture}

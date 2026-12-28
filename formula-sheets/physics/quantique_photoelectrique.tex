@@ -1,0 +1,9 @@
+% Effet photoélectrique : cellule sous vide, photon incident, électron émis, tension d'arrêt
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiere!40, rounded corners=8pt] (0,0) rectangle (3.8,1.9); \draw[line width=2.6pt] (0.6,0.35) -- (0.6,1.55); \draw[line width=2.6pt] (3.2,0.55) -- (3.2,1.35); \node[above] at (0.6,1.9) {cathode}; \node[above] at (3.2,1.9) {anode};
+  \draw[onde, dzDeux] (2.3,2.85) -- (0.72,1.15) node[pos=0.02, right=5pt, text=black] {photon $h\nu$}; \fill[dzUn] (0.85,0.8) circle (1.7pt); \draw[vecteur, dzUn] (0.92,0.8) -- (2.1,0.8) node[midway, above, text=black] {$e^-$};
+  \draw[trait] (0.6,0.35) -- (0.6,-0.7) -- (1.6,-0.7) (2.2,-0.7) -- (3.2,-0.7) -- (3.2,0.55); \draw[trait, fill=white] (1.9,-0.7) circle (0.3); \node at (1.9,-0.7) {$U$};
+\end{tikzpicture}

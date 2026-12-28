@@ -1,0 +1,17 @@
+% Gabarit d'un passe-bas, zones interdites hachurées, et un Butterworth d'ordre 5 qui le respecte : 3 dB jusqu'à la pulsation passante, 20 dB à partir du double
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{axis}[scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad,
+    width=5.82cm, height=3.60cm, xmode=log, xmin=0.1, xmax=10, ymin=-50, ymax=5, xtick={0.1,1,10}, ytick={-50,-40,...,0}, minor y tick num=4, minor x tick num=8, xlabel={$\omega/\omega_p$ [--]}, ylabel={$G$ [dB]}]
+    \path[pattern=north east lines, pattern color=black!55] (axis cs:0.1,-50) rectangle (axis cs:1,-3) (axis cs:2,-20) rectangle (axis cs:10,5);
+    \draw[thick] (axis cs:0.1,-3) -- (axis cs:1,-3) -- (axis cs:1,-50) (axis cs:2,5) -- (axis cs:2,-20) -- (axis cs:10,-20);
+    \addplot[dzUn, line width=1.3pt, forget plot] coordinates {(0.1,-1.835e-10) (0.1047,-2.907e-10) (0.1096,-4.608e-10) (0.1148,-7.303e-10) (0.1202,-1.157e-09) (0.1259,-1.835e-09) (0.1318,-2.907e-09) (0.138,-4.608e-09) (0.1445,-7.303e-09) (0.1514,-1.157e-08) (0.1585,-1.835e-08) (0.166,-2.907e-08) (0.1738,-4.608e-08) (0.182,-7.303e-08) (0.1905,-1.157e-07) (0.1995,-1.835e-07) (0.2089,-2.907e-07) (0.2188,-4.608e-07) (0.2291,-7.303e-07) (0.2399,-1.157e-06) (0.2512,-1.835e-06) (0.263,-2.907e-06) (0.2754,-4.608e-06) (0.2884,-7.303e-06) (0.302,-1.157e-05) (0.3162,-1.835e-05) (0.3311,-2.907e-05) (0.3467,-4.608e-05) (0.3631,-7.303e-05) (0.3802,-0.0001157) (0.3981,-0.0001834) (0.4169,-0.0002907) (0.4365,-0.0004608) (0.4571,-0.0007303) (0.4786,-0.001157) (0.5012,-0.001834) (0.5248,-0.002907) (0.5495,-0.004606) (0.5754,-0.007297) (0.6026,-0.01156) (0.631,-0.01831) (0.6607,-0.02898) (0.6918,-0.04584) (0.7244,-0.07243) (0.7586,-0.1142) (0.7943,-0.1797) (0.8318,-0.2814) (0.871,-0.438) (0.912,-0.675) (0.955,-1.026) (1,-1.53) (1.047,-2.226) (1.096,-3.141) (1.148,-4.284) (1.202,-5.641) (1.259,-7.18) (1.318,-8.862) (1.38,-10.65) (1.445,-12.51) (1.514,-14.42) (1.585,-16.36) (1.66,-18.32) (1.738,-20.3) (1.82,-22.28) (1.905,-24.27) (1.995,-26.27) (2.089,-28.26) (2.188,-30.26) (2.291,-32.26) (2.399,-34.26) (2.512,-36.26) (2.63,-38.26) (2.754,-40.26) (2.884,-42.26) (3.02,-44.26) (3.162,-46.26) (3.311,-48.26) (3.467,-50.26) (3.631,-52.26) (3.802,-54.26) (3.981,-55) (4.169,-55) (4.365,-55) (4.571,-55) (4.786,-55) (5.012,-55) (5.248,-55) (5.495,-55) (5.754,-55) (6.026,-55) (6.31,-55) (6.607,-55) (6.918,-55) (7.244,-55) (7.586,-55) (7.943,-55) (8.318,-55) (8.71,-55) (9.12,-55) (9.55,-55) (10,-55)};
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:0.25,-9) {$-A_p$};
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:5.2,-13.5) {$-A_a$};
+  \end{axis}
+\end{tikzpicture}

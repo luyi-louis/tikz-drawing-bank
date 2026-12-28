@@ -1,0 +1,17 @@
+% Dispersion vers le sommet
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[matiere] (0,1.3) -- (-.95,-.35) -- (.95,-.35) -- cycle;
+  \node[above, inner sep=2pt] at (0,1.3) {$A$};
+  \begin{scope}\clip (-1.9,-1.1) rectangle (2.1,1.6);
+  \draw[thick, black, fleche=0.5] (-1.997,-0.019) -- (-0.475,0.475);
+  \draw[thick, dzRouge, fleche=0.6] (-0.475,0.475) -- (0.467,0.489);
+  \draw[thick, dzRouge, fleche=0.5] (0.467,0.489) -- (1.572,1.178);
+  \node[font=\footnotesize, inner sep=1.5pt, below right] at (0.89,0.75) {rouge};
+  \draw[thick, dzUn, fleche=0.6] (-0.475,0.475) -- (0.467,0.489);
+  \draw[thick, dzUn, fleche=0.5] (0.467,0.489) -- (1.377,1.412);
+  \node[font=\footnotesize, inner sep=1.5pt, above left] at (0.82,0.84) {bleu};
+  \end{scope}
+\end{tikzpicture}

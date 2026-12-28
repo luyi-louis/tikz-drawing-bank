@@ -1,0 +1,10 @@
+% Cavité entre deux miroirs : les trois premiers modes, L = n lambda/2
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \fill[dzMatiereDeux] (-0.2,-0.15) rectangle (0,5.1) (4,-0.15) rectangle (4.2,5.1); \draw[very thick] (0,-0.15) -- (0,5.1) (4,-0.15) -- (4,5.1);
+  \draw[aide] (0,0.6) -- (4,0.6); \draw[rayon] plot[domain=0:4, samples=61, smooth] (\x,{0.6+0.6*sin(1*45*\x)}); \draw[rayon, dash pattern=on 3pt off 2pt] plot[domain=0:4, samples=61, smooth] (\x,{0.6-0.6*sin(1*45*\x)}); \node[right] at (4.25,0.6) {$n=1$};
+  \draw[aide] (0,2.35) -- (4,2.35); \draw[rayon] plot[domain=0:4, samples=61, smooth] (\x,{2.35+0.6*sin(2*45*\x)}); \draw[rayon, dash pattern=on 3pt off 2pt] plot[domain=0:4, samples=61, smooth] (\x,{2.35-0.6*sin(2*45*\x)}); \node[right] at (4.25,2.35) {$n=2$};
+  \draw[aide] (0,4.1) -- (4,4.1); \draw[rayon] plot[domain=0:4, samples=61, smooth] (\x,{4.1+0.6*sin(3*45*\x)}); \draw[rayon, dash pattern=on 3pt off 2pt] plot[domain=0:4, samples=61, smooth] (\x,{4.1-0.6*sin(3*45*\x)}); \node[right] at (4.25,4.1) {$n=3$};
+  \Cote[below]{(0,-0.45)}{(4,-0.45)}{$L$}
+\end{tikzpicture}

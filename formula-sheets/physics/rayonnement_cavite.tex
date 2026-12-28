@@ -1,0 +1,16 @@
+% Corps noir réalisé : cavité à la température T percée d'un petit trou ; le rayon entré est absorbé un peu à chaque réflexion et ne ressort pas
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzMatiereDeux, even odd rule] (0,0) circle (1.65) circle (1.35); \draw[trait] (0,0) circle (1.65) circle (1.35); \fill[white] (-1.75,-0.2) rectangle (-1.28,0.2); \draw[trait] (-1.638,0.2) -- (-1.335,0.2) (-1.638,-0.2) -- (-1.335,-0.2);
+  \draw[dzDeux, line width=1.6pt, fleche] (-2.720,0.610) -- (-1.350,0.000);
+  \draw[dzDeux, line width=1.60pt, fleche] (-1.350,0.000) -- (0.903,-1.003);
+  \draw[dzDeux, line width=1.20pt, fleche] (0.903,-1.003) -- (0.141,1.343);
+  \draw[dzDeux, line width=0.90pt, fleche] (0.141,1.343) -- (-1.092,-0.794);
+  \draw[dzDeux, line width=0.68pt, fleche] (-1.092,-0.794) -- (1.320,-0.281);
+  \draw[dzDeux, line width=0.51pt, fleche] (1.320,-0.281) -- (-0.675,1.169);
+  \draw[dzDeux, line width=0.38pt] (-0.675,1.169) -- (-0.417,-1.284);
+  \draw[dzDeux, line width=0.28pt] (-0.417,-1.284) -- (1.233,0.549);
+  \node[fill=white, inner sep=1.5pt] at (0,0.05) {$T$}; \draw[thick, dzTrois, ->] (-1.75,-0.08) -- (-2.45,-0.08) node[left, text=black] {$\sigma T^4$};
+\end{tikzpicture}

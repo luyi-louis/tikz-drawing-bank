@@ -1,0 +1,12 @@
+% Diffusion par une force répulsive en inverse du carré : branches d'hyperboles pour quatre paramètres d'impact, demi-axe a = 0,45
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\a}{0.45}
+  \begin{scope}\clip (-2.7,-0.9) rectangle (2.6,2.9);
+  \foreach \b/\s in {0.12/rayon, 0.45/rayon, 0.95/rayon, 1.6/rayon} {\pgfmathsetmacro{\c}{sqrt(\a*\a+\b*\b)}\pgfmathsetmacro{\d}{180-atan2(\b,\a)}
+    \draw[\s] plot[domain=-4:4, samples=160] ({(\a*cosh(\x)+\c)*cos(\d)+\b*sinh(\x)*sin(\d)},{(\a*cosh(\x)+\c)*sin(\d)-\b*sinh(\x)*cos(\d)});}\end{scope}
+  \pgfmathsetmacro{\b}{0.95}\pgfmathsetmacro{\c}{sqrt(\a*\a+\b*\b)}\pgfmathsetmacro{\q}{2*atan2(\a,\b)}\coordinate (C) at ({-\c*cos(atan2(\b,\a))},\b);
+  \draw[aide] (-2.7,\b) -- (2.1,\b) (C) -- ++(\q:2.45); \draw[->, fin] ($(C)+(1.75,0)$) arc[start angle=0, end angle=\q, radius=1.75]; \node at ($(C)+(\q/2:2)$) {$\theta$}; \draw[aide] (-3.05,\b) -- (-2.7,\b); \draw[cote] (-2.95,0) -- (-2.95,\b) node[midway, left, inner sep=2pt] {$b$}; \draw[vecteur, dzUn] (-2.7,2.15) -- ++(0.95,0) node[midway, above, inner sep=3pt] {$\vv{v_0}$};
+  \draw[axe optique] (-3.1,0) -- (2.4,0); \fill[dzTrois] (0,0) circle (3pt); \node[dzTrois, below, inner sep=5pt] at (0,0) {$O$};
+\end{tikzpicture}

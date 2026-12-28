@@ -1,0 +1,12 @@
+% Calcul du gain et de la figure de bruit à partir des spectres : enchaînement des étapes
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, boite/.append style={minimum height=9mm, minimum width=44mm}]
+    \node[boite] (a) at (0,0) {1/ Importation spectre};
+    \node[boite] (b) at (0,-1.45) {2/ Puissance des pics};
+    \node[boite] (c) at (0,-2.9) {3/ Planchers de bruit};
+    \node[boite] (d) at (0,-4.35) {4/ Calcul NF};
+    \node[boite] (g) at (5.6,-1.45) {2b/ Gain et platitude};
+    \foreach \u/\v in {a/b, b/c, c/d} \draw[transition] (\u) -- (\v);
+    \draw[transition] (b) -- (g);
+\end{tikzpicture}

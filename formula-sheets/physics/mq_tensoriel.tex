@@ -1,0 +1,18 @@
+% Base d'un produit tensoriel : deux états pour A, trois pour B, six états pour l'ensemble
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thin] (0.0,-0.0) rectangle (1.25,-0.75); \node at (0.625,-0.375) {$\lvert a_1 b_1\rangle$};
+  \draw[thin] (1.25,-0.0) rectangle (2.5,-0.75); \node at (1.875,-0.375) {$\lvert a_1 b_2\rangle$};
+  \draw[thin] (2.5,-0.0) rectangle (3.75,-0.75); \node at (3.125,-0.375) {$\lvert a_1 b_3\rangle$};
+  \draw[thin] (0.0,-0.75) rectangle (1.25,-1.5); \node at (0.625,-1.125) {$\lvert a_2 b_1\rangle$};
+  \draw[thin] (1.25,-0.75) rectangle (2.5,-1.5); \node at (1.875,-1.125) {$\lvert a_2 b_2\rangle$};
+  \draw[thin] (2.5,-0.75) rectangle (3.75,-1.5); \node at (3.125,-1.125) {$\lvert a_2 b_3\rangle$};
+  \node[dzDeux] at (0.625,0.3) {$\lvert b_1\rangle$};
+  \node[dzDeux] at (1.875,0.3) {$\lvert b_2\rangle$};
+  \node[dzDeux] at (3.125,0.3) {$\lvert b_3\rangle$};
+  \node[dzUn] at (-0.45,-0.375) {$\lvert a_1\rangle$};
+  \node[dzUn] at (-0.45,-1.125) {$\lvert a_2\rangle$};
+  \node at (-0.45,0.3) {$\otimes$}; \draw[trait] (0,0) rectangle (3.75,-1.5); \draw[cote] (0,-1.7) -- (3.75,-1.7) node[midway, below] {dimension $2\times3=6$};
+\end{tikzpicture}

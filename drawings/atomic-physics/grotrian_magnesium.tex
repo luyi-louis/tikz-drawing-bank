@@ -1,0 +1,52 @@
+% Diagramme de Grotrian de l'ion magnésium Mg+ : niveaux NIST ASD ; longueurs d'onde en nm, déduites des niveaux, dans l'air (dans le vide pour 4p -> 3s) ; en bleu, trois doublets
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw[line width=.45pt, black!22] (-1.5,0.000) -- (12.9,0.000); \node[left] at (-1.5,0.000) {$0{,}0$};
+    \draw[line width=.45pt, black!22] (-1.5,2.360) -- (12.9,2.360); \node[left] at (-1.5,2.360) {$2{,}0$};
+    \draw[line width=.45pt, black!22] (-1.5,4.720) -- (12.9,4.720); \node[left] at (-1.5,4.720) {$4{,}0$};
+    \draw[line width=.45pt, black!22] (-1.5,7.080) -- (12.9,7.080); \node[left] at (-1.5,7.080) {$6{,}0$};
+    \draw[line width=.45pt, black!22] (-1.5,9.440) -- (12.9,9.440); \node[left] at (-1.5,9.440) {$8{,}0$};
+    \draw[line width=.45pt, black!22] (-1.5,11.800) -- (12.9,11.800); \node[left] at (-1.5,11.800) {$10{,}0$};
+    \draw[trait] (-1.5,-0.6) rectangle (12.9,12.980); \node[rotate=90, font=\small\bfseries] at (-2.55,6.49) {Énergie $E$ [eV]};
+    \node[above] at (0.00,12.980) {${}^2\mathrm{S}_{1/2}$};
+    \draw[fin, dzAide] (0.00,0.000) -- (0.00,12.980);
+    \foreach \y in {10.213} \draw[niveau] (-0.30,\y) -- (0.30,\y);
+    \node[left, inner sep=2pt] at (-0.30,10.213) {4s};
+    \node[above] at (2.90,12.980) {${}^2\mathrm{P}_{1/2}$};
+    \draw[fin, dzAide] (2.90,5.218) -- (2.90,12.980);
+    \foreach \y in {5.218,11.795} \draw[niveau] (2.60,\y) -- (3.20,\y);
+    \node[anchor=north west, inner sep=2pt] at (2.93,5.218) {3p};
+    \node[right, inner sep=2pt] at (3.20,11.795) {4p};
+    \node[above] at (5.80,12.980) {${}^2\mathrm{P}_{3/2}$};
+    \draw[fin, dzAide] (5.80,5.232) -- (5.80,12.980);
+    \foreach \y in {5.232,11.799} \draw[niveau] (5.50,\y) -- (6.10,\y);
+    \node[anchor=north west, inner sep=2pt] at (5.83,5.232) {3p};
+    \node[right, inner sep=2pt] at (6.10,11.799) {4p};
+    \node[above] at (8.70,12.980) {${}^2\mathrm{D}_{3/2}$};
+    \draw[fin, dzAide] (8.70,10.459) -- (8.70,12.980);
+    \foreach \y in {10.459} \draw[niveau] (8.40,\y) -- (9.00,\y);
+    \node[left, inner sep=2pt] at (8.40,10.459) {3d};
+    \node[above] at (11.60,12.980) {${}^2\mathrm{D}_{5/2}$};
+    \draw[fin, dzAide] (11.60,10.459) -- (11.60,12.980);
+    \foreach \y in {10.459} \draw[niveau] (11.30,\y) -- (11.90,\y);
+    \node[left, inner sep=2pt] at (11.30,10.459) {3d};
+    \draw[niveau] (-.65,0) -- (1.4,0); \node[left, inner sep=2pt] at (-.65,0) {3s};
+    \draw[rayon, ->] (2.750,5.218) -- (0.400,0.000);
+    \draw[rayon, ->] (5.700,5.232) -- (1.100,0.000);
+    \draw[fin, ->] (2.750,11.795) -- (-0.350,0.000);
+    \draw[fin, ->] (5.650,11.799) -- (-0.050,0.000);
+    \draw[rayon, ->] (0.100,10.213) -- (2.700,5.218);
+    \draw[rayon, ->] (0.100,10.213) -- (5.600,5.232);
+    \draw[rayon, ->] (8.700,10.459) -- (3.100,5.218);
+    \draw[rayon, ->] (11.600,10.459) -- (6.000,5.232);
+    \node[fill=white, inner sep=1pt, rotate=65.8, text=dzUn] at (1.497,2.435) {$280{,}27$}; % 3p -> 3s
+    \node[fill=white, inner sep=1pt, rotate=48.7, text=dzUn] at (3.400,2.616) {$279{,}55$}; % 3p -> 3s
+    \node[fill=white, inner sep=1pt, rotate=75.3] at (1.200,5.897) {$124{,}04$}; % 4p -> 3s
+    \node[fill=white, inner sep=1pt, rotate=64.2] at (2.990,6.293) {$123{,}99$}; % 4p -> 3s
+    \node[fill=white, inner sep=1pt, rotate=-62.5, text=dzUn] at (1.097,8.298) {$292{,}86$}; % 4s -> 3p
+    \node[fill=white, inner sep=1pt, rotate=-42.2, text=dzUn] at (2.758,7.805) {$293{,}65$}; % 4s -> 3p
+    \node[fill=white, inner sep=1pt, rotate=43.1, text=dzUn] at (5.900,7.839) {$279{,}08$}; % 3d -> 3p
+    \node[fill=white, inner sep=1pt, rotate=43.0, text=dzUn] at (8.800,7.845) {$279{,}80$}; % 3d -> 3p
+    \node[anchor=south east, align=left, draw=black!18, fill=white, inner sep=4pt] at (12.78,-.48) {\textbf{ion Mg}$^{\bm{+}}$\\longueurs d'onde en nm, dans l'air\\(4p $\rightarrow$ 3s : dans le vide)\\ionisation à $15{,}04$ eV\\niveaux du NIST};
+\end{tikzpicture}

@@ -1,0 +1,13 @@
+% Lame d'air du Michelson : deux rayons parallèles, delta = IJ + JK - IH = 2 e cos i
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\i}{32}\pgfmathsetmacro{\e}{1.25}\pgfmathsetmacro{\k}{2*\e*tan(\i)}
+  \coordinate (I) at (0,0); \coordinate (J) at ({\k/2},\e); \coordinate (K) at (\k,0); \coordinate (D) at ({2.6*sin(\i)},{-2.6*cos(\i)}); \coordinate (H) at ($(I)!(K)!(D)$);
+  \Miroir{(3.6,\e)}{(-1.4,\e)} \draw[very thick] (-1.4,0) -- (3.6,0); \draw[aide] (0,-1.5) -- (0,0.55);
+  \draw[rayon, fleche] ({-2.0*sin(\i)},{-2.0*cos(\i)}) -- (I); \draw[rayon trois, fleche=0.75] (I) -- (D); \draw[rayon, fleche] (I) -- (J); \draw[rayon, fleche] (J) -- (K); \draw[rayon, fleche=0.7] (K) -- ++({1.8*sin(\i)},{-1.8*cos(\i)});
+  \draw[aide, black] (K) -- (H); \fill (H) circle (1.2pt);
+  \node[above left=0pt and 0pt] at (I) {$I$}; \node[below=2pt] at (J) {$J$}; \node[above right=0pt and 0pt] at (K) {$K$}; \node[left=1pt] at (H) {$H$};
+  \draw[thin] (-90:0.95) arc[start angle=-90, end angle=-90-\i, radius=0.95]; \node at (-90-\i/2:1.2) {$i$};
+  \draw[cote] (3.1,0) -- (3.1,\e) node[midway, right] {$e$}; \node[anchor=west] at (3.6,\e) {$M_1$}; \node[anchor=west] at (3.6,0) {$M_2'$};
+\end{tikzpicture}

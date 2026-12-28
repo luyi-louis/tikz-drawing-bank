@@ -1,0 +1,11 @@
+% Électrodes de première, deuxième et troisième espèce
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzUn!25] (0,0) rectangle (1.5,1.1); \draw[trait] (0,1.5) -- (0,0) -- (1.5,0) -- (1.5,1.5); \draw[thin] (0,1.1) -- (1.5,1.1);
+  \fill[dzUn!8] (2.05,0) rectangle (3.55,1.1); \draw[trait] (2.05,1.5) -- (2.05,0) -- (3.55,0) -- (3.55,1.5); \draw[thin] (2.05,1.1) -- (3.55,1.1);
+  \fill[dzDeux!25] (4.1,0) rectangle (5.6,1.1); \draw[trait] (4.1,1.5) -- (4.1,0) -- (5.6,0) -- (5.6,1.5); \draw[thin] (4.1,1.1) -- (5.6,1.1);
+  \draw[trait, fill=dzDeux!60] (.65,.2) rectangle (.85,2.1); \draw[trait, fill=gray!80] (2.63,.15) rectangle (2.97,1.0); \draw[trait, fill=gray!20] (2.7,.22) rectangle (2.9,2.1); \draw[trait, fill=gray!20] (4.75,.2) rectangle (4.95,2.1);
+  \node[above] at (.75,2.1) {Cu}; \node[above] at (2.8,2.1) {Ag, AgCl}; \node[above] at (4.85,2.1) {Pt}; \node[below] at (.75,0) {$\mathrm{Cu^{2+}}$}; \node[below] at (2.8,0) {$\mathrm{Cl^-}$}; \node[below] at (4.85,0) {$\mathrm{Fe^{3+},Fe^{2+}}$}; \node[below] at (.75,-.45) {\footnotesize 1\textsuperscript{re}}; \node[below] at (2.8,-.45) {\footnotesize 2\textsuperscript{e}}; \node[below] at (4.85,-.45) {\footnotesize 3\textsuperscript{e} espèce};
+\end{tikzpicture}

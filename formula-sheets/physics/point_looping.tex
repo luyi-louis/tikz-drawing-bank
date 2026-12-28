@@ -1,0 +1,8 @@
+% Looping de rayon R sans frottement : départ sans vitesse à la hauteur h, réaction du rail au sommet
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\R}{0.95}\pgfmathsetmacro{\h}{2.75}\draw[trait] (-0.1,\h) .. controls (0.6,0.9) and (1.1,0) .. (2.6,0) -- (5.1,0); \draw[trait] (3.1,\R) circle (\R);
+  \fill[dzUn] (-0.1,\h) circle (2.6pt); \draw[aide] (-0.1,\h) -- (-0.5,\h) (2.6,0) -- (-0.5,0); \Cote[left]{(-0.4,0)}{(-0.4,\h)}{$h$} \draw[fin, <->] (3.1,\R) -- ++(-25:\R) node[midway, below, inner sep=2pt] {$R$};
+  \fill[dzUn] (3.1,2*\R) circle (2.6pt); \node[above, inner sep=4pt] at (3.1,2*\R) {$S$}; \draw[vecteur, dzTrois] (3.1,2*\R) -- ++(0,-0.75) node[left, inner sep=3pt] {$m\vv g$}; \draw[vecteur, dzUn] (3.1,2*\R) ++(0.09,0) -- ++(0,-0.5) node[right, inner sep=2pt] {$\vv N$}; \draw[vecteur, dzDeux] (3.1,2*\R) -- ++(-0.95,0) node[above, inner sep=2pt] {$\vv{v_S}$}; \draw[vecteur, dzDeux] (1.75,0.22) -- ++(0.8,-0.08) node[above, inner sep=3pt, pos=0.3] {$\vv{v_0}$};
+\end{tikzpicture}

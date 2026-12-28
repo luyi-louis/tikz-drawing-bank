@@ -1,0 +1,16 @@
+% F(x) = mu(]-infini,x]) d'une mesure de masse 1 : 0,3 de densité uniforme sur [0,1], 0,3 en un atome placé en 1,5, 0,4 répartis sur l'ensemble de Cantor de [2,3]
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.99cm, height=3.70cm, minor x tick num=4, minor y tick num=3, xmin=0, xmax=3, ymin=0, ymax=1, xtick={0,1,2,3}, ytick={0,0.2,0.4,0.6,0.8,1}, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={$x$ [--]}, ylabel={$F(x)$ [--]}]
+    \addplot[forget plot, black, line width=1.2pt] coordinates {(0,0) (1,0.3) (1.5,0.3)};
+    \addplot[forget plot, black, line width=1.2pt] coordinates {(1.5,0.6) (2,0.6) (2,0.6) (2,0.6) (2.004,0.6125) (2.008,0.6125) (2.012,0.625) (2.025,0.625) (2.029,0.6375) (2.033,0.6375) (2.037,0.65) (2.074,0.65) (2.078,0.6625) (2.082,0.6625) (2.086,0.675) (2.099,0.675) (2.103,0.6875) (2.107,0.6875) (2.111,0.7) (2.222,0.7) (2.226,0.7125) (2.23,0.7125) (2.235,0.725) (2.247,0.725) (2.251,0.7375) (2.255,0.7375) (2.259,0.75) (2.296,0.75) (2.3,0.7625) (2.305,0.7625) (2.309,0.775) (2.321,0.775) (2.325,0.7875) (2.329,0.7875) (2.333,0.8) (2.667,0.8) (2.671,0.8125) (2.675,0.8125) (2.679,0.825) (2.691,0.825) (2.695,0.8375) (2.7,0.8375) (2.704,0.85) (2.741,0.85) (2.745,0.8625) (2.749,0.8625) (2.753,0.875) (2.765,0.875) (2.77,0.8875) (2.774,0.8875) (2.778,0.9) (2.889,0.9) (2.893,0.9125) (2.897,0.9125) (2.901,0.925) (2.914,0.925) (2.918,0.9375) (2.922,0.9375) (2.926,0.95) (2.963,0.95) (2.967,0.9625) (2.971,0.9625) (2.975,0.975) (2.988,0.975) (2.992,0.9875) (2.996,0.9875) (3,1)};
+    \draw[thin, dashed] (axis cs:1.5,0.3) -- (axis cs:1.5,0.6); \draw[thick, fill=white] (axis cs:1.5,0.3) circle (1.5pt); \fill (axis cs:1.5,0.6) circle (1.6pt);
+    \node[font=\footnotesize, fill=white, inner sep=1.2pt] at (axis cs:0.55,0.36) {densité}; \node[font=\footnotesize, fill=white, inner sep=1.2pt] at (axis cs:1.05,0.68) {atome}; \node[font=\footnotesize, fill=white, inner sep=1.2pt] at (axis cs:2.45,0.52) {Cantor};
+  \end{axis}
+\end{tikzpicture}

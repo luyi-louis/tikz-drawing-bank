@@ -1,0 +1,22 @@
+% Liaison hydrogène entre deux molécules d'eau : un hydrogène porté par un oxygène pointe vers un doublet d'un autre oxygène
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \node[inner sep=0pt] at (0.000,0.000) {O};
+  \node[inner sep=0pt] at (0.997,0.000) {H};
+  \draw[thick] (0.230,0.000) -- (0.770,0.000);
+  \node[inner sep=0pt] at (-0.263,1.017) {H};
+  \draw[thick] (-0.058,0.223) -- (-0.205,0.794);
+  \draw[thick, black] (-0.122,-0.244) -- (-0.271,-0.031);
+  \draw[thick, black] (0.188,-0.198) -- (-0.063,-0.265);
+  \node[inner sep=0pt] at (3.000,0.000) {O};
+  \draw[thick, black] (2.760,-0.130) -- (2.760,0.130);
+  \draw[thick, black] (3.130,-0.240) -- (2.870,-0.240);
+  \node[inner sep=0pt] at (3.259,0.966) {H};
+  \draw[thick] (3.060,0.222) -- (3.199,0.744);
+  \node[inner sep=0pt] at (3.870,-0.492) {H};
+  \draw[thick] (3.200,-0.113) -- (3.670,-0.379);
+  \draw[thick, dashed, dzTrois] (1.24,0) -- (2.7,0) node[midway, above, text=dzTrois] {\footnotesize liaison H};
+  \draw[cote] (0,-0.75) -- (1.0,-0.75) node[midway, below=2.2pt, inner sep=2pt] {\footnotesize $97$ pm}; \draw[cote] (1.0,-0.75) -- (3.0,-0.75) node[midway, below] {\footnotesize $\approx180$ pm};
+\end{tikzpicture}

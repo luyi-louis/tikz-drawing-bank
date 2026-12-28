@@ -1,0 +1,16 @@
+% Deux vecteurs côte à côte, qui n'ont rien à se dire
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait] (-2.6,0.8) -- (2.6,0.8) (-2.2,0.8) -- (-2.2,0) (2.2,0.8) -- (2.2,0) (-2.6,1.35) -- (2.6,1.35) (-2.6,1.6) -- (2.6,1.6) (-2.2,0.8) -- (-2.2,1.6) (2.2,0.8) -- (2.2,1.6);
+  \draw[fin] (-3.2,0) -- (3.2,0);
+  \draw[line width=2.2pt, dzUn, -{Stealth[length=5mm, width=5mm]}] (-1.5,0.85) -- (-1.75,3.05);
+  \draw[line width=2.2pt, dzDeux, -{Stealth[length=5mm, width=5mm]}] (1.5,0.85) -- (1.75,3.05);
+  \draw[trait, dzUn] (-1.5,0.85) -- (-1.05,0.8) -- (-1.05,0.1) -- (-0.85,0.1) (-1.52,0.95) -- (-1.25,0.85) -- (-1.25,0.1) -- (-1.05,0.1) (-1.58,1.6) -- (-1.2,1.3) -- (-1.15,0.95);
+  \draw[trait, dzDeux] (1.5,0.85) -- (1.05,0.8) -- (1.05,0.1) -- (0.85,0.1) (1.52,0.95) -- (1.25,0.85) -- (1.25,0.1) -- (1.05,0.1) (1.58,1.6) -- (1.2,1.3) -- (1.15,0.95);
+  \foreach \x/\p in {-1.75/-0.04,-1.51/-0.04,1.51/0.04,1.75/0.04} { \draw[fin, fill=white] (\x,2.2) circle[radius=0.11]; \fill (\x+\p,2.2) circle[radius=0.04]; }
+  \node[left, inner sep=3pt] at (-1.9,2.75) {$\vec u$}; \node[right, inner sep=3pt] at (1.9,2.75) {$\vec v$};
+  \node at (0,2.35) {\ldots};
+  \node[below, align=center] at (0,-0.08) {Côte à côte, et rien à se dire.};
+\end{tikzpicture}

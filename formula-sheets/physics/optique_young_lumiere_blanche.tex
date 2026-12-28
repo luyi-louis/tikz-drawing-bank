@@ -1,0 +1,15 @@
+% Fentes d'Young, a = 0,5 mm, D = 1 m : franges calculées pour 650, 550 et 450 nm ; seule la frange centrale est commune
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+% éclairement
+\begin{tikzpicture}[dessin]
+  \begin{scope}[xscale=0.5]
+    \begin{scope} \clip (-4.5,0) rectangle (4.5,2.55);
+      \foreach \y/\i in {1.8/1.3,0.9/1.1,0/0.9}{ \fill[white] (-4.6,\y) rectangle (4.6,\y+0.75);
+        \foreach \m in {-6,...,5} \foreach \w/\o in {0.5/0.005,0.4545/0.040,0.4091/0.081,0.3636/0.123,0.3182/0.168,0.2727/0.220,0.2273/0.282,0.1818/0.360,0.1364/0.468,0.09091/0.630,0.04545/0.887} \fill[black, opacity=\o] ({(\m+0.5-\w)*\i},\y) rectangle ({(\m+0.5+\w)*\i},\y+0.75);}
+    \end{scope}
+    \foreach \y/\l in {1.8/650,0.9/550,0/450}{ \draw[thin] (-4.5,\y) rectangle (4.5,\y+0.75); \node[left] at (-4.5,\y+0.375) {\l}; }
+    \foreach \x in {-4,-2,0,2,4}{ \draw[thin] (\x,-0.12) -- (\x,0); \node[below] at (\x,-0.08) {$\x$}; } \draw[aide, dzRouge] (0,-0.12) -- (0,2.7);
+    \node[below] at (0,-0.5) {\textbf{$x$ [mm]}}; \node[above] at (-5.2,2.55) {\textbf{$\lambda_0$ [nm]}};
+  \end{scope}
+\end{tikzpicture}

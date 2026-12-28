@@ -1,0 +1,23 @@
+% Modèle de la liaison dans une molécule diatomique : deux noyaux reliés par un ressort de longueur à vide l_o, portée par le vecteur unitaire u
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\ang}{-32}\pgfmathsetmacro{\lo}{3.6}% direction de la liaison, longueur à vide
+    \pgfmathsetmacro{\ra}{0.5}\pgfmathsetmacro{\rb}{0.32}% rayons des deux noyaux
+    % repère
+    \draw[axe] (0,0) -- (6.4,0) node[right] {$y$};
+    \draw[axe] (0,0) -- (0,4) node[above] {$z$};
+    \draw[axe] (0,0) -- (-1.35,-0.85) node[below left=-2pt] {$x$};
+    \begin{scope}[shift={(1.45,2.95)}, rotate=\ang]
+        \coordinate (A) at (0,0); \coordinate (B) at (\lo,0);
+        % ressort, du bord d'un noyau au bord de l'autre
+        \pgfmathsetmacro{\deb}{\ra}\pgfmathsetmacro{\fin}{\lo-\rb}\pgfmathsetmacro{\pas}{(\fin-\deb-0.5)/12}
+        \draw[trait] (\deb,0) -- ({\deb+0.25},0) -- ({\deb+0.25+\pas},0.2) \foreach \i in {1,...,5} {-- ({\deb+0.25+(2*\i+1)*\pas},{0.2*(1-2*mod(\i,2))})} -- ({\fin-0.25},0) -- (\fin,0);
+        % longueur à vide, de centre à centre
+        \draw[aide] (0,\ra) -- (0,1.05) (\lo,\rb) -- (\lo,1.05);
+        \draw[vecteur] (0,0.92) -- (\lo,0.92) node[midway, above right=1pt] {$\vec{\ell_o}=\ell_o\,\hat{u}$};
+    \end{scope}
+    \draw[matiere] (A) circle[radius=\ra]; \draw[trait, dzUn, fill=dzUn!20] (B) circle[radius=\rb];
+    \node[anchor=north, xshift=-1mm] at ($(A)+(0,-\ra-0.05)$) {noyau 1};
+    \node[anchor=north, dzUn] at ($(B)+(0,-\rb-0.05)$) {noyau 2};
+\end{tikzpicture}

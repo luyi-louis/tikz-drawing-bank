@@ -1,0 +1,69 @@
+% Effet Jahn-Teller d'un ion d9 : l'octaèdre s'allonge, le niveau eg se dédouble
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (-0.5,-1.55) -- (-0.5,2.0) node[left] {$E$};
+  \draw[very thick, black] (-0.220,1.000) -- (0.220,1.000);
+  \draw[thick, ->, dzUn] (-0.070,0.800) -- (-0.070,1.200);
+  \draw[thick, ->, dzUn] (0.070,1.200) -- (0.070,0.800);
+  \draw[very thick, black] (0.330,1.000) -- (0.770,1.000);
+  \draw[thick, ->, dzUn] (0.550,0.800) -- (0.550,1.200);
+  \draw[very thick, black] (-0.350,-0.800) -- (0.090,-0.800);
+  \draw[thick, ->, dzUn] (-0.200,-1.000) -- (-0.200,-0.600);
+  \draw[thick, ->, dzUn] (-0.060,-0.600) -- (-0.060,-1.000);
+  \draw[very thick, black] (0.180,-0.800) -- (0.620,-0.800);
+  \draw[thick, ->, dzUn] (0.330,-1.000) -- (0.330,-0.600);
+  \draw[thick, ->, dzUn] (0.470,-0.600) -- (0.470,-1.000);
+  \draw[very thick, black] (0.710,-0.800) -- (1.150,-0.800);
+  \draw[thick, ->, dzUn] (0.860,-1.000) -- (0.860,-0.600);
+  \draw[thick, ->, dzUn] (1.000,-0.600) -- (1.000,-1.000);
+  \draw[very thick, black] (2.280,1.500) -- (2.720,1.500);
+  \draw[thick, ->, dzUn] (2.500,1.300) -- (2.500,1.700);
+  \draw[very thick, black] (2.280,0.500) -- (2.720,0.500);
+  \draw[thick, ->, dzUn] (2.430,0.300) -- (2.430,0.700);
+  \draw[thick, ->, dzUn] (2.570,0.700) -- (2.570,0.300);
+  \draw[very thick, black] (2.280,-0.450) -- (2.720,-0.450);
+  \draw[thick, ->, dzUn] (2.430,-0.650) -- (2.430,-0.250);
+  \draw[thick, ->, dzUn] (2.570,-0.250) -- (2.570,-0.650);
+  \draw[very thick, black] (2.030,-1.050) -- (2.470,-1.050);
+  \draw[thick, ->, dzUn] (2.180,-1.250) -- (2.180,-0.850);
+  \draw[thick, ->, dzUn] (2.320,-0.850) -- (2.320,-1.250);
+  \draw[very thick, black] (2.580,-1.050) -- (3.020,-1.050);
+  \draw[thick, ->, dzUn] (2.730,-1.250) -- (2.730,-0.850);
+  \draw[thick, ->, dzUn] (2.870,-0.850) -- (2.870,-1.250);
+  \draw[aide] (0.85,1.0) -- (2.2,1.5);
+  \draw[aide] (0.85,1.0) -- (2.2,0.5);
+  \draw[aide] (1.22,-0.8) -- (2.2,-0.45);
+  \draw[aide] (1.22,-0.8) -- (1.95,-1.05);
+  \node[right, inner sep=1pt] at (2.8,1.500) {\footnotesize $x^2-y^2$};
+  \node[right, inner sep=1pt] at (2.800,0.500) {\footnotesize $z^2$};
+  \node[right, inner sep=1pt] at (2.800,-0.450) {\footnotesize $xy$};
+  \node[right, inner sep=1pt] at (3.100,-1.050) {\footnotesize $xz$, $yz$};
+  \node[inner sep=0pt] at (0.270,-1.750) {\footnotesize octaèdre};
+  \node[inner sep=0pt] at (2.600,-1.750) {\footnotesize allongé suivant $z$};
+  \draw[thick, black] (5.350,0.350) -- (5.350,1.250);
+  \draw[thick, black] (5.350,-0.050) -- (5.350,-0.950);
+  \fill[black] (5.114,0.053) -- (4.840,-0.141) -- (4.783,-0.002) -- cycle;
+  \fill[black] (5.586,0.053) -- (5.917,-0.002) -- (5.860,-0.141) -- cycle;
+  \draw[thick, black] (5.054,0.246) -- (5.072,0.290);
+  \draw[thick, black] (4.999,0.256) -- (5.026,0.321);
+  \draw[thick, black] (4.945,0.266) -- (4.980,0.353);
+  \draw[thick, black] (4.890,0.276) -- (4.934,0.385);
+  \draw[thick, black] (4.835,0.286) -- (4.888,0.416);
+  \draw[thick, black] (4.780,0.296) -- (4.842,0.448);
+  \draw[thick, black] (5.628,0.290) -- (5.646,0.246);
+  \draw[thick, black] (5.674,0.321) -- (5.701,0.256);
+  \draw[thick, black] (5.720,0.353) -- (5.755,0.266);
+  \draw[thick, black] (5.766,0.385) -- (5.810,0.276);
+  \draw[thick, black] (5.812,0.416) -- (5.865,0.286);
+  \draw[thick, black] (5.858,0.448) -- (5.920,0.296);
+  \node[inner sep=0pt, text=black] at (5.350,0.150) {$\mathrm{Cu}$};
+  \node[inner sep=0pt, text=black] at (5.350,1.450) {$\mathrm{O}$};
+  \node[inner sep=0pt, text=black] at (5.350,-1.150) {$\mathrm{O}$};
+  \node[inner sep=0pt, text=black] at (4.670,-0.130) {$\mathrm{O}$};
+  \node[inner sep=0pt, text=black] at (6.030,-0.130) {$\mathrm{O}$};
+  \node[inner sep=0pt, text=black] at (4.670,0.430) {$\mathrm{O}$};
+  \node[inner sep=0pt, text=black] at (6.030,0.430) {$\mathrm{O}$};
+  \node[inner sep=0pt] at (5.350,-1.750) {\footnotesize $4$ courtes, $2$ longues};
+\end{tikzpicture}

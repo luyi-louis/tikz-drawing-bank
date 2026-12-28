@@ -1,0 +1,8 @@
+% Désintégration en deux corps : impulsions opposées au repos ; pion neutre en deux photons, en vol à 0,8 c, angle minimal 2 arccos(beta) = 73,7 degrés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[vecteur, dzUn] (0,0) -- (1.15,0) node[right, text=black] {$\vv{p}^*$}; \draw[vecteur, dzDeux] (0,0) -- (-1.15,0) node[left, text=black] {$-\vv{p}^*$}; \fill (0,0) circle (3pt) node[above=2pt] {$M$}; \node[below] at (0,-0.75) {au repos};
+  \begin{scope}[shift={(3.2,0)}] \draw[vecteur] (-0.05,0) -- (0.95,0) node[above, xshift=-3mm] {$M,\ \vv v$}; \draw[aide] (0.95,0) -- (1.48,0); \draw[vecteur, dzUn] (0.95,0) -- (2.030,0.810) node[right, text=black] {$\gamma$}; \draw[vecteur, dzDeux] (0.95,0) -- (2.030,-0.810) node[right, text=black] {$\gamma$}; \draw[thin] (0.95,0) ++(36.87:0.6) arc[start angle=36.87, end angle=-36.87, radius=0.6]; \node[right, fill=white, inner sep=1pt] at (1.65,0) {$\theta_{\min}$}; \node[below] at (0.8,-0.75) {en vol}; \end{scope}
+\end{tikzpicture}

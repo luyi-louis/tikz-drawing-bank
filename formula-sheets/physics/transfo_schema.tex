@@ -1,0 +1,12 @@
+% Transformateur réel, hypothèse de Kapp : branche magnétisante au primaire, transformateur parfait, impédance ramenée au secondaire
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw (0,2.2) -- (3.4,2.2) to[L] (3.4,0) -- (0,0) (1.2,2.2) to[R, l_=$R_f$] (1.2,0) (2.3,2.2) to[L, l_=$X_m$] (2.3,0); \draw (4.1,0) to[L] (4.1,2.2) to[R, l=$R_s$] (5.6,2.2) to[L, l=$X_s$] (7,2.2) -- (7.4,2.2) (4.1,0) -- (7.4,0);
+  \draw[thick] (3.7,0.55) -- (3.7,1.65) (3.8,0.55) -- (3.8,1.65); \node[above] at (3.75,1.7) {$m$};
+  \draw[fleche tension] (-0.12,0.15) -- (-0.12,2.05) node[midway, left] {$\underline{U_1}$}; \draw[fleche tension] (7.55,0.15) -- (7.55,2.05) node[midway, right] {$\underline{U_2}$}; \draw[fleche tension] (4.6,0.15) -- (4.6,1.95) node[midway, right] {$m\,\underline{U_1}$}; \draw[fleche courant] (0.1,2.2) -- (0.7,2.2) node[midway, above=1pt] {$\underline{I_1}$}; \draw[fleche courant] (6.95,2.2) -- (7.32,2.2) node[midway, above=1pt] {$\underline{I_2}$};
+  \foreach \x in {1.2,2.3} \foreach \y in {0,2.2} \node[circ] at (\x,\y) {}; \foreach \x in {0,7.4} \foreach \y in {0,2.2} \node[ocirc] at (\x,\y) {};
+\end{tikzpicture}

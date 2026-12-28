@@ -1,0 +1,8 @@
+% Distance de M0 à la droite D, projeté H, symétrique M0'
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[rotate=18] \draw[trait] (-0.3,0) -- (4.9,0) node[above] {$D$}; \draw[rayon] (3,1.7) -- (3,0) node[midway, right] {$d$}; \draw[aide] (3,0) -- (3,-1.7);
+    \draw[fin] (3.2,0) -- (3.2,0.2) -- (3,0.2); \node[point, label=above:$M_0$] at (3,1.7) {}; \node[point] at (3,0) {}; \node[below left] at (3,0) {$H$}; \node[point, label=below:$S$] at (3,-1.7) {};
+    \node[point] at (0.3,0) {}; \node[above left, inner sep=2pt] at (0.3,0) {$A$}; \draw[vecteur, dzDeux] (0.3,0) -- (1.6,0) node[midway, below] {$\vv{u}$}; \draw[aide] (0.3,0) -- (3,1.7); \end{scope}
+\end{tikzpicture}

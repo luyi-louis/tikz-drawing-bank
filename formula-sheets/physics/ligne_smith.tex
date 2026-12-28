@@ -1,0 +1,31 @@
+% Abaque de Smith calculé : cercles de résistance réduite (bleu) et de réactance réduite (orange) ; charge z = 2 + i, cercle de module constant parcouru vers le générateur
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope} \clip (0,0) circle (2.6);
+  \draw[thin, dzUn] (0.4333,0) circle (2.1667);
+  \draw[thin, dzUn] (0.8667,0) circle (1.7333);
+  \draw[thick, dzUn] (1.3000,0) circle (1.3000);
+  \draw[thin, dzUn] (1.7333,0) circle (0.8667);
+  \draw[thin, dzUn] (2.1667,0) circle (0.4333);
+  \draw[thin, dzDeux] (2.6,13.0000) circle (13.0000) (2.6,-13.0000) circle (13.0000);
+  \draw[thin, dzDeux] (2.6,5.2000) circle (5.2000) (2.6,-5.2000) circle (5.2000);
+  \draw[thin, dzDeux] (2.6,2.6000) circle (2.6000) (2.6,-2.6000) circle (2.6000);
+  \draw[thin, dzDeux] (2.6,1.3000) circle (1.3000) (2.6,-1.3000) circle (1.3000);
+  \draw[thin, dzDeux] (2.6,0.5200) circle (0.5200) (2.6,-0.5200) circle (0.5200);
+  \draw[thin] (-2.6,0) -- (2.6,0); \end{scope} \draw[trait] (0,0) circle (2.6);
+  \draw[thick, dzTrois, dash pattern=on 5pt off 3pt] (0,0) circle (1.1628); \draw[->, very thick, dzTrois] (26.57:1.1628) arc[start angle=26.57, end angle=-48.43, radius=1.1628]; \node[circle, fill, inner sep=1.5pt] (Z) at (26.57:1.1628) {}; \node[above, fill=white, inner sep=1.5pt, yshift=1mm] at (Z) {$z=2+\jj$}; \node[circle, fill, inner sep=1.2pt] at (0,0) {};
+  \node[left] at (-2.65,0) {$0$}; \node[right] at (2.65,0) {$\infty$}; \node[above right] at (0.5,2.6) {$x>0$, inductif}; \node[below right] at (0.5,-2.6) {$x<0$, capacitif}; \node[below left, fill=white, inner sep=1pt] at (-0.06,-0.08) {adapté};
+  \node[dzUn, fill=white, inner sep=0.8pt, font=\footnotesize] at (-1.733,0.0) {$0{,}2$};
+  \node[dzUn, fill=white, inner sep=0.8pt, font=\footnotesize] at (-0.867,0.0) {$0{,}5$};
+  \node[dzUn, fill=white, inner sep=0.8pt, font=\footnotesize] at (0.867,0.0) {$2$};
+  \node[dzUn, fill=white, inner sep=0.8pt, font=\footnotesize] at (1.733,0.0) {$5$};
+  \node[dzDeux, font=\footnotesize] at (-2.788,1.162) {$0{,}2$};
+  \node[dzDeux, font=\footnotesize] at (-2.788,-1.162) {$-0{,}2$};
+  \node[dzDeux, font=\footnotesize] at (-1.812,2.416) {$0{,}5$};
+  \node[dzDeux, font=\footnotesize] at (-1.812,-2.416) {$-0{,}5$};
+  \node[dzDeux, font=\footnotesize] at (0.000,3.020) {$1$};
+  \node[dzDeux, font=\footnotesize] at (0.000,-3.020) {$-1$};
+  \node[dzDeux, font=\footnotesize] at (1.812,2.416) {$2$};
+  \node[dzDeux, font=\footnotesize] at (1.812,-2.416) {$-2$};
+\end{tikzpicture}

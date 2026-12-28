@@ -1,0 +1,7 @@
+% Graphes de liaisons : en série, puis en parallèle entre les solides 0 et 1
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, s/.style={circle, draw, thick, fill=dzMatiere, minimum size=6.5mm, inner sep=0pt}]
+  \node[s] (a) at (0,0) {0}; \node[s] (b) at (1.65,0) {2}; \node[s] (c) at (3.3,0) {1}; \draw[trait, dzUn] (a) -- (b) node[midway, above, inner sep=3pt] {$L_1$}; \draw[trait, dzUn] (b) -- (c) node[midway, above, inner sep=3pt] {$L_2$}; \node at (1.65,-1.35) {en série};
+  \begin{scope}[xshift=4.9cm]\node[s] (d) at (0,0) {0}; \node[s] (e) at (2.4,0) {1}; \draw[trait, dzUn] (d) to[bend left=38] node[midway, above, inner sep=3pt] {$L_1$} (e); \draw[trait, dzUn] (d) to[bend right=38] node[midway, below, inner sep=3pt] {$L_2$} (e); \node at (1.2,-1.35) {en parallèle};\end{scope}
+\end{tikzpicture}

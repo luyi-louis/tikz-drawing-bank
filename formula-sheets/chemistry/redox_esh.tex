@@ -1,0 +1,10 @@
+% Réalisation pratique de l'électrode à hydrogène : dihydrogène sous 1 bar sur platine platiné, solution de pH = 0
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzUn!12] (0,0) rectangle (3.2,1.7); \draw[trait] (0,2.4) -- (0,0) -- (3.2,0) -- (3.2,2.4); \draw[thin] (0,1.7) -- (3.2,1.7);
+  \draw[trait, fill=white] (-1.0,2.85) -- (0.55,2.85) -- (0.55,0.2) -- (1.85,0.2) -- (1.85,0.65) -- (1.6,0.65) -- (1.6,0.45) -- (0.8,0.45) -- (0.8,3.1) -- (-1.0,3.1); \draw[thick, ->] (-1.7,2.975) -- (-1.05,2.975); \node[above] at (-1.2,3.05) {$\mathrm{H_2}$, 1 bar};
+  \draw[very thick] (1.72,1.35) -- (1.72,3.3) node[above] {Pt}; \draw[trait, pattern=crosshatch dots] (1.5,0.85) rectangle (1.95,1.35); \foreach \x/\y in {1.35/0.8,1.3/1.15,1.4/1.45,2.1/0.85,2.12/1.2,2.05/1.5,1.6/0.75,1.85/0.75} \draw[thin] (\x,\y) circle (0.05);
+  \draw[fin] (1.95,1.25) -- (2.45,2.7); \node[above, align=center] at (2.65,2.65) {platine\\platiné}; \node at (2.62,0.5) {$\mathrm{pH}=0$};
+\end{tikzpicture}

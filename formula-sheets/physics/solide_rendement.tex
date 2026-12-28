@@ -1,0 +1,6 @@
+% Bilan de puissance d'une machine : reçue, utile, dissipée, et énergie cinétique stockée
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\node[boite, minimum width=26mm, minimum height=13mm] (M) at (0,0) {machine\\ $E_c$}; \draw[vecteur, dzUn, line width=2.4pt] (-3.6,0) -- (M.west) node[midway, above, inner sep=5pt] {$\mathcal P_{\text{reçue}}$}; \draw[vecteur, dzQuatre, line width=1.8pt] (M.east) -- (3.6,0) node[midway, above, inner sep=5pt] {$\mathcal P_{\text{utile}}$}; \draw[vecteur, dzTrois, line width=1.2pt] (M.south) -- (0,-1.75) node[pos=0.75, right, inner sep=5pt] {$\abs{\mathcal P_{\text{diss}}}$, chaleur}; \draw[vecteur, dzDeux, line width=1.2pt] (M.north) -- (0,1.75) node[pos=0.7, right, inner sep=5pt] {$\frac{\mathrm dE_c}{\mathrm dt}$, stockée si $>0$};
+\end{tikzpicture}

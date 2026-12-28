@@ -1,0 +1,8 @@
+% Pion chargé qui glisse sur un disque : hauteur h usée après le chemin L
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait, fill=dzMatiere] (0,0) ellipse (2.1 and 0.62); \draw[trait] (-2.1,0) -- (-2.1,-0.3) arc[start angle=180, end angle=360, x radius=2.1, y radius=0.62] -- (2.1,0); \draw[line width=5pt, black!35] (0,0) ellipse (1.35 and 0.38); \draw[axe optique] (0,-1.15) -- (0,1.0); \draw[thick, ->] (-0.28,0.72) arc[start angle=200, end angle=490, x radius=0.3, y radius=0.12];
+  \begin{scope}[xshift=1.35cm]\draw[trait, fill=dzUn!12] (-0.2,0) -- (-0.2,1.3) -- (0.2,1.3) -- (0.2,0) arc[start angle=0, end angle=-180, x radius=0.2, y radius=0.06]; \fill[dzDeux] (-0.2,0) rectangle (0.2,0.22) ; \draw[thin] (-0.2,0.22) -- (0.2,0.22); \draw[vecteur, dzTrois] (0,2.2) -- (0,1.32) node[pos=0.2, right, inner sep=3pt] {$N$};\end{scope}
+  \draw[thin] (1.6,0.22) -- (2.7,0.22) (1.6,0) -- (2.7,0); \draw[thin, ->] (2.6,0.62) -- (2.6,0.22); \draw[thin, ->] (2.6,-0.4) -- (2.6,0) node[pos=0, right, inner sep=4pt] {$h$};
+\end{tikzpicture}

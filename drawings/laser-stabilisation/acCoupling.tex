@@ -1,0 +1,55 @@
+% Couplage AC optique : faisceau filtré (MC), réfléchi par une seconde cavité (ACC) accordée ; le laser suit l'ACC (CPD), la MC suit le laser (XPD)
+% Copyright 2020-2026 ℓouis ; conçu en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+% Deux renvois à 45° ramenés à un seul ; plaques sans épaisseur optique ; sigles vérifiés dans P. Kwee, thèse, Hanovre, 2010, fig. 5.7 (CPD et XPD n'y sont pas nommées)
+\begin{tikzpicture}[dessin, faisceau/.style={draw=dzTrois, text=dzTrois, line width=#1}, faisceau/.default=1.6pt, bloc/.style={trait, fill=gray!15}]
+    % ----- composants : #1 position, #2 angle du faisceau (0 : vers la droite) -----
+    \def\Photodiode#1#2#3{\begin{scope}[shift={#1}, rotate=#2]\draw[trait, fill=#3] (0,-.23) arc[start angle=-90, end angle=90, radius=.23] -- cycle;\draw[very thick] (0,-.3) -- (0,.3);\end{scope}}% #3 couleur
+    \def\Modulateur#1#2{\begin{scope}[shift={#1}, rotate=#2]\draw[trait, fill=dzMatiere] (-.45,-.25) rectangle (.45,.25);\draw[trait, fill=dzAide] (-.45,.35) rectangle (.45,.45) (-.45,-.45) rectangle (.45,-.35);\end{scope}}
+    \def\Isolateur#1#2{\begin{scope}[shift={#1}, rotate=#2]\draw[trait, fill=dzMatiere] (-.45,-.33) rectangle (.45,.33);\fill[dzTrois] (-.2,-.2) -- (-.2,.2) -- (.16,0) -- cycle;\draw[faisceau] (-.32,0) -- (.32,0) (.18,-.2) -- (.18,.2);\end{scope}}
+    \def\LameOnde#1#2{\draw[trait, fill=dzMatiereDeux, shift={#1}, rotate=#2] (-.05,-.4) rectangle (.05,.4);}
+    \def\CubePolariseur#1#2{\begin{scope}[shift={#1}]\draw[trait, fill=dzMatiere] (-.3,-.3) rectangle (.3,.3);\draw[fin, rotate=#2] (-.424,0) -- (.424,0);\end{scope}}% #2 angle de la diagonale
+    \def\Arret#1#2{\begin{scope}[shift={#1}, rotate=#2]\fill (0,-.3) rectangle (.1,.3) (.16,-.3) rectangle (.21,.3) (.27,-.3) rectangle (.32,.3);\end{scope}}
+    \def\Concave#1#2{\begin{scope}[shift={#1}, rotate=#2]\draw[trait, fill=dzMatiereDeux] ({-1.4+1.4*cos(16)},{-1.4*sin(16)}) arc[start angle=-16, end angle=16, radius=1.4] -- (.13,{1.4*sin(16)}) -- (.13,{-1.4*sin(16)}) -- cycle;\end{scope}}
+    \def\Ampli#1#2{\draw[bloc, shift={#1}, rotate=#2] (-.3,-.38) -- (-.3,.38) -- (.38,0) -- cycle;}
+    \def\Noeud#1{\draw[bloc] #1 circle[radius=.22];}
+    % ----- géométrie : deux cavités en triangle, miroirs plans sur le faisceau descendant, miroir concave à la distance Lc -----
+    \pgfmathsetmacro{\xo}{11.6}\pgfmathsetmacro{\h}{1.1}\pgfmathsetmacro{\Lc}{2.1}
+    \pgfmathsetmacro{\p}{atan(\h/2/\Lc)}% inclinaison des grands côtés ; normales des miroirs selon les bissectrices, donc réflexion externe à 180° - p
+    \foreach \n/\y in {1/-1.6, 2/-6} {\coordinate (A\n) at (\xo,\y);\coordinate (B\n) at (\xo,\y-\h);\coordinate (C\n) at (\xo+\Lc,\y-\h/2);}
+    \coordinate (H) at (\xo,-4.95);\coordinate (G) at ($(A2)+(180-\p:2.6)$);\coordinate (M) at ($(A2)+(180-\p:5)$);\coordinate (Q) at ($(G)+(0,-1.65)$);
+    \coordinate (X) at ($(A1)+(180-\p:1.7)$);\coordinate (Ta) at ($(M)+(180-\p:1.4)$);\coordinate (Tb) at ($(C2)+(\p:1.05)$);\coordinate (LP) at ($(M)+(0,1.25)$);
+    % ----- faisceaux à 1064 nm -----
+    \draw[faisceau] (1.4,0) -- (\xo,0) -- (\xo,-7.95) (A2) -- (M) -- (LP);\draw[faisceau, fleche=.7] (1.4,0) -- (2.05,0);\draw[faisceau, fleche] (8.4,0) -- (11.4,0);
+    \node[above=3pt, dzTrois] at (9.75,0) {4\,\ldots\,1300 mW};
+    \draw[faisceau=1pt] (A1) -- (B1) -- (C1) -- cycle (A2) -- (B2) -- (C2) -- cycle (A1) -- (X) (H) -- ++(1.6,0) coordinate (HP);
+    \draw[faisceau=.7pt] (6.25,0) -- (6.25,.7) (8.05,0) -- (8.05,.7) (M) -- (Ta) (C2) -- (Tb) (G) -- ++(0,-2.6) coordinate (Ka) (Q) -- ++(-1.25,0) coordinate (Kb);
+    % ----- optique -----
+    \node[boite, minimum width=14mm] (L) at (.7,0) {NPRO};
+    \Modulateur{(2.5,0)}{0}\node[below=2pt] at (2.5,-.45) {EOM};\Isolateur{(3.75,0)}{0}\node[below=2pt] at (3.75,-.45) {FI};
+    \Modulateur{(5.05,0)}{0}\node[below=2pt] at (5.05,-.45) {EOAM};\LameOnde{(7.15,0)}{0}\node[below=2pt] at (7.15,-.45) {$\lambda/2$};
+    \foreach \x in {6.25,8.05} {\CubePolariseur{(\x,0)}{45}\node[below=2pt] at (\x,-.45) {PBS};\Arret{(\x,.7)}{90}}
+    \Miroir{($(\xo,0)+(.4,-.4)$)}{($(\xo,0)+(-.4,.4)$)}
+    \foreach \n in {1,2} {\Lame{(A\n)}{.12}{.95}{-45-\p/2}\Lame{(B\n)}{.12}{.95}{45+\p/2}\Concave{(C\n)}{0}}
+    \fill ($(C1)+(.13,-.22)$) rectangle ++(.25,.44);\node at ($(C1)+(-.75,.65)$) {MC};\node at ($(C2)+(-.75,.65)$) {ACC};
+    \LameOnde{(\xo,-4.1)}{90}\node[left=2pt] at (\xo-.4,-4.1) {$\lambda/2$};\Lame{(H)}{.1}{.9}{45}\Arret{(\xo,-7.95)}{-90}
+    \Lame{(G)}{.1}{.9}{-45-\p/2}\Lame{(M)}{.1}{.9}{45-\p/2}
+    \LameOnde{($(G)+(0,-.85)$)}{90}\node[right=2pt] at ($(G)+(.4,-.85)$) {$\lambda/4$};\CubePolariseur{(Q)}{45}\node[right=2pt] at ($(Q)+(.3,0)$) {PBS};
+    % ----- photodiodes -----
+    \Photodiode{(X)}{180-\p}{dzUn!25}\node[above=9pt] at (X) {XPD};
+    \Photodiode{(Ka)}{-90}{dzUn!25}\Photodiode{(Kb)}{180}{dzUn!25}\node at ($(Ka)+(-.8,.3)$) {CPD};
+    \Photodiode{(HP)}{0}{dzDeux!45}\node[right=9pt] at (HP) {HPD};
+    \Photodiode{(LP)}{90}{dzDeux!45}\node[right=9pt] at ($(LP)+(0,.1)$) {LPD};
+    \Photodiode{(Ta)}{180-\p}{dzDeux!45}\node[above=9pt] at (Ta) {TPD$_1$};\Photodiode{(Tb)}{\p}{dzDeux!45}\node[above=9pt] at (Tb) {TPD$_2$};
+    % ----- boucles : la MC par sa cale piézoélectrique, le laser par la différence des deux CPD ; analyseur -----
+    \draw[trait, ->] ($(X)+(180-\p:.23)$) -- ++(180-\p:.12) |- (14.5,-3.4) |- ($(C1)+(.38,0)$);\Ampli{(12.9,-3.4)}{0}\node[below=9pt] at (12.9,-3.4) {PID};
+    \coordinate (D) at ($(Kb)+(-.9,-1.75)$);
+    \draw[trait, ->] ($(Kb)+(-.23,0)$) -| ($(D)+(0,.22)$);\draw[trait, ->] ($(Ka)+(0,-.23)$) |- ($(D)+(.22,0)$);\draw[trait, ->] (D) -| (L);
+    \Noeud{(D)}\draw[thick] ($(D)+(-.13,0)$) -- ++(.26,0);\Ampli{(5.2,0 |- D)}{180}\node[below=9pt] at (5.2,0 |- D) {PID};
+    \node[boite] (N) at (4.4,-1.95) {analyseur};\draw[trait, ->] ($(LP)+(0,.23)$) |- (N);
+    % ----- noms -----
+    \Photodiode{(1.1,-2.95)}{0}{dzDeux!45}\node[right] at (1.35,-2.95) {mesure de puissance};
+    \Photodiode{(1.1,-3.65)}{0}{dzUn!25}\node[right] at (1.35,-3.65) {accord laser-cavité};
+    \node[anchor=north west, inner sep=0pt] at (1.05,-4.85) {\renewcommand{\arraystretch}{1}\begin{tabular}{@{}l@{ : }l@{}}
+        NPRO & laser à anneau non plan\\EOM & modulateur de phase\\FI & isolateur de Faraday\\EOAM & modulateur d'amplitude\\PBS & cube polariseur\\MC & cavité de filtrage\\ACC & cavité du couplage AC\\PID & correcteur\end{tabular}};
+\end{tikzpicture}

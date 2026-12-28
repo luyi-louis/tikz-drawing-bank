@@ -1,0 +1,11 @@
+% Sens du frottement sous une roue qui roule sans glisser : roue motrice, roue tirée par son axe
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[xshift=0cm]
+    \draw[trait] (-1.35,0) -- (1.35,0); \Hachures{(-1.35,0)}{(1.35,0)} \draw[trait, fill=dzMatiere] (0,1) circle (1); \fill (0,1) circle (1.5pt); \draw[thick, dzTrois, ->] (0,1) ++(150:0.62) arc[start angle=150, end angle=10, radius=0.62]; \node[dzTrois] at (0,1.8) {$C$}; \draw[vecteur, dzDeux] (0,0) -- (1.0,0) node[below, inner sep=7pt] {$\vv T$}; \node[align=center] at (0,-1.1) {motrice};
+  \end{scope}
+  \begin{scope}[xshift=3.6cm]
+    \draw[trait] (-1.35,0) -- (1.35,0); \Hachures{(-1.35,0)}{(1.35,0)} \draw[trait, fill=dzMatiere] (0,1) circle (1); \fill (0,1) circle (1.5pt); \draw[vecteur, dzUn] (0,1) -- (1.35,1) node[above, inner sep=3pt] {$\vv F$}; \draw[thick, ->] (0,1) ++(150:0.62) arc[start angle=150, end angle=50, radius=0.62]; \draw[vecteur, dzDeux] (0,0) -- (-0.75,0) node[below, inner sep=7pt] {$\vv T$}; \node[align=center] at (0,-1.1) {tirée par l'axe};
+  \end{scope}
+\end{tikzpicture}

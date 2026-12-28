@@ -1,0 +1,14 @@
+% Règle de Klechkowski : ordre de remplissage des sous-couches, n + l croissant, puis n croissant ; en exposant, le nombre d'électrons d'une sous-couche pleine, 2(2l+1)
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x=2.5cm, y=1.3cm]
+    \foreach \n in {1,...,7} {\draw[thin, dotted, dzAide] (-.75,\n) -- (3.6,\n); \node[left] at (-.75,\n) {$\n$};}
+    \foreach \l/\s/\c in {0/s/dzUn, 1/p/dzDeux, 2/d/dzQuatre, 3/f/dzTrois} {\draw[thin, dotted, dzAide] (\l,.25) -- (\l,7.5); \node[\c, below, font=\normalsize] at (\l,.25) {\s};}
+    \draw[axe] (-.75,.25) -- (-.75,7.8) node[above] {$n$}; \draw[axe] (-.75,.25) -- (3.8,.25) node[right] {$\ell$};
+    % sous-couches : n / l / lettre / couleur / nombre maximal d'électrons
+    \foreach \n/\l/\s/\c/\k in {1/0/s/dzUn/2, 2/0/s/dzUn/2, 3/0/s/dzUn/2, 4/0/s/dzUn/2, 5/0/s/dzUn/2, 6/0/s/dzUn/2, 7/0/s/dzUn/2, 2/1/p/dzDeux/6, 3/1/p/dzDeux/6, 4/1/p/dzDeux/6, 5/1/p/dzDeux/6, 6/1/p/dzDeux/6,
+        3/2/d/dzQuatre/10, 4/2/d/dzQuatre/10, 5/2/d/dzQuatre/10, 4/3/f/dzTrois/14, 5/3/f/dzTrois/14}
+        \node[draw=\c, \c, thin, fill=white, rounded corners=2pt, inner sep=1.4pt] (\n\s) at (\l,\n) {$\n\mathrm{\s}^{\k}$};
+    % ordre de remplissage
+    \foreach \a/\b in {1s/2s, 2s/2p, 2p/3s, 3s/3p, 3p/4s, 4s/3d, 3d/4p, 4p/5s, 5s/4d, 4d/5p, 5p/6s, 6s/4f, 4f/5d, 5d/6p, 6p/7s, 7s/5f} \draw[thick, black!65, ->] (\a) -- (\b);
+\end{tikzpicture}

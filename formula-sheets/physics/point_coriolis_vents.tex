@@ -1,0 +1,8 @@
+% Vent autour d'une dépression, hémisphère nord : pression vers le centre, Coriolis vers l'extérieur, vent le long des isobares
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \foreach \r in {0.85,1.45,2.05} \draw[fin] (0,0) circle (\r); \node[font=\large\bfseries] at (0,0) {D}; \node[fill=white, inner sep=1pt] at (-100:0.85) {$P_1$}; \node[fill=white, inner sep=1pt] at (-100:1.45) {$P_2$}; \node[fill=white, inner sep=1pt] at (-100:2.05) {$P_3>P_2$};
+  \coordinate (M) at (20:1.45); \draw[vecteur, dzUn] (M) -- ++(110:1.25) node[left, inner sep=5pt, fill=white, xshift=-1mm] {$\vv v$}; \draw[vecteur, dzUn] (M) -- ++(110:1.25); \draw[vecteur, dzDeux] (M) -- ++(200:0.85) node[below, inner sep=1.5pt, xshift=4mm, yshift=-2pt, fill=white] {pression}; \draw[vecteur, dzTrois] (M) -- ++(20:0.85) node[right, inner sep=2pt] {Coriolis}; \fill (M) circle (2pt);
+  \foreach \a in {140,215,320} \draw[thick, dzUn, ->] (\a:1.75) arc[start angle=\a, end angle=\a+26, radius=1.75];
+\end{tikzpicture}

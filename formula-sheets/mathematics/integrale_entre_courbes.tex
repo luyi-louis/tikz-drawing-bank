@@ -1,0 +1,12 @@
+% Aire entre deux courbes, découpée en bandes de largeur dx ; f(x) = 1,5 + 0,9 sin x, g(x) = 0,35 + 0,07 (x-1)^2
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathdeclarefunction*{fhaut}{1}{\pgfmathparse{1.5+0.9*sin(deg(#1))}}\pgfmathdeclarefunction*{gbas}{1}{\pgfmathparse{0.35+0.07*((#1)-1)^2}}
+  \pgfmathsetmacro{\a}{0.5}\pgfmathsetmacro{\b}{3.2}\pgfmathsetmacro{\x}{1.9}\pgfmathsetmacro{\d}{0.25}
+  \fill[dzMatiere] plot[domain=\a:\b, samples=50, variable=\u] (\u,{fhaut(\u)}) -- plot[domain=\b:\a, samples=50, variable=\u] (\u,{gbas(\u)}) -- cycle;
+  \draw[axe] (-0.3,0) -- (4.3,0) node[below] {$x$}; \draw[axe] (0,-0.3) -- (0,2.9) node[left] {$y$};
+  \draw[thick, fill=dzTrois!25] (\x,{gbas(\x)}) rectangle (\x+\d,{fhaut(\x)}); \draw[aide] (\x,0) -- (\x,{gbas(\x)}) (\x+\d,0) -- (\x+\d,{gbas(\x)}) (\a,0) -- (\a,{fhaut(\a)}) (\b,0) -- (\b,{fhaut(\b)});
+  \draw[rayon] plot[domain=0.1:3.5, samples=60, variable=\u] (\u,{fhaut(\u)}) node[above right] {$f$}; \draw[rayon deux, dash pattern=on 7pt off 4pt] plot[domain=0.1:3.5, samples=60, variable=\u] (\u,{gbas(\u)}) node[right] {$g$};
+  \node[below] at (\a,0) {$a$}; \node[below] at (\b,0) {$b$}; \node[below] at (\x+\d/2,0) {$\mathrm{d}x$};
+\end{tikzpicture}

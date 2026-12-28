@@ -1,0 +1,10 @@
+% Détecteur d'enveloppe : la diode charge C au sommet, R le décharge entre deux sommets
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw (0,1.6) node[ocirc] {} to[D, l=$D$] (1.7,1.6) to[C, l_=$C$] (1.7,0) (1.7,1.6) -- (2.8,1.6) to[R, l=$R$] (2.8,0) -- (0,0) node[ocirc] {} (2.8,1.6) -- (3.6,1.6) node[ocirc] {} (2.8,0) -- (3.6,0) node[ocirc] {};
+  \foreach \p in {(1.7,1.6),(2.8,1.6),(1.7,0),(2.8,0)} \node[circ] at \p {}; \draw[fleche tension] (0,0.2) -- (0,1.4) node[midway, left] {$u_e$}; \draw[fleche tension] (3.6,0.2) -- (3.6,1.4) node[midway, right] {$u_s$};
+\end{tikzpicture}

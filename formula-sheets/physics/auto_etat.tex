@@ -1,0 +1,12 @@
+% Schéma-blocs d'une représentation d'état
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \tikzset{b/.style={draw, thick, fill=gray!15, minimum height=7mm, minimum width=9mm, inner sep=3pt}, s/.style={draw, thick, circle, fill=white, minimum size=4.5mm, inner sep=0pt}, f/.style={thick, ->}, q/.style={font=\footnotesize, inner sep=1pt}}
+  \node[s] (s1) at (1.5,0) {}; \node[q] at ($(s1)+(145:0.40)$) {$+$}; \node[q] at ($(s1)+(-55:0.40)$) {$+$};
+  \node[s] (s2) at (6.1,0) {}; \node[q] at ($(s2)+(145:0.40)$) {$+$}; \node[q] at ($(s2)+(55:0.40)$) {$+$};
+
+  \node[b] (b) at (0.35,0) {$B$}; \node[b] (i) at (3.1,0) {$\displaystyle\int$}; \node[b] (a) at (3.1,-1.2) {$A$}; \node[b] (c) at (5.0,0) {$C$}; \node[b] (d) at (3.1,1.15) {$D$};
+  \draw[f] (-1.0,0) node[left] {$u$} -- (b); \draw[f] (b) -- (s1); \draw[f] (s1) -- (i) node[midway, above] {$\dot x$}; \draw[f] (i) -- (c) node[pos=0.35, above] {$x$}; \draw[f] (c) -- (s2); \draw[f] (s2) -- (7.0,0) node[right] {$y$};
+  \node[point] at (4.15,0) {}; \draw[f] (4.15,0) |- (a); \draw[f] (a) -| (s1); \node[point] at (-0.55,0) {}; \draw[f] (-0.55,0) |- (d); \draw[f] (d) -| (s2);
+\end{tikzpicture}

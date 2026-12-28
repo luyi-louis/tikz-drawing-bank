@@ -1,0 +1,27 @@
+% Longueur d'onde thermique et distance entre particules : gaz classique, gaz quantique, condensat de bosons
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait] (0.00,0) rectangle ++(1.75,1.75);
+  \fill[dzUn, fill opacity=0.18] (0.36,0.38) circle (0.06); \draw[dzUn, thin] (0.36,0.38) circle (0.06); \fill (0.36,0.38) circle (0.9pt);
+  \fill[dzUn, fill opacity=0.18] (0.95,0.30) circle (0.06); \draw[dzUn, thin] (0.95,0.30) circle (0.06); \fill (0.95,0.30) circle (0.9pt);
+  \fill[dzUn, fill opacity=0.18] (1.42,0.52) circle (0.06); \draw[dzUn, thin] (1.42,0.52) circle (0.06); \fill (1.42,0.52) circle (0.9pt);
+  \fill[dzUn, fill opacity=0.18] (0.62,0.86) circle (0.06); \draw[dzUn, thin] (0.62,0.86) circle (0.06); \fill (0.62,0.86) circle (0.9pt);
+  \fill[dzUn, fill opacity=0.18] (1.20,1.02) circle (0.06); \draw[dzUn, thin] (1.20,1.02) circle (0.06); \fill (1.20,1.02) circle (0.9pt);
+  \fill[dzUn, fill opacity=0.18] (0.34,1.38) circle (0.06); \draw[dzUn, thin] (0.34,1.38) circle (0.06); \fill (0.34,1.38) circle (0.9pt);
+  \fill[dzUn, fill opacity=0.18] (0.90,1.42) circle (0.06); \draw[dzUn, thin] (0.90,1.42) circle (0.06); \fill (0.90,1.42) circle (0.9pt);
+  \node[below] at (0.875,-0.02) {$n\,\lambda^3\ll1$}; \node[above, text depth=0.5ex] at (0.875,1.75) {classique};
+  \draw[trait] (1.95,0) rectangle ++(1.75,1.75);
+  \fill[dzUn, fill opacity=0.18] (2.31,0.38) circle (0.26); \draw[dzUn, thin] (2.31,0.38) circle (0.26); \fill (2.31,0.38) circle (0.9pt);
+  \fill[dzUn, fill opacity=0.18] (2.90,0.30) circle (0.26); \draw[dzUn, thin] (2.90,0.30) circle (0.26); \fill (2.90,0.30) circle (0.9pt);
+  \fill[dzUn, fill opacity=0.18] (3.37,0.52) circle (0.26); \draw[dzUn, thin] (3.37,0.52) circle (0.26); \fill (3.37,0.52) circle (0.9pt);
+  \fill[dzUn, fill opacity=0.18] (2.57,0.86) circle (0.26); \draw[dzUn, thin] (2.57,0.86) circle (0.26); \fill (2.57,0.86) circle (0.9pt);
+  \fill[dzUn, fill opacity=0.18] (3.15,1.02) circle (0.26); \draw[dzUn, thin] (3.15,1.02) circle (0.26); \fill (3.15,1.02) circle (0.9pt);
+  \fill[dzUn, fill opacity=0.18] (2.29,1.38) circle (0.26); \draw[dzUn, thin] (2.29,1.38) circle (0.26); \fill (2.29,1.38) circle (0.9pt);
+  \fill[dzUn, fill opacity=0.18] (2.85,1.42) circle (0.26); \draw[dzUn, thin] (2.85,1.42) circle (0.26); \fill (2.85,1.42) circle (0.9pt);
+  \node[below] at (2.825,-0.02) {$n\,\lambda^3\approx1$}; \node[above, text depth=0.5ex] at (2.825,1.75) {quantique};
+  \draw[trait] (3.90,0) rectangle ++(1.75,1.75);
+  \fill[dzUn, fill opacity=0.3] (4.775,0.875) circle (0.68); \draw[dzUn, thick] (4.775,0.875) circle (0.68);
+  \node[below] at (4.775,-0.02) {$n\,\lambda^3\gg1$}; \node[above, text depth=0.5ex] at (4.775,1.75) {condensat};
+\end{tikzpicture}

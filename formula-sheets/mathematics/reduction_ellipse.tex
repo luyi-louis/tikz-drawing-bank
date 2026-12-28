@@ -1,0 +1,10 @@
+% Ellipse tXSX = 1, S symétrique réelle de valeurs propres 1/4 et 1, axes propres à 30 degrés : demi-axes 2 et 1
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x=1.12cm, y=1.12cm]
+  \draw[axe] (-2.1,0) -- (2.35,0) node[below, inner sep=3pt] {$x$}; \draw[axe] (0,-1.6) -- (0,1.95) node[left, inner sep=3pt] {$y$};
+  \draw[aide] (30:-2.3) -- (30:2.45) (120:-1.5) -- (0,0);
+  \draw[rayon] plot[domain=0:360, samples=121, smooth] ({2*cos(\x)*cos(30)-sin(\x)*sin(30)},{2*cos(\x)*sin(30)+sin(\x)*cos(30)});
+  \draw[thin] ($(30:0.2)$) -- ($(30:0.2)+(120:0.2)$) -- (120:0.2);
+  \draw[vecteur, dzDeux] (0,0) -- (30:2) node[midway, below, sloped, inner sep=3pt] {$1/\sqrt{\lambda_1}$}; \draw[vecteur, dzTrois] (0,0) -- (120:1) node[above left, inner sep=2pt] {$1/\sqrt{\lambda_2}$};
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+% Surfaces de Gauss : sphère pour une boule, cylindre coaxial pour un fil, cylindre à cheval pour un plan
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}
+    \draw[trait, fill=dzMatiereDeux] (0,0) circle (0.75); \draw[aide, thick, dzTrois] (0,0) circle (1.45); \draw[aide, dzTrois] (1.45,0) arc[start angle=0, end angle=360, x radius=1.45, y radius=0.4]; \foreach \u in {35,80,125,170,215,260,305,350} \draw[vecteur, dzUn, thick] (\u:1.45) -- (\u:2.0); \draw[fin, ->] (0,0) -- (145:1.45) node[pos=0.72, above right, inner sep=0.5pt] {$r$}; \node at (0.2,-0.3) {$\rho$}; \node at (0,-2.45) {boule : $4\pi r^2E$};
+  \end{scope}
+  \begin{scope}[xshift=4.9cm]
+    \draw[very thick] (0,-1.95) -- (0,1.95) node[left] {$\lambda$}; \draw[aide, thick, dzTrois] (-1,-1) -- (-1,1) (1,-1) -- (1,1) (0,1) ellipse[x radius=1, y radius=0.28] (0,-1) ellipse[x radius=1, y radius=0.28]; \foreach \y in {-0.6,0,0.6} {\draw[vecteur, dzUn, thick] (1,\y) -- (1.6,\y); \draw[vecteur, dzUn, thick] (-1,\y) -- (-1.6,\y);} \draw[fin, ->] (0,1) -- (1,1) node[midway, above, inner sep=1.5pt] {$r$}; \draw[cote] (1.95,-1) -- (1.95,1) node[midway, right] {$h$}; \node at (0,-2.45) {fil : $2\pi rh\,E$};
+  \end{scope}
+  \begin{scope}[xshift=10.2cm]
+    \draw[trait, fill=dzMatiere] (-1.9,-0.5) -- (0.9,-0.5) -- (1.9,0.5) -- (-0.9,0.5) -- cycle; \draw[aide, thick, dzTrois] (-0.6,-1.2) -- (-0.6,1.2) (0.6,-1.2) -- (0.6,1.2) (0,1.2) ellipse[x radius=0.6, y radius=0.17] (0,-1.2) ellipse[x radius=0.6, y radius=0.17]; \draw[fin, dzTrois] (0,0) ellipse[x radius=0.6, y radius=0.17]; \draw[vecteur, dzUn] (0,1.2) -- (0,2) node[right] {$\vv{E}$}; \draw[vecteur, dzUn] (0,-1.2) -- (0,-2) node[right] {$\vv{E}$}; \node at (1.15,0.2) {$\sigma$}; \node[font=\small] at (0.85,1.2) {$S$}; \draw[cote] (-1.0,0) -- (-1.0,1.2) node[midway, left, inner sep=2pt] {$z$}; \node at (0,-2.45) {plan : $2\,S\,E$};
+  \end{scope}
+\end{tikzpicture}

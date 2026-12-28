@@ -1,0 +1,6 @@
+% Conservation de la charge : ce qui sort par la surface fermée manque à l'intérieur
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait, fill=dzMatiere] plot[domain=0:360, samples=90, smooth] ({1.45*cos(\x)+0.12*cos(2*\x)},{1.05*sin(\x)+0.09*sin(3*\x)}); \foreach \u in {-20,35,100,160,235,300} \draw[vecteur, dzDeux] ({1.25*cos(\u)},{0.9*sin(\u)}) -- ({2.15*cos(\u)},{1.65*sin(\u)}); \node[dzDeux, right] at (1.8,1.0) {$\vv{j}$}; \node at (0,0.1) {$Q_{\text{int}}(t)$}; \node at (-1.72,-0.25) {$\Sigma$}; \draw[vecteur, thick] ({1.52*cos(8)},0.12) -- ++(0.75,0.08) node[right, inner sep=2pt] {$\vv{\mathrm{d}S}$};
+\end{tikzpicture}

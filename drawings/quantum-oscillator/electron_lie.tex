@@ -1,0 +1,23 @@
+% Électron lié à un noyau par une force de rappel, le long de l'axe x : longueur à vide l_o portée par le vecteur unitaire u
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\rn}{0.5}\pgfmathsetmacro{\re}{0.2}\pgfmathsetmacro{\lo}{4}% rayons du noyau et de l'électron, longueur à vide
+    \pgfmathsetmacro{\xn}{1.5}\pgfmathsetmacro{\yn}{1.5}% centre du noyau
+    % repère
+    \draw[axe] (0,0) -- (7.4,0) node[right] {$x$};
+    \draw[axe] (0,0) -- (0,3.6) node[above] {$y$};
+    \draw[axe] (0,0) -- (-1.3,-0.85) node[below left=-2pt] {$z$};
+    % liaison élastique, du bord du noyau au bord de l'électron
+    \pgfmathsetmacro{\deb}{\xn+\rn}\pgfmathsetmacro{\fin}{\xn+\lo-\re}\pgfmathsetmacro{\pas}{(\fin-\deb-0.5)/12}
+    \draw[trait] (\deb,\yn) -- ({\deb+0.25},\yn) -- ({\deb+0.25+\pas},{\yn+0.22}) \foreach \i in {1,...,5} {-- ({\deb+0.25+(2*\i+1)*\pas},{\yn+0.22*(1-2*mod(\i,2))})} -- ({\fin-0.25},\yn) -- (\fin,\yn);
+    % noyau et électron
+    \draw[matiere] (\xn,\yn) circle[radius=\rn];
+    \node[below] at (\xn,{\yn-\rn-0.05}) {noyau};
+    \draw[trait, dzUn, fill=dzUn!25] ({\xn+\lo},\yn) circle[radius=\re];
+    \node[below, dzUn] at ({\xn+\lo},{\yn-\re-0.05}) {$e^-$};
+    % longueur à vide, de centre à centre
+    \draw[aide] (\xn,{\yn+\rn}) -- (\xn,{\yn+1.1});
+    \draw[aide] ({\xn+\lo},{\yn+\re}) -- ({\xn+\lo},{\yn+1.1});
+    \draw[vecteur] (\xn,{\yn+0.95}) -- ({\xn+\lo},{\yn+0.95}) node[midway, above=4pt] {$\vec{\ell_o}=\ell_o\,\hat{u}$};
+\end{tikzpicture}

@@ -1,0 +1,9 @@
+% Deux bobines couplées : courants entrant par les bornes à point, f.é.m. en convention générateur, dans le sens des courants
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{inductor=american} \draw[thick] (0,2.2) -- (1.3,2.2) to[L] (1.3,0) -- (0,0); \draw[thick] (4.4,2.2) -- (3.1,2.2) to[L, mirror] (3.1,0) -- (4.4,0);
+  \draw[thick, <->] (1.45,2.45) to[bend left=55] node[midway, above] {$M$} (2.95,2.45); \fill (1.52,1.83) circle (0.06) (2.88,1.83) circle (0.06); \node[left] at (1.1,1.1) {$n_1$, $L_1$}; \node[right] at (3.3,1.1) {$n_2$, $L_2$};
+  \draw[fleche courant] (0.15,2.2) -- (0.75,2.2) node[midway, above, black] {$i_1$}; \draw[fleche courant] (4.25,2.2) -- (3.65,2.2) node[midway, above, black] {$i_2$}; \draw[fleche tension] (-0.15,1.95) -- (-0.15,0.25) node[midway, left] {$e_1$}; \draw[fleche tension] (4.55,1.95) -- (4.55,0.25) node[midway, right] {$e_2$};
+\end{tikzpicture}

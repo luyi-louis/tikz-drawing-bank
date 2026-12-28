@@ -1,0 +1,7 @@
+% Demi-cylindre déroulé, R = 3 et h = 4 : le plus court chemin de A à B, diamétralement opposés, est l'hypoténuse
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \fill[dzMatiere] (0,0) rectangle (4.712,2.0); \draw[trait] (0,0) -- (0,2.0) -- (4.712,2.0); \draw[rayon trois, very thick] (0,0) -- (4.712,2.0); \draw[thick, dzDeux, dashed] (0,0) -- (4.712,0) -- (4.712,2.0);
+  \node[point] at (0,0) {}; \node[left, inner sep=4pt] at (0,0) {$A$}; \node[point] at (4.712,2.0) {}; \node[right, inner sep=4pt] at (4.712,2.0) {$B$}; \draw[cote] (0,-0.35) -- (4.712,-0.35) node[midway, below] {$\pi R$}; \draw[cote] (5.062,0) -- (5.062,1.85) node[midway, right] {$h$};
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+% Deux plans distincts F et G de R^3 : leur intersection est une droite, 3 = 2 + 2 - 1
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \coordinate (d) at (1.55,0.5); \coordinate (f) at (1.15,-0.62); \coordinate (g) at (-0.25,1.3);
+  \fill[dzUn!14] (d) -- ($(d)-(f)$) -- ($-1*(d)-(f)$) -- ($-1*(d)$) -- cycle; \draw[thin, dzUn] (d) -- ($(d)-(f)$) -- ($-1*(d)-(f)$) -- ($-1*(d)$);
+  \fill[dzDeux!28] ($(d)+(g)$) -- ($(d)-(g)$) -- ($-1*(d)-(g)$) -- ($-1*(d)+(g)$) -- cycle; \draw[thin, dzDeux] ($(d)+(g)$) -- ($(d)-(g)$) -- ($-1*(d)-(g)$) -- ($-1*(d)+(g)$) -- cycle;
+  \fill[dzUn!14] (d) -- ($(d)+(f)$) -- ($-1*(d)+(f)$) -- ($-1*(d)$) -- cycle; \draw[thin, dzUn] (d) -- ($(d)+(f)$) -- ($-1*(d)+(f)$) -- ($-1*(d)$);
+  \draw[rayon trois] ($-1.25*(d)$) -- ($1.3*(d)$) node[above, inner sep=3pt] {$F\cap G$};
+  \node[point] at (0,0) {}; \node[below, inner sep=4pt] at (0.05,0) {$0_E$};
+  \node at ($0.45*(d)+0.6*(f)$) {$F$}; \node[anchor=north east, inner sep=5pt] at ($(d)+(g)$) {$G$};
+\end{tikzpicture}

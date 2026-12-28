@@ -1,0 +1,10 @@
+% Champ sur l'axe d'une spire : dB perpendiculaire à PM, sa projection sur l'axe vaut dB sin(alpha)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\R}{1.9}\pgfmathsetmacro{\h}{2.5}\pgfmathsetmacro{\al}{atan(\R/\h)}
+  \draw[axe] (0,-0.75) -- (0,4.1) node[left] {$z$}; \draw[very thick, dzDeux, postaction={decorate, decoration={markings, mark=at position 0.62 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}, mark=at position 0.86 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (0,0) ellipse[x radius=\R, y radius=0.55]; \draw[fin] (0,0) -- (\R,0) node[midway, below] {$R$}; \draw[vecteur] (\R,0) -- (0,\h); \node[right, inner sep=3pt] at (0.95,1.4) {$\vv{PM}$}; \draw[aide] (-\R,0) -- (0,\h);
+  \draw[->, fin] (0,\h-0.8) arc[start angle=-90, end angle=-90+\al, radius=0.8]; \node at ({1.05*sin(\al/2)},{\h-1.05*cos(\al/2)}) {$\alpha$};
+  \draw[vecteur, dzUn] (0,\h) -- ++({1.35*cos(\al)},{1.35*sin(\al)}) node[right, inner sep=2pt] {$\mathrm{d}\vv{B}$}; \draw[vecteur, dzTrois] (0,\h) -- ++(0,{1.35*sin(\al)}) node[left, inner sep=3pt] {$\mathrm{d}B_z$}; \draw[aide] (0,{\h+1.35*sin(\al)}) -- ++({1.35*cos(\al)},0);
+  \node[point] at (0,\h) {}; \node[left, inner sep=4pt] at (0,\h) {$M$}; \node[point] at (\R,0) {}; \node[right, inner sep=3pt] at (\R,-0.05) {$P$}; \node[below left, inner sep=2pt] at (0,0) {$O$}; \node[dzDeux, below] at (-1.55,-0.42) {$I$}; \Cote[left]{(-2.2,0)}{(-2.2,\h)}{$z$}
+\end{tikzpicture}

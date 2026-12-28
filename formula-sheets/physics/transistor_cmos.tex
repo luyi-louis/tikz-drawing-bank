@@ -1,0 +1,9 @@
+% Inverseur CMOS : le PMOS relie la sortie à l'alimentation, le NMOS à la masse
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw (0,0.8) node[pigfete] (P) {} (0,-0.8) node[nigfete] (N) {}; \draw (P.S) node[vcc] {$V_{DD}$} (N.S) node[ground] {} (P.D) -- (N.D) (P.G) -- (N.G) ($(P.G)!0.5!(N.G)$) node[circ] {} -- ++(-0.6,0) node[ocirc] (e) {} (P.D |- 0,0) node[circ] {} -- ++(1.2,0) coordinate (s) to[C, l=$C$] ++(0,-1.2) node[ground] {} (s) -- ++(0.6,0) node[ocirc] (o) {}; \node[circ] at (s) {}; \node[left] at (e) {$v_e$}; \node[right] at (o) {$v_s$};
+\end{tikzpicture}

@@ -1,0 +1,21 @@
+% Variance d'Allan théorique de cinq bruits de fréquence en f^-2 à f^+2, niveau 1, coupure haute 1/2
+% Copyright 2026 ℓouis ; tracé avec Claude (Opus 5.6), 2026-12-28 ; formes closes de l'intégrale, contrôlées par le calcul
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, nom/.style={fill=white, inner sep=1.5pt}]
+    \def\coupure{0.5}
+    \begin{loglogaxis}[graphetechnique, width=11.32cm, height=7.60cm, xmin=1, xmax=1000, ymin=1e-8, ymax=1e4, domain=1:1000, samples=31,
+        ytickten={-8,-6,-4,-2,0,2,4}, extra y ticks={1e-7,1e-5,1e-3,1e-1,1e1,1e3}, extra y tick labels={},
+        xlabel={Integration time $\tau$ [a.u.]}, ylabel={Allan variance $\sigma_y^2(\tau)$ [--]}]
+        \addplot[courbea] {2*pi^2/3*x};
+        \addplot[courbeb] {2*ln(2)};
+        \addplot[courbec] {1/(2*x)};
+        \addplot[courbed] {(1.038+3*ln(2*pi*\coupure*x))/(4*pi^2*x^2)};
+        \addplot[black, line width=1.2pt, dash pattern=on 4pt off 2pt] {3*\coupure/(4*pi^2*x^2)};
+        \node[nom, text=oiBleu] at (axis cs:30,2.5e3) {$f^{-2}$};
+        \node[nom, text=oiVermillon] at (axis cs:200,10) {$f^{-1}$};
+        \node[nom, text=oiVert] at (axis cs:200,2.2e-2) {$f^{0}$};
+        \node[nom, text=oiRose] at (axis cs:200,1.2e-4) {$f^{+1}$};
+        \node[nom] at (axis cs:60,1e-6) {$f^{+2}$};
+        \node[nom, anchor=south west, align=left] at (axis cs:1.25,2.5e-8) {$h_\alpha=1$\\cut-off frequency $f_h=0.5$};
+    \end{loglogaxis}
+\end{tikzpicture}

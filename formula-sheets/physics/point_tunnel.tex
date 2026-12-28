@@ -1,0 +1,8 @@
+% Terre homogène percée d'un tunnel : force vers le centre, proportionnelle à r
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\R}{2.2}\pgfmathsetmacro{\d}{1.1}\pgfmathsetmacro{\x}{1.25}
+  \draw[trait, fill=dzMatiere!60] (0,0) circle (\R); \draw[line width=3.4pt, white] ({-sqrt(\R*\R-\d*\d)},\d) -- ({sqrt(\R*\R-\d*\d)},\d); \draw[thin] ({-sqrt(\R*\R-\d*\d)},\d+0.07) -- ({sqrt(\R*\R-\d*\d)},\d+0.07) ({-sqrt(\R*\R-\d*\d)},\d-0.07) -- ({sqrt(\R*\R-\d*\d)},\d-0.07); \coordinate (M) at (\x,\d); \draw[aide] (0,0) -- (0,\d) (0,0) -- (M);
+  \draw[vecteur, dzUn] (M) -- ($(M)!0.62!(0,0)$) node[pos=0.8, below right, inner sep=2pt] {$m\,\vv{\mathcal G}$}; \draw[vecteur, dzTrois] (M) -- ++({-0.62*\x},0) node[above, inner sep=4pt] {$-m\,g\,\dfrac{x}{R_T}$}; \draw[aide] ($(M)!0.62!(0,0)$) -- ++(0,{0.62*\d}); \fill (M) circle (2.2pt) (0,0) circle (1.6pt); \node[below right, inner sep=4pt] at (M) {$M$}; \node[below right, inner sep=4pt] at (0,0) {$T$}; \draw[cote] (0,0) -- (215:\R) node[midway, above, inner sep=3pt] {$R_T$}; 
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+% Coordonnées cylindriques : rho = 2,5, theta = 55 degrés, z = 2,1, base locale au point M
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}]
+  \pgfmathsetmacro{\r}{2.5}\pgfmathsetmacro{\t}{55}\pgfmathsetmacro{\h}{2.1}\pgfmathsetmacro{\mx}{\r*cos(\t)}\pgfmathsetmacro{\my}{\r*sin(\t)}
+  \draw[axe] (0,0,0) -- (3.5,0,0) node[left] {$x$}; \draw[axe] (0,0,0) -- (0,3.6,0) node[right] {$y$}; \draw[axe] (0,0,0) -- (0,0,3.4) node[left] {$z$}; \node[above left, inner sep=2pt] at (0,0,0) {$O$};
+  \draw[aide] plot[domain=0:90, samples=40] ({\r*cos(\x)},{\r*sin(\x)},0); \draw[fin] (0,0,0) -- (\mx,\my,0) node[midway, above right, inner sep=1pt] {$\rho$}; \draw[fin] (\mx,\my,0) -- (\mx,\my,\h) node[midway, right] {$z$}; \draw[aide] (0,0,\h) -- (\mx,\my,\h);
+  \draw[->, fin] plot[domain=0:\t, samples=20] ({0.9*cos(\x)},{0.9*sin(\x)},0); \node at ({1.3*cos(\t/2)},{1.3*sin(\t/2)},0) {$\theta$};
+  \draw[vecteur, dzUn] (\mx,\my,\h) -- ({(\r+1)*cos(\t)},{(\r+1)*sin(\t)},\h) node[right, inner sep=2pt] {$\vv{u_\rho}$}; \draw[vecteur, dzDeux] (\mx,\my,\h) -- ({\mx-sin(\t)},{\my+cos(\t)},\h) node[above right, inner sep=1pt] {$\vv{u_\theta}$}; \draw[vecteur, dzTrois] (\mx,\my,\h) -- (\mx,\my,\h+1) node[left] {$\vv{k}$};
+  \node[point] at (\mx,\my,\h) {}; \node[below left, inner sep=3pt] at (\mx,\my,\h) {$M$};
+\end{tikzpicture}

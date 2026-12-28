@@ -1,0 +1,21 @@
+% Conductivité thermique et conductivité électrique de métaux à 20 °C ; trait : loi de Wiedemann et Franz, L = 2,44e-8 W ohm K-2
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, xmode=log, ymode=log, width=6.15cm, height=3.80cm, xmin=1e6, xmax=1e8, ymin=10, ymax=1000, xlabel={$\gamma$ [S$\cdot$m$^{-1}$]}, ylabel={$\lambda$ [W$\cdot$m$^{-1}$$\cdot$K$^{-1}$]}]
+    \addplot[dzUn, line width=1.2pt] coordinates {(1e+06,7.158) (1e+08,715.8)};
+    \addplot[only marks, mark=*, mark size=1.6pt, dzDeux] coordinates {(4.52e+07,318)} node[right, inner sep=3.5pt, font=\footnotesize, text=black] {Au};
+    \addplot[only marks, mark=*, mark size=1.6pt, dzDeux] coordinates {(3.77e+07,237)} node[below right, inner sep=1.5pt, font=\footnotesize, text=black] {Al};
+    \addplot[only marks, mark=*, mark size=1.6pt, dzDeux] coordinates {(1.89e+07,173)} node[above left, inner sep=1.5pt, font=\footnotesize, text=black] {W};
+    \addplot[only marks, mark=*, mark size=1.6pt, dzDeux] coordinates {(1e+07,80)} node[above left, inner sep=1.5pt, font=\footnotesize, text=black] {Fe};
+    \addplot[only marks, mark=*, mark size=1.6pt, dzDeux] coordinates {(4.8e+06,35)} node[below right, inner sep=1.5pt, font=\footnotesize, text=black] {Pb};
+    \addplot[only marks, mark=*, mark size=1.6pt, dzDeux] coordinates {(2.4e+06,21.9)} node[above left, inner sep=1.5pt, font=\footnotesize, text=black] {Ti};
+    \addplot[only marks, mark=*, mark size=1.6pt, dzDeux] coordinates {(1.4e+06,15)} node[above, inner sep=3pt, font=\footnotesize, text=black] {inox};
+    \addplot[only marks, mark=*, mark size=1.6pt, dzDeux] coordinates {(5.96e+07,401)} node[above left, inner sep=3.5pt, font=\footnotesize, text=black] {Cu};
+  \end{axis}
+\end{tikzpicture}

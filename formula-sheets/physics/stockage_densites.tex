@@ -1,0 +1,22 @@
+% Énergie massique de quelques stockages, échelle logarithmique, ordres de grandeur
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{axis}[scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad,
+    width=7.44cm, height=4.60cm, xmode=log, xmin=0.1, xmax=1e5, ymin=0.4, ymax=10.6, xtick={0.1,1,10,100,1000,10000,100000}, ytick={1,2,...,10}, yticklabels={{eau, chute de $100$ m},{supercondensateur},{volant en acier},{plomb},{eau, écart de $50$ K},{glace, fusion},{lithium},{bois sec},{essence},{hydrogène}}, y tick label style={font=\footnotesize}, minor y tick num=0, xlabel={$E_m$ [W$\cdot$h/kg]}]
+    \draw[thin, black!45] (axis cs:0.1,1) -- (axis cs:0.272,1); \node[point, dzUn, fill=dzUn] at (axis cs:0.272,1) {};
+    \draw[thin, black!45] (axis cs:0.1,2) -- (axis cs:6,2); \node[point, dzUn, fill=dzUn] at (axis cs:6,2) {};
+    \draw[thin, black!45] (axis cs:0.1,3) -- (axis cs:25,3); \node[point, dzUn, fill=dzUn] at (axis cs:25,3) {};
+    \draw[thin, black!45] (axis cs:0.1,4) -- (axis cs:35,4); \node[point, dzUn, fill=dzUn] at (axis cs:35,4) {};
+    \draw[thin, black!45] (axis cs:0.1,5) -- (axis cs:58,5); \node[point, dzUn, fill=dzUn] at (axis cs:58,5) {};
+    \draw[thin, black!45] (axis cs:0.1,6) -- (axis cs:93,6); \node[point, dzUn, fill=dzUn] at (axis cs:93,6) {};
+    \draw[thin, black!45] (axis cs:0.1,7) -- (axis cs:250,7); \node[point, dzUn, fill=dzUn] at (axis cs:250,7) {};
+    \draw[thin, black!45] (axis cs:0.1,8) -- (axis cs:4500,8); \node[point, dzUn, fill=dzUn] at (axis cs:4500,8) {};
+    \draw[thin, black!45] (axis cs:0.1,9) -- (axis cs:12000,9); \node[point, dzUn, fill=dzUn] at (axis cs:12000,9) {};
+    \draw[thin, black!45] (axis cs:0.1,10) -- (axis cs:33300,10); \node[point, dzUn, fill=dzUn] at (axis cs:33300,10) {};
+  \end{axis}
+\end{tikzpicture}

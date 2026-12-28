@@ -1,0 +1,7 @@
+% Chiffrement RSA : Alice publie (n, e), Bob envoie c = m^e modulo n, Alice retrouve m avec sa clé secrète d
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \node[boite, minimum width=3.6cm, minimum height=2.1cm, fill=white] (A) at (0,0) {\textbf{Alice}\\[0.5mm]secret : $p$, $q$, $d$\\[0.5mm]$m=c^{\,d}$ modulo $n$}; \node[boite, minimum width=3.6cm, minimum height=2.1cm, fill=white] (B) at (8.4,0) {\textbf{Bob}\\[0.5mm]message $m<n$\\[0.5mm]$c=m^{\,e}$ modulo $n$};
+  \draw[thick, dzUn, ->] ($(A.east)+(0.08,0.55)$) -- ($(B.west)+(-0.08,0.55)$) node[midway, above] {clé publique $(n,e)$}; \draw[thick, dzDeux, ->] ($(B.west)+(-0.08,-0.55)$) -- ($(A.east)+(0.08,-0.55)$) node[midway, below] {message chiffré $c$};
+\end{tikzpicture}

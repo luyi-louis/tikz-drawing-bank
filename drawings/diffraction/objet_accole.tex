@@ -1,0 +1,12 @@
+% Objet collé à une lentille de rayon R, champ dans le plan focal image
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, banc]
+    \pgfmathsetmacro{\f}{5}% lentille et objet en z = 0, plan focal en z = f'
+    \draw[axe optique, ->] (0,0,-4.3) -- (0,0,\f+1.9) node[right] {$z$};
+    \BancPlan{-3.5}{x_1}{y_1}\BancLentille{0}{1.5}\BancObjet{0}{.85}\BancPlan{0}{x_L}{y_L}\BancPlan{\f}{x_{f'}}{y_{f'}}
+    \node[anchor=south] at (2.35,0,-3.7) {$U_o\cdot  e^{ik(z_L-z_1)}$};\node[anchor=south] at (2.35,0,.45) {$T_L(x_L,y_L)\cdot \textcolor{dzQuatre}{T_\mathrm{obj}(x_L,y_L)}\cdot  U_o$};\node[anchor=south] at (2.35,0,\f) {$U(x_{f'},y_{f'})$};
+    \fill (0,0,0) circle[radius=2pt] (0,0,\f) circle[radius=2pt];\node[anchor=north west] at (-.05,0,\f) {$F'$};
+    \draw[<-] ({-1.5*cos(35)},{-1.5*sin(35)},0) -- ++(-.35,0,.5) node[below right=-2pt] {$R$};
+    \BancCote{0}{\f}{f'}
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+% Échange d'électrons entre deux couples : le réducteur 2 les cède, l'oxydant 1 les capte
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \node[boite, minimum width=11mm] (o1) at (0,1.5) {$\mathrm{Ox_1}$}; \node[boite, minimum width=11mm] (r1) at (3.6,1.5) {$\mathrm{Red_1}$}; \node[boite, minimum width=11mm] (r2) at (0,0) {$\mathrm{Red_2}$}; \node[boite, minimum width=11mm] (o2) at (3.6,0) {$\mathrm{Ox_2}$};
+  \draw[trait, dzUn, -{Stealth}] (o1) -- (r1) node[midway, above, text=dzUn] {réduction}; \draw[trait, dzTrois, -{Stealth}] (r2) -- (o2) node[midway, below, text=dzTrois] {oxydation}; \draw[trait, dzDeux, dashed, -{Stealth}] (1.8,0.08) -- (1.8,1.42) node[midway, right, text=dzDeux] {électrons};
+\end{tikzpicture}

@@ -1,0 +1,9 @@
+% Profil énergétique d'un mécanisme en deux étapes : la première barrière, la plus haute, fixe la vitesse
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (0,0) -- (4.9,0) node[below left] {coordonnée de réaction}; \draw[axe] (0,0) -- (0,3.4) node[left] {$E_p$};
+  \draw[rayon] (0.2,1.0) .. controls (.95,1.0) and (1.0,2.9) .. (1.5,2.9) .. controls (1.95,2.9) and (1.95,1.8) .. (2.35,1.8) .. controls (2.7,1.8) and (2.75,2.2) .. (3.05,2.2) .. controls (3.5,2.2) and (3.6,.45) .. (4.5,.45);
+  \draw[aide] (.2,1.0) -- (2.0,1.0) (1.5,2.9) -- (2.0,2.9); \draw[cote] (1.5,1.0) -- (1.5,2.9) node[pos=.35, right, inner sep=2pt] {$E_{a1}$}; \node[below] at (.45,.95) {A}; \node[below] at (2.4,1.75) {I}; \node[above] at (4.4,.5) {B}; \node[above] at (1.5,2.9) {\footnotesize étape lente}; \node[above] at (3.2,2.2) {\footnotesize rapide};
+\end{tikzpicture}

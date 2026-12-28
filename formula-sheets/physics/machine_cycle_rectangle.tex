@@ -1,0 +1,9 @@
+% Cycle rectangulaire d'un gaz parfait en diagramme (P,V)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (0,0) -- (3.9,0) node[below left] {$V$}; \draw[axe] (0,0) -- (0,2.9) node[right] {$P$}; \fill[black!12] (1.4,1.1) rectangle (2.8,2.2); \draw[aide] (0,1.1) node[left, black] {$P_0$} -- (1.4,1.1) -- (1.4,0) node[below, black] {$V_0$} (0,2.2) node[left, black] {$2P_0$} -- (1.4,2.2) (2.8,1.1) -- (2.8,0) node[below, black] {$2V_0$};
+  \draw[thick, dzTrois, fleche] (1.4,1.1) -- (1.4,2.2); \draw[thick, dzTrois, fleche] (1.4,2.2) -- (2.8,2.2); \draw[thick, dzUn, fleche] (2.8,2.2) -- (2.8,1.1); \draw[thick, dzUn, fleche] (2.8,1.1) -- (1.4,1.1); \node at (2.1,1.65) {$P_0V_0$};
+  \foreach \x/\y/\n/\p in {1.4/1.1/1/below left,1.4/2.2/2/above left,2.8/2.2/3/above right,2.8/1.1/4/below right} \fill (\x,\y) circle (1.6pt) node[\p=-1pt] {$\n$};
+\end{tikzpicture}

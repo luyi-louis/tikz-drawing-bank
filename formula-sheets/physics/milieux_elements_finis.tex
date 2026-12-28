@@ -1,0 +1,8 @@
+% Barre découpée en deux éléments : noeuds, force au bout, fonctions de forme affines
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thin, decorate, decoration={border, segment length=1.5mm, amplitude=1.7mm, angle=-50}] (0.000,0.450) -- (0.000,-0.450); \draw[trait] (0.000,0.450) -- (0.000,-0.450); \draw[trait, fill=dzMatiere] (0,-0.16) rectangle (4,0.16); \foreach \x in {0,2,4} { \fill[dzUn] (\x,0) circle (2pt); } \node[dzUn, above, inner sep=6pt] at (0.3,0.05) {$u_0$}; \node[dzUn, above, inner sep=6pt] at (2,0.05) {$u_1$}; \node[dzUn, above, inner sep=6pt] at (4,0.05) {$u_2$}; \draw[vecteur, dzTrois] (4,0) -- (4.85,0) node[above, inner sep=3pt] {$F$}; \draw[cote] (0,-0.5) -- (2,-0.5) node[midway, below=-1pt] {$\ell$}; \draw[cote] (2,-0.5) -- (4,-0.5) node[midway, below=-1pt] {$\ell$};
+  \begin{scope}[yshift=-2.3cm] \draw[axe] (0,0) -- (4.6,0) node[below, inner sep=3pt] {$x$}; \draw[axe] (0,0) -- (0,1.25); \draw[thin, dashed, dzAide] (0,0.9) node[left, black, inner sep=3pt] {$1$} -- (4,0.9); \draw[thick, dzUn] (0,0) -- (2,0.9) -- (4,0); \draw[thick, dzDeux, dashed] (2,0) -- (4,0.9) -- (4,0); \node[dzUn] at (0.75,0.62) {$N_1$}; \node[dzDeux, right, inner sep=4pt] at (4,0.6) {$N_2$}; \end{scope}
+\end{tikzpicture}

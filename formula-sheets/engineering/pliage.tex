@@ -1,0 +1,11 @@
+% Pli à angle droit : longueurs droites a et b, rayon intérieur R, épaisseur e, fibre neutre
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \filldraw[thick, fill=dzUn!18] (0,2.4) -- (0,0) arc[start angle=180, end angle=270, radius=1.7] -- (4.1,-1.7) -- (4.1,-1.0) -- (1.7,-1.0) arc[start angle=270, end angle=180, radius=1.0] -- (0.7,2.4) -- cycle;
+  \draw[dzDeux, thick, dash pattern=on 5pt off 2pt] (0.420,2.4) -- (0.420,0) arc[start angle=180, end angle=270, radius=1.28] -- (4.1,-1.280);
+  \draw[aide] (-.2,0) -- (1.7,0) -- (1.7,-1.9); \fill (1.7,0) circle (.05); \draw[thin, ->] (1.7,0) -- ++(205:1.0) node[pos=.72, below=-1pt] {$R$};
+  \draw[cote] (-.35,0) -- (-.35,2.4) node[midway, left] {$a$}; \draw[cote] (1.7,-2.05) -- (4.1,-2.05) node[midway, below] {$b$}; \draw[cote] (4.35,-1.7) -- (4.35,-1.0) node[midway, right] {$e$};
+  \draw[thin] (1.3199999999999998,0) arc[start angle=180, end angle=270, radius=.38]; \node at (1.46,-.58) {$\alpha$}; \node[dzDeux!80!black, anchor=west] (n) at (1.5,1.5) {fibre neutre}; \draw[thin] (n.west) -- (0.450,1.2);
+\end{tikzpicture}

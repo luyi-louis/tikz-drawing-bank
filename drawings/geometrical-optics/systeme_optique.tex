@@ -1,0 +1,19 @@
+% Stigmatisme : un rayon issu de A entre dans le système S en I, en sort en K et passe par A'
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % faces de S : cercles de rayon 6, sommets en 4,4 et 7,6 ; I et K à la hauteur h
+    \pgfmathsetmacro\h{1.7}\pgfmathsetmacro\Rf{6}\pgfmathsetmacro\Xg{4.4}\pgfmathsetmacro\Xd{7.6}
+    \pgfmathsetmacro\Xi{\Xg+\Rf-sqrt(\Rf*\Rf-\h*\h)}\pgfmathsetmacro\Xk{\Xd-\Rf+sqrt(\Rf*\Rf-\h*\h)}\pgfmathsetmacro\T{asin(2.3/\Rf)}
+    \coordinate (A) at (0.7,0); \coordinate (I) at (\Xi,\h); \coordinate (K) at (\Xk,\h); \coordinate (Ap) at (10.9,0);
+    \fill[dzMatiere] ($(\Xg+\Rf,0)+(180-\T:\Rf)$) arc[start angle=180-\T, end angle=180+\T, radius=\Rf] -- ($(\Xd-\Rf,0)+(-\T:\Rf)$) arc[start angle=-\T, end angle=\T, radius=\Rf] -- cycle;
+    \draw[axe optique, ->] (0,0) -- (13.4,0);
+    \draw[very thick] ($(\Xg+\Rf,0)+(180-\T:\Rf)$) arc[start angle=180-\T, end angle=180+\T, radius=\Rf];
+    \draw[very thick] ($(\Xd-\Rf,0)+(-\T:\Rf)$) arc[start angle=-\T, end angle=\T, radius=\Rf];
+    \draw[rayon, fleche] (A) -- (I);
+    \draw[rayon, fleche] (K) -- (Ap); \draw[rayon, ->] (Ap) -- ($(K)!1.6!(Ap)$);
+    \foreach \p in {A,I,K,Ap} \node[point] at (\p) {};
+    \node[below=2pt] at (A) {A}; \node[above left] at (I) {I}; \node[above right] at (K) {K}; \node[below left=2pt and 0pt] at (Ap) {$\mathrm{A'}$};
+    \node[font=\large] at (6,0.75) {S};
+    \Milieu{(1.6,1.9)}{$n$} \Milieu{(10.6,1.9)}{$n'$}
+\end{tikzpicture}

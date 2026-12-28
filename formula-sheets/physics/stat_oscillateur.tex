@@ -1,0 +1,14 @@
+% Énergie moyenne d'un oscillateur quantique selon la température, et limite classique
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.18cm, height=3.20cm, xmin=0, xmax=2, ymin=0, ymax=2, xtick={0,0.5,...,2}, ytick={0,0.5,...,2}, minor tick num=4, xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={$k_{\mathrm B}T/(\hbar\omega)$ [--]}, ylabel={$U/(\hbar\omega)$ [--]}, legend pos=south east]
+    \addplot[dzUn, line width=1.2pt] coordinates {(0,0.5) (0.03,0.5) (0.05855,0.5) (0.0871,0.5) (0.1157,0.5002) (0.1442,0.501) (0.1728,0.5031) (0.2013,0.507) (0.2299,0.5131) (0.2584,0.5213) (0.287,0.5316) (0.3155,0.5439) (0.3441,0.5578) (0.3726,0.5733) (0.4012,0.5901) (0.4297,0.6081) (0.4583,0.6271) (0.4868,0.647) (0.5154,0.6677) (0.5439,0.6891) (0.5725,0.7111) (0.601,0.7337) (0.6296,0.7567) (0.6581,0.7801) (0.6867,0.8039) (0.7152,0.8281) (0.7438,0.8526) (0.7723,0.8773) (0.8009,0.9023) (0.8294,0.9275) (0.858,0.953) (0.8865,0.9786) (0.9151,1.004) (0.9436,1.03) (0.9722,1.056) (1.001,1.083) (1.029,1.109) (1.058,1.135) (1.086,1.162) (1.115,1.189) (1.143,1.215) (1.172,1.242) (1.201,1.269) (1.229,1.296) (1.258,1.323) (1.286,1.35) (1.315,1.378) (1.343,1.405) (1.372,1.432) (1.4,1.459) (1.429,1.487) (1.458,1.514) (1.486,1.542) (1.515,1.569) (1.543,1.597) (1.572,1.624) (1.6,1.652) (1.629,1.68) (1.657,1.707) (1.686,1.735) (1.714,1.763) (1.743,1.791) (1.772,1.818) (1.8,1.846) (1.829,1.874) (1.857,1.902) (1.886,1.93) (1.914,1.958) (1.943,1.986) (1.971,2.014) (2,2.041)}; \addlegendentry{quantique}
+    \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt] coordinates {(0,0) (2,2)}; \addlegendentry{$k_{\mathrm B}T$}
+  \end{axis}
+\end{tikzpicture}

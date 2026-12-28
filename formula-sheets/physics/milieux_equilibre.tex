@@ -1,0 +1,8 @@
+% Équilibre d'un élément plan dx x dy : contraintes sur les faces, qui varient d'une face à l'autre, et force volumique
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiere] (0,0) rectangle (2.0,1.7); \draw[vecteur, dzTrois] (0,0.85) -- (-0.75,0.85) node[left, inner sep=2pt] {$\sigma_{xx}$}; \draw[vecteur, dzTrois] (2.0,0.85) -- (3.0,0.85); \node[dzTrois, right, inner sep=2pt] at (2.12,0.5) {$\sigma_{xx}+\frac{\partial\sigma_{xx}}{\partial x}\dd x$}; \draw[vecteur, dzUn] (1.5,0) -- (0.6,0); \node[dzUn, below, inner sep=3pt] at (1.0,0) {$\sigma_{xy}$}; \draw[vecteur, dzUn] (0.5,1.7) -- (1.6,1.7); \node[dzUn, above, inner sep=3pt] at (1.0,1.7) {$\sigma_{xy}+\frac{\partial\sigma_{xy}}{\partial y}\dd y$}; \draw[vecteur, dzDeux] (0.75,1.1) -- (1.3,1.1) node[right, inner sep=2pt] {$f_x$};
+  \draw[cote] (0,-0.75) -- (2.0,-0.75) node[midway, below=-1pt] {$\dd x$}; \draw[cote] (-1.55,0) -- (-1.55,1.7) node[midway, left, inner sep=2pt] {$\dd y$};
+\end{tikzpicture}

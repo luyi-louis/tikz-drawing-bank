@@ -1,0 +1,10 @@
+% Effet Miller : une capacité entre l'entrée et la sortie d'un amplificateur inverseur équivaut à deux capacités vers la masse, C(1+A) à l'entrée et C(1+1/A) à la sortie
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw[trait, fill=dzMatiere] (0.8,0.45) -- (0.8,-0.45) -- (1.7,0) -- cycle; \node at (1.07,0) {$-A$}; \draw (0,0) node[ocirc] {} -- (0.8,0) (1.7,0) -- (2.4,0) node[ocirc] {} (0.4,0) -- (0.4,0.95) to[C, l=$C$] (2.05,0.95) -- (2.05,0); \foreach \x in {0.4,2.05} \node[circ] at (\x,0) {};
+  \draw[thick, ->] (1.2,-0.75) -- (1.2,-1.25); \begin{scope}[xshift=0.05cm, yshift=-1.9cm] \draw[trait, fill=dzMatiere] (0.9,0.45) -- (0.9,-0.45) -- (1.8,0) -- cycle; \node at (1.17,0) {$-A$}; \draw (0,0) node[ocirc] {} -- (0.9,0) (1.8,0) -- (2.5,0) node[ocirc] {} (0.45,0) node[circ] {} -- (0.45,-0.35) to[C, l_=$C(1{+}A)$] (0.45,-1.4) node[ground] {} (2.05,0) node[circ] {} -- (2.05,-0.35) to[C, l=$C\left(1{+}\frac1A\right)$] (2.05,-1.4) node[ground] {}; \end{scope}
+\end{tikzpicture}

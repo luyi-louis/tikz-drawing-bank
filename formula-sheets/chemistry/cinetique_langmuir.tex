@@ -1,0 +1,15 @@
+% Isotherme de Langmuir : fraction de surface occupée en fonction de K P
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.82cm, height=3.60cm, xmin=0, xmax=10, ymin=0, ymax=1.2, xtick distance=2, ytick distance=0.2, minor x tick num=1, minor y tick num=1, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={$K\,P/P^\circ$ [--]}, ylabel={$\theta$ [--]}, legend pos=south east]
+    \addplot[dzUn, line width=1.2pt] coordinates {(0,0) (0.25,0.2) (0.5,0.3333) (0.75,0.4286) (1,0.5) (1.25,0.5556) (1.5,0.6) (1.75,0.6364) (2,0.6667) (2.25,0.6923) (2.5,0.7143) (2.75,0.7333) (3,0.75) (3.25,0.7647) (3.5,0.7778) (3.75,0.7895) (4,0.8) (4.25,0.8095) (4.5,0.8182) (4.75,0.8261) (5,0.8333) (5.25,0.84) (5.5,0.8462) (5.75,0.8519) (6,0.8571) (6.25,0.8621) (6.5,0.8667) (6.75,0.871) (7,0.875) (7.25,0.8788) (7.5,0.8824) (7.75,0.8857) (8,0.8889) (8.25,0.8919) (8.5,0.8947) (8.75,0.8974) (9,0.9) (9.25,0.9024) (9.5,0.9048) (9.75,0.907) (10,0.9091)}; \addlegendentry{$\theta$}
+    \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt] coordinates {(0,0) (1.2,1.2)}; \addlegendentry{$K\,P/P^\circ$}
+    \draw[aide] (axis cs:0,1) -- (axis cs:10,1);
+  \end{axis}
+\end{tikzpicture}

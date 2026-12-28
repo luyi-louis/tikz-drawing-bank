@@ -1,0 +1,8 @@
+% Fluide décrivant un cycle au contact de plusieurs sources : chaleurs reçues, algébriques
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \node[draw, thick, fill=dzMatiere, circle, minimum size=13mm] (M) at (0,0) {fluide}; \foreach \a/\n/\c in {150/1/dzTrois,90/2/dzDeux,30/3/dzUn,-25/N/dzUn} { \node[draw, thick, fill=\c!15, rounded corners=1.5pt, minimum width=9mm, minimum height=6mm] (S) at (\a:1.95) {$T_\n$}; \draw[vecteur, \c] (S) -- (\a:0.7); } \node at (-0.98,0.9) {$Q_1$}; \node[right] at (0,1.15) {$Q_2$}; \node at (0.92,0.93) {$Q_3$}; \node at (0.95,-0.85) {$Q_N$};
+  \draw[vecteur, black] (-1.95,-0.75) -- (-0.66,-0.28) node[pos=0.25, above, text=black] {$W$}; \node at (2:1.75) {$\vdots$};
+\end{tikzpicture}

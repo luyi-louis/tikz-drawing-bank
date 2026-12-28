@@ -1,0 +1,42 @@
+% Déplacement le long d'une ligne sans perte sur l'abaque de Smith : sens de parcours et extremums de tension sur le cercle de rayon |Gamma_o|
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x=3.8cm, y=3.8cm, chiffre/.style={font=\scriptsize, inner sep=0.6pt, text=black!70}, blanc/.style={fill=white, inner sep=1.5pt},
+    maille/.style={black!18, line width=0.35pt}, forte/.style={black!38, line width=0.5pt}]
+    % ----- composant : arcs de Gamma = (z-1)/(z+1). #1 style, #2 valeur constante, #3 et #4 bornes de l'autre coordonnée -----
+    \def\SmithR#1#2#3#4{\pgfmathsetmacro\sr{1/(1+#2)}\pgfmathsetmacro\sa{180-2*atan((#3)*\sr)}\pgfmathsetmacro\sb{180-2*atan((#4)*\sr)}
+        \draw[#1, shift={(1-\sr,0)}] (\sa:\sr) arc[start angle=\sa, end angle=\sb, radius=\sr];}
+    \def\SmithX#1#2#3#4{\pgfmathsetmacro\sr{1/#2}\pgfmathsetmacro\sa{270-2*atan(#2/(1+#3))}\pgfmathsetmacro\sb{270-2*atan(#2/(1+#4))}
+        \foreach \s in {1,-1} \draw[#1, shift={(1,\s*\sr)}] (\s*\sa:\sr) arc[start angle=\s*\sa, end angle=\s*\sb, radius=\sr];}
+    % ----- valeurs : la charge de la figure précédente, z = 0,3 + 0,5 i -----
+    \pgfmathsetmacro\a{0.3}\pgfmathsetmacro\b{0.5}\pgfmathsetmacro\D{(\a+1)^2+\b*\b}
+    \pgfmathsetmacro\X{(\a*\a+\b*\b-1)/\D}\pgfmathsetmacro\Y{2*\b/\D}\pgfmathsetmacro\ro{sqrt(\X*\X+\Y*\Y)}\pgfmathsetmacro\th{atan2(\Y,\X)}
+    \coordinate (O) at (0,0); \coordinate (I) at (1,0); \coordinate (J) at (-1,0); \coordinate (C) at (\th:\ro);
+    % grille
+    \foreach \c in {0.1,0.3,0.4,0.6,0.8,1.5,3} {\SmithR{maille}{\c}{-1000}{1000}\SmithX{maille}{\c}{0}{1000}}
+    \foreach \c in {0.2,0.5,1,2,5} {\SmithR{forte}{\c}{-1000}{1000}\SmithX{forte}{\c}{0}{1000}}
+    \draw[trait] (O) circle[radius=1];
+    % échelles x/lambda, un tour = lambda/2 : vers le générateur au-dehors, vers la charge au-dedans
+    \foreach \p in {1.08,1.16} \draw[fin] (O) circle[radius=\p];
+    \foreach \i in {0,...,49} \draw[fin] (7.2*\i:1) -- (7.2*\i:1.015) (7.2*\i:1.08) -- (7.2*\i:1.095);
+    \foreach \i in {0,2,...,48} {\edef\t{0,\ifnum\i<10 0\fi\i}\ifnum\i=0 \def\t{0}\fi
+        \foreach \s/\p in {-1/1.127, 1/1.047} {\pgfmathsetmacro\q{180+\s*7.2*\i}\pgfmathsetmacro\Q{sin(\q)<-0.001 ? \q+90 : \q-90}\node[chiffre, rotate=\Q] at (\q:\p) {\t};}}
+    % demi-axes des extremums
+    \draw[very thick, dzUn] (O) -- (I); \draw[very thick, dzDeux] (O) -- (J);
+    % cercle parcouru, charge, déplacement jusqu'au premier maximum
+    \draw[thick, dashed, dzTrois] (O) circle[radius=\ro];
+    \draw[aide] (O) -- (C);
+    \draw[thin, ->] (0.16,0) arc[start angle=0, end angle=\th, radius=0.16]; \node[blanc] at (58:0.26) {$\theta$};
+    \draw[vecteur, dzTrois] (C) arc[start angle=\th, end angle=3, radius=\ro];
+    \node[blanc, text=dzTrois] at (66:0.74) {$2\beta x=\theta$};
+    \node[point, dzTrois, inner sep=1.8pt] at (C) {}; \node[blanc, text=dzTrois, above left=2pt] at (C) {$\Gamma(\ell)$};
+    \node[point, dzUn, inner sep=1.8pt] at (\ro,0) {}; \node[blanc, text=dzUn, below left=3pt] at (\ro,0) {$|\Gamma_o|$};
+    \node[point, dzDeux, inner sep=1.8pt] at (-\ro,0) {}; \node[blanc, text=dzDeux!85!black, below right=3pt] at (-\ro,0) {$-|\Gamma_o|$};
+    \foreach \p in {O,I,J} \node[point] at (\p) {}; \node[blanc, below=3pt] at (O) {$O$};
+    \node[blanc, below left=3pt, inner sep=1pt] at (I) {$I$}; \node[blanc, below right=3pt, inner sep=1pt] at (J) {$J$};
+    % extremums de tension, sens de parcours
+    \node[align=center, text=dzUn, anchor=west] at (1.2,-0.02) {demi-axe $OI$\\$\leftrightarrow$ tension\\maximale};
+    \node[align=center, text=dzDeux!85!black, anchor=east] at (-1.2,-0.02) {demi-axe $OJ$\\$\leftrightarrow$ tension\\minimale};
+    \draw[vecteur] (55:1.24) arc[start angle=55, end angle=20, radius=1.24]; \node[align=left, anchor=west] at (40:1.29) {vers générateur,\\$x/\lambda$ au-dehors};
+    \draw[vecteur] (125:1.24) arc[start angle=125, end angle=160, radius=1.24]; \node[align=right, anchor=east] at (140:1.29) {vers charge,\\$x/\lambda$ au-dedans};
+\end{tikzpicture}

@@ -1,0 +1,9 @@
+% Énergie élastique par unité de volume : aire sous la droite ; elle se partage entre changement de volume et changement de forme
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzUn!25] (0,0) -- (2.4,1.5) -- (2.4,0) -- cycle; \draw[axe] (0,0) -- (3.0,0) node[below, inner sep=3pt] {$\varepsilon$}; \draw[axe] (0,0) -- (0,2.1) node[left, inner sep=3pt] {$\sigma$}; \draw[rayon] (0,0) -- (2.7,1.6875); \draw[thin, dashed] (2.4,0) -- (2.4,1.5); \node at (1.6,0.3) {$w=\frac12\,\sigma\,\varepsilon$};
+  \begin{scope}[xshift=4.3cm, yshift=0.95cm] \draw[trait, fill=dzMatiere] (-0.68,-0.68) rectangle (0.68,0.68); \draw[thin, dashed] (-0.55,-0.55) rectangle (0.55,0.55); \node at (0,0) {volume}; \node at (0,-1.35) {$\frac{(\tr\sigma)^2}{18\,K}$}; \end{scope} \node at (5.55,0.95) {$+$};
+  \begin{scope}[xshift=6.8cm, yshift=0.95cm] \draw[trait, fill=dzMatiere] (-0.72,-0.72) -- (0.42,-0.42) -- (0.72,0.72) -- (-0.42,0.42) -- cycle; \draw[thin, dashed] (-0.57,-0.57) rectangle (0.57,0.57); \node at (0,0) {forme}; \node at (0,-1.35) {$\frac{J_2}{2\,G}$}; \end{scope}
+\end{tikzpicture}

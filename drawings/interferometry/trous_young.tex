@@ -1,0 +1,23 @@
+% Trous de Young : source S, trous S1 et S2 distants de a, écran à la distance D
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\dist}{3.6}\pgfmathsetmacro{\ecran}{4}\pgfmathsetmacro{\demi}{1.3}% d, D, a/2
+    \coordinate (S) at (-\dist,0.65); \coordinate (M) at (\ecran,0.55);
+    \coordinate (S1) at (0,\demi); \coordinate (S2) at (0,-\demi);
+    % axe optique, écran percé, écran d'observation
+    \draw[aide, black, ->] (-\dist-0.9,0) -- (\ecran+0.9,0) node[right] {$z$};
+    \foreach \bas/\haut in {-2.6/-\demi-0.14, -\demi+0.14/\demi-0.14, \demi+0.14/2.4} \draw[very thick] (0,\bas) -- (0,\haut);
+    \draw[trait, ->] (\ecran,-2.6) -- (\ecran,2.4) node[right] {$x$};
+    \node[point, inner sep=1.8pt] at (\ecran,0) {};
+    % deux chemins de S à M
+    \draw[rayon, fleche] (S) -- (S1); \draw[rayon, fleche] (S1) -- (M);
+    \draw[rayon, fleche] (S) -- (S2); \draw[rayon, fleche] (S2) -- (M);
+    \foreach \p/\nom/\pos in {S/S/above left, M/M/above right, S1/S_1/above left, S2/S_2/below left} \node[point, dzUn, label={[black]\pos:$\nom$}] at (\p) {};
+    % distances
+    \Cote[pos=0.4, right]{(0.85,-\demi)}{(0.85,\demi)}{$a$}
+    \draw[aide] (-\dist,0.5) -- (-\dist,-2.4);
+    \Cote{(-\dist,-2.25)}{(0,-2.25)}{$d$}
+    \Cote{(0,-2.25)}{(\ecran,-2.25)}{$D$}
+    \Milieu{(-\dist-0.6,2)}{$n$}
+\end{tikzpicture}

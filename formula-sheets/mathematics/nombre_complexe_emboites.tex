@@ -1,0 +1,8 @@
+% Ensembles de nombres emboîtés, avec des exemples propres à chacun
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \path (-0.06,-0.06) (5.46,4.26); \foreach \k/\w/\h/\c/\n/\x in {0/5.4/4.2/dzUn/\C/{$\ii$,\ \ $1+2\,\ii$}, 1/4.7/3.35/dzDeux/\R/{$\sqrt2$,\ \ $\pi$}, 2/4/2.5/dzTrois/\mathbb{Q}/{$\frac12$,\ \ $-0{,}7$}, 3/3.3/1.65/dzQuatre/\Z/{$-1$,\ \ $-8$}} {
+    \draw[thick, \c, rounded corners=5pt] (0.14*\k,0.14*\k) rectangle (\w,\h); \node[\c, anchor=north west, inner sep=4pt] at (0.14*\k,\h) {$\n$}; \node[anchor=north east, inner sep=5pt] at (\w,\h) {\x};}
+  \draw[thick, rounded corners=5pt] (0.56,0.56) rectangle (2.6,1.04); \node[anchor=west, inner sep=4pt] at (0.56,0.8) {$\N$}; \node[anchor=east, inner sep=5pt] at (2.6,0.8) {$0$,\ \ $3$};
+\end{tikzpicture}

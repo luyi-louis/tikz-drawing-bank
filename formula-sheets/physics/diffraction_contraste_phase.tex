@@ -1,0 +1,16 @@
+% Contraste de phase dans le plan complexe : ordre zéro, onde diffractée -j phi, somme ; sans filtre la longueur ne change pas, ordre zéro tourné de -90 degrés elle varie comme phi
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[xshift=0cm]
+    \draw[axe] (-0.3,0) -- (1.95,0) node[above, inner sep=2pt] {$\operatorname{Re}$}; \draw[axe] (0,-2.1) -- (0,0.6) node[right, inner sep=2pt] {$\operatorname{Im}$}; \draw[aide] (1.35,0) arc[start angle=0, end angle=-90, radius=1.35];
+    \draw[vecteur, dzUn] (0,0) -- (1.35,0.0); \draw[vecteur, dzDeux] (1.35,0.0) -- (1.35,-0.42); \draw[vecteur, dzTrois] (0,0) -- (1.35,-0.42);
+    \node at (0.8,-2.45) {sans filtre};
+  \end{scope}
+  \begin{scope}[xshift=2.95cm]
+    \draw[axe] (-0.3,0) -- (1.95,0) node[above, inner sep=2pt] {$\operatorname{Re}$}; \draw[axe] (0,-2.1) -- (0,0.6) node[right, inner sep=2pt] {$\operatorname{Im}$}; \draw[aide] (1.35,0) arc[start angle=0, end angle=-90, radius=1.35];
+    \draw[vecteur, dzUn] (0.06,0) -- (0.06,-1.35); \draw[vecteur, dzDeux] (0.06,-1.35) -- (0.06,-1.77); \draw[vecteur, dzTrois] (-0.06,0) -- (-0.06,-1.77);
+    \node at (0.8,-2.45) {ordre $0$ tourné};
+  \end{scope}
+  \node[above] at (0.7,0) {$1$}; \node[right] at (1.37,-0.24) {$-\jj\varphi$}; \node[right] at (3.05,-0.65) {$-\jj$}; \node[right] at (3.05,-1.62) {$-\jj\varphi$};
+\end{tikzpicture}

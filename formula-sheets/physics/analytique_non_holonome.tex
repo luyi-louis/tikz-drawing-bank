@@ -1,0 +1,8 @@
+% Roue verticale qui roule sans glisser sur un plan : la direction du déplacement est imposée, pas la position atteinte
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[thin, fill=dzMatiere!30] (-0.3,-0.3) -- (4.3,-0.3) -- (5.3,1.6) -- (0.7,1.6) -- cycle; \draw[thick, dzDeux, dashed] plot[smooth] coordinates {(0.55,0.0) (1.2,0.55) (2.2,0.55) (3.2,0.42) (4.1,0.78)};
+  \begin{scope}[shift={(2.2,0.55)}] \draw[trait, fill=dzUn!12] (0,0.75) ellipse (0.62 and 0.75); \fill (0,0.75) circle (1.6pt); \draw[thick, dzUn] (0,0.75) -- ++(0.36,0.52); \draw[->, thick, dzUn] (0.28,1.7) arc[start angle=62, end angle=8, x radius=0.8, y radius=0.95] node[right, inner sep=3pt, pos=0.6] {$\varphi$}; \fill[dzTrois] (0,0) circle (2.2pt); \draw[vecteur, dzTrois] (0,0) -- (1.25,-0.09) node[below, inner sep=3pt] {$\vv v$}; \end{scope}
+  \draw[axe] (-0.95,-0.3) -- (-0.35,-0.3) node[below, inner sep=3pt] {$x$}; \draw[axe] (-0.95,-0.3) -- (-0.55,0.46) node[left, inner sep=3pt] {$y$};
+\end{tikzpicture}

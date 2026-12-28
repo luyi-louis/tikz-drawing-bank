@@ -1,0 +1,10 @@
+% Interféromètre de Michelson, cuve à gaz de longueur L dans un bras, traversée deux fois
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \Lame{(0,0)}{0.1}{1.1}{-45} \Miroir{(2.95,-0.45)}{(2.95,0.45)} \Miroir{(0.45,1.35)}{(-0.45,1.35)}
+  \filldraw[matiere] (0.75,-0.32) rectangle (2.45,0.32);
+  \draw[rayon, fleche] (-1.5,0.12) -- (0.09,0.12); \draw[rayon, fleche=0.18] (0.09,0.12) -- (2.95,0.12); \draw[rayon, fleche=0.12] (2.95,-0.14) -- (-0.15,-0.14); \draw[rayon, fleche=0.78] (-0.15,-0.14) -- (-0.15,-1.25);
+  \draw[rayon deux, fleche=0.7] (0.09,0.12) -- (0.09,1.35); \draw[rayon deux, fleche=0.35] (-0.09,1.35) -- (-0.09,-0.09); \draw[rayon deux, fleche=0.4] (-0.09,-0.09) -- (-0.09,-1.25);
+  \node[above] at (1.6,0.32) {gaz, indice $n$}; \draw[cote] (0.75,-0.6) -- (2.45,-0.6) node[midway, below] {$L$}; \node[above] at (2.95,0.45) {$M_1$}; \node[right] at (0.45,1.45) {$M_2$}; \draw[thick, fill=dzMatiereDeux] (-0.42,-1.25) rectangle (0.28,-1.5); \node[right] at (0.3,-1.4) {détecteur}; \node[above] at (-1.25,0.12) {laser};
+\end{tikzpicture}

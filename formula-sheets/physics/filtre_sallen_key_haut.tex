@@ -1,0 +1,11 @@
+% Cellule de Sallen et Key passe-haut, composants égaux, amplificateur de gain K
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw[trait, fill=dzMatiere] (3.3,1) -- (3.3,2.2) -- (4.4,1.6) -- cycle; \node at (3.63,1.6) {$K$};
+  \draw (0,1.6) node[ocirc] {} node[left] {$V_e$} to[C, l_=$C$] (1.4,1.6) to[C, l=$C$] (2.8,1.6) -- (3.3,1.6) (2.8,1.6) to[R, l_=$R$] (2.8,0.3) node[ground] {};
+  \draw (1.4,1.6) -- (1.4,2.7) to[R, l=$R$] (4.7,2.7) -- (4.7,1.6) (4.4,1.6) -- (5,1.6) node[ocirc] {} node[below] {$V_s$}; \foreach \x in {1.4,2.8,4.7} \node[circ] at (\x,1.6) {};
+\end{tikzpicture}

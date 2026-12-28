@@ -1,0 +1,11 @@
+% Composantes du tenseur des contraintes sur les trois faces visibles d'un cube : normales en magenta, tangentielles en bleu
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiere] (-1.103,-0.784) -- (1.176,-1.078) -- (1.176,1.372) -- (-1.103,1.666) -- cycle; \draw[trait, fill=dzMatiereDeux!70] (1.176,-1.078) -- (2.279,-0.294) -- (2.279,2.156) -- (1.176,1.372) -- cycle; \draw[trait, fill=white] (-1.103,1.666) -- (1.176,1.372) -- (2.279,2.156) -- (0.000,2.450) -- cycle;
+  \draw[vecteur, dzTrois] (-0.146,0.318) -- (-0.752,-0.114); \node[dzTrois, below, inner sep=2.5pt, font=\footnotesize] at (-0.752,-0.114) {$\sigma_{xx}$};\draw[vecteur, dzUn] (-0.146,0.318) -- (0.584,0.223); \node[dzUn, below right, inner sep=2.5pt, font=\footnotesize] at (0.584,0.223) {$\sigma_{yx}$};\draw[vecteur, dzUn] (-0.146,0.318) -- (-0.146,1.053); \node[dzUn, left, inner sep=2.5pt, font=\footnotesize] at (-0.146,1.053) {$\sigma_{zx}$};
+  \draw[vecteur, dzTrois] (1.782,0.578) -- (2.739,0.455); \node[dzTrois, right, inner sep=2.5pt, font=\footnotesize] at (2.739,0.455) {$\sigma_{yy}$};\draw[vecteur, dzUn] (1.782,0.578) -- (1.363,0.280); \node[dzUn, below right, inner sep=2.5pt, font=\footnotesize] at (1.363,0.280) {$\sigma_{xy}$};\draw[vecteur, dzUn] (1.782,0.578) -- (1.782,1.240); \node[dzUn, above, inner sep=2.5pt, font=\footnotesize] at (1.782,1.240) {$\sigma_{zy}$};
+  \draw[vecteur, dzTrois] (0.474,1.926) -- (0.474,2.955); \node[dzTrois, right, inner sep=2.5pt, font=\footnotesize] at (0.474,2.955) {$\sigma_{zz}$};\draw[vecteur, dzUn] (0.474,1.926) -- (0.055,1.628); \node[dzUn, above left, inner sep=1pt, inner sep=2.5pt, font=\footnotesize] at (0.055,1.628) {$\sigma_{xz}$};\draw[vecteur, dzUn] (0.474,1.926) -- (1.203,1.832); \node[dzUn, above right, inner sep=2.5pt, font=\footnotesize] at (1.203,1.832) {$\sigma_{yz}$};
+  \begin{scope}[xshift=-2.3cm, yshift=1.5cm] \draw[axe] (0,0) -- (-0.338,-0.240) node[below, inner sep=2pt] {$x$}; \draw[axe] (0,0) -- (0.698,-0.090) node[right, inner sep=2pt] {$y$}; \draw[axe] (0,0) -- (0.000,0.750) node[above, inner sep=2pt] {$z$}; \end{scope}
+\end{tikzpicture}

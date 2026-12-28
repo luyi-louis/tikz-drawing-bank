@@ -1,0 +1,24 @@
+% Séance d'identification : laquelle est la primitive ?
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \foreach \y in {0,0.5,...,3} \draw[dzAide, very thin] (-0.45,\y) -- (7.05,\y);
+  \foreach \y/\t in {0/0,1/1,2/2,3/3} \node[left, inner sep=2pt, font=\footnotesize] at (-0.45,\y) {$\t$};
+  \draw[very thick, dzUn] plot[domain=-0.75:0.75, samples=25, smooth] ({0.5+\x},{0+2*\x*\x});
+  \foreach \e in {-0.13,0.13} { \draw[fin, fill=white] (0.5+\e,0+0.42) circle[radius=0.1]; \fill (0.5+\e+0.03,0+0.4) circle[radius=0.035]; }
+  \node[draw, fin, fill=white, inner sep=2pt, font=\footnotesize] at (0.5,-0.32) {$C=0$};
+  \draw[very thick, dzUn] plot[domain=-0.75:0.75, samples=25, smooth] ({2.4+\x},{1+2*\x*\x});
+  \foreach \e in {-0.13,0.13} { \draw[fin, fill=white] (2.4+\e,1+0.42) circle[radius=0.1]; \fill (2.4+\e+0.03,1+0.4) circle[radius=0.035]; }
+  \draw[trait] (2.4-0.12,1) -- (2.4-0.12,0) -- ++(-0.12,0) (2.4+0.12,1) -- (2.4+0.12,0) -- ++(0.12,0);
+  \node[draw, fin, fill=white, inner sep=2pt, font=\footnotesize] at (2.4,-0.32) {$C=1$};
+  \draw[very thick, dzUn] plot[domain=-0.75:0.75, samples=25, smooth] ({4.3+\x},{0.5+2*\x*\x});
+  \foreach \e in {-0.13,0.13} { \draw[fin, fill=white] (4.3+\e,0.5+0.42) circle[radius=0.1]; \fill (4.3+\e+0.03,0.5+0.4) circle[radius=0.035]; }
+  \draw[trait] (4.3-0.12,0.5) -- (4.3-0.12,0) -- ++(-0.12,0) (4.3+0.12,0.5) -- (4.3+0.12,0) -- ++(0.12,0);
+  \node[draw, fin, fill=white, inner sep=2pt, font=\footnotesize] at (4.3,-0.32) {$C=0{,}5$};
+  \draw[very thick, dzUn] plot[domain=-0.75:0.75, samples=25, smooth] ({6.2+\x},{1.5+2*\x*\x});
+  \foreach \e in {-0.13,0.13} { \draw[fin, fill=white] (6.2+\e,1.5+0.42) circle[radius=0.1]; \fill (6.2+\e+0.03,1.5+0.4) circle[radius=0.035]; }
+  \draw[trait] (6.2-0.12,1.5) -- (6.2-0.12,0) -- ++(-0.12,0) (6.2+0.12,1.5) -- (6.2+0.12,0) -- ++(0.12,0);
+  \node[draw, fin, fill=white, inner sep=2pt, font=\footnotesize] at (6.2,-0.32) {$C=1{,}5$};
+  \node[below, align=center] at (3.3,-0.62) {« Prenez votre temps. Laquelle est \textbf{la} primitive ? »};
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+% Couette cylindrique : cylindre intérieur tournant à omega, extérieur fixe ; profil de vitesse exact
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\fill[dzMatiereDeux] (0,0) circle (1.97); \draw[trait, fill=dzUn!14] (0,0) circle (1.75); \draw[trait] (0,0) circle (1.97); \draw[trait, fill=dzMatiere] (0,0) circle (0.85); \fill (0,0) circle (1.6pt);
+  \draw[rayon] plot coordinates {(0.850,1.150) (0.887,1.071) (0.925,0.997) (0.962,0.927) (1.000,0.862) (1.038,0.800) (1.075,0.741) (1.113,0.685) (1.150,0.632) (1.188,0.581) (1.225,0.533) (1.262,0.486) (1.300,0.441) (1.337,0.398) (1.375,0.356) (1.413,0.316) (1.450,0.277) (1.487,0.239) (1.525,0.202) (1.562,0.166) (1.600,0.131) (1.637,0.097) (1.675,0.064) (1.712,0.032) (1.750,0.000)}; \draw[fin] (0.85,0) -- (1.75,0); \draw[thin, dzUn, ->] (0.85,0) -- (0.85,1.150); \draw[thin, dzUn, ->] (1.02,0) -- (1.02,0.828); \draw[thin, dzUn, ->] (1.19,0) -- (1.19,0.578); \draw[thin, dzUn, ->] (1.36,0) -- (1.36,0.373); \draw[thin, dzUn, ->] (1.53,0) -- (1.53,0.197);
+  \draw[->, thick, dzTrois] (95:0.6) arc[start angle=95, end angle=250, radius=0.6]; \node[dzTrois] at (172:0.36) {$\omega$}; \draw[fin, ->] (0,0) -- (-35:0.85) node[midway, above right, inner sep=0pt] {$R_1$}; \draw[fin, ->] (0,0) -- (262:1.75) node[pos=0.78, right, inner sep=2pt] {$R_2$}; \draw[fin] (1.12,0.72) -- (1.85,1.45) node[right, inner sep=2pt, dzUn] {$v_\theta(r)$};
+\end{tikzpicture}

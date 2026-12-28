@@ -1,0 +1,16 @@
+% Conducteur chargé en équilibre : champ nul dedans et dans la cavité, normal en surface, plus fort près de la pointe
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait, fill=dzMatiereDeux] plot[smooth cycle] coordinates {(2.047,0.000) (2.010,0.050) (1.901,0.108) (1.726,0.180) (1.495,0.270) (1.220,0.382) (0.914,0.512) (0.594,0.657) (0.273,0.809) (-0.036,0.958) (-0.322,1.092) (-0.576,1.200) (-0.794,1.269) (-0.972,1.290) (-1.113,1.256) (-1.220,1.164) (-1.296,1.014) (-1.348,0.812) (-1.380,0.567) (-1.398,0.292) (-1.403,0.000) (-1.398,-0.292) (-1.380,-0.567) (-1.348,-0.812) (-1.296,-1.014) (-1.220,-1.164) (-1.113,-1.256) (-0.972,-1.290) (-0.794,-1.269) (-0.576,-1.200) (-0.322,-1.093) (-0.036,-0.958) (0.273,-0.809) (0.594,-0.657) (0.914,-0.512) (1.220,-0.382) (1.495,-0.270) (1.726,-0.180) (1.901,-0.108) (2.010,-0.050)};
+  \draw[trait, fill=white] (-0.75,0) ellipse[x radius=0.42, y radius=0.36];
+  \draw[vecteur, dzUn] (2.047,0.000) -- (3.197,0.000);
+  \draw[vecteur, dzUn] (1.437,0.293) -- (1.596,0.691);
+  \draw[vecteur, dzUn] (-0.003,0.942) -- (0.181,1.324);
+  \draw[vecteur, dzUn] (-1.100,1.262) -- (-1.512,2.191);
+  \draw[vecteur, dzUn] (-1.403,0.000) -- (-1.844,0.000);
+  \draw[vecteur, dzUn] (-1.100,-1.262) -- (-1.512,-2.191);
+  \draw[vecteur, dzUn] (-0.003,-0.942) -- (0.181,-1.324);
+  \draw[vecteur, dzUn] (1.437,-0.293) -- (1.596,-0.691);
+  \node[font=\small, right, inner sep=1pt] at (-0.22,0.22) {$V=$ cte}; \node[font=\small, right, inner sep=1pt] at (-0.22,-0.22) {$\vv{E}=\vv{0}$}; \node[font=\footnotesize] at (-0.75,0) {vide}; \node[dzUn, above] at (2.75,0.05) {$\vv{E}$}; \node[font=\small, align=center] at (2.65,-0.4) {pointe};
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+% Jonction PN : zones neutres et zone de charge d'espace, négative du côté P, positive du côté N
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw[matiere] (0,0) rectangle (5,2);
+    \draw[trait, fill=dzUn!20] (5,0) rectangle (6,2);
+    \draw[trait, fill=dzTrois!20] (6,0) rectangle (7,2);
+    \draw[trait, fill=dzMatiereDeux] (7,0) rectangle (12,2);
+    \node[right] at (0.2,1) {$P,\ V_P$}; \node[left] at (11.8,1) {$V_N,\ N$};
+    \node[dzUn, font=\Large] at (5.5,1) {$-$}; \node[dzTrois, font=\Large] at (6.5,1) {$+$};
+\end{tikzpicture}

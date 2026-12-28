@@ -1,0 +1,16 @@
+% Déviation du prisme en fonction de l'incidence, A = 60 degrés, n = 1,5 : minimum 37,2 degrés pour i1 = 48,6 degrés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.8, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.6},
+    scale only axis, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    width=5.99cm, height=3.70cm, xmin=20, xmax=90, ymin=35, ymax=60, xtick={20,30,40,50,60,70,80,90}, xticklabels={20,,40,,60,,80,}, ytick distance=5, minor tick num=4,
+    xlabel={Incidence $i_1$ [$^\circ$]}, ylabel={Déviation $D$ [$^\circ$]}]
+    \addplot[black, line width=1.2pt, domain=27.93:90, samples=120] {x+asin(1.5*sin(60-asin(sin(x)/1.5)))-60};
+    \draw[thin, dashed] (axis cs:20,37.18) -- (axis cs:48.59,37.18) -- (axis cs:48.59,35); \node[circle, fill=black, inner sep=1.3pt] at (axis cs:48.59,37.18) {};
+    \node[fill=white, inner sep=1.2pt, anchor=south west] at (axis cs:22,38.2) {$D_m=37{,}2^\circ$}; \node[fill=white, inner sep=1.2pt, anchor=south west] at (axis cs:50,40.5) {$i_m=48{,}6^\circ$};
+  \end{axis}
+\end{tikzpicture}

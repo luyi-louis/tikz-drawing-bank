@@ -1,0 +1,19 @@
+% Trois premiers modes de -y'' = lambda (1+6x) y, nuls aux deux bouts : 0, 1 puis 2 noeuds, plus serrés où le poids est grand
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.8},
+    scale only axis, xlabel={Position $x/L$ [--]}, ylabel={$y_n$ [--]}, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    width=5.82cm, height=3.60cm, xmin=0, xmax=1, ymin=-1.2, ymax=1.8, xtick distance=0.2, ytick distance=0.4, minor x tick num=4, minor y tick num=4, legend style={font=\footnotesize}, legend columns=3, legend pos=north east, xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}]
+    \addplot[dzUn, line width=1.2pt] coordinates {(0,0.000) (0.12,0.306) (0.20083,0.503) (0.27083,0.660) (0.33333,0.782) (0.33417,0.784) (0.38167,0.863) (0.42583,0.922) (0.46833,0.964) (0.50917,0.990) (0.54917,1.000) (0.58917,0.993) (0.62833,0.970) (0.66667,0.930) (0.6675,0.929) (0.70333,0.877) (0.74,0.809) (0.77667,0.727) (0.815,0.626) (0.85333,0.513) (0.895,0.378) (1,0.000)}; \addlegendentry{$y_1$}
+    \addplot[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt] coordinates {(0,0.000) (0.07,0.312) (0.1175,0.512) (0.16,0.675) (0.1975,0.799) (0.23417,0.896) (0.26833,0.960) (0.285,0.981) (0.30167,0.994) (0.3175,1.000) (0.33333,0.998) (0.33417,0.998) (0.35083,0.987) (0.3675,0.968) (0.38333,0.941) (0.4,0.905) (0.4325,0.810) (0.46667,0.676) (0.49583,0.538) (0.5275,0.368) (0.62917,-0.245) (0.66667,-0.456) (0.6675,-0.460) (0.69083,-0.576) (0.7125,-0.669) (0.7325,-0.739) (0.7525,-0.794) (0.77167,-0.830) (0.79083,-0.849) (0.81,-0.849) (0.82833,-0.832) (0.84667,-0.799) (0.86583,-0.746) (0.885,-0.676) (0.90417,-0.591) (0.92417,-0.486) (0.945,-0.364) (1,0.000)}; \addlegendentry{$y_2$}
+    \addplot[dzTrois, dash pattern=on 2pt off 3pt, line width=1.2pt] coordinates {(0,0.000) (0.066667,0.412) (0.1125,0.664) (0.13333,0.762) (0.15333,0.844) (0.1725,0.908) (0.19083,0.955) (0.20917,0.986) (0.2275,0.999) (0.245,0.995) (0.2625,0.974) (0.28,0.935) (0.2975,0.879) (0.315,0.805) (0.33333,0.710) (0.33417,0.705) (0.35667,0.565) (0.38167,0.386) (0.46083,-0.257) (0.48833,-0.465) (0.51583,-0.641) (0.52917,-0.711) (0.54167,-0.766) (0.5575,-0.818) (0.57333,-0.850) (0.58917,-0.860) (0.60417,-0.848) (0.61917,-0.817) (0.635,-0.762) (0.65083,-0.685) (0.66667,-0.590) (0.6675,-0.584) (0.7,-0.337) (0.76667,0.263) (0.79583,0.498) (0.81167,0.604) (0.82667,0.685) (0.84167,0.746) (0.85583,0.781) (0.86417,0.792) (0.8725,0.795) (0.88,0.790) (0.88833,0.778) (0.90417,0.733) (0.92083,0.657) (0.9375,0.553) (0.955,0.419) (1,0.000)}; \addlegendentry{$y_3$}
+    \draw[black!70, thin] (axis cs:0,0) -- (axis cs:1,0);
+    \fill (axis cs:0.5883,0) circle (1.8pt);
+    \fill (axis cs:0.4292,0) circle (1.8pt);
+    \fill (axis cs:0.7375,0) circle (1.8pt);
+  \end{axis}
+\end{tikzpicture}

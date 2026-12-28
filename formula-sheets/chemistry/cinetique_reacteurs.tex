@@ -1,0 +1,9 @@
+% Trois réacteurs isothermes : fermé, continu parfaitement agité, continu à écoulement piston
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzUn!12] (0,0) rectangle (1.3,1.4); \draw[thick] (0.65,1.9) -- (0.65,0.4); \draw[very thick] (0.3,0.4) -- (1.0,0.4); \node[below] at (0.65,-0.1) {fermé}; \node at (0.3,1.05) {$V$};
+  \draw[trait, fill=dzUn!12] (3.0,0) rectangle (4.3,1.4); \draw[thick] (3.65,1.9) -- (3.65,0.4); \draw[very thick] (3.3,0.4) -- (4.0,0.4); \draw[thick, ->] (2.0,1.15) -- (3.0,1.15) node[midway, above=2.2pt, inner sep=2pt] {$Q,c_0$}; \draw[thick, ->] (4.3,0.25) -- (5.2,0.25) node[midway, above] {$Q,c$}; \node[below] at (3.65,-0.1) {parfaitement agité};
+  \draw[trait, fill=dzUn!12] (6.9,0.35) rectangle (10.3,1.05); \draw[thick, ->] (6.0,0.7) -- (6.9,0.7) node[midway, above=2.2pt, inner sep=2pt] {$Q,c_0$}; \draw[thick, ->] (10.3,0.7) -- (11.2,0.7) node[midway, above] {$Q,c$}; \draw[fill=dzDeux!40, thin] (8.1,0.35) rectangle (8.35,1.05); \draw[cote] (8.1,1.2) -- (8.35,1.2) node[midway, above=2.2pt, inner sep=2pt] {$\mathrm{d}V$}; \node[below] at (8.6,-0.1) {piston};
+\end{tikzpicture}

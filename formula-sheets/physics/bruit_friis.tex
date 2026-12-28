@@ -1,0 +1,10 @@
+% Chaîne d'étages, chacun avec son facteur de bruit et son gain en puissance disponible
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiere] (0.7,0.5) -- (0.7,-0.5) -- (1.65,0) -- cycle; \node[above] at (1.15,0.5) {$F_1$}; \node[below] at (1.15,-0.5) {$G_1$};
+  \draw[trait, fill=dzMatiere] (2.35,0.5) -- (2.35,-0.5) -- (3.3,0) -- cycle; \node[above] at (2.8000000000000003,0.5) {$F_2$}; \node[below] at (2.8000000000000003,-0.5) {$G_2$};
+  \draw[trait, fill=dzMatiere] (4,0.5) -- (4,-0.5) -- (4.95,0) -- cycle; \node[above] at (4.45,0.5) {$F_3$}; \node[below] at (4.45,-0.5) {$G_3$};
+  \draw[thick] (0,0) -- (0.7,0) (1.65,0) -- (2.35,0) (3.3,0) -- (4,0); \draw[thick, ->] (4.95,0) -- (5.5,0);
+\end{tikzpicture}

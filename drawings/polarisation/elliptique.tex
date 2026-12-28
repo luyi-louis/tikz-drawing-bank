@@ -1,0 +1,16 @@
+% Onde à polarisation elliptique à un instant donné : champ dans cinq plans d'onde distants d'un huitième de longueur d'onde
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+% E_x = a_x cos(phi), E_y = a_y cos(phi + delta), phi = omega t - k z ; delta = -120 degrés : elliptique gauche pour l'observateur qui reçoit l'onde
+\begin{tikzpicture}[dessin, x={(0cm,0.970cm)}, y={(-0.469cm,-0.214cm)}, z={(0.883cm,-0.114cm)}]% vue orthographique, l'onde vient vers nous : azimut 28 degrés, élévation 14 degrés
+    \pgfmathsetmacro{\ax}{1.5}\pgfmathsetmacro{\ay}{1.2}\pgfmathsetmacro{\d}{-120}\pgfmathsetmacro{\p}{60}% amplitudes, déphasage, phase en z = 0
+    \draw[axe] (0,0,0) -- (2.4,0,0) node[above] {$x$};
+    \draw[axe] (0,0,0) -- (0,3,0) node[below left=-2pt] {$y$};
+    \draw[axe] (0,0,0) -- (0,0,10.6) node[right] {$z$};
+    \foreach \n in {0,...,4} {
+        \pgfmathsetmacro{\z}{2.2*\n}\pgfmathsetmacro{\Ex}{\ax*cos(\p-45*\n)}\pgfmathsetmacro{\Ey}{\ay*cos(\p-45*\n+\d)}
+        \ifnum\n>0 \draw[thin, dotted, dzAide] (1.9,0,\z) -- (0,0,\z) -- (0,1.9,\z); \fi
+        \draw[aide] plot[domain=0:360, samples=73, variable=\t] ({\ax*cos(\t)},{\ay*cos(\t+\d)},\z) -- cycle;
+        \draw[thin, dashed, dzUn] (0,0,\z) -- (0,\Ey,\z) -- (\Ex,\Ey,\z);
+        \draw[vecteur, dzUn] (0,0,\z) -- (\Ex,\Ey,\z);}
+\end{tikzpicture}

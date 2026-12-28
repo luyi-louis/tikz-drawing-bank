@@ -1,0 +1,23 @@
+% Guide d'ondes rectangulaire : trou de côtés a (selon x) et b (selon y) dans un métal parfait, propagation selon z
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % cotés de l'ancien dessin : a < b
+    \pgfmathsetmacro\ca{2.8}\pgfmathsetmacro\cb{3.2}
+    % métal sans bord dessiné : il s'étend tout autour ; le trou est vide
+    \fill[dzMatiere] (-1.5,-1.1) rectangle (5.3,4.8);
+    \draw[trait, fill=white] (0,0) rectangle (\cb,\ca);
+    % arête du guide qui part de O selon z, vue en perspective et arrêtée par la paroi droite (même vue : T. Chartier, « Propagation guidée », fig. 2.3)
+    \draw[fin] (0,0) -- (\cb,0.69*\ca);
+    % repère direct : x vers le haut, y vers la droite, z vers le fond
+    \draw[axe] (0,\ca) -- (0,4.3) node[left] {$x$};
+    \draw[axe] (\cb,0) -- (4.8,0) node[below] {$y$};
+    \draw[aide] (0,0) -- (0,-0.8) (0,0) -- (-1.2,0);
+    \VersFond{(0,0)}
+    \node[above left=2pt and 3pt] at (0,0) {$z$};
+    \node[below left=2pt and 3pt] at (0,0) {$O$};
+    \node[left=2pt] at (0,\ca) {$a$};
+    \node[below=2pt] at (\cb,0) {$b$};
+    \node at (1.15,2.1) {$n_o=1$};
+    \node at (2.3,3.6) {$\sigma=+\infty$};
+\end{tikzpicture}

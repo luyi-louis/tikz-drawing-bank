@@ -1,0 +1,11 @@
+% Changement de repère : origine déplacée en O', axes tournés de theta = 25 degrés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\t}{25}\coordinate (Op) at (1.5,0.8);
+  \draw[axe] (-0.3,0) -- (4.6,0) node[below] {$x$}; \draw[axe] (0,-0.3) -- (0,3.7) node[left] {$y$}; \node[below left] at (0,0) {$O$};
+  \draw[aide] (Op) -- ++(2,0); \draw[aide] (1.5,0) -- (Op) -- (0,0.8); \node[below] at (1.5,0) {$\alpha$}; \node[left] at (0,0.8) {$\beta$};
+  \begin{scope}[shift={(Op)}, rotate=\t] \draw[axe, dzUn] (-0.2,0) -- (3,0) node[right] {$x'$}; \draw[axe, dzUn] (0,-0.2) -- (0,2.4) node[left] {$y'$};
+    \draw[aide] (2.1,0) -- (2.1,1.3) -- (0,1.3); \node[point] at (2.1,1.3) {}; \node[above right, inner sep=2pt] at (2.1,1.3) {$M$}; \end{scope}
+  \node[dzUn] at (1.2,0.52) {$O'$}; \draw[->, fin] ($(Op)+(1.35,0)$) arc (0:\t:1.35); \node at ($(Op)+(\t/2:1.6)$) {$\theta$};
+\end{tikzpicture}

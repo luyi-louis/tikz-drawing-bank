@@ -1,0 +1,23 @@
+% Oscillateur à résistance négative : circuit R, L, C série et montage à amplificateur équivalent à une résistance négative
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \ctikzset{inductor=american}
+    \draw (0,0) node[op amp, noinv input up] (ali) {};
+    \node at ([xshift=2mm]ali.center) {$\infty$};
+    \coordinate (A) at ($(ali.+)+(-0.8,0)$);
+    \coordinate (B) at ($(ali.-)+(-0.8,0)$);
+    \coordinate (S) at ($(ali.out)+(0.35,0)$);
+    % rétroaction sur la borne +
+    \draw (A) to[R, l_=$R_1$] ++(-2,0) -- ++(-0.3,0) -- ++(0,-0.2) node[ground] {};
+    \draw (ali.+) -- (A) -- ++(0,1.2) coordinate (H) to[R, l=$R_2$] (H -| S) -- (S);
+    % rétroaction sur la borne -
+    \draw (ali.-) -- (B) -- ++(0,-1.2) coordinate (K) to[R, l_=$R_3$] (K -| S) -- (S);
+    % circuit R, L, C série
+    \draw (B) -- ++(-2.7,0) to[L, l_=$L$] ++(-1.6,0) to[R, l_=$R$] ++(-1.6,0) coordinate (P) to[C, l_=$C$] ++(-1.6,0) coordinate (M) -- ++(0,-0.4) node[ground] {};
+    \draw (ali.out) -- (S) -- ++(0.6,0) node[ocirc] {};
+    \foreach \p in {A,B,S} \node[circ] at (\p) {};
+    \node[above left] at (A) {$A$}; \node[below left] at (B) {$B$};
+    \draw[fleche tension] ($(P)+(-0.15,0.95)$) -- ($(M)+(0.15,0.95)$) node[midway, above] {$s$};
+    \draw[fleche tension] ($(B)+(-0.75,-1.35)$) -- ($(B)+(-0.75,-0.15)$) node[midway, left] {$e$};
+\end{tikzpicture}

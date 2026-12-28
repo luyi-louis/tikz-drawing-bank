@@ -1,0 +1,10 @@
+% 1/(1+z²) : le rayon de convergence est la distance au pôle le plus proche, 1 depuis 0, racine de 2 depuis 1
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \newcommand{\Pole}[2][dzTrois]{\draw[#1, very thick] #2 ++(-0.08,-0.08) -- ++(0.16,0.16) #2 ++(-0.08,0.08) -- ++(0.16,-0.16);}
+
+  \fill[dzUn!10] (0,0) circle (1); \draw[rayon] (0,0) circle (1); \draw[rayon deux, dash pattern=on 5pt off 2.5pt] (1,0) circle ({sqrt(2)}); \draw[axe] (-1.4,0) -- (2.85,0); \draw[axe] (0,-1.55) -- (0,1.75);
+  \Pole{(0,1)} \Pole{(0,-1)} \node[anchor=south east, inner sep=3pt] at (0,1.02) {$\mathrm{i}$}; \node[anchor=north east, inner sep=3pt] at (0,-1.02) {$-\mathrm{i}$}; \draw[thick, ->] (0,0) -- (205:1) node[midway, below, inner sep=3pt] {$1$}; \draw[thick, ->] (1,0) -- ++(35:{sqrt(2)}) node[midway, above left, inner sep=1pt] {$\sqrt2$}; \fill (0,0) circle (1.4pt) (1,0) circle (1.4pt) node[below right, inner sep=3pt] {$1$};
+\end{tikzpicture}

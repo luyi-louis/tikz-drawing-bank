@@ -1,0 +1,10 @@
+% Les trois racines cubiques de 1 : triangle équilatéral, 1+j = -j^2
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\R}{1.65}
+  \draw[axe] (-1.9,0) -- (2.4,0) node[below] {$\operatorname{Re}$}; \draw[axe] (0,-1.9) -- (0,2.2) node[left] {$\operatorname{Im}$};
+  \draw[thin, dzAide] (0,0) circle (\R); \draw[thin, dzUn] (0:\R) -- (120:\R) -- (240:\R) -- cycle; \draw[aide] (0:\R) -- (60:\R) -- (120:\R); \draw[aide] (60:\R) -- (240:\R);
+  \draw[vecteur, dzUn] (0,0) -- (0:\R); \draw[vecteur, dzUn] (0,0) -- (120:\R); \draw[vecteur, dzUn] (0,0) -- (240:\R); \draw[vecteur, dzDeux] (0,0) -- (60:\R);
+  \node[below right, inner sep=2pt] at (0:\R) {$1$}; \node[above left, inner sep=2pt] at (120:\R) {$\jj$}; \node[below left, inner sep=2pt] at (240:\R) {$\jj^2$}; \node[above right, inner sep=2pt, dzDeux] at (60:\R) {$1+\jj=-\jj^2$};
+\end{tikzpicture}

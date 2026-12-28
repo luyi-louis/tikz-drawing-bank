@@ -1,0 +1,8 @@
+% Réseau de Bragg dans le coeur d'une fibre : indice modulé au pas Lambda, une seule longueur d'onde réfléchie
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \fill[black!6] (-0.2,-0.9) rectangle (6.4,0.9); \fill[dzMatiere] (-0.2,-0.28) rectangle (6.4,0.28); \foreach \k in {0,...,9} \fill[black!55] ({1.75+0.3*\k},-0.28) rectangle ++(0.15,0.56); \draw[trait] (-0.2,0.28) -- (6.4,0.28) (-0.2,-0.28) -- (6.4,-0.28); \draw[fin] (-0.2,0.9) -- (6.4,0.9) (-0.2,-0.9) -- (6.4,-0.9);
+  \draw[vecteur, dzUn] (0,0.1) -- (1.5,0.1); \draw[vecteur, dzDeux] (1.5,-0.12) -- (0,-0.12); \draw[vecteur, dzUn] (4.9,0) -- (6.2,0); \node[dzUn] at (0.75,1.18) {toutes les $\lambda$}; \node[dzDeux] at (0.75,-1.2) {$\lambda_B$ seule}; \node[dzUn] at (5.45,1.18) {toutes sauf $\lambda_B$};
+  \draw[aide] (2.65,0.28) -- (2.65,1.12) (2.95,0.28) -- (2.95,1.12); \draw[fin, ->] (2.25,1.05) -- (2.65,1.05); \draw[fin, ->] (3.35,1.05) -- (2.95,1.05); \node at (2.8,1.3) {$\Lambda$}; \node[font=\footnotesize] at (3.2,-0.58) {gaine};
+\end{tikzpicture}

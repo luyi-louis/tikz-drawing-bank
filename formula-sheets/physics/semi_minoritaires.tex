@@ -1,0 +1,17 @@
+% Porteurs de part et d'autre d'une jonction PN au silicium sous 0,5 V en direct : minoritaires injectés, éteints sur la longueur de diffusion
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=6.15cm, height=3.80cm, xmin=-200, xmax=200, ymin=2, ymax=18, xtick={-200,-100,...,200}, ytick={2,6,...,18}, yticklabels={$10^{2}$,$10^{6}$,$10^{10}$,$10^{14}$,$10^{18}$}, minor x tick num=4, minor y tick num=3, xlabel={$x$ [\textmu m]}, ylabel={Densité [$\mathrm{cm^{-3}}$]}, legend style={at={(0.5,0.03)}, anchor=south}]
+    \addplot[dzTrois, dash pattern=on 2pt off 2pt, line width=1.2pt] coordinates {(-200,16) (0,16)}; \addlegendentry{trous}
+    \addplot[forget plot, dzTrois, dash pattern=on 2pt off 2pt, line width=1.2pt] coordinates {(0,12.1) (6.061,12.02) (12.12,11.93) (18.18,11.85) (24.24,11.77) (30.3,11.69) (36.36,11.61) (42.42,11.52) (48.48,11.44) (54.55,11.36) (60.61,11.28) (66.67,11.19) (72.73,11.11) (78.79,11.03) (84.85,10.95) (90.91,10.86) (96.97,10.78) (103,10.7) (109.1,10.62) (115.2,10.54) (121.2,10.45) (127.3,10.37) (133.3,10.29) (139.4,10.21) (145.5,10.12) (151.5,10.04) (157.6,9.96) (163.6,9.878) (169.7,9.796) (175.8,9.713) (181.8,9.631) (187.9,9.549) (193.9,9.467) (200,9.384)};
+    \addplot[dzUn, line width=1.2pt] coordinates {(-200,10.88) (-193.9,10.92) (-187.9,10.97) (-181.8,11.01) (-175.8,11.06) (-169.7,11.11) (-163.6,11.15) (-157.6,11.2) (-151.5,11.25) (-145.5,11.29) (-139.4,11.34) (-133.3,11.38) (-127.3,11.43) (-121.2,11.48) (-115.2,11.52) (-109.1,11.57) (-103,11.61) (-96.97,11.66) (-90.91,11.71) (-84.85,11.75) (-78.79,11.8) (-72.73,11.85) (-66.67,11.89) (-60.61,11.94) (-54.55,11.98) (-48.48,12.03) (-42.42,12.08) (-36.36,12.12) (-30.3,12.17) (-24.24,12.21) (-18.18,12.26) (-12.12,12.31) (-6.061,12.35) (0,12.4)}; \addlegendentry{électrons}
+    \addplot[forget plot, dzUn, line width=1.2pt] coordinates {(0,16.3) (200,16.3)};
+    \draw[thick] (axis cs:0,2) -- (axis cs:0,18); \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:-170,17.2) {P}; \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:170,17.2) {N};
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+% Loi de Bragg : deux rayons réfléchis par deux plans réticulaires voisins, différence de marche 2 d sin theta
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thin] (-2.7,0.0) -- (2.7,0.0); \fill (-2.70,0.0) circle (1.6pt); \fill (-1.80,0.0) circle (1.6pt); \fill (-0.90,0.0) circle (1.6pt); \fill (0.00,0.0) circle (1.6pt); \fill (0.90,0.0) circle (1.6pt); \fill (1.80,0.0) circle (1.6pt); \fill (2.70,0.0) circle (1.6pt);
+  \draw[thin] (-2.7,-1.15) -- (2.7,-1.15); \fill (-2.70,-1.15) circle (1.6pt); \fill (-1.80,-1.15) circle (1.6pt); \fill (-0.90,-1.15) circle (1.6pt); \fill (0.00,-1.15) circle (1.6pt); \fill (0.90,-1.15) circle (1.6pt); \fill (1.80,-1.15) circle (1.6pt); \fill (2.70,-1.15) circle (1.6pt);
+  \draw[thin] (-2.7,-2.3) -- (2.7,-2.3); \fill (-2.70,-2.3) circle (1.6pt); \fill (-1.80,-2.3) circle (1.6pt); \fill (-0.90,-2.3) circle (1.6pt); \fill (0.00,-2.3) circle (1.6pt); \fill (0.90,-2.3) circle (1.6pt); \fill (1.80,-2.3) circle (1.6pt); \fill (2.70,-2.3) circle (1.6pt);
+  \draw[rayon, fleche] (-2.207,1.174) -- (0,0); \draw[rayon, fleche] (0,0) -- (2.207,1.174);
+  \draw[rayon deux, fleche] (-2.472,0.165) -- (0,-1.15); \draw[rayon deux, fleche] (0,-1.15) -- (2.472,0.165);
+  \draw[aide] (0,0) -- (-0.477,-0.897) (0,0) -- (0.477,-0.897); \draw[ultra thick, dzTrois] (-0.477,-0.897) -- (0,-1.15) -- (0.477,-0.897);
+  \draw[fin] (-0.75,0) arc[start angle=180, end angle=152, radius=0.75]; \node at (166.0:1.0) {$\theta$}; \draw[fin] (0.75,0) arc[start angle=0, end angle=28, radius=0.75]; \node at (14.0:1.0) {$\theta$};
+  \draw[cote] (2.45,-1.15) -- (2.45,0) node[midway, right] {$d$}; \node[text=dzTrois, fill=white, inner sep=1pt] at (0,-1.5299999999999998) {\footnotesize $\delta=2d\sin\theta$};
+\end{tikzpicture}

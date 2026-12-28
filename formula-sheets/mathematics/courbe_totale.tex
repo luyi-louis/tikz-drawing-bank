@@ -1,0 +1,8 @@
+% Courbure totale d'une courbe fermée plane, 2 pi fois le nombre de tours de la tangente : 1, 0 et 2
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope} \draw[rayon, fleche=0.12] plot[domain=0:360, samples=120] ({(1.05+0.12*cos(2*\x)+0.1*sin(3*\x))*cos(\x)},{(0.95+0.12*cos(2*\x)+0.1*sin(3*\x))*sin(\x)}); \node[align=center] at (0,-1.85) {sans point double\\$2\pi$}; \end{scope}
+  \begin{scope}[shift={(4.2,0)}] \draw[rayon, fleche=0.12] plot[domain=0:360, samples=120] ({1.45*sin(\x)},{1.0*sin(2*\x)}); \node[align=center] at (0,-1.85) {en huit\\$0$}; \end{scope}
+  \begin{scope}[shift={(7.9,0)}] \draw[rayon, fleche=0.12] plot[domain=0:360, samples=140] (\x:{0.62+1.05*cos(\x)}); \node[align=center] at (0.6,-1.85) {boucle intérieure\\$4\pi$}; \end{scope}
+\end{tikzpicture}

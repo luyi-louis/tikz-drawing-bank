@@ -1,0 +1,9 @@
+% Lac qui gèle : la glace d'épaisseur e(t) conduit vers l'air froid la chaleur libérée par l'eau qui gèle à sa face inférieure
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzUn!15] (0,0) rectangle (3.4,1.0); \fill[dzMatiere!70] (0,1.0) rectangle (3.4,2.1); \fill[dzMatiereDeux] (0,0.85) rectangle (3.4,1.0); \draw[trait] (0,2.1) -- (3.4,2.1) (0,1.0) -- (3.4,1.0); \draw[aide] (0,0.85) -- (3.4,0.85);
+  \draw[cote] (0.3,1.0) -- (0.3,2.1) node[midway, right] {$e(t)$}; \draw[vecteur, dzTrois] (1.75,1.1) -- (1.75,2.05) node[midway, right, text=black] {$\Phi$}; \node[below] at (0.75,0.78) {eau, $T_g$}; \node[above] at (0.75,2.1) {air, $T_a$}; \draw[thin] (2.4,0.92) -- (2.75,0.55) node[below] {$\mathrm de$ gèle};
+  \draw[axe] (3.7,0) -- (3.7,2.7) node[left] {$z$}; \draw[axe] (3.7,0) -- (5.1,0) node[below left] {$T$}; \draw[rayon trois] (4.75,0) -- (4.75,1.0) -- (3.95,2.1) -- (3.95,2.6); \draw[aide] (3.7,1.0) -- (4.75,1.0) (3.7,2.1) -- (3.95,2.1); \node[right] at (3.95,2.4) {$T_a$}; \node[right] at (4.75,0.5) {$T_g$};
+\end{tikzpicture}

@@ -1,0 +1,13 @@
+% Projection orthogonale de x sur le plan F muni de la base orthonormée (e1, e2) ; x - p(x) est normal à F
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \filldraw[thin, fill=dzMatiere] (-0.289,0.415) -- (-1.698,-0.746) -- (2.099,-1.631) -- (3.507,-0.470) -- cycle;
+  \draw[rayon trois] (1.779,-0.961) -- (1.779,1.106) node[midway, right, inner sep=3pt] {$d(x,F)$};
+  \draw[thin] (1.641,-0.886) -- (1.641,-0.688) -- (1.779,-0.763);
+  \draw[vecteur] (0.000,0.000) -- (1.779,1.106) node[above, inner sep=2pt] {$x$};
+  \draw[vecteur, dzUn] (0.000,0.000) -- (1.779,-0.961) node[below, inner sep=3pt] {$p(x)$};
+  \draw[vecteur, dzDeux] (0.000,0.000) -- (-0.587,-0.484) node[left, inner sep=2pt] {$e_1$};
+  \draw[vecteur, dzDeux] (0.000,0.000) -- (1.104,-0.257) node[right, inner sep=2pt] {$e_2$};
+  \node[point] at (0.000,0.000) {}; \node[left, inner sep=4pt] at (0.000,0.030) {$0_E$}; \node at (3.010,-0.553) {$F$};
+\end{tikzpicture}

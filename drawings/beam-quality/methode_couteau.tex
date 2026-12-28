@@ -1,0 +1,20 @@
+% Méthode du couteau : faisceau gaussien focalisé, col en z_o juste avant le foyer, couteau déplacé suivant x, ombre portée sur la caméra
+% Copyright 2020-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % faisceau collimaté de rayon \We sur la lentille ; en sortie : col \wo en z_o, z_R = z_o/sqrt((We/wo)²-1), f = z_o+z_R²/z_o (front d'onde plan à l'entrée)
+    \def\We{1.2}\def\wo{.6}\def\zo{2.4}\pgfmathsetmacro{\zR}{\zo/sqrt((\We/\wo)^2-1)}\pgfmathsetmacro{\f}{\zo+\zR^2/\zo}
+    \def\zc{4.7}\def\zk{6.9}\def\xc{-.6}% cote du couteau, cote de la caméra, bord du couteau
+    \tikzset{declare function={W(\z)=\wo*sqrt(1+((\z-\zo)/\zR)^2);}}
+    % ombre géométrique : la droite de bord x = xc suit le faisceau, x(z) = xc W(z)/W(zc)
+    \fill[dzMatiereDeux] plot[domain=\zc:\zk, samples=31, variable=\z] (\z,{\xc*W(\z)/W(\zc)}) -- plot[domain=\zk:\zc, samples=31, variable=\z] (\z,{-W(\z)}) -- cycle;
+    \draw[thin] plot[domain=\zc:\zk, samples=31, variable=\z] (\z,{\xc*W(\z)/W(\zc)});
+    \draw[axe optique, ->] (-2.9,-2.1) -- (-2.9,2.2) node[above] {$x$};\draw[axe optique, ->] (-2.9,0) -- (6.5,0) node[above left=1pt and -2pt] {$z$};
+    \foreach \s in {1,-1} {\draw[rayon] (-2.3,\s*\We) -- (0,\s*\We);\draw[rayon] plot[domain=0:\zk, samples=81, variable=\z] (\z,{\s*W(\z)});}
+    \node[above, dzUn] at (-1.25,\We) {faisceau laser};
+    \LentilleConvergente{(0,0)}{1.8}
+    \fill (\zo,0) circle[radius=1.5pt] node[below] {$z_o$};\fill (\f,0) circle[radius=1.5pt] node[below] {$f$};
+    \draw[line width=2pt] (\zc,\xc) -- (\zc,-2.1);\node[left=1pt, fill=white, inner sep=1pt] at (\zc-.05,-1.7) {couteau};
+    \draw[cote] (\zc,-2.35) -- (\zc,-3.25) node[midway, left] {$x$};\draw[cote] (\zc+.35,-2.8) -- (\zc+1.35,-2.8) node[midway, below] {$z$};
+    \draw[trait, fill=white] (\zk,-3) rectangle (\zk+1.7,3);\node at (\zk+.85,0) {\rotatebox{90}{caméra}};
+\end{tikzpicture}

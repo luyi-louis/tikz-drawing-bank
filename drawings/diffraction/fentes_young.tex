@@ -1,0 +1,14 @@
+% Fentes de Young : deux ouvertures de largeur a et de hauteur b dans un écran opaque (gris), distantes de alpha de centre à centre ; alpha = 2a, b = 2,5 a, comme pour leur transformée de Fourier
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\a}{1.1}\pgfmathsetmacro{\b}{2.5*\a}\pgfmathsetmacro{\al}{2*\a}
+    \draw[matiere, even odd rule] (-2.6,-2) rectangle (2.6,2) (-\al/2-\a/2,-\b/2) rectangle (-\al/2+\a/2,\b/2) (\al/2-\a/2,-\b/2) rectangle (\al/2+\a/2,\b/2);
+    \draw[axe] (-3.1,0) -- (3.2,0) node[right] {$x_1$};
+    \draw[axe] (0,-2.4) -- (0,2.7) node[left] {$y_1$};
+    \foreach \s in {-1,1} \draw[axe optique, dzAide] (\s*\al/2,\b/2+.2) -- (\s*\al/2,-3.75);
+    \draw[thin, dzAide] (\al/2-\a/2,-\b/2-.08) -- (\al/2-\a/2,-2.95) (\al/2+\a/2,-\b/2-.08) -- (\al/2+\a/2,-2.95) (\al/2+\a/2+.08,-\b/2) -- (4.35,-\b/2) (\al/2+\a/2+.08,\b/2) -- (4.35,\b/2);
+    \Cote[right=.55cm]{(\al/2-\a/2,-2.8)}{(\al/2+\a/2,-2.8)}{$a$}
+    \Cote[below]{(-\al/2,-3.6)}{(\al/2,-3.6)}{$\alpha$}
+    \Cote[right]{(4.2,-\b/2)}{(4.2,\b/2)}{$b$}
+\end{tikzpicture}

@@ -1,0 +1,18 @@
+% Bandes du diamant, du silicium et du cuivre à T non nulle ; gaps à la même échelle, 0,42 cm/eV ; porteurs du silicium grossis
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % #1 abscisse, #2 bas, #3 haut, #4 haut de la partie occupée
+    \newcommand{\BandeCase}[4]{\fill[dzUn!35] (#1,#2) rectangle ++(1.9,#4-#2); \draw[trait] (#1,#2) rectangle (#1+1.9,#3);}
+    \pgfmathsetmacro{\Cd}{1.6+0.42*5.47}\pgfmathsetmacro{\Cs}{1.6+0.42*1.12}
+    \foreach \x in {0,2.5,5} {\BandeCase{\x}{0}{0.25}{0.25}}
+    \BandeCase{0}{0.6}{1.6}{1.6} \BandeCase{0}{\Cd}{\Cd+0.9}{\Cd}
+    \BandeCase{2.5}{0.6}{1.6}{1.45} \BandeCase{2.5}{\Cs}{\Cs+0.9}{\Cs+0.15}
+    \BandeCase{5}{0.6}{1.6}{1.6} \BandeCase{5}{\Cs}{\Cs+0.9}{\Cs+0.45}
+    \draw[cote] (0.35,1.6) -- (0.35,\Cd) node[midway, right] {$5.47$ eV};
+    \draw[cote] (2.75,1.6) -- (2.75,\Cs) node[midway, right] {$1.12$ eV};
+    \node at (0.95,5.35) {diamant}; \node at (3.45,5.35) {silicium}; \node at (5.95,5.35) {cuivre};
+    \draw[axe] (-0.4,0) -- (-0.4,5.1) node[midway, above, rotate=90] {énergie}; \node[anchor=east] at (-0.1,5.35) {$T\neq 0$ K};
+    \draw[trait, fill=dzUn!35] (3.3,4.35) rectangle ++(0.35,0.25) node[right=2pt, yshift=-3.5pt] {états occupés};
+    \draw[trait] (3.3,3.85) rectangle ++(0.35,0.25) node[right=2pt, yshift=-3.5pt] {états libres};
+\end{tikzpicture}

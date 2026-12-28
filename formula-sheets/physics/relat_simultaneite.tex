@@ -1,0 +1,10 @@
+% Éclair au milieu d'un wagon : reçu ensemble aux deux bouts dans R', d'abord à l'arrière dans R (beta = 0,5, distances calculées)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiere] (0.000,0.000) rectangle (3.200,0.750); \fill[dzTrois] (1.6,0.38) circle (2.2pt); \draw[rayon, ->] (1.5,0.38) -- (0.03,0.38); \draw[rayon, ->] (1.7000000000000002,0.38) -- (3.1700000000000004,0.38); \node[right] at (3.3000000000000003,0.38) {$\mathcal R'$ : ensemble};
+  \draw[trait, fill=dzMatiere] (0.462,-1.550) rectangle (3.233,-0.800); \fill[dzTrois] (1.386,-1.170) circle (2.2pt); \draw[rayon, ->] (1.286,-1.170) -- (0.462,-1.170); \draw[rayon, ->] (1.486,-1.170) -- (2.309,-1.170); \node[right] at (3.333,-1.170) {$\mathcal R$ : arrière};
+  \draw[trait, fill=dzMatiere] (1.386,-2.600) rectangle (4.157,-1.850); \fill[dzTrois] (1.386,-2.220) circle (2.2pt); \draw[rayon, ->] (1.486,-2.220) -- (4.157,-2.220); \node[right] at (4.257,-2.220) {$\mathcal R$ : avant};
+  \draw[aide] (1.386,-0.7) -- (1.386,-2.85); \draw[vecteur, dzDeux] (3.283,-0.62) -- ++(0.7,0) node[right, text=black] {$V$}; \node[below] at (1.386,-2.85) {lieu de l'éclair dans $\mathcal R$};
+\end{tikzpicture}

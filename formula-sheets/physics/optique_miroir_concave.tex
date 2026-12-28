@@ -1,0 +1,16 @@
+% Miroir concave dans les conditions de Gauss : image réelle renversée ; SC = -2,8, SA = -4,1, SA' et grandissement calculés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\C}{-2.8}\pgfmathsetmacro{\Fo}{\C/2}\pgfmathsetmacro{\A}{-4.1}\pgfmathsetmacro{\Ap}{1/(2/\C-1/\A)}\pgfmathsetmacro{\h}{0.95}\pgfmathsetmacro{\hp}{-\Ap/(\A)*\h}
+  \draw[axe optique] (-4.6,0) -- (0.7,0) node[right] {$\Delta$};
+  \Hachures{(0,-1.25)}{(0,1.25)} \draw[very thick] (-0.17,-1.45) -- (0,-1.25) -- (0,1.25) -- (-0.17,1.45);
+  \pgfmathsetmacro{\yf}{\h*\Fo/(\Fo-\A)}
+  \draw[rayon, fleche] (\A,\h) -- (0,\h); \draw[rayon, fleche=0.45] (0,\h) -- (\Ap,\hp);
+  \draw[rayon trois, fleche=0.45] (\A,\h) -- (0,\hp); \draw[rayon trois, fleche=0.45] (0,\hp) -- (\Ap,\hp);
+  \draw[rayon deux, fleche=0.3] (\A,\h) -- (0,0); \draw[rayon deux, fleche] (0,0) -- (\Ap,\hp);
+  \draw[vecteur] (\A,0) -- (\A,\h); \draw[vecteur] (\Ap,0) -- (\Ap,\hp);
+  \foreach \x/\n in {\C/C,\Fo/F,0/S} \fill (\x,0) circle (1.3pt);
+  \node[above] at (\C,0) {$C$}; \node[above=-1pt] at (\Fo,0) {$F$}; \node[above right] at (0.15,0) {$S$};
+  \node[below] at (\A,0) {$A$}; \node[above] at (\A,\h) {$B$}; \node[below left=0pt and -1pt] at (\Ap,0) {$A'$}; \node[below] at (\Ap,\hp) {$B'$};
+\end{tikzpicture}

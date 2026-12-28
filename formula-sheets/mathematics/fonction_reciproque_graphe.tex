@@ -1,0 +1,13 @@
+% Graphe de la réciproque : symétrie par rapport à y = x ; f(x) = x^2/2 pour x >= 0
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\a}{1.2}\pgfmathsetmacro{\b}{\a*\a/2+0}
+  \draw[axe] (-0.3,0) -- (3.8,0) node[below] {$x$}; \draw[axe] (0,-0.3) -- (0,3.8) node[left] {$y$};
+  \draw[fin] (-0.25,-0.25) -- (3.4,3.4) node[above] {$y=x$};
+  \draw[rayon] plot[domain=0:2.55, samples=50] (\x,{\x*\x/2}) node[left] {$f$};
+  \draw[rayon deux, dash pattern=on 7pt off 4pt] plot[domain=0:2.55, samples=50] ({\x*\x/2},\x) node[below] {$f^{-1}$};
+  \draw[aide] (\a,0) -- (\a,\b) -- (0,\b) (0,\a) -- (\b,\a) -- (\b,0); \draw[aide] (\a,\b) -- (\b,\a);
+  \node[point] at (\a,\b) {}; \node[point] at (\b,\a) {};
+  \node[below] at (\a,0) {$a$}; \node[below] at (\b,0) {$b$}; \node[left] at (0,\a) {$a$}; \node[left] at (0,\b) {$b$};
+\end{tikzpicture}

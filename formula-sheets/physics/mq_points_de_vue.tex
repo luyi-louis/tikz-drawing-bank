@@ -1,0 +1,29 @@
+% Trois points de vue sur la même évolution : l'état tourne (Schrödinger), les opérateurs tournent en sens contraire (Heisenberg), chacun prend sa part (interaction)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{scope}[xshift=0cm]
+  \draw[thick, ->] (0,0) -- (1.150,0.000);
+  \draw[thick, ->] (0,0) -- (0.000,1.150);
+  \draw[vecteur, dzUn] (0,0) -- (0.493,0.927);
+  \draw[thin, dzUn!50, ->, very thick] (0,0) -- (0.987,0.359); \draw[thick, dzUn, ->] (0.685,0.305) arc[start angle=24, end angle=58, radius=0.75];
+  \node[below, font=\footnotesize] at (0.45,-0.75) {Schrödinger}; \end{scope}
+  \begin{scope}[xshift=1.95cm]
+  \draw[thin, dzAide!70, ->] (0,0) -- (1.150,0.000);
+  \draw[thin, dzAide!70, ->] (0,0) -- (0.000,1.150);
+  \draw[thick, ->, dzDeux] (0,0) -- (0.855,-0.770);
+  \draw[thick, ->, dzDeux] (0,0) -- (0.770,0.855);
+  \draw[vecteur, dzUn] (0,0) -- (0.987,0.359);
+  \draw[thick, dzDeux, ->] (0.949,-0.050) arc[start angle=-3, end angle=-38, radius=0.95];
+  \node[below, font=\footnotesize] at (0.45,-0.75) {Heisenberg}; \end{scope}
+  \begin{scope}[xshift=3.9cm]
+  \draw[thin, dzAide!70, ->] (0,0) -- (1.150,0.000);
+  \draw[thin, dzAide!70, ->] (0,0) -- (0.000,1.150);
+  \draw[thick, ->, dzDeux] (0,0) -- (0.996,-0.575);
+  \draw[thick, ->, dzDeux] (0,0) -- (0.575,0.996);
+  \draw[vecteur, dzUn] (0,0) -- (0.675,0.804);
+  \draw[thin, dzUn!50, ->, very thick] (0,0) -- (0.987,0.359); \draw[thick, dzUn, ->] (0.685,0.305) arc[start angle=24, end angle=46, radius=0.75];
+  \draw[thick, dzDeux, ->] (0.949,-0.050) arc[start angle=-3, end angle=-26, radius=0.95];
+  \node[below, font=\footnotesize] at (0.45,-0.75) {Interaction}; \end{scope}
+\end{tikzpicture}

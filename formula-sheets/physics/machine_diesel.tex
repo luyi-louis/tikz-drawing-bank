@@ -1,0 +1,22 @@
+% Cycle Diesel théorique, rapport volumétrique 10 : la combustion 2-3 se fait à pression constante
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.82cm, height=3.60cm, xmin=0, xmax=1.2, ymin=0, ymax=40, xtick={0,0.2,...,1.2}, ytick={0,10,...,40}, minor x tick num=3, minor y tick num=4, xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={$V/V_{\max}$ [--]}, ylabel={$P/P_1$ [--]}]
+    \addplot[draw=none, fill=black!12] coordinates {(1,1) (0.9237,1.118) (0.8532,1.249) (0.788,1.396) (0.7279,1.56) (0.6723,1.743) (0.621,1.948) (0.5736,2.177) (0.5298,2.433) (0.4894,2.719) (0.452,3.039) (0.4175,3.397) (0.3857,3.796) (0.3562,4.242) (0.329,4.741) (0.3039,5.298) (0.2807,5.921) (0.2593,6.617) (0.2395,7.395) (0.2212,8.265) (0.2043,9.237) (0.1887,10.32) (0.1743,11.54) (0.161,12.89) (0.1487,14.41) (0.1374,16.1) (0.1269,18) (0.1172,20.11) (0.1083,22.48) (0.1,25.12) (0.1,25.12) (0.175,25.12) (0.25,25.12) (0.25,25.12) (0.2622,23.49) (0.2751,21.97) (0.2886,20.55) (0.3027,19.22) (0.3175,17.98) (0.333,16.81) (0.3494,15.72) (0.3665,14.71) (0.3844,13.75) (0.4032,12.86) (0.423,12.03) (0.4437,11.25) (0.4654,10.52) (0.4882,9.842) (0.5121,9.205) (0.5372,8.609) (0.5635,8.052) (0.5911,7.531) (0.62,7.043) (0.6504,6.587) (0.6822,6.161) (0.7156,5.762) (0.7506,5.389) (0.7874,5.04) (0.826,4.714) (0.8664,4.409) (0.9088,4.123) (0.9533,3.856) (1,3.607) (1,3.607) (1,2.303) (1,1)} -- cycle;
+    \addplot[black, line width=1.2pt] coordinates {(1,1) (0.9237,1.118) (0.8532,1.249) (0.788,1.396) (0.7279,1.56) (0.6723,1.743) (0.621,1.948) (0.5736,2.177) (0.5298,2.433) (0.4894,2.719) (0.452,3.039) (0.4175,3.397) (0.3857,3.796) (0.3562,4.242) (0.329,4.741) (0.3039,5.298) (0.2807,5.921) (0.2593,6.617) (0.2395,7.395) (0.2212,8.265) (0.2043,9.237) (0.1887,10.32) (0.1743,11.54) (0.161,12.89) (0.1487,14.41) (0.1374,16.1) (0.1269,18) (0.1172,20.11) (0.1083,22.48) (0.1,25.12)};
+    \addplot[dzTrois, line width=1.2pt] coordinates {(0.1,25.12) (0.175,25.12) (0.25,25.12)};
+    \addplot[black, line width=1.2pt] coordinates {(0.25,25.12) (0.2622,23.49) (0.2751,21.97) (0.2886,20.55) (0.3027,19.22) (0.3175,17.98) (0.333,16.81) (0.3494,15.72) (0.3665,14.71) (0.3844,13.75) (0.4032,12.86) (0.423,12.03) (0.4437,11.25) (0.4654,10.52) (0.4882,9.842) (0.5121,9.205) (0.5372,8.609) (0.5635,8.052) (0.5911,7.531) (0.62,7.043) (0.6504,6.587) (0.6822,6.161) (0.7156,5.762) (0.7506,5.389) (0.7874,5.04) (0.826,4.714) (0.8664,4.409) (0.9088,4.123) (0.9533,3.856) (1,3.607)};
+    \addplot[dzUn, line width=1.2pt] coordinates {(1,3.607) (1,2.303) (1,1)};
+    \draw[black, line width=1.2pt, -{Stealth[length=2.4mm, width=1.8mm]}] (axis cs:0.329,4.741) -- (axis cs:0.3152,5.047);
+    \draw[dzTrois, line width=1.2pt, -{Stealth[length=2.4mm, width=1.8mm]}] (axis cs:0.16,25.12) -- (axis cs:0.21,25.12);
+    \draw[black, line width=1.2pt, -{Stealth[length=2.4mm, width=1.8mm]}] (axis cs:0.4882,9.842) -- (axis cs:0.5013,9.492);
+    \fill (axis cs:1,1) circle (1.6pt) node[right=-0.5pt, yshift=2.5pt] {$1$}; \fill (axis cs:0.1,25.12) circle (1.6pt) node[left=-0.5pt] {$2$}; \fill (axis cs:0.25,25.12) circle (1.6pt) node[above right=-0.5pt] {$3$}; \fill (axis cs:1,3.607) circle (1.6pt) node[above right=-0.5pt] {$4$};
+    \node[above] at (axis cs:0.175,25.5) {$Q_c$}; \node[above] at (axis cs:0.86,8) {$Q_f$}; \draw[fin] (axis cs:0.9,8.3) -- (axis cs:1,2.4);
+  \end{axis}
+\end{tikzpicture}

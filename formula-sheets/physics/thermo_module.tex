@@ -1,0 +1,9 @@
+% Couple thermoélectrique en générateur : une branche N et une branche P, en série pour le courant, en parallèle pour la chaleur
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzTrois!25] (0,3) rectangle (4.4,3.35); \fill[dzUn!25] (-0.3,0) rectangle (4.7,0.35); \draw[trait] (0,3) rectangle (4.4,3.35) (-0.3,0) rectangle (4.7,0.35); \node at (2.2,3.17) {source chaude, $T_c$}; \node at (2.2,0.17) {source froide, $T_f$}; \fill[gray!65] (0.5,2.75) rectangle (3.9,3); \fill[gray!65] (0.2,0.35) rectangle (1.8,0.6) (2.6,0.35) rectangle (4.2,0.6);
+  \draw[trait, fill=dzUn!15] (0.7,0.6) rectangle (1.6,2.75); \draw[trait, fill=dzDeux!20] (2.8,0.6) rectangle (3.7,2.75); \node at (1.15,2.45) {N}; \node at (3.25,2.45) {P}; \draw[vecteur, dzUn] (0.95,1.95) -- (0.95,0.95) node[midway, right, inner sep=2pt] {$\mathrm e^-$}; \draw[vecteur, dzDeux] (3.05,1.95) -- (3.05,0.95) node[midway, right, inner sep=2pt] {$\mathrm t^+$};
+  \draw[trait] (0.2,0.47) -- (-0.9,0.47) -- (-0.9,-0.8) -- (1.7,-0.8) (2.7,-0.8) -- (5.3,-0.8) -- (5.3,0.47) -- (4.2,0.47); \draw[trait, fill=white] (1.7,-1) rectangle (2.7,-0.6); \node at (2.2,-0.8) {$R$}; \draw[fleche courant] (4.6,-0.58) -- (3.7,-0.58); \node[dzDeux, below] at (4.15,-0.85) {$I$};
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+% Réseau bi-périodique : quatre ouvertures carrées de côté b par direction, au pas a (mêmes cotes dans les deux directions), dans un écran opaque (gris) ; b = 0,8 a, comme pour sa transformée de Fourier
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\a}{1.15}\pgfmathsetmacro{\b}{.8*\a}\pgfmathsetmacro{\m}{2*\a+.35}% ouvertures centrées en \a*(n - 1,5) ; demi-côté de l'écran
+    \draw[matiere] (-\m,-\m) rectangle (\m,\m);
+    \foreach \i in {-1.5,-.5,.5,1.5} \foreach \j in {-1.5,-.5,.5,1.5} \draw[thick, fill=white] (\i*\a-\b/2,\j*\a-\b/2) rectangle ++(\b,\b);
+    \foreach \u in {-1.5*\a-\b/2,-1.5*\a+\b/2} \draw[thin, dzAide] (\u,-1.5*\a-\b/2-.06) -- (\u,-\m-.65);
+    \foreach \u in {.5*\a,1.5*\a} \draw[axe optique, dzAide] (\u,-1.5*\a) -- (\u,-\m-.65);
+    \Cote[below]{(-1.5*\a-\b/2,-\m-.5)}{(-1.5*\a+\b/2,-\m-.5)}{$b$}
+    \Cote[below]{(.5*\a,-\m-.5)}{(1.5*\a,-\m-.5)}{$a$}
+\end{tikzpicture}

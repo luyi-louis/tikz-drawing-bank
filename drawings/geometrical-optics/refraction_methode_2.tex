@@ -1,0 +1,28 @@
+% Loi de la réfraction par les plans d'onde (pi) et (pi') : deux rayons parallèles venus de l'infini
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % n1 = 1 et n2 = 1,5 ; i = 38 degrés, r par Snell ; B et D : pieds des perpendiculaires aux rayons, BC = CA sin(i), AD = CA sin(r)
+    \pgfmathsetmacro\i{38}\pgfmathsetmacro\r{asin(sin(\i)/1.5)}\pgfmathsetmacro\ca{3}
+    \coordinate (A) at (0,0); \coordinate (C) at (0,\ca);
+    \coordinate (B) at ($(C)+(180+\i:{\ca*sin(\i)})$); \coordinate (D) at ($(A)+(\r:{\ca*sin(\r)})$);
+    \coordinate (Na) at (-1.5,0); \coordinate (Nc) at (1.7,\ca);
+    \fill[dzMatiere] (0,-2.7) rectangle (4.9,5.7);
+    \draw[very thick] (0,-2.7) -- (0,5.7);
+    \draw[aide] (Na) -- (0.6,0) (-0.6,\ca) -- (Nc);
+    \draw[thin, dashed, dzDeux!80!black] ($(A)!-0.4!(B)$) -- ($(A)!1.65!(B)$) node[above left=-3pt, black] {$(\pi)$};
+    \draw[thin, dashed, dzDeux!80!black] ($(C)!1.35!(D)$) -- ($(C)!-0.62!(D)$) node[above=-1pt, black] {$(\pi')$};
+    \pic[draw, thin, angle radius=1.8mm] {right angle=A--B--C}; \pic[draw, thin, angle radius=1.8mm] {right angle=C--D--A};
+    \draw[rayon, fleche=0.3] ($(C)+(180+\i:4.9)$) coordinate (S1) -- (C); \draw[rayon, ->] (C) -- ($(C)+(\r:4.6)$);
+    \draw[rayon, fleche=0.42] ($(A)+(180+\i:3.6)$) coordinate (S2) -- (A); \draw[rayon, ->] (A) -- ($(A)+(\r:4.6)$);
+    \pic[draw, thin, angle radius=11mm, angle eccentricity=1.16, "$i$"] {angle=Na--A--S2};
+    \pic[draw, thin, angle radius=8mm, angle eccentricity=1.25, "$i$"] {angle=C--A--B};
+    \coordinate (R1) at ($(C)+(\r:4.6)$);
+    \pic[draw, thin, angle radius=13mm, angle eccentricity=1.14, "$r$"] {angle=Nc--C--R1};
+    \pic[draw, thin, angle radius=11mm, angle eccentricity=1.18, "$r$"] {angle=A--C--D};
+    \foreach \p in {A,B,C,D} \node[point] at (\p) {};
+    \node at ($(A)+(-0.25,-0.58)$) {A}; \node[below=3pt] at (B) {B}; \node at ($(C)+(-0.46,0.31)$) {C}; \node[below right=1pt and 5pt] at (D) {D};
+    \node[above left] at ($(S1)!0.18!(C)$) {1}; \node[above left] at ($(S2)!0.25!(A)$) {2};
+    \node at ($(S1)!0.5!(S2)+(-0.7,0)$) {$\mathrm{S}_\infty$}; \node at (5.5,3.4) {$\mathrm{M}_\infty$};
+    \Milieu{(-0.6,-2.2)}{$n_1$} \Milieu{(0.6,-2.2)}{$n_2$}
+\end{tikzpicture}

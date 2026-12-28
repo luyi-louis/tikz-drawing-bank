@@ -1,0 +1,9 @@
+% Cylindre qui roule sans glisser sur un plan incliné : poids, réaction normale et frottement
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\a}{25}\pgfmathsetmacro{\R}{0.8}\coordinate (O) at (0,0); \coordinate (B) at (4.6,0); \coordinate (S) at (0,{4.6*tan(\a)}); \draw[trait] (O) -- (B) -- (S) -- cycle; \draw[->, fin] (3.45,0) arc[start angle=180, end angle=180-\a, radius=1.15]; \node at ($(B)+(180-\a/2:1.42)$) {$\alpha$};
+  \begin{scope}[shift={(S)}, rotate=-\a]
+    \draw[trait, fill=dzMatiere] (1.75,\R) circle (\R); \coordinate (G) at (1.75,\R); \coordinate (I) at (1.75,0); \draw[aide] (G) -- (I); \draw[vecteur, dzUn] (I) -- ++(0,1.55) node[above, inner sep=2pt] {$\vv N$}; \draw[vecteur, dzDeux] (I) -- ++(-0.85,0) node[below, inner sep=3pt] {$\vv T$}; \draw[vecteur, dzTrois] (G) -- ++(-90+\a:1.6) node[left, inner sep=3pt] {$m\,\vv g$}; \draw[axe] (2.9,0.55) -- ++(1.1,0) node[above, inner sep=2pt] {$x$}; \draw[->, thick] ($(G)+(60:1)$) arc[start angle=60, end angle=5, radius=1] node[midway, right, inner sep=3pt] {$\omega$}; \fill (G) circle (1.6pt); \node[left, inner sep=4pt] at (G) {$G$}; \fill (I) circle (1.6pt);
+  \end{scope}
+\end{tikzpicture}

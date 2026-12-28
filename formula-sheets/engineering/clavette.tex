@@ -1,0 +1,13 @@
+% Clavette parallèle 8 × 7 sur un arbre de 30 mm, vue en bout : elle porte sur ses flancs, moitié dans l'arbre, moitié dans le moyeu
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzMatiere!60] (0,0) circle (2.3); \draw[thick, pattern=north west lines, pattern color=black!45] (0,0) circle (2.3);
+  \fill[white] (0,0) circle (1.5); \fill[dzUn!18] (0,0) circle (1.5); \draw[thick, pattern=north east lines, pattern color=black!45] (0,0) circle (1.5);
+  \fill[white] (-0.4,1.1) rectangle (0.4,1.8300000000000003); \filldraw[thick, fill=dzDeux!55] (-0.4,1.1) rectangle (0.4,1.8000000000000003);
+  \draw[dzTrois, line width=2.2pt] (0.4,1.1) -- (0.4,1.446); \draw[dzTrois, line width=2.2pt] (-0.4,1.446) -- (-0.4,1.8000000000000003);
+  \draw[axe optique] (-2.6,0) -- (2.6,0) (0,-2.6) -- (0,2.6); \draw[thin] (0.4,1.1) -- (2.95,1.1) (0.4,1.8000000000000003) -- (2.95,1.8000000000000003); \draw[cote] (2.8,1.1) -- (2.8,1.8000000000000003) node[midway, right] {$h$};
+  \draw[thin] (0,-1.5) -- (-2.95,-1.5) (0,1.5) -- (-2.95,1.5); \draw[cote] (-2.8,-1.5) -- (-2.8,1.5) node[midway, left] {$d$};
+  \draw[vecteur, dzUn] (-60:.95) arc[start angle=-60, end angle=40, radius=.95]; \node[dzUn, fill=dzUn!18, inner sep=1.5pt] at (-10:.6) {$C$}; \node[font=\footnotesize, fill=dzMatiere!60, inner sep=1.5pt] at (0,-1.95) {moyeu}; \node[font=\footnotesize, fill=dzUn!18, inner sep=1.5pt] at (-.75,-.6) {arbre};
+\end{tikzpicture}

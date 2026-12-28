@@ -1,0 +1,7 @@
+% Caisse posée sur un camion qui accélère : l'adhérence T entraîne la caisse vers l'avant
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait] (-0.5,0) -- (5.2,0); \Hachures{(-0.5,0)}{(5.2,0)} \draw[trait, fill=dzMatiere] (0,0.55) rectangle (3.3,0.75); \draw[trait, fill=dzMatiere] (3.4,0.35) -- (3.4,1.75) -- (4.1,1.75) -- (4.55,1.1) -- (4.55,0.35) -- cycle; \foreach \x in {0.6,1.4,3.9} {\draw[trait, fill=white] (\x,0.3) circle (0.29); \fill (\x,0.3) circle (1.4pt);} \draw[trait] (0,0.55) -- (3.4,0.55);
+  \draw[trait, fill=dzUn!12] (0.9,0.75) rectangle (2.1,1.65); \node at (1.5,1.42) {$m$}; \draw[vecteur, dzDeux] (1.5,0.82) -- (2.6,0.82) node[above, inner sep=3pt] {$\vv T$}; \draw[vecteur, dzUn] (1.9,2.2) -- (3.1,2.2) node[midway, above, inner sep=3pt] {$\vv a$};
+\end{tikzpicture}

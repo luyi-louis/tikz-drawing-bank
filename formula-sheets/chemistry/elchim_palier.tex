@@ -1,0 +1,15 @@
+% Courbe courant-potentiel du couple Fe3+/Fe2+ sur platine, système rapide : deux paliers de diffusion, courants limites +100 et -80 microampères
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=6.15cm, height=3.80cm, xmin=0.2, xmax=1.4, xtick={0.2,0.4,...,1.41}, minor x tick num=3, ymin=-150, ymax=150, ytick={-150,-100,...,150}, minor y tick num=4, xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={Potentiel $V$ [V/ESH]}, ylabel={Courant $i$ [$\mu$A]}]
+    \draw[thin] (axis cs:0.2,0) -- (axis cs:1.4,0); \draw[aide] (axis cs:0.2,100) -- (axis cs:1.4,100) (axis cs:0.2,-80) -- (axis cs:1.4,-80);
+    \addplot[black, line width=1.2pt] coordinates {(0.2,-80) (0.215,-80) (0.23,-80) (0.245,-80) (0.26,-80) (0.275,-80) (0.29,-80) (0.305,-80) (0.32,-80) (0.335,-80) (0.35,-80) (0.365,-80) (0.38,-80) (0.395,-80) (0.41,-80) (0.425,-80) (0.44,-80) (0.455,-80) (0.47,-80) (0.485,-80) (0.5,-80) (0.515,-79.99) (0.53,-79.98) (0.545,-79.97) (0.56,-79.95) (0.575,-79.91) (0.59,-79.84) (0.605,-79.71) (0.62,-79.48) (0.635,-79.06) (0.65,-78.33) (0.665,-77.03) (0.68,-74.74) (0.695,-70.78) (0.71,-64.12) (0.725,-53.38) (0.74,-37.29) (0.755,-15.55) (0.77,10) (0.785,35.55) (0.8,57.29) (0.815,73.38) (0.83,84.12) (0.845,90.78) (0.86,94.74) (0.875,97.03) (0.89,98.33) (0.905,99.06) (0.92,99.48) (0.935,99.71) (0.95,99.84) (0.965,99.91) (0.98,99.95) (0.995,99.97) (1.01,99.98) (1.025,99.99) (1.04,100) (1.055,100) (1.07,100) (1.085,100) (1.1,100) (1.115,100) (1.13,100) (1.145,100) (1.16,100) (1.175,100) (1.19,100) (1.205,100) (1.22,100) (1.235,100) (1.25,100) (1.265,100) (1.28,100) (1.295,100) (1.31,100) (1.325,100) (1.34,100) (1.355,100) (1.37,100) (1.385,100) (1.4,100)};
+    \node[fill=white, inner sep=1.5pt, font=\footnotesize] at (axis cs:1.12,55) {$\mathrm{Fe^{2+}\to Fe^{3+}}$}; \node[fill=white, inner sep=0.5pt, font=\footnotesize] at (axis cs:0.455,-40) {$\mathrm{Fe^{2+}\leftarrow Fe^{3+}}$}; \node[fill=white, inner sep=1.5pt] at (axis cs:0.4,122) {$i_{\lim,a}$}; \node[fill=white, inner sep=1.5pt] at (axis cs:1.2,-108) {$i_{\lim,c}$};
+  \end{axis}
+\end{tikzpicture}

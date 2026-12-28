@@ -1,0 +1,16 @@
+% Réseau par transmission éclairé par une onde plane : huit ondes diffractées, numérotées de 0 à 7
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \def\angi{25}\def\angr{40}\def\pas{0.6}
+    \def\ReseauTransmission#1#2#3{% #1 première fente, en bas ; #2 pas ; #3 nombre de fentes, larges de 0,3 pas
+        \foreach \k in {0,...,#3} \draw[line width=1.6pt, line cap=butt] ($#1+(0,{(\k-0.85)*#2})$) -- ++(0,{0.7*#2});}
+    \ReseauTransmission{(0,0)}{\pas}{8}
+    \foreach \k in {0,...,7} {
+        \pgfmathsetmacro{\y}{(7-\k)*\pas} % l'onde 0 en haut
+        \draw[trait, fleche] (-3.4,{\y-3.4*tan(\angi)}) -- (0,\y);
+        \draw[rayon, ->] (0,\y) -- (2.6,{\y+2.6*tan(\angr)});
+        \node[above] at (-2.9,{\y-2.9*tan(\angi)}) {$\k$};}
+    \node at (-4,{3.5*\pas-3.4*tan(\angi)}) {$S_\infty$};
+    \node at (3.05,{7*\pas+2.6*tan(\angr)}) {$M_\infty$};
+\end{tikzpicture}

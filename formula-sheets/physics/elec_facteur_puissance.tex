@@ -1,0 +1,8 @@
+% Relèvement du facteur de puissance : la réactive du condensateur se retranche, la puissance active ne change pas
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (0,0) -- (4.3,0) node[below] {$P$}; \draw[axe] (0,0) -- (0,2.7) node[left] {$Q_r$}; \draw[vecteur, dzUn] (0,0) -- (3.2,2.3) node[midway, above left, inner sep=2pt] {$S$}; \draw[vecteur, dzTrois] (0,0) -- (3.2,0.85) node[pos=0.72, below, inner sep=4pt] {$S'$}; \draw[vecteur, dzDeux] (3.2,2.3) -- (3.2,0.85) node[midway, right] {$-C\omega U^2$}; \draw[aide] (3.2,0.85) -- (3.2,0);
+  \draw[thin] (0:1.15) arc[start angle=0, end angle=35.7, radius=1.15]; \node[fill=white, inner sep=0.5pt] at (26:1.38) {$\varphi$}; \draw[thin] (0:0.75) arc[start angle=0, end angle=14.9, radius=0.75]; \node[below] at (0.8,0) {$\varphi'$};
+\end{tikzpicture}

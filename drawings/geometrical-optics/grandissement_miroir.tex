@@ -1,0 +1,19 @@
+% Grandissement d'un miroir sphérique concave : le rayon issu de A se réfléchit en I et passe par A'
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % 1/AS + 1/A'S = 2/R et gamma = -A'S/AS : pour AS = 1,5 R, A'S = 0,75 R et gamma = -1/2
+    \pgfmathsetmacro\R{3.9}\pgfmathsetmacro\p{1.5*\R}\pgfmathsetmacro\pp{1/(2/\R-1/\p)}\pgfmathsetmacro\y{1.9}\pgfmathsetmacro\yp{-\y*\pp/\p}\pgfmathsetmacro\h{1.3}
+    \coordinate (S) at (0,0); \coordinate (I) at ({sqrt(\R*\R-\h*\h)-\R},\h); \coordinate (H) at (I |- S);
+    \coordinate (A) at (-\p,0); \coordinate (B) at (-\p,\y); \coordinate (Ap) at (-\pp,0); \coordinate (Bp) at (-\pp,\yp);
+    \draw[axe optique, ->] (-\p-0.5,0) -- (1,0);
+    \MiroirSpherique{(-\R,0)}{\R}{-45}{45}
+    \draw[aide] (I) -- (H);
+    \draw[rayon, fleche=0.6] (A) -- (I); \draw[rayon, fleche=0.4] (I) -- (Ap); \draw[rayon, ->] (Ap) -- ($(I)!1.7!(Ap)$);
+    \draw[vecteur] (A) -- (B); \draw[vecteur] (Ap) -- (Bp);
+    \pic[draw, thin, ->, angle radius=21mm] {angle=S--A--I}; \node at ($(A)+(4.5:23.2mm)$) {$a$};
+    \pic[draw, thin, ->, angle radius=11mm] {angle=S--Ap--I}; \node at ($(Ap)+(9:14.2mm)$) {$a'$};
+    \foreach \q in {A,Ap,S,I,H} \node[point] at (\q) {};
+    \node[below=2pt] at (A) {A}; \node[above=1pt] at (B) {B}; \node[below right=1pt and 1pt] at (Ap) {$\mathrm{A'}$}; \node[below=1pt] at (Bp) {$\mathrm{B'}$};
+    \node at ($(I)+(20:5.5mm)$) {I}; \node[below left=1pt and -2pt] at (H) {H}; \node[below right=1pt and 6pt] at (S) {S};
+\end{tikzpicture}

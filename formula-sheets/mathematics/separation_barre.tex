@@ -1,0 +1,16 @@
+% Barre à T1, bout droit porté à T2 à t = 0 : profils à Dt/L^2 = 0,01 ; 0,05 ; 0,2, puis régime permanent linéaire
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.8},
+    scale only axis, xlabel={$x/L$ [--]}, ylabel={$(T-T_1)/(T_2-T_1)$ [--]}, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    width=5.82cm, height=3.60cm, xmin=0, xmax=1, ymin=0, ymax=1, xtick distance=0.2, ytick distance=0.2, minor x tick num=4, minor y tick num=4, legend style={font=\footnotesize}, legend columns=1, legend pos=north west, xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}]
+    \addplot[dzUn, line width=1.2pt] coordinates {(0,0.000) (0.48,0.000) (0.59,0.004) (0.635,0.010) (0.675,0.022) (0.705,0.037) (0.735,0.061) (0.755,0.083) (0.77,0.104) (0.79,0.138) (0.805,0.168) (0.835,0.243) (0.865,0.340) (0.895,0.458) (0.925,0.596) (0.955,0.750) (1,1.000)}; \addlegendentry{$0{,}01$}
+    \addplot[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt] coordinates {(0,0.000) (0.125,0.005) (0.21,0.012) (0.285,0.024) (0.35,0.040) (0.41,0.062) (0.465,0.091) (0.495,0.110) (0.52,0.129) (0.57,0.174) (0.62,0.229) (0.67,0.297) (0.715,0.367) (0.765,0.457) (0.815,0.559) (0.865,0.669) (0.925,0.813) (1,1.000)}; \addlegendentry{$0{,}05$}
+    \addplot[dzTrois, dash pattern=on 2pt off 3pt, line width=1.2pt] coordinates {(0,0.000) (0.16,0.117) (0.28,0.212) (0.39,0.307) (0.5,0.412) (0.61,0.527) (0.72,0.652) (0.84,0.797) (1,1.000)}; \addlegendentry{$0{,}2$}
+    \addplot[black, line width=1.2pt] coordinates {(0,0) (1,1)}; \addlegendentry{$\infty$}
+  \end{axis}
+\end{tikzpicture}

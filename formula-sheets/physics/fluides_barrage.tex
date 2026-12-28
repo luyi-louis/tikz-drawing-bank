@@ -1,0 +1,7 @@
+% Force de l'eau sur un barrage vertical : pression croissante avec la profondeur, centre de poussée au tiers de la hauteur
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\h}{2.7}\fill[dzUn!14] (-2.7,0) rectangle (0,\h); \draw[trait, dzUn] (-2.7,\h) -- (0,\h); \draw[trait, fill=dzMatiere] (0,0) -- (0,3.1) -- (0.45,3.1) -- (1.1,0) -- cycle; \draw[trait] (-2.7,0) -- (1.8,0); \Hachures{(-2.7,0)}{(1.8,0)}
+  \foreach \z in {0.12,0.45,1.35,1.8,2.25} {\draw[thin, ->, dzUn] ({-0.42*(\h-\z)-0.02},\z) -- (-0.02,\z);} \draw[fin, dzUn] ({-0.42*\h},0) -- (0,\h); \draw[vecteur, dzTrois] (-1.75,{\h/3}) -- (0,{\h/3}) node[pos=0.12, above, inner sep=3pt] {$\vv F$}; \draw[aide] (0,{\h/3}) -- (1.55,{\h/3}); \Cote[right]{(1.45,0)}{(1.45,{\h/3})}{$h/3$} \Cote[left]{(-2.3,0)}{(-2.3,\h)}{$h$}
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+% Diffraction d'électrons par les atomes de surface d'un cristal : différence de marche a sin(theta) entre deux rangées voisines
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfmathsetmacro{\t}{50}\pgfmathsetmacro{\a}{1.1} \fill[dzMatiere!45] (-0.6,-0.55) rectangle (3.9,0); \foreach \x in {0,1,2,3} \fill[dzAide] (\x*\a,0) circle (2.6pt); \foreach \x in {0,1,2} \fill[dzAide!60] (\x*\a+\a/2,-0.35) circle (2.2pt);
+  \draw[rayon, fleche] (\a,2.4) -- (\a,0.1); \draw[rayon, fleche] (2*\a,2.4) -- (2*\a,0.1); \draw[rayon deux, ->] (\a,0.05) -- ++(90-\t:2.9); \draw[rayon deux, ->] (2*\a,0.05) -- ++(90-\t:2.0);
+  \coordinate (P) at (\a,0.05); \coordinate (Q) at (2*\a,0.05); \coordinate (E) at ($(P)+(90-\t:2)$); \coordinate (H) at ($(P)!(Q)!(E)$); \draw[aide, black] (Q) -- (H); \fill (H) circle (1.2pt); \draw[thin] (\a,1.0) arc[start angle=90, end angle=90-\t, radius=0.95]; \node at ($(P)+(65:1.2)$) {$\theta$};
+  \draw[cote] (\a,-0.75) -- (2*\a,-0.75) node[midway, below] {$a$}; \node[above] at (1.5*\a,2.35) {électrons, $U$};
+\end{tikzpicture}

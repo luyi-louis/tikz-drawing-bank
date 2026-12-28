@@ -1,0 +1,16 @@
+% Débit maximal par unité de bande en fonction de l'énergie par bit rapportée au bruit, et quatre modulations au taux d'erreur de 1e-5
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{axis}[scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad,
+    width=5.50cm, height=3.40cm, xmin=-5, xmax=20, ymin=0, ymax=8, xtick={-5,0,...,20}, ytick={0,2,...,8}, minor x tick num=4, minor y tick num=3, xlabel={$E_b/N_0$ [dB]}, ylabel={$D/B$ [bit$\cdot$s$^{-1}\cdot$Hz$^{-1}$]}, ylabel style={font=\footnotesize}]
+    \addplot[dzUn, line width=1.3pt, forget plot] coordinates {(-1.562,0.02) (-1.439,0.1006) (-1.316,0.1812) (-1.192,0.2618) (-1.066,0.3424) (-0.9395,0.423) (-0.8117,0.5036) (-0.6827,0.5842) (-0.5527,0.6648) (-0.4215,0.7455) (-0.2892,0.8261) (-0.1558,0.9067) (-0.02134,0.9873) (0.1143,1.068) (0.251,1.148) (0.3888,1.229) (0.5277,1.31) (0.6676,1.39) (0.8087,1.471) (0.9508,1.552) (1.094,1.632) (1.238,1.713) (1.384,1.793) (1.53,1.874) (1.677,1.955) (1.826,2.035) (1.975,2.116) (2.126,2.196) (2.277,2.277) (2.43,2.358) (2.583,2.438) (2.738,2.519) (2.893,2.599) (3.049,2.68) (3.207,2.761) (3.365,2.841) (3.524,2.922) (3.685,3.002) (3.846,3.083) (4.008,3.164) (4.171,3.244) (4.334,3.325) (4.499,3.405) (4.665,3.486) (4.831,3.567) (4.998,3.647) (5.167,3.728) (5.336,3.808) (5.505,3.889) (5.676,3.97) (5.847,4.05) (6.02,4.131) (6.193,4.212) (6.366,4.292) (6.541,4.373) (6.716,4.453) (6.892,4.534) (7.069,4.615) (7.246,4.695) (7.425,4.776) (7.603,4.856) (7.783,4.937) (7.963,5.018) (8.144,5.098) (8.326,5.179) (8.508,5.259) (8.691,5.34) (8.875,5.421) (9.059,5.501) (9.244,5.582) (9.429,5.662) (9.615,5.743) (9.802,5.824) (9.989,5.904) (10.18,5.985) (10.36,6.065) (10.55,6.146) (10.74,6.227) (10.93,6.307) (11.12,6.388) (11.31,6.468) (11.51,6.549) (11.7,6.63) (11.89,6.71) (12.08,6.791) (12.28,6.872) (12.47,6.952) (12.67,7.033) (12.86,7.113) (13.06,7.194) (13.25,7.275) (13.45,7.355) (13.65,7.436) (13.84,7.516) (14.04,7.597) (14.24,7.678) (14.44,7.758) (14.64,7.839) (14.83,7.919) (15.03,8)};
+    \draw[aide] (axis cs:-1.59,0) -- (axis cs:-1.59,8);
+    \addplot[only marks, mark=square*, mark size=1.7pt, dzDeux] coordinates {(9.6,1) (9.6,2) (13.4,4) (17.8,6)};
+    \node[font=\footnotesize, fill=white, inner sep=1pt, anchor=east] at (axis cs:4.2,6.6) {limite};
+  \end{axis}
+\end{tikzpicture}

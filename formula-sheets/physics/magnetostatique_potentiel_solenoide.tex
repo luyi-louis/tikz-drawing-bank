@@ -1,0 +1,8 @@
+% Potentiel vecteur d'un solénoïde infini vu en bout : cercles autour de l'axe, dedans et dehors
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait, fill=dzMatiere] (0,0) circle (1); \VersNous[dzUn]{(0,0)} \VersNous[dzUn]{(0.42,0.42)} \VersNous[dzUn]{(-0.42,0.42)} \VersNous[dzUn]{(0.42,-0.42)} \VersNous[dzUn]{(-0.42,-0.42)} \node[dzUn, font=\small] at (0.02,-0.45) {$\vv B$};
+  \foreach \r in {0.8,1.35,1.8} \draw[thick, dzDeux, postaction={decorate, decoration={markings, mark=at position 0.08 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}, mark=at position 0.58 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (0,0) circle (\r); \node[dzDeux, right] at (1.62,1.05) {$\vv A$};
+  \draw[fin] (-55:1) -- (-55:2.2) node[below right, inner sep=1pt] {$r=R$}; \node[font=\small] at (0,-2.15) {$\vv B=\vv 0$ dehors};
+\end{tikzpicture}

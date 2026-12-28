@@ -1,0 +1,46 @@
+% Acide (R)-lactique en projection de Fischer, en Fischer avec le relief, en représentation de Cram
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thick] (0.000,0.380) -- (0.000,-0.380);
+  \node[inner sep=1.5pt] at (0.000,0.600) {$\mathrm{COOH}$};
+  \node[inner sep=1.5pt] at (0.000,-0.600) {$\mathrm{CH_3}$};
+  \draw[thick] (-0.384,0.000) -- (0.384,0.000);
+  \node[inner sep=1.5pt, anchor=east] at (-0.404,0.000) {$\mathrm{H}$};
+  \node[inner sep=1.5pt, anchor=west] at (0.404,0.000) {$\mathrm{OH}$};
+  \node[inner sep=0pt] at (0.000,-1.450) {Fischer};
+  \draw[thick, black] (3.076,0.097) -- (3.124,0.097);
+  \draw[thick, black] (3.065,0.193) -- (3.135,0.193);
+  \draw[thick, black] (3.053,0.290) -- (3.147,0.290);
+  \draw[thick, black] (3.041,0.387) -- (3.159,0.387);
+  \draw[thick, black] (3.030,0.483) -- (3.170,0.483);
+  \draw[thick, black] (3.018,0.580) -- (3.182,0.580);
+  \draw[thick, black] (3.124,-0.097) -- (3.076,-0.097);
+  \draw[thick, black] (3.135,-0.193) -- (3.065,-0.193);
+  \draw[thick, black] (3.147,-0.290) -- (3.053,-0.290);
+  \draw[thick, black] (3.159,-0.387) -- (3.041,-0.387);
+  \draw[thick, black] (3.170,-0.483) -- (3.030,-0.483);
+  \draw[thick, black] (3.182,-0.580) -- (3.018,-0.580);
+  \fill[black] (3.100,0.000) -- (2.525,-0.075) -- (2.525,0.075) -- cycle;
+  \fill[black] (3.100,0.000) -- (3.610,0.075) -- (3.610,-0.075) -- cycle;
+  \node[inner sep=0pt, text=black] at (3.100,0.780) {$\mathrm{COOH}$};
+  \node[inner sep=0pt, text=black] at (3.100,-0.780) {$\mathrm{CH_3}$};
+  \node[inner sep=0pt, text=black] at (2.380,0.000) {$\mathrm{H}$};
+  \node[inner sep=0pt, text=black] at (3.910,0.000) {$\mathrm{OH}$};
+  \node[inner sep=0pt] at (3.100,-1.450) {avec le relief};
+  \draw[thick, black] (6.600,0.000) -- (6.600,0.600);
+  \draw[thick, black] (6.600,0.000) -- (5.983,-0.189);
+  \fill[black] (6.600,0.000) -- (6.910,-0.424) -- (6.778,-0.494) -- cycle;
+  \draw[thick, black] (6.711,-0.003) -- (6.700,-0.049);
+  \draw[thick, black] (6.819,-0.018) -- (6.802,-0.087);
+  \draw[thick, black] (6.928,-0.033) -- (6.905,-0.124);
+  \draw[thick, black] (7.036,-0.048) -- (7.008,-0.162);
+  \draw[thick, black] (7.144,-0.063) -- (7.110,-0.200);
+  \draw[thick, black] (7.253,-0.078) -- (7.213,-0.237);
+  \node[inner sep=0pt, text=black] at (6.600,0.800) {$\mathrm{COOH}$};
+  \node[inner sep=0pt, text=black] at (5.745,-0.234) {$\mathrm{HO}$};
+  \node[inner sep=0pt, text=black] at (7.092,-0.653) {$\mathrm{CH_3}$};
+  \node[inner sep=0pt, text=black] at (7.420,-0.205) {$\mathrm{H}$};
+  \node[inner sep=0pt] at (6.700,-1.450) {Cram};
+\end{tikzpicture}

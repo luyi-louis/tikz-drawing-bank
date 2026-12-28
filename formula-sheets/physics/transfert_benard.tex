@@ -1,0 +1,8 @@
+% Rouleaux de Bénard : couche de fluide chauffée par dessous, au-delà du seuil Ra = 1708 ; les rouleaux voisins tournent en sens contraires
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzTrois!30] (0,-0.3) rectangle (4.52,0); \fill[dzUn!25] (0,1.15) rectangle (4.52,1.45); \draw[trait] (0,0) -- (4.52,0) (0,1.15) -- (4.52,1.15); \draw[thick, dzUn, rounded corners=5pt, <-] (0.54,1.03) -- (0.12,1.03) -- (0.12,0.12) -- (1.04,0.12) -- (1.04,1.03) -- (0.62,1.03); \draw[thick, dzUn, rounded corners=5pt, ->] (1.66,1.03) -- (1.24,1.03) -- (1.24,0.12) -- (2.16,0.12) -- (2.16,1.03) -- (1.74,1.03); \draw[thick, dzUn, rounded corners=5pt, <-] (2.78,1.03) -- (2.36,1.03) -- (2.36,0.12) -- (3.28,0.12) -- (3.28,1.03) -- (2.86,1.03); \draw[thick, dzUn, rounded corners=5pt, ->] (3.90,1.03) -- (3.48,1.03) -- (3.48,0.12) -- (4.40,0.12) -- (4.40,1.03) -- (3.98,1.03); 
+  \node[below] at (2.26,-0.3) {chaud, $T_0+\Delta T$}; \node[above] at (2.26,1.45) {froid, $T_0$}; \draw[cote] (4.72,0) -- (4.72,1.15) node[midway, right] {$L$};
+\end{tikzpicture}

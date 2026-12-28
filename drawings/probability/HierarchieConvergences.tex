@@ -1,0 +1,21 @@
+% Hiérarchie des convergences d'une suite de variables aléatoires : presque sûre, L^p, L^1, en probabilité, en loi
+% Copyright 2020-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin,
+    mode/.style = {boite, font=\large, minimum width=30mm, minimum height=13mm, text height=15pt, text depth=3pt}, % formules à la même hauteur dans les cinq boîtes
+    implique/.style = {thick, line cap=butt, double, double distance=2.4pt, -{Implies[]}, shorten <=1.6mm, shorten >=1.6mm},
+    implique si/.style = {rayon deux, dashed, ->, shorten <=1.6mm, shorten >=1.6mm}]
+    \pgfmathsetmacro{\dx}{5.1}\pgfmathsetmacro{\dy}{2.7}% pas de la grille
+    \node[mode] (ps)  at (0,0)            {$X_n\xrightarrow{\ \text{p.s.}\ }X$};
+    \node[mode] (loi) at (2*\dx,0)        {$X_n\xrightarrow{\ \ \mathcal{L}\ \ }X$};
+    \node[mode] (pr)  at (\dx,-\dy)       {$X_n\xrightarrow{\ \ \mathcal{P}\ \ }X$};
+    \node[mode] (lun) at (\dx,-2*\dy)     {$X_n\xrightarrow{\ \ L^1\ \ }X$};
+    \node[mode] (lp)  at (2*\dx,-2*\dy)   {$X_n\xrightarrow{\ L^{p>1}\ }X$};
+    % implications toujours vraies
+    \draw[implique] (ps.south east) -- (pr.north west);
+    \draw[implique] (pr.north east) -- (loi.south west);
+    \draw[implique] (lun) -- (pr);
+    \draw[implique] (lp) -- (lun);
+    % implication sous condition : convergence dominée
+    \draw[implique si] (ps.south) to[out=-90, in=180] node[pos=.5, below left=1pt, black, font=\normalsize] {si dominée} (lun.west);
+\end{tikzpicture}

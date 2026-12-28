@@ -1,0 +1,11 @@
+% Sommets par rotation autour d'un point : triangle équilatéral, carré, polygone régulier
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope} \coordinate (A) at (0,0); \coordinate (B) at (12:2.1); \coordinate (C) at ($(A)!1!60:(B)$); \draw[trait] (A) -- (B); \draw[rayon] (B) -- (C) -- (A); \draw[thin, ->] (12:0.6) arc (12:72:0.6); \node at (42:0.9) {$\frac{\pi}{3}$}; \draw[aide] (B) arc (12:72:2.1);
+    \foreach \p in {A,B,C} {\node[point] at (\p) {};} \node[below left, inner sep=2pt] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above] at (C) {$C$}; \end{scope}
+  \begin{scope}[shift={(4.2,0)}] \coordinate (A) at (0,0); \coordinate (B) at (12:1.9); \coordinate (D) at ($(A)!1!90:(B)$); \coordinate (C) at ($(D)+(B)$); \draw[trait] (A) -- (B); \draw[rayon] (B) -- (C) -- (D) -- (A); \draw[thin, ->] (12:0.55) arc (12:102:0.55); \node at (57:0.85) {$\frac{\pi}{2}$};
+    \foreach \p in {A,B,C,D} {\node[point] at (\p) {};} \node[below left, inner sep=2pt] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above right, inner sep=2pt] at (C) {$C$}; \node[above left, inner sep=2pt] at (D) {$D$}; \end{scope}
+  \begin{scope}[shift={(9.5,1.1)}] \pgfmathsetmacro{\r}{1.3} \draw[thin, dzAide] (0,0) circle (\r); \draw[rayon] (12:\r) \foreach \k in {1,...,4} { -- ({12+72*\k}:\r)} -- cycle; \draw[thin] (12:\r) -- (0,0) -- (84:\r); \draw[thin, ->] (12:0.4) arc (12:84:0.4); \node at (46:0.72) {$\frac{2\pi}{n}$};
+    \node[point] at (0,0) {}; \node[below left, inner sep=2pt] at (0,0) {$\Omega$}; \foreach \k in {0,...,4} {\node[point] at ({12+72*\k}:\r) {}; \node at ({12+72*\k}:\r+0.3) {$z_\k$};} \end{scope}
+\end{tikzpicture}

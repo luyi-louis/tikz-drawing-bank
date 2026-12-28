@@ -1,0 +1,11 @@
+% Comparaison série-intégrale, f décroissante : rectangles de hauteur f(k) sous la courbe (à gauche de k) et au-dessus (à droite de k) ; f(t) = 2,8 / t^0,9
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathdeclarefunction*{fser}{1}{\pgfmathparse{2.8*(#1)^(-0.9)}}
+  \foreach \k in {1,2,3,4} {\draw[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt, line width=0.8pt] ({0.8*\k},0) rectangle ({0.8*(\k+1)},{fser(\k)}); \pgfmathsetmacro{\r}{fser(\k+1)}\draw[thin, fill=dzUn!15] ({0.8*\k},0) rectangle ({0.8*(\k+1)},\r);}
+  \draw[axe] (-0.3,0) -- (4.7,0) node[below] {$t$}; \draw[axe] (0,-0.3) -- (0,3.4) node[left] {$y$};
+  \draw[rayon] plot[domain=0.88:5.4, samples=70] ({0.8*\x},{fser(\x)}) node[above] {$f$};
+  \foreach \k in {1,...,5} {\node[point] at ({0.8*\k},{fser(\k)}) {}; \node[below] at ({0.8*\k},0) {$\k$};}
+  \draw[aide] (0,{fser(2)}) -- (0.8,{fser(2)}); \node[left] at (0,{fser(2)}) {$f(2)$}; \draw[aide] (0,2.8) -- (0.8,2.8); \node[left] at (0,2.8) {$f(1)$};
+\end{tikzpicture}

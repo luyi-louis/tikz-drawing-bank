@@ -1,0 +1,9 @@
+% Redresseur sans seuil : la diode est dans la boucle ; avec le condensateur orange, détecteur de crête
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+  \draw (0,0) node[op amp, noinv input up] (ali) {}; \node at ([xshift=1.5mm]ali.center) {$\infty$};
+  \draw (ali.out) to[D] ++(1.2,0) coordinate (S) -- ++(0.9,0) node[ocirc] (s) {} (ali.-) -- ++(-0.15,0) -- ++(0,-0.75) coordinate (a) -- (a -| S) -- (S) (ali.+) -- ++(-0.4,0) node[ocirc] (e) {} ($(S)+(0.0,0)$); \node[left] at (e) {$V_e$}; \node[right] at (s) {$V_s$}; \node[circ] at (S) {}; \draw (S |- a) to[R, l_=$R$] ++(0,-1.2) node[ground] {}; \node[circ] at (S |- a) {}; \draw[dzDeux] ($(S)+(0.55,0)$) node[circ] {} -- ++(0,-0.98) to[C, l=$C$, color=dzDeux] ++(0,-1.2) node[ground, color=dzDeux] {};
+\end{tikzpicture}

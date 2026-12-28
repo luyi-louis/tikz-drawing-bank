@@ -1,0 +1,7 @@
+% Mouvement circulaire dans un champ vers le lecteur : sens horaire si q > 0, sens direct si q < 0, force vers le centre
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \foreach \x in {-1.45,1.5,4.45} \foreach \y in {-1.35,1.35} {\VersNous[dzUn]{(\x,\y)}} \node[dzUn, right, inner sep=5pt] at (4.45,1.35) {$\vv{B}$};
+  \foreach \x/\g/\n/\t in {0/-1/{q>0}/+,3/1/{q<0}/-} {\draw[trait, \ifnum\g>0 dzDeux\else dzTrois\fi] (\x,0) circle (1); \draw[vecteur] ({\x+cos(130)},{sin(130)}) -- ++({-\g*0.95*sin(130)},{\g*0.95*cos(130)}) node[\ifnum\g>0 left\else above\fi, inner sep=2pt] {$\vv{v}$}; \draw[vecteur, dzUn] ({\x+cos(130)},{sin(130)}) -- ({\x+0.3*cos(130)},{0.3*sin(130)}) node[below left, inner sep=0pt] {$\vv{F}$}; \draw[fin, ->] (\x,0) -- ++(-35:1) node[midway, above, inner sep=2pt] {$R$}; \node[point] at (\x,0) {}; \draw[trait, fill=white] ({\x+cos(130)},{sin(130)}) circle (0.15); \node[font=\footnotesize] at ({\x+cos(130)},{sin(130)}) {$\t$}; \node at (\x,-1.6) {$\n$};}
+\end{tikzpicture}

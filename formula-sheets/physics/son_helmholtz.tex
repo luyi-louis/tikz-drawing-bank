@@ -1,0 +1,7 @@
+% Résonateur de Helmholtz : l'air du col est la masse, l'air du volume V est le ressort
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\fill[dzUn!14] (0,0) circle (1.05); \fill[dzUn!42] (-0.24,0.98) rectangle (0.24,1.95); \draw[trait] (76.8:1.05) arc[start angle=76.8, end angle=-256.8, radius=1.05]; \draw[trait] (-0.24,1.02) -- (-0.24,1.95) (0.24,1.02) -- (0.24,1.95); \node at (0,0) {$V$}; \draw[cote] (0.5,1.02) -- (0.5,1.95) node[midway, right, inner sep=2pt] {$L$}; \draw[vecteur, dzTrois, <->] (0,1.15) -- (0,1.85); \draw[cote] (-0.24,2.15) -- (0.24,2.15); \node[above, inner sep=4pt] at (0,2.15) {section $S$};
+  \begin{scope}[xshift=2.7cm]\draw[trait] (-0.6,-1.05) -- (0.6,-1.05); \Hachures{(-0.6,-1.05)}{(0.6,-1.05)} \draw[trait, decorate, decoration={zigzag, segment length=2.6mm, amplitude=1.8mm, pre length=1.5mm, post length=1.5mm}] (0,-1.05) -- (0,0.75); \draw[trait, fill=dzUn!42] (-0.42,0.75) rectangle (0.42,1.35); \node at (0,1.05) {$m$}; \node[right, inner sep=6pt] at (0.1,-0.15) {$k$}; \draw[vecteur, dzTrois, <->] (0.7,0.7) -- (0.7,1.4);\end{scope}
+\end{tikzpicture}

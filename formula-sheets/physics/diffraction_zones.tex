@@ -1,0 +1,9 @@
+% Lentille zonée de Fresnel : zones de rayons r1 racine de m, une sur deux opaque
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \foreach \r/\t in {2.160/100,2.036/0,1.905/100,1.764/0,1.610/100,1.440/0,1.247/100,1.018/0,0.720/100} \fill[white!\t!black] (0,0) circle (\r);
+
+  \draw[trait] (0,0) circle (2.160); \draw[rayon deux, ->] (0,0) -- (0.677,0.246) node[pos=0.55, above left=-1pt and -3pt, text=black] {$r_1$}; \fill[dzDeux] (0,0) circle (1.6pt);
+  \draw[rayon deux, ->] (0,0) -- (1.769,-1.239) node[right=1pt, text=black] {$r_9=3\,r_1$};
+\end{tikzpicture}

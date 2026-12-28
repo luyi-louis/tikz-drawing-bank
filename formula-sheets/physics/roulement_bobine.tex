@@ -1,0 +1,9 @@
+% Bobine tirée par un fil qui part du bas du moyeu : à l'angle limite, le fil passe par le point de contact I
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\R}{1.4}\pgfmathsetmacro{\r}{0.75}\pgfmathsetmacro{\a}{18}\pgfmathsetmacro{\c}{acos(\r/\R)}
+  \draw[trait] (-1.8,0) -- (3.4,0); \Hachures{(-1.8,0)}{(3.4,0)} \draw[trait, fill=dzMatiere] (0,\R) circle (\R); \draw[trait, fill=white] (0,\R) circle (\r); \fill (0,\R) circle (1.6pt); \node[above, inner sep=3pt] at (0,\R) {$G$};
+  \coordinate (B) at ($(0,\R)+(\a-90:\r)$); \draw[vecteur, dzUn] (B) -- ++(\a:2.5) node[right, inner sep=3pt] {$\vv F$}; \draw[aide] (B) -- ++(1.9,0); \draw[->, thin] ($(B)+(1.6,0)$) arc[start angle=0, end angle=\a, radius=1.6]; \node at ($(B)+(\a/2:1.85)$) {$\alpha$};
+  \draw[aide, dzTrois] (0,0) -- (\c:3.35) node[right, inner sep=2pt] {$\alpha_\ell$}; \fill[dzTrois] (0,0) circle (2.2pt); \node[below, inner sep=7pt] at (0,0) {$I$}; \draw[thin] (0,\R) -- (\c-90:0) (0,\R) -- ++(\c-90:\r) node[pos=0.55, right, inner sep=2pt] {$r$}; \draw[thin] (0,\R) -- ++(200:\R) node[pos=0.76, above, inner sep=2.5pt] {$R$};
+\end{tikzpicture}

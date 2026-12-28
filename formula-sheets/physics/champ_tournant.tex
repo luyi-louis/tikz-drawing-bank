@@ -1,0 +1,39 @@
+% Champ tournant de Ferraris : trois bobines décalées de 120 degrés, leurs champs et leur somme, de norme constante 3/2 Bm, à trois instants
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiere, even odd rule] (0.0,0) circle (1.75) circle (1.4);
+  \draw[thick, dzUn, fill=white] (0.000,1.575) circle (1.2mm);  \draw[thick, dzUn, fill=white] (0.000,-1.575) circle (1.2mm); \draw[thin, dash pattern=on 4pt off 2pt on 1pt off 2pt, black!55] (0.050,0.000) -- (1.380,0.000);
+  \node[dzUn, font=\footnotesize] at (1.575,0.000) {1};
+  \draw[thick, dzDeux, fill=white] (-1.364,-0.788) circle (1.2mm);  \draw[thick, dzDeux, fill=white] (1.364,0.787) circle (1.2mm); \draw[thin, dash pattern=on 4pt off 2pt on 1pt off 2pt, black!55] (-0.025,0.043) -- (-0.690,1.195);
+  \node[dzDeux, font=\footnotesize] at (-0.787,1.364) {2};
+  \draw[thick, dzTrois, fill=white] (1.364,-0.788) circle (1.2mm);  \draw[thick, dzTrois, fill=white] (-1.364,0.787) circle (1.2mm); \draw[thin, dash pattern=on 4pt off 2pt on 1pt off 2pt, black!55] (-0.025,-0.043) -- (-0.690,-1.195);
+  \node[dzTrois, font=\footnotesize] at (-0.788,-1.364) {3};
+  \draw[vecteur, line width=2.6pt, dzUn, >={Stealth[length=2.6mm, width=2.6mm]}] (0.0,0) -- (0.820,0.000);
+  \draw[vecteur, line width=2.6pt, dzDeux, >={Stealth[length=2.6mm, width=2.6mm]}] (0.0,0) -- (0.205,-0.355);
+  \draw[vecteur, line width=2.6pt, dzTrois, >={Stealth[length=2.6mm, width=2.6mm]}] (0.0,0) -- (0.205,0.355);
+  \draw[vecteur, line width=1.1pt] (0.0,0) -- (1.230,0.000); \node at (0.0,-2.1) {$\omega t=0^\circ$};
+  \draw[trait, fill=dzMatiere, even odd rule] (4.3,0) circle (1.75) circle (1.4);
+  \draw[thick, dzUn, fill=white] (4.300,1.575) circle (1.2mm);  \draw[thick, dzUn, fill=white] (4.300,-1.575) circle (1.2mm); \draw[thin, dash pattern=on 4pt off 2pt on 1pt off 2pt, black!55] (4.350,0.000) -- (5.680,0.000);
+  \node[dzUn, font=\footnotesize] at (5.875,0.000) {1};
+  \draw[thick, dzDeux, fill=white] (2.936,-0.788) circle (1.2mm);  \draw[thick, dzDeux, fill=white] (5.664,0.787) circle (1.2mm); \draw[thin, dash pattern=on 4pt off 2pt on 1pt off 2pt, black!55] (4.275,0.043) -- (3.610,1.195);
+  \node[dzDeux, font=\footnotesize] at (3.513,1.364) {2};
+  \draw[thick, dzTrois, fill=white] (5.664,-0.788) circle (1.2mm);  \draw[thick, dzTrois, fill=white] (2.936,0.787) circle (1.2mm); \draw[thin, dash pattern=on 4pt off 2pt on 1pt off 2pt, black!55] (4.275,-0.043) -- (3.610,-1.195);
+  \node[dzTrois, font=\footnotesize] at (3.512,-1.364) {3};
+  \draw[vecteur, line width=2.6pt, dzUn, >={Stealth[length=2.6mm, width=2.6mm]}] (4.3,0) -- (4.710,0.000);
+  \draw[vecteur, line width=2.6pt, dzDeux, >={Stealth[length=2.6mm, width=2.6mm]}] (4.3,0) -- (4.095,0.355);
+  \draw[vecteur, line width=2.6pt, dzTrois, >={Stealth[length=2.6mm, width=2.6mm]}] (4.3,0) -- (4.710,0.710);
+  \draw[vecteur, line width=1.1pt] (4.3,0) -- (4.915,1.065); \node at (4.3,-2.1) {$\omega t=60^\circ$};
+  \draw[trait, fill=dzMatiere, even odd rule] (8.6,0) circle (1.75) circle (1.4);
+  \draw[thick, dzUn, fill=white] (8.600,1.575) circle (1.2mm);  \draw[thick, dzUn, fill=white] (8.600,-1.575) circle (1.2mm); \draw[thin, dash pattern=on 4pt off 2pt on 1pt off 2pt, black!55] (8.650,0.000) -- (9.980,0.000);
+  \node[dzUn, font=\footnotesize] at (10.175,0.000) {1};
+  \draw[thick, dzDeux, fill=white] (7.236,-0.788) circle (1.2mm);  \draw[thick, dzDeux, fill=white] (9.964,0.787) circle (1.2mm); \draw[thin, dash pattern=on 4pt off 2pt on 1pt off 2pt, black!55] (8.575,0.043) -- (7.910,1.195);
+  \node[dzDeux, font=\footnotesize] at (7.812,1.364) {2};
+  \draw[thick, dzTrois, fill=white] (9.964,-0.788) circle (1.2mm);  \draw[thick, dzTrois, fill=white] (7.236,0.787) circle (1.2mm); \draw[thin, dash pattern=on 4pt off 2pt on 1pt off 2pt, black!55] (8.575,-0.043) -- (7.910,-1.195);
+  \node[dzTrois, font=\footnotesize] at (7.812,-1.364) {3};
+  \draw[vecteur, line width=2.6pt, dzUn, >={Stealth[length=2.6mm, width=2.6mm]}] (8.6,0) -- (8.190,0.000);
+  \draw[vecteur, line width=2.6pt, dzDeux, >={Stealth[length=2.6mm, width=2.6mm]}] (8.6,0) -- (8.190,0.710);
+  \draw[vecteur, line width=2.6pt, dzTrois, >={Stealth[length=2.6mm, width=2.6mm]}] (8.6,0) -- (8.805,0.355);
+  \draw[vecteur, line width=1.1pt] (8.6,0) -- (7.985,1.065); \node at (8.6,-2.1) {$\omega t=120^\circ$};
+\end{tikzpicture}

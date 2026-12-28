@@ -1,0 +1,17 @@
+% Couronne K sans équilibre où toutes les trajectoires entrent : elle contient un cycle
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait, fill=dzMatiere!60, even odd rule] (0,0) ellipse (2.3 and 1.75) (0,0) ellipse (0.62 and 0.45);
+  \draw[thick, dzTrois, ->] (2.44,0.27) -- (1.98,0.47); \draw[thick, dzTrois, ->] (0.43,0.06) -- (0.80,0.24);
+  \draw[thick, dzTrois, ->] (1.76,1.32) -- (1.24,1.24);
+  \draw[thick, dzTrois, ->] (0.40,1.89) -- (0.06,1.51); \draw[thick, dzTrois, ->] (0.05,0.31) -- (-0.02,0.62);
+  \draw[thick, dzTrois, ->] (-1.13,1.71) -- (-1.13,1.24);
+  \draw[thick, dzTrois, ->] (-2.20,0.88) -- (-1.93,0.50); \draw[thick, dzTrois, ->] (-0.39,0.13) -- (-0.81,0.14);
+  \draw[thick, dzTrois, ->] (-2.44,-0.27) -- (-1.98,-0.47);
+  \draw[thick, dzTrois, ->] (-1.76,-1.32) -- (-1.24,-1.24); \draw[thick, dzTrois, ->] (-0.29,-0.23) -- (-0.48,-0.53);
+  \draw[thick, dzTrois, ->] (-0.40,-1.89) -- (-0.06,-1.51);
+  \draw[thick, dzTrois, ->] (1.13,-1.71) -- (1.13,-1.24); \draw[thick, dzTrois, ->] (0.21,-0.27) -- (0.52,-0.47);
+  \draw[thick, dzTrois, ->] (2.20,-0.88) -- (1.93,-0.50);
+  \draw[rayon, line width=1.5pt, fleche=0.3] (0,0) ellipse (1.42 and 1.05); \draw[thick, fill=white] (0,0) circle (2.2pt); \node[right, font=\footnotesize] at (1.42,-1.55) {$K$}; \node[font=\footnotesize, dzUn, fill=dzMatiere!60, inner sep=1pt] at (0,-1.05) {cycle};
+\end{tikzpicture}

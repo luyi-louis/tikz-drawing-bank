@@ -1,0 +1,52 @@
+% Faisceau gaussien focalisé dans un modulateur acousto-optique : diamètre D au col, divergence, angle de Bragg
+% Copyright 2026 ℓouis ; conçu en TikZ avec Claude (Opus 5.6), 2026-12-27, d'après les lois du faisceau gaussien
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % angles hors du cristal : t (Bragg), dv (divergence, demi-angle) ; dans le cristal, Snell
+    \pgfmathsetmacro{\L}{2.6}\pgfmathsetmacro{\n}{1.5}
+    \pgfmathsetmacro{\t}{16}\pgfmathsetmacro{\ti}{asin(sin(\t)/\n)}
+    \pgfmathsetmacro{\w}{0.15}\pgfmathsetmacro{\dv}{5}\pgfmathsetmacro{\zr}{\w/tan(\dv)}
+    \pgfmathsetmacro{\F}{\L/2}% face du cristal
+    \pgfmathsetmacro{\pas}{0.9}\pgfmathsetmacro{\X}{5.6}
+    % axe z(x) et demi-largeur w(x) ; hors du cristal, le col est vu à \F/\n de la face
+    \pgfmathsetmacro{\zF}{\F*tan(\ti)}
+    \tikzset{declare function={
+        axeDedans(\x)=\x*tan(\ti); axeDehors(\x)=\zF+(\x-\F)*tan(\t);
+        largeurDedans(\x)=\w*sqrt(1+(\x/(\n*\zr))^2); largeurDehors(\x)=\w*sqrt(1+((\x-\F+\F/\n)/\zr)^2);}}
+    % cristal : compressions et détentes de période Lambda
+    \foreach \m in {-3,...,2} {
+        \fill[dzMatiere!60] (-\F,{\m*\pas}) rectangle (\F,{(\m+0.5)*\pas});
+        \fill[dzMatiereDeux] (-\F,{(\m+0.5)*\pas}) rectangle (\F,{(\m+1)*\pas});}
+    \draw[trait] (-\F,{-3*\pas}) rectangle (\F,{3*\pas});
+    \draw[trait, fill=dzMatiereDeux] (-0.8,{-3*\pas-0.55}) rectangle (0.8,{-3*\pas}) node[midway] {piézo};
+    % faisceaux
+    \foreach \s/\c in {-1/dzUn, 1/dzTrois} {
+        \fill[\c!40, fill opacity=0.75] plot[domain=0:\F, samples=15] ({\s*\x},{axeDedans(\x)+largeurDedans(\x)})
+            -- plot[domain=\F:\X, samples=30] ({\s*\x},{axeDehors(\x)+largeurDehors(\x)})
+            -- plot[domain=\X:\F, samples=30] ({\s*\x},{axeDehors(\x)-largeurDehors(\x)})
+            -- plot[domain=\F:0, samples=15] ({\s*\x},{axeDedans(\x)-largeurDedans(\x)}) -- cycle;
+        \foreach \q in {-1,1} \draw[thick, \c] plot[domain=0:\F, samples=15] ({\s*\x},{axeDedans(\x)+\q*largeurDedans(\x)})
+            -- plot[domain=\F:\X, samples=30] ({\s*\x},{axeDehors(\x)+\q*largeurDehors(\x)});
+        \draw[axe optique] (0,0) -- ({\s*\F},\zF) -- ({\s*(\X+0.5)},{axeDehors(\X+0.5)});
+        % angle de Bragg, depuis le point où l'axe extérieur coupe x ; divergence, de l'axe au bord
+        \pgfmathsetmacro{\xo}{\F-\zF/tan(\t)}
+        \draw[thin] ({\s*(\xo+3.6)},0) arc[start angle={90-\s*90}, delta angle={\s*\t}, radius=3.6];
+        \node at ({\s*(\xo+3.6*cos(\t/3.6)+0.25)},{3.6*sin(\t/3.6)}) {$\theta$};
+        \pgfmathsetmacro{\xd}{\X+0.25}\pgfmathsetmacro{\bord}{atan((axeDehors(\xd)+largeurDehors(\xd))/(\xd-\xo))-\t}
+        \draw[thin, <->] ({\s*\xd},{axeDehors(\xd)}) arc[start angle={90-\s*(90-\t)}, delta angle={\s*\bord}, radius={(\xd-\xo)/cos(\t)}];
+        \node at ({\s*(\X+0.55)},{axeDehors(\X+0.55)+0.36}) {$\delta\theta$};}
+    \draw[vecteur, dzUn] (-3.4,{axeDehors(3.4)}) -- (-2.7,{axeDehors(2.7)});
+    \draw[vecteur, dzTrois] (2.7,{axeDehors(2.7)}) -- (3.4,{axeDehors(3.4)});
+    \draw[axe] (-6.2,0) -- (6.4,0) node[right] {$x$};
+    \node[above] at (-4.4,2.05) {onde incidente};
+    \node[above] at (4.4,2.05) {onde diffractée};
+    % col du faisceau
+    \draw[thick, ->] (0,0.95) -- (0,\w); \draw[thick, ->] (0,-0.95) -- (0,-\w);
+    \node[above] at (0,0.92) {$D$};
+    % longueur du cristal, pas du réseau
+    \draw[cote] (-\F,{3*\pas+0.35}) -- (\F,{3*\pas+0.35}) node[midway, above] {$\ell$};
+    \draw[aide] (-\F,{3*\pas}) -- ++(0,0.5) (\F,{3*\pas}) -- ++(0,0.5);
+    \draw[aide] (-\F,{-\pas}) -- ++(-0.6,0) (-\F,{-2*\pas}) -- ++(-0.6,0);
+    \draw[cote] ({-\F-0.45},{-\pas}) -- ({-\F-0.45},{-2*\pas}) node[midway, left] {$\Lambda$};
+    \draw[vecteur] ({\F+0.4},-2.4) -- ++(0,1.1) node[midway, right, align=left] {onde\\ acoustique};
+\end{tikzpicture}

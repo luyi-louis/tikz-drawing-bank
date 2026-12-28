@@ -1,0 +1,6 @@
+% Nombre de photons selon le pompage r : la solution éteinte perd sa stabilité au seuil r = 1, bifurcation transcritique
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe] (0,0) -- (4.6,0) node[below] {$r$}; \draw[axe] (0,0) -- (0,2.7) node[left] {$\Phi$}; \draw[rayon, line width=1.4pt] (0,0) -- (1.6,0) -- (4.1,2.4); \draw[rayon trois, dashed, line width=1.4pt] (1.6,0) -- (4.2,0); \draw[thin] (1.6,-0.08) -- (1.6,0.08); \node[below right, inner sep=2pt] at (1.6,-0.05) {$1$, seuil}; \node[font=\footnotesize, above] at (0.8,0.05) {éteint}; \node[font=\footnotesize, dzUn] at (2.35,1.65) {allumé}; \draw[thin, dzAide, ->] (3.2,0.2) -- (3.2,1.35); \draw[thin, dzAide, ->] (3.2,2.4) -- (3.2,1.72); \draw[thin, dzAide, ->] (0.35,1.2) -- (0.35,0.5);
+\end{tikzpicture}

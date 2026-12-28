@@ -1,0 +1,36 @@
+% Positions ortho, méta et para par rapport au substituant Y ; intermédiaire de la substitution électrophile aromatique
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thick, black] (0.000,0.750) -- (-0.650,0.375);
+  \draw[thick, black] (-0.037,0.613) -- (-0.513,0.338);
+  \draw[thick, black] (-0.650,0.375) -- (-0.650,-0.375);
+  \draw[thick, black] (-0.650,-0.375) -- (-0.000,-0.750);
+  \draw[thick, black] (-0.513,-0.338) -- (-0.037,-0.613);
+  \draw[thick, black] (-0.000,-0.750) -- (0.650,-0.375);
+  \draw[thick, black] (0.650,-0.375) -- (0.650,0.375);
+  \draw[thick, black] (0.550,-0.275) -- (0.550,0.275);
+  \draw[thick, black] (0.650,0.375) -- (0.000,0.750);
+  \draw[thick, black] (0.000,0.750) -- (0.000,1.250);
+  \node[inner sep=0pt, text=black] at (0.000,1.450) {$\mathrm{Y}$};
+  \node[inner sep=0pt] at (-0.935,0.540) {\footnotesize o};
+  \node[inner sep=0pt] at (0.935,0.540) {\footnotesize o};
+  \node[inner sep=0pt] at (-0.935,-0.540) {\footnotesize m};
+  \node[inner sep=0pt] at (0.935,-0.540) {\footnotesize m};
+  \node[inner sep=0pt] at (-0.000,-1.080) {\footnotesize p};
+  \draw[thick, black] (3.400,0.750) -- (2.750,0.375);
+  \draw[thick, black] (2.750,0.375) -- (2.750,-0.375);
+  \draw[thick, black] (2.750,-0.375) -- (3.400,-0.750);
+  \draw[thick, black] (3.400,-0.750) -- (4.050,-0.375);
+  \draw[thick, black] (4.050,-0.375) -- (4.050,0.375);
+  \draw[thick, black] (4.050,0.375) -- (3.400,0.750);
+  \draw[thick, black] (4.050,0.375) -- (4.288,0.788);
+  \draw[thick, black] (4.050,0.375) -- (4.525,0.375);
+  \node[inner sep=0pt, text=black] at (4.400,0.981) {$\mathrm{E}$};
+  \node[inner sep=0pt, text=black] at (4.670,0.375) {$\mathrm{H}$};
+  \draw[thick, dzUn, dash pattern=on 2pt off 2pt] (3.472,0.515) arc[start angle=82, end angle=338, radius=.52];
+  \node[font=\tiny, draw, circle, thin, inner sep=0.2pt, text=black, draw=black] at (3.400,0.000) {$+$};
+  \node[inner sep=0pt] at (3.400,-1.250) {\footnotesize ion de Wheland};
+  \node[inner sep=0pt] at (0.000,-1.420) {\footnotesize positions};
+\end{tikzpicture}

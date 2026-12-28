@@ -1,0 +1,6 @@
+% Astroïde a = 1,35, tangente dont les axes coupent un segment de longueur a, et développée, astroïde deux fois plus grande tournée de 45 degrés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe] (-2.2,0) -- (2.5,0) node[below] {$x$}; \draw[axe] (0,-2.2) -- (0,2.4) node[left] {$y$}; \draw[rayon deux] plot[domain=0:360, samples=160] ({1.35*cos(\x)*(cos(\x)^2+3*sin(\x)^2)},{1.35*sin(\x)*(sin(\x)^2+3*cos(\x)^2)}); \draw[rayon] plot[domain=0:360, samples=160] ({1.35*cos(\x)^3},{1.35*sin(\x)^3}); \draw[thick, dzTrois] (1.034,0) -- (0,0.868); \node[dzTrois, above, inner sep=3pt] at (0.776,0.260) {$a$}; \node[point] at (0.607,0.359) {}; \node[below right, inner sep=4pt] at (1.35,0) {$a$}; \node[dzDeux, font=\footnotesize] at (-1.55,2.1) {développée};
+\end{tikzpicture}

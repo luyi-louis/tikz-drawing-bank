@@ -1,0 +1,17 @@
+% Pendule dans un wagon qui accélère, dans le référentiel du wagon ; voiture dans un virage relevé, dans celui du sol
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\al}{25}\pgfmathsetmacro{\q}{1.25}
+  \draw[trait, fill=dzMatiere!35] (0,0) rectangle (4.6,3.1); \foreach \x in {0.9,3.7} {\draw[trait, fill=white] (\x,-0.28) circle (0.28); \fill (\x,-0.28) circle (1pt);} \draw[thin] (-0.4,-0.56) -- (5.6,-0.56);
+  \coordinate (A) at (3.0,3.1); \coordinate (M) at ($(A)+({-1.75*sin(\al)},{-1.75*cos(\al)})$); \draw[aide] (A) -- ++(0,-1.6); \draw[trait] (A) -- (M); \draw[->, fin] ($(A)+(0,-1.05)$) arc[start angle=-90, end angle=-90-\al, radius=1.05]; \node at ($(A)+(-90-\al/2:1.32)$) {$\alpha$};
+  \draw[vecteur, dzUn] (M) -- ++(0,-\q) node[right, inner sep=3pt, yshift=1mm] {$m\,\vv g$}; \draw[vecteur, dzTrois] (M) -- ++({-\q*tan(\al)},0) node[above, inner sep=4pt] {$-m\,\vv a$}; \draw[vecteur, dzDeux] (M) -- ($(M)!{\q/cos(\al)/1.75}!(A)$) node[pos=0.95, left, inner sep=4pt] {$\vv T$}; \fill (M) circle (2.6pt);
+  \draw[vecteur] (4.75,1.6) -- (5.8,1.6) node[midway, above] {$\vv a$};
+\begin{scope}[xshift=8.6cm, yshift=-0.56cm]
+  \pgfmathsetmacro{\b}{22}\pgfmathsetmacro{\p}{1.35}
+  \draw[trait, fill=dzMatiere!60] (0,0) -- (5,0) -- (5,{5*tan(\b)}) -- cycle; \draw[->, fin] (1.15,0) arc[start angle=0, end angle=\b, radius=1.15]; \node at (\b/2:1.5) {$\alpha$};
+  \begin{scope}[shift={(\b:2.9)}, rotate=\b] \draw[trait, fill=white, rounded corners=1.5pt] (-0.6,0.16) rectangle (0.6,0.72); \draw[trait, fill=white, rounded corners=1.5pt] (-0.42,0.72) rectangle (0.42,1.08); \fill (-0.46,0) rectangle (-0.28,0.2) (0.28,0) rectangle (0.46,0.2); \coordinate (G) at (0,0.48); \end{scope}
+  \draw[vecteur, dzUn] (G) -- ++(0,-\p) coordinate (P) node[right, inner sep=3pt] {$m\,\vv g$}; \draw[vecteur, dzDeux] (G) -- ++(90+\b:{\p/cos(\b)}) coordinate (N) node[right, inner sep=4pt] {$\vv N$}; \draw[vecteur, dzTrois] (G) -- ++({-\p*tan(\b)},0) coordinate (S); \draw[aide] (N) -- (S) -- (P); \node[dzTrois, left, inner sep=3pt] at (S) {$m\,\dfrac{v^2}{R}$}; \fill (G) circle (1.6pt);
+  \node[left] at (0.1,2.7) {centre du virage}; \draw[axe] (0,2.35) -- (-1.5,2.35);
+\end{scope}
+\end{tikzpicture}

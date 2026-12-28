@@ -1,0 +1,14 @@
+% Source de courant, convention générateur : idéale (i = eta) et réelle (i = eta - u/R), caractéristiques i(u)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8}
+  \draw (0,0) node[ocirc] {} -- (0.3,0) to[european current source] (1.5,0) -- (1.9,0) node[ocirc] {}; \draw[fleche courant] (1.35,0) -- (1.8,0) node[midway, above=1pt] {$i$}; \node[above] at (0.9,0.25) {$\eta$}; \draw[fleche tension] (0.1,-0.5) -- (1.8,-0.5) node[midway, below] {$u$};
+  \begin{scope}[xshift=4.3cm] \draw[axe] (-1.0,0) -- (1.0,0) node[right] {$u$}; \draw[axe] (0,-1.0) -- (0,1.0) node[left] {$i$}; \draw[rayon trois, very thick] (-0.75,0.5) -- (0.75,0.5); \node[below left] at (0,0.5) {$\eta$}; \end{scope}
+  \begin{scope}[yshift=-3.3cm]
+    \draw (2.1,0) node[ocirc] {} -- (0,0) to[european current source] (0,1.6) -- (2.1,1.6) node[ocirc] {} (1.2,1.6) to[R, l_=$R$] (1.2,0); \node[circ] at (1.2,1.6) {}; \node[circ] at (1.2,0) {};
+    \draw[fleche courant] (0,1.22) -- (0,1.58) node[midway, left=1pt] {$\eta$}; \draw[fleche courant] (1.45,1.6) -- (1.9,1.6) node[midway, above=1pt] {$i$}; \draw[fleche tension] (2.1,0.2) -- (2.1,1.4) node[midway, right] {$u$};
+    \begin{scope}[shift={(4.3,0.8)}] \draw[axe] (-1.0,0) -- (1.0,0) node[right] {$u$}; \draw[axe] (0,-1.0) -- (0,1.0) node[left] {$i$}; \draw[rayon trois, very thick] (-0.75,0.7) -- (0.75,0.3); \node[right] at (0,0.68) {$\eta$}; \end{scope}
+  \end{scope}
+\end{tikzpicture}

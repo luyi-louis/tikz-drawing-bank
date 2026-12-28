@@ -1,0 +1,11 @@
+% Convention récepteur (u et i de sens contraires) et convention générateur (même sens)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \foreach \x/\n/\p in {0/récepteur/reçue, 2.9/générateur/fournie} {
+    \draw (\x,0) -- ++(0.7,0) (\x+1.6,0) -- ++(0.7,0); \draw[trait, fill=dzMatiere] (\x+0.7,-0.27) rectangle (\x+1.6,0.27);
+    \draw[fleche courant] (\x+0.05,0) -- (\x+0.5,0) node[midway, above=1pt] {$i$};
+    \node at (\x+1.15,0.95) {\n}; \node at (\x+1.15,-1.25) {$u\,i$ \p};}
+  \draw[fleche tension] (1.9,-0.55) -- (0.4,-0.55) node[midway, below] {$u$};
+  \draw[fleche tension] (3.3,-0.55) -- (4.8,-0.55) node[midway, below] {$u$};
+\end{tikzpicture}

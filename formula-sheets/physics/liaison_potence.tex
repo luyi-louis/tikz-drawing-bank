@@ -1,0 +1,8 @@
+% Potence : les trois forces, le poids en bout, le tirant et la réaction du mur, se coupent en B
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\a}{33}\pgfmathsetmacro{\L}{2.6}\coordinate (A) at (0,0); \coordinate (B) at (\L,0); \coordinate (C) at (0,{\L*tan(\a)});
+  \Miroir{(0,2.3)}{(0,-0.7)} \draw[line width=4pt, dzMatiereDeux] (A) -- (B); \draw[trait] (A) -- (B) (B) -- (C); \draw[trait, fill=white] (A) circle (0.09) (B) circle (0.07) (C) circle (0.09); \node[above right, inner sep=4pt] at (A) {$A$}; \node[right, inner sep=6pt] at (B) {$B$}; \node[above right, inner sep=3pt] at (C) {$C$};
+  \draw[vecteur, dzTrois] (B) -- ++(0,-1.05) node[right, inner sep=3pt] {$\vv P$}; \draw[vecteur, dzUn] (B) -- ++(180-\a:{1.05/sin(\a)}); \node[dzUn, above, inner sep=4pt] at ($(B)+(180-\a:1.15)$) {$\vv T$}; \draw[thin] ($(B)+(180:0.95)$) arc[start angle=180, end angle=180-\a, radius=0.95]; \node at ($(B)+(180-\a/2:1.18)$) {$\alpha$}; \draw[vecteur, dzDeux] (A) -- ++({1.05/tan(\a)},0); \node[dzDeux, below, inner sep=5pt] at (0.85,0) {$\vv{R_A}$};
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+% Conduites en série et en parallèle, et leurs circuits équivalents
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\ifdefined\shorthandoff\shorthandoff{;:!?}\fi \ctikzset{resistor=european, bipoles/length=0.9cm}
+\begin{scope}\fill[dzUn!14] (0,-0.35) rectangle (1.6,0.35) (1.6,-0.17) rectangle (3.6,0.17); \draw[trait] (0,0.35) -- (1.6,0.35) -- (1.6,0.17) -- (3.6,0.17) (0,-0.35) -- (1.6,-0.35) -- (1.6,-0.17) -- (3.6,-0.17); \draw[vecteur, dzTrois] (-0.8,0) -- ++(0.7,0) node[midway, above, inner sep=3pt] {$D_v$}; \node at (0.8,0) {$1$}; \node at (2.6,0) {$2$}; \node at (1.6,-0.9) {série : même débit};
+  \draw (0,-2) to[R, l=$R_1$] (1.8,-2) to[R, l=$R_2$] (3.6,-2); \node at (1.8,-2.75) {$R_h=R_1+R_2$};\end{scope}
+  \begin{scope}[xshift=7cm]\fill[dzUn!14] (0,-0.17) rectangle (0.8,0.17) (3.2,-0.17) rectangle (4,0.17) (0.6,-0.6) rectangle (3.4,-0.3) (0.6,0.3) rectangle (3.4,0.6) (0.6,-0.6) rectangle (0.9,0.6) (3.1,-0.6) rectangle (3.4,0.6); \draw[trait] (0,0.17) -- (0.6,0.17) -- (0.6,0.6) -- (3.4,0.6) -- (3.4,0.17) -- (4,0.17) (0,-0.17) -- (0.6,-0.17) -- (0.6,-0.6) -- (3.4,-0.6) -- (3.4,-0.17) -- (4,-0.17) (0.9,-0.3) rectangle (3.1,0.3); \draw[vecteur, dzTrois] (-0.8,0) -- ++(0.7,0) node[midway, above, inner sep=3pt] {$D_v$}; \node at (2,0) {même $\Delta p$}; \node at (2,0.45) {$1$}; \node at (2,-0.45) {$2$};
+  \draw (0,-2) -- (0.7,-2) (3.3,-2) -- (4,-2) (0.7,-1.55) to[R, l=$R_1$] (3.3,-1.55) (0.7,-2.45) to[R, l_=$R_2$] (3.3,-2.45) (0.7,-1.55) -- (0.7,-2.45) (3.3,-1.55) -- (3.3,-2.45); \node[right] at (4.1,-2) {$\frac{1}{R_h}=\frac{1}{R_1}+\frac{1}{R_2}$};\end{scope}
+\end{tikzpicture}

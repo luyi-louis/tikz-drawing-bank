@@ -1,0 +1,9 @@
+% Profil de vitesse dans une conduite : plat pour un fluide parfait, parabolique pour un fluide visqueux
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\foreach \s in {0,3} {\fill[dzUn!14] (\s,-0.7) rectangle ++(2.4,1.4); \draw[trait] (\s,0.7) -- ++(2.4,0) (\s,-0.7) -- ++(2.4,0); \Hachures{(\s+2.4,0.7)}{(\s,0.7)} \Hachures{(\s,-0.7)}{(\s+2.4,-0.7)} \draw[fin] (\s+0.4,-0.7) -- ++(0,1.4);}
+  \foreach \y in {-0.42,-0.14,0.14,0.42} \draw[thin, dzUn, ->] (0.4,\y) -- (1.3,\y); \draw[rayon] (1.3,-0.7) -- (1.3,0.7);
+  \foreach \y in {-0.42,-0.14,0.14,0.42} \draw[thin, dzUn, ->] (3.4,\y) -- ({3.4+1.8*(1-\y*\y/0.49)},\y); \draw[rayon] plot[domain=-0.7:0.7, samples=40] ({3.4+1.8*(1-\x*\x/0.49)},\x);
+  \node at (1.2,-1.3) {parfait}; \node at (4.2,-1.3) {visqueux};
+\end{tikzpicture}

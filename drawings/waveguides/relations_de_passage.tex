@@ -1,0 +1,19 @@
+% Relations de passage : points M1 et M2 de part et d'autre d'une surface chargée, sur la normale en M
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % surface : arc de cercle de centre C et de rayon R ; la normale en M est le rayon CM
+    \pgfmathsetmacro\R{5}\pgfmathsetmacro\t{128}\pgfmathsetmacro\d{1.35}
+    \coordinate (C) at (0,0); \coordinate (M) at (\t:\R);
+    \coordinate (M1) at (\t:\R+\d); \coordinate (M2) at (\t:\R-\d);
+    \fill[dzMatiere] (168:\R) arc[start angle=168, end angle=82, radius=\R] -- (82:\R |- 168:\R) -- cycle;
+    \draw[trait] (168:\R) arc[start angle=168, end angle=82, radius=\R];
+    % normale unitaire, du milieu 2 vers le milieu 1
+    \draw[thin] (M2) -- (M1);
+    \draw[vecteur, dzUn] (M1) -- ++(\t:1.0) node[above right=-2pt and 2pt] {$\hat{n}_{M_2\rightarrow M_1}$};
+    \foreach \p in {M,M1,M2} \node[point] at (\p) {};
+    \node[right=4pt] at (M1) {$M_1$};
+    \node[right=5pt] at (M) {$M$};
+    \node[right=4pt] at (M2) {$M_2$};
+    \node[above] at (100:\R+0.1) {$\sigma_s,\ \vec{j}_s$};
+\end{tikzpicture}

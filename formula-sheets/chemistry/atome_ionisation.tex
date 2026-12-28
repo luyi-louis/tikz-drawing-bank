@@ -1,0 +1,20 @@
+% Énergie de première ionisation en fonction du numéro atomique, de l'hydrogène au krypton ; valeurs du NIST
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=7.12cm, height=4.40cm, xmin=0, xmax=40, ymin=0, ymax=30, xtick={0,10,...,40}, ytick={0,5,...,30}, minor x tick num=4, minor y tick num=4, xlabel={Numéro atomique $Z$ [--]}, ylabel={Énergie $E_i$ [eV]}]
+    \addplot[black, line width=0.8pt, mark=*, mark size=0.9pt] coordinates {(1,13.598) (2,24.587) (3,5.392) (4,9.323) (5,8.298) (6,11.26) (7,14.534) (8,13.618) (9,17.423) (10,21.565) (11,5.139) (12,7.646) (13,5.986) (14,8.152) (15,10.487) (16,10.36) (17,12.968) (18,15.76) (19,4.341) (20,6.113) (21,6.561) (22,6.828) (23,6.746) (24,6.767) (25,7.434) (26,7.902) (27,7.881) (28,7.64) (29,7.726) (30,9.394) (31,5.999) (32,7.899) (33,9.789) (34,9.752) (35,11.814) (36,14)};
+    \node[right, inner sep=2pt, font=\footnotesize] at (axis cs:2,24.587) {He};
+    \node[above, inner sep=2pt, font=\footnotesize] at (axis cs:10,21.565) {Ne};
+    \node[above, inner sep=2pt, font=\footnotesize] at (axis cs:18,15.76) {Ar};
+    \node[above, inner sep=2pt, font=\footnotesize] at (axis cs:36,14.0) {Kr};
+    \node[below, inner sep=2pt, font=\footnotesize] at (axis cs:3,5.392) {Li};
+    \node[below, inner sep=2pt, font=\footnotesize] at (axis cs:11,5.139) {Na};
+    \node[below, inner sep=2pt, font=\footnotesize] at (axis cs:19,4.341) {K};
+  \end{axis}
+\end{tikzpicture}

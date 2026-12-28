@@ -1,0 +1,9 @@
+% Transfert de Hohmann entre deux orbites circulaires, r2 = 2,6 r1
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\ra}{0.95}\pgfmathsetmacro{\rb}{2.47}\pgfmathsetmacro{\a}{(\ra+\rb)/2}\pgfmathsetmacro{\b}{sqrt(\ra*\rb)}\pgfmathsetmacro{\q}{(\ra-\rb)/2}
+  \draw[trait, dzUn] (0,0) circle (\ra); \draw[trait, dzDeux] (0,0) circle (\rb); \draw[aide] plot[domain=180:360, samples=50] ({\q+\a*cos(\x)},{\b*sin(\x)}); \draw[very thick, dzTrois, fleche=0.5] plot[domain=0:180, samples=70] ({\q+\a*cos(\x)},{\b*sin(\x)});
+  \fill (0,0) circle (2.4pt); \node[above left, inner sep=3pt] at (0,0) {$M$}; \draw[cote] (0,0) -- (-35:\ra) node[midway, above, inner sep=1.5pt] {$r_1$}; \draw[cote] (0,0) -- (-62:\rb) node[pos=0.72, right, inner sep=2pt] {$r_2$};
+  \draw[vecteur] (\ra,0) -- ++(0,0.95) node[right, inner sep=2pt] {$\Delta v_1$}; \draw[vecteur] (-\rb,0) -- ++(0,-0.75) node[left, inner sep=2pt] {$\Delta v_2$}; \fill (\ra,0) circle (1.8pt) (-\rb,0) circle (1.8pt);
+\end{tikzpicture}

@@ -1,0 +1,6 @@
+% Variable d'action : aire entourée dans l'espace des phases, divisée par deux pi
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[thick, dzUn, fill=dzUn!15] plot[domain=0:360, samples=100, smooth cycle] ({1.75*cos(\x)+0.25*cos(\x)*cos(\x)},{1.15*sin(\x)}); \draw[axe] (-2.4,0) -- (2.8,0) node[below] {$q$}; \draw[axe] (0,-1.6) -- (0,1.95) node[left] {$p$}; \node[fill=dzUn!15, inner sep=2pt] at (0.75,0.42) {$2\pi J$}; \draw[very thick, dzUn, -{Stealth[length=2.6mm]}] ({1.75*cos(62)+0.25*cos(62)*cos(62)},{1.15*sin(62)}) -- ({1.75*cos(57)+0.25*cos(57)*cos(57)},{1.15*sin(57)}); \node[dzUn, above right, inner sep=2pt] at (1.05,0.98) {$H(q,p)=E$};
+\end{tikzpicture}

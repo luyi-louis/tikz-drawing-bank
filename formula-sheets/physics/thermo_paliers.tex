@@ -1,0 +1,15 @@
+% Compression monotherme de V0 à V0/3 en quatre paliers de pression extérieure, comparée à la compression réversible ; l'aire grise est le travail de trop
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.50cm, height=3.40cm, xmin=0.2, xmax=1.1, ymin=0, ymax=4, xtick={0.2,0.4,...,1}, ytick={0,1,...,4}, minor x tick num=3, minor y tick num=4, xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={$V/V_0$ [--]}, ylabel={$P_{\mathrm{ext}}/P_0$ [--]}, legend pos=north east]
+    \addplot[draw=none, fill=black!25, forget plot] coordinates {(1,1.5) (0.6667,1.5) (0.6667,2) (0.5,2) (0.5,2.5) (0.4,2.5) (0.4,3) (0.3333,3) (0.3333,3) (0.3504,2.854) (0.3675,2.721) (0.3846,2.6) (0.4017,2.489) (0.4188,2.388) (0.4359,2.294) (0.453,2.208) (0.4701,2.127) (0.4872,2.053) (0.5043,1.983) (0.5214,1.918) (0.5385,1.857) (0.5556,1.8) (0.5726,1.746) (0.5897,1.696) (0.6068,1.648) (0.6239,1.603) (0.641,1.56) (0.6581,1.519) (0.6752,1.481) (0.6923,1.444) (0.7094,1.41) (0.7265,1.376) (0.7436,1.345) (0.7607,1.315) (0.7778,1.286) (0.7949,1.258) (0.812,1.232) (0.8291,1.206) (0.8462,1.182) (0.8632,1.158) (0.8803,1.136) (0.8974,1.114) (0.9145,1.093) (0.9316,1.073) (0.9487,1.054) (0.9658,1.035) (0.9829,1.017) (1,1)} -- cycle;
+    \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt] coordinates {(1,1.5) (0.6667,1.5) (0.6667,2) (0.5,2) (0.5,2.5) (0.4,2.5) (0.4,3) (0.3333,3)}; \addlegendentry{4 paliers}
+    \addplot[dzUn, line width=1.2pt] coordinates {(0.3333,3) (0.3504,2.854) (0.3675,2.721) (0.3846,2.6) (0.4017,2.489) (0.4188,2.388) (0.4359,2.294) (0.453,2.208) (0.4701,2.127) (0.4872,2.053) (0.5043,1.983) (0.5214,1.918) (0.5385,1.857) (0.5556,1.8) (0.5726,1.746) (0.5897,1.696) (0.6068,1.648) (0.6239,1.603) (0.641,1.56) (0.6581,1.519) (0.6752,1.481) (0.6923,1.444) (0.7094,1.41) (0.7265,1.376) (0.7436,1.345) (0.7607,1.315) (0.7778,1.286) (0.7949,1.258) (0.812,1.232) (0.8291,1.206) (0.8462,1.182) (0.8632,1.158) (0.8803,1.136) (0.8974,1.114) (0.9145,1.093) (0.9316,1.073) (0.9487,1.054) (0.9658,1.035) (0.9829,1.017) (1,1)}; \addlegendentry{réversible}
+  \end{axis}
+\end{tikzpicture}

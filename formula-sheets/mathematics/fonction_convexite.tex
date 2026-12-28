@@ -1,0 +1,14 @@
+% Fonction convexe : sous ses cordes, au-dessus de ses tangentes ; f(x) = 0,3 (x-1,9)^2 + 0,9
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathdeclarefunction*{fcvx}{1}{\pgfmathparse{0.3*(#1-1.9)*(#1-1.9)+0.9}}
+  \pgfmathsetmacro{\a}{0.5}\pgfmathsetmacro{\b}{4}\pgfmathsetmacro{\c}{2.7}\pgfmathsetmacro{\p}{0.6*(\c-1.9)}\pgfmathsetmacro{\t}{0.3}\pgfmathsetmacro{\z}{(1-\t)*\a+\t*\b}
+  \pgfmathsetmacro{\fa}{fcvx(\a)}\pgfmathsetmacro{\fb}{fcvx(\b)}\pgfmathsetmacro{\fc}{fcvx(\c)}\pgfmathsetmacro{\yz}{(1-\t)*\fa+\t*\fb}
+  \draw[axe] (-0.3,0) -- (4.7,0) node[below] {$x$}; \draw[axe] (0,-0.3) -- (0,3) node[left] {$y$};
+  \draw[aide] (\a,0) -- (\a,\fa) (\b,0) -- (\b,\fb) (\z,-0.45) -- (\z,\yz);
+  \draw[rayon deux] (\a,\fa) -- (\b,\fb) node[pos=0.6, above, sloped] {corde}; \draw[rayon trois] ({\c-1.4},{\fc-1.4*\p}) -- ({\c+1.6},{\fc+1.6*\p}) node[pos=0.4, below, sloped] {tangente};
+  \draw[rayon] plot[domain=0.2:4.25, samples=60] (\x,{fcvx(\x)}) node[above] {$f$};
+  \foreach \x/\y in {\a/\fa, \b/\fb, \c/\fc, \z/\yz} {\node[point] at (\x,\y) {};} \node[point] at (\z,{fcvx(\z)}) {};
+  \node[below] at (\a,0) {$a$}; \node[below] at (\b,0) {$b$}; \node[below, inner sep=2pt] at (\z,-0.45) {$(1-t)\,a+t\,b$};
+\end{tikzpicture}

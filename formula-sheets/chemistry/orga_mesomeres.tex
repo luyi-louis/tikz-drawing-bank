@@ -1,0 +1,32 @@
+% Effet mésomère donneur du groupe méthoxy sur un cycle, attracteur du carbonyle sur une double liaison
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thick, black] (0.000,0.600) -- (-0.520,0.300);
+  \draw[thick, black] (-0.037,0.463) -- (-0.383,0.263);
+  \draw[thick, black] (-0.520,0.300) -- (-0.520,-0.300);
+  \draw[thick, black] (-0.520,-0.300) -- (-0.000,-0.600);
+  \draw[thick, black] (-0.383,-0.263) -- (-0.037,-0.463);
+  \draw[thick, black] (-0.000,-0.600) -- (0.520,-0.300);
+  \draw[thick, black] (0.520,-0.300) -- (0.520,0.300);
+  \draw[thick, black] (0.420,-0.200) -- (0.420,0.200);
+  \draw[thick, black] (0.520,0.300) -- (0.000,0.600);
+  \draw[thick, black] (0.000,0.600) -- (0.000,1.050);
+  \node[inner sep=0pt, text=black] at (0.240,1.250) {$\mathrm{OCH_3}$};
+  \draw[thick, black] (-0.200,1.130) -- (-0.200,1.370);
+  \draw[thick, dzTrois, ->] (-0.300,1.200) .. controls (-0.317,1.075) and (-0.183,0.879) .. (-0.060,0.850);
+  \draw[thick, dzTrois, ->] (-0.230,0.540) .. controls (-0.360,0.780) and (-0.760,0.720) .. (-0.620,0.370);
+  \node[inner sep=0pt] at (-0.800,0.180) {\scriptsize $\delta-$};
+  \node[inner sep=0pt] at (0.000,-1.000) {\footnotesize $+M$ : enrichit};
+  \draw[thick, black] (2.300,-0.250) -- (2.950,0.120);
+  \draw[thick, black] (2.337,-0.114) -- (2.814,0.157);
+  \draw[thick, black] (2.950,0.120) -- (3.600,-0.250);
+  \draw[thick, black] (3.575,-0.207) -- (4.087,0.085);
+  \draw[thick, black] (3.625,-0.293) -- (4.136,-0.002);
+  \node[inner sep=0pt, text=black] at (4.250,0.120) {$\mathrm{O}$};
+  \draw[thick, dzTrois, ->] (2.550,0.080) .. controls (2.693,0.288) and (3.057,0.288) .. (3.200,0.080);
+  \draw[thick, dzTrois, ->] (3.950,0.120) .. controls (3.963,0.239) and (4.131,0.373) .. (4.250,0.360);
+  \node[inner sep=0pt] at (3.300,-1.000) {\footnotesize $-M$ : appauvrit};
+  \node[inner sep=0pt] at (2.250,-0.520) {\scriptsize $\delta+$};
+\end{tikzpicture}

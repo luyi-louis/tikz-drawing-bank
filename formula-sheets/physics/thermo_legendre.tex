@@ -1,0 +1,9 @@
+% Transformation de Legendre : la tangente à U(S), de pente T, coupe l'axe des énergies en F = U - TS
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (0,-1.1) -- (0,3.4) node[right] {énergie}; \draw[axe] (0,0) -- (4.3,0) node[below left] {$S$}; \draw[thick, dzUn] plot[smooth] coordinates {(0,0.75) (0.1293,0.7882) (0.2586,0.8284) (0.3879,0.8707) (0.5172,0.9151) (0.6466,0.9617) (0.7759,1.011) (0.9052,1.062) (1.034,1.116) (1.164,1.173) (1.293,1.233) (1.422,1.296) (1.552,1.362) (1.681,1.432) (1.81,1.505) (1.94,1.581) (2.069,1.662) (2.198,1.747) (2.328,1.836) (2.457,1.93) (2.586,2.028) (2.716,2.131) (2.845,2.24) (2.974,2.354) (3.103,2.474) (3.233,2.6) (3.362,2.733) (3.491,2.872) (3.621,3.019) (3.75,3.173)} node[left=2pt] {$U(S)$};
+  \draw[thick, dzDeux] (-0.15,-0.872) -- (3.95,3.336); \fill (0,-0.718) circle (1.6pt) node[left] {$F$}; \fill (3.3,2.669) circle (1.6pt); \draw[aide] (3.3,0) -- (3.3,2.669) -- (0,2.669) node[left, black] {$U$};
+  \draw[fin] (1.5,0.821) -- (2.4,0.821) -- (2.4,1.745); \node[right] at (2.4,1.283) {$T$}; \node[below] at (1.95,0.821) {$1$}; \draw[cote] (0.35,-0.718) -- (0.35,2.669); \node[right] at (0.35,1.95) {$TS$}; \draw[aide] (0,-0.718) -- (0.45,-0.718);
+\end{tikzpicture}

@@ -1,0 +1,9 @@
+% Cubique gauche (t, t^2, t^3) et ses trois projections sur le sol et les murs : parabole, cubique, rebroussement
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(1.0595cm,-0.2110cm)}, y={(0.5634cm,0.3969cm)}, z={(0cm,1.1126cm)}]
+  \draw[fin, dzAide!60] (-1.5,-0.2,-1.6) -- (1.5,-0.2,-1.6) -- (1.5,1.7,-1.6) -- (-1.5,1.7,-1.6) -- cycle (-1.5,1.7,-1.6) -- (-1.5,1.7,1.6) -- (1.5,1.7,1.6) -- (1.5,1.7,-1.6) (-1.5,1.7,1.6) -- (-1.5,-0.2,1.6) -- (-1.5,-0.2,-1.6);
+  \draw[rayon deux] plot[domain=-1.15:1.15, samples=60, variable=\t] (\t,{\t*\t},-1.6); \draw[rayon trois] plot[domain=-1.15:1.15, samples=60, variable=\t] (-1.5,{\t*\t},{\t^3}); \draw[rayon quatre] plot[domain=-1.15:1.15, samples=60, variable=\t] (\t,1.7,{\t^3});
+  \draw[axe] (-1.5,0,0) -- (1.9,0,0) node[right] {$x$}; \draw[axe] (0,0,0) -- (0,2.35,0) node[above, inner sep=2pt] {$y$}; \draw[axe] (0,0,-1.6) -- (0,0,2.0) node[left] {$z$}; \draw[rayon, very thick] plot[domain=-1.15:1.15, samples=70, variable=\t] (\t,{\t*\t},{\t^3}); \node[point] at (0,0,0) {};
+  \node[dzDeux, font=\footnotesize, below right, inner sep=2pt] at (1.5,0.5,-1.6) {$y=x^2$}; \node[dzTrois, font=\footnotesize, left] at (-1.5,-0.2,0.6) {$z^2=y^3$}; \node[dzQuatre!80!black, font=\footnotesize, above] at (0.9,1.7,1.6) {$z=x^3$};
+\end{tikzpicture}

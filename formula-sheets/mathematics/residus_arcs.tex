@@ -1,0 +1,15 @@
+% Grand demi-cercle gamma_R et petit demi-cercle gamma_eps qui contourne un pôle réel ; k > 0 : on ferme dans le demi-plan supérieur, où e^{ikz} est petit
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \newcommand{\Pole}[2][dzTrois]{\draw[#1, very thick] #2 ++(-0.08,-0.08) -- ++(0.16,0.16) #2 ++(-0.08,0.08) -- ++(0.16,-0.16);}
+
+  \fill[dzUn!8] (-2.3,0) rectangle (2.3,2.35);
+  \draw[axe] (-2.45,0) -- (2.65,0); \draw[axe] (0,-0.45) -- (0,2.7);
+  \draw[rayon, fleche] (-1.9,0) -- (-0.4,0); \draw[rayon, fleche] (0.4,0) -- (1.9,0);
+  \draw[rayon, fleche=0.25, fleche=0.75] (1.9,0) arc[start angle=0, end angle=180, radius=1.9]; \draw[rayon deux, fleche=0.4] (-0.4,0) arc[start angle=180, end angle=0, radius=0.4];
+  \Pole{(0,0)} \node[anchor=north] at (1.9,-0.02) {$R$}; \node[anchor=north] at (-1.9,-0.02) {$-R$}; \node[anchor=north, inner sep=3pt] at (0.42,-0.02) {$\varepsilon$};
+  \node[dzUn, anchor=south west, inner sep=1pt] at (1.42,1.38) {$\gamma_R$}; \node[dzDeux, anchor=south west, inner sep=1pt] at (0.3,0.35) {$\gamma_\varepsilon$};
+  \node[font=\footnotesize, align=center] at (-0.8,0.9) {$\mathrm{e}^{\mathrm{i}kz}$\\[-1pt]petit};
+\end{tikzpicture}

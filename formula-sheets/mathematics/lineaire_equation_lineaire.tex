@@ -1,0 +1,14 @@
+% Solutions de f(x) = b : droite parallèle au noyau, passant par une solution particulière
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \coordinate (n) at (1.5,0.55); \coordinate (z) at (-0.35,1.35);
+  \draw[axe] (-1.5,0) -- (2.9,0); \draw[axe] (0,-0.8) -- (0,2.9);
+  \draw[rayon] ($-0.95*(n)$) -- ($1.75*(n)$) node[below, inner sep=5pt] {$\operatorname{Ker}f$};
+  \draw[rayon deux] ($(z)-0.7*(n)$) -- ($(z)+2.0*(n)$) node[above left, inner sep=3pt] {$x_0+\operatorname{Ker}f$};
+  \draw[aide] (n) -- ($(z)+(n)$);
+  \draw[vecteur, dzUn] (0,0) -- (n) node[below, inner sep=4pt] {$h$};
+  \draw[vecteur] (0,0) -- (z) node[above left, inner sep=2pt] {$x_0$};
+  \draw[vecteur, dzTrois] (0,0) -- ($(z)+(n)$) node[below right, inner sep=5pt, xshift=1mm] {$x=x_0+h$};
+  \node[point] at (0,0) {}; \node[below right, inner sep=3pt] at (0,0) {$0_E$};
+\end{tikzpicture}

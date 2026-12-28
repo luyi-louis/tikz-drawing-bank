@@ -1,0 +1,8 @@
+% Épurateur de faisceau : objectif, trou au foyer, lentille de collimation
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe optique] (-0.9,0) -- (4.3,0); \LentilleConvergente{(0,0)}{0.7} \LentilleConvergente{(3.2,0)}{1.35} \draw[line width=2pt] (1,0.09) -- (1,0.9) (1,-0.09) -- (1,-0.9);
+  \draw[rayon, fleche] (-0.85,0.45) -- (0,0.45); \draw[rayon] (0,0.45) -- (1,0) -- (3.2,-0.99); \draw[rayon, fleche] (3.2,-0.99) -- (4.2,-0.99); \draw[rayon, fleche] (-0.85,-0.45) -- (0,-0.45); \draw[rayon] (0,-0.45) -- (1,0) -- (3.2,0.99); \draw[rayon, fleche] (3.2,0.99) -- (4.2,0.99);
+  \draw[cote] (-0.95,0) -- (-0.95,0.45) node[midway, left] {$w$}; \draw[cote] (0,-1.6) -- (1,-1.6) node[midway, below] {$f'$}; \draw[cote] (1,-1.6) -- (3.2,-1.6) node[midway, below] {$f_2'$}; \node[above] at (1,0.9) {trou};
+\end{tikzpicture}

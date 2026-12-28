@@ -1,0 +1,26 @@
+% États de deux moments j1 = 1 et j2 = 1/2 : six points ; sur une même droite, M = m1 + m2 est constant, 1, 2, 2 puis 1 états, soit J = 3/2 et J = 1/2
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (-1.6,0) -- (2.45,0) node[right] {$m_1$}; \draw[axe] (0,-1.15) -- (0,1.35) node[right] {$m_2$};
+  \draw[thin, dashed, dzDeux] (0.828,1.014) -- (2.622,-1.014);
+  \node[font=\footnotesize, dzDeux] at (2.714,-1.209) {$\frac32$};
+  \draw[thin, dashed, dzDeux] (-0.322,1.014) -- (1.472,-1.014);
+  \node[font=\footnotesize, dzDeux] at (1.564,-1.209) {$\frac12$};
+  \draw[thin, dashed, dzDeux] (-1.472,1.014) -- (0.322,-1.014);
+  \node[font=\footnotesize, dzDeux] at (0.414,-1.209) {$-\frac12$};
+  \draw[thin, dashed, dzDeux] (-2.622,1.014) -- (-0.828,-1.014);
+  \node[font=\footnotesize, dzDeux] at (-0.736,-1.209) {$-\frac32$};
+  \fill[dzUn] (-1.15,-0.65) circle (2.4pt);
+  \fill[dzUn] (-1.15,0.65) circle (2.4pt);
+  \fill[dzUn] (0.0,-0.65) circle (2.4pt);
+  \fill[dzUn] (0.0,0.65) circle (2.4pt);
+  \fill[dzUn] (1.15,-0.65) circle (2.4pt);
+  \fill[dzUn] (1.15,0.65) circle (2.4pt);
+  \draw[thin] (-1.15,0.06) -- (-1.15,-0.06) node[below, font=\footnotesize, inner sep=1.5pt] {$-1$};
+  \draw[thin] (1.15,0.06) -- (1.15,-0.06) node[below, font=\footnotesize, inner sep=1.5pt] {$1$};
+  \draw[thin] (-0.06,-0.65) -- (0.06,-0.65) node[right, font=\footnotesize, inner sep=1.5pt] {$-\frac12$};
+  \draw[thin] (-0.06,0.65) -- (0.06,0.65) node[right, font=\footnotesize, inner sep=1.5pt] {$\frac12$};
+  \node[left, dzDeux, font=\footnotesize] at (-1.75,-1.21) {$M$ :};
+\end{tikzpicture}

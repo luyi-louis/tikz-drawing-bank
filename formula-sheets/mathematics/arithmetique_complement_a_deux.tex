@@ -1,0 +1,16 @@
+% Entiers signés sur 3 bits, en complément à deux : le code compte modulo 8 ; après 011 (3) vient 100 (-4)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait] (0,0) circle (1.35);
+  \fill[dzUn] (90:1.35) circle (2pt); \node[dzUn] at (90:1) {$0$}; \node[font=\footnotesize\ttfamily] at (90:1.78) {000};
+  \fill[dzUn] (45:1.35) circle (2pt); \node[dzUn] at (45:1) {$1$}; \node[font=\footnotesize\ttfamily] at (45:1.78) {001};
+  \fill[dzUn] (0:1.35) circle (2pt); \node[dzUn] at (0:1) {$2$}; \node[font=\footnotesize\ttfamily] at (0:1.78) {010};
+  \fill[dzUn] (-45:1.35) circle (2pt); \node[dzUn] at (-45:1) {$3$}; \node[font=\footnotesize\ttfamily] at (-45:1.78) {011};
+  \fill[dzDeux] (-90:1.35) circle (2pt); \node[dzDeux!85!black] at (-90:1) {$-4$}; \node[font=\footnotesize\ttfamily] at (-90:1.78) {100};
+  \fill[dzDeux] (-135:1.35) circle (2pt); \node[dzDeux!85!black] at (-135:1) {$-3$}; \node[font=\footnotesize\ttfamily] at (-135:1.78) {101};
+  \fill[dzDeux] (-180:1.35) circle (2pt); \node[dzDeux!85!black] at (-180:1) {$-2$}; \node[font=\footnotesize\ttfamily] at (-180:1.78) {110};
+  \fill[dzDeux] (-225:1.35) circle (2pt); \node[dzDeux!85!black] at (-225:1) {$-1$}; \node[font=\footnotesize\ttfamily] at (-225:1.78) {111};
+  \draw[thick, dzTrois] (-67.5:1.15) -- (-67.5:1.55); \draw[fin, ->, dzTrois] (-49:2.15) arc[start angle=-49, end angle=-86, radius=2.15]; \node[dzTrois, font=\footnotesize, anchor=north] at (-67.5:2.4) {dépassement};
+  \draw[fin, ->] (70:0.55) arc[start angle=70, end angle=-200, radius=0.55]; \node[font=\footnotesize] at (0,0) {$+1$};
+\end{tikzpicture}

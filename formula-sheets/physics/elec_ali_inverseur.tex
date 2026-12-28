@@ -1,0 +1,15 @@
+% Amplificateur inverseur : Vs = -(R2/R1) Ve
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85}
+  \draw (0,0) node[op amp] (ali) {}; \node at ([xshift=1.5mm]ali.center) {$\infty$};
+  \coordinate (S) at ($(ali.out)+(0.25,0)$); \coordinate (s) at ($(S)+(0.4,0)$); \draw (ali.out) -- (s); \node[circ] at (S) {}; \node[ocirc] at (s) {};
+  \draw[fleche tension] (s |- 0,-1.2) -- ($(s)+(0,-0.13)$) node[midway, right] {$V_s$};
+  \coordinate (A) at ($(ali.-)+(-0.4,0)$); \coordinate (E) at ($(A)+(-1.45,0)$);
+  \draw (E) node[ocirc] {} to[R, l=$R_1$] (A) -- (ali.-) (A) -- ++(0,1) coordinate (H) to[R, l=$R_2$] (H -| S) -- (S);
+  \node[circ] at (A) {};
+  \draw (ali.+) -- (ali.+ -| A) -- ++(0,-0.25) node[ground] {};
+  \draw[fleche tension] (E |- 0,-1.2) -- ($(E)+(0,-0.13)$) node[midway, left] {$V_e$};
+\end{tikzpicture}

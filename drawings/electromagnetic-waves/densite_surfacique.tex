@@ -1,0 +1,26 @@
+% Densité surfacique de courant : conducteur de hauteur h et de largeur b, élément de section d2S = h dl traversé par j
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % perspective cavalière : la profondeur, direction de j, est portée par (px,py)
+    \pgfmathsetmacro\b{4.4}\pgfmathsetmacro\h{0.95}\pgfmathsetmacro\xa{1.55}\pgfmathsetmacro\xb{2.65}\pgfmathsetmacro\px{1.75}\pgfmathsetmacro\py{1.05}
+    \coordinate (P) at (\px,\py);
+    \fill[dzMatiere!45] (0,0) -- (\b,0) -- ($(\b,0)+(P)$) -- ($(\b,\h)+(P)$) -- ($(0,\h)+(P)$) -- (0,\h) -- cycle;
+    \fill[dzMatiere] (\b,0) -- ($(\b,0)+(P)$) -- ($(\b,\h)+(P)$) -- (\b,\h) -- cycle;
+    \fill[dzTrois!12] (\xa,\h) -- ($(\xa,\h)+(P)$) -- ($(\xb,\h)+(P)$) -- (\xb,\h) -- cycle;
+    % arêtes cachées
+    \draw[aide] (0,0) -- (P) -- ($(0,\h)+(P)$) (P) -- ($(\b,0)+(P)$);
+    \draw[thin, dashed, dzTrois] (\xa,0) -- ($(\xa,0)+(P)$) -- ($(\xa,\h)+(P)$) (\xb,0) -- ($(\xb,0)+(P)$) -- ($(\xb,\h)+(P)$);
+    % bande de largeur dl et élément de section
+    \draw[thick, dzTrois] (\xa,\h) -- ($(\xa,\h)+(P)$) (\xb,\h) -- ($(\xb,\h)+(P)$);
+    \draw[trait] (0,0) rectangle (\b,\h) (0,\h) -- ($(0,\h)+(P)$) -- ($(\b,\h)+(P)$) -- (\b,\h) (\b,0) -- ($(\b,0)+(P)$) -- ($(\b,\h)+(P)$);
+    \draw[trait, dzTrois, fill=dzTrois!30] (\xa,0) rectangle (\xb,\h);
+    \draw[thin, dzTrois] (\xb-0.2,0.72) -- (\xb+0.45,-0.42) node[right, inner sep=2pt] {$\mathrm{d}^2S$};
+    % j, perpendiculaire à la section, donc parallèle à la profondeur
+    \draw[vecteur, dzUn] ($(\xa/2+\xb/2,\h/2)-0.95*(P)$) -- (\xa/2+\xb/2,\h/2) node[pos=0.12, below right=-2pt] {$\vec{j}$};
+    % cotes
+    \draw[aide] (\xa,0) -- (\xa,-1.0) (\xb,0) -- (\xb,-1.0) (0,0) -- (0,-1.75) (\b,0) -- (\b,-1.75) ($(\b,0)+(P)$) -- ++(0.65,0) ($(\b,\h)+(P)$) -- ++(0.65,0);
+    \draw[cote] (\xa,-0.9) -- (\xb,-0.9) node[midway, below] {$\mathrm{d}\ell$};
+    \draw[cote] (0,-1.65) -- (\b,-1.65) node[midway, below] {$b$};
+    \draw[cote] ($(\b,0)+(P)+(0.5,0)$) -- ($(\b,\h)+(P)+(0.5,0)$) node[midway, right] {$h$};
+\end{tikzpicture}

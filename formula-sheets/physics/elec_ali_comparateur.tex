@@ -1,0 +1,14 @@
+% Comparateur simple, sans rétroaction : signe de V+ - V-
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85}
+  \draw (0,0) node[op amp, noinv input up] (ali) {}; \node at ([xshift=1.5mm]ali.center) {$\infty$};
+  \coordinate (P) at ($(ali.+)+(-1.1,0)$); \coordinate (M) at ($(ali.-)+(-0.3,0)$);
+  \draw (P) node[ocirc] {} -- (ali.+) (M) node[ocirc] {} -- (ali.-) (ali.out) -- ++(0.35,0) coordinate (s) node[ocirc] {};
+  \draw[fleche tension] (s |- 0,-1.4) -- ($(s)+(0,-0.13)$) node[midway, right] {$V_s$};
+  \draw[fleche tension] (P |- 0,-1.4) -- ($(P)+(0,-0.13)$) node[midway, left] {$V_+$};
+  \draw[fleche tension] (M |- 0,-1.4) -- ($(M)+(0,-0.13)$) node[midway, left] {$V_-$};
+  \draw[thin] ($(P |- 0,-1.4)+(-0.2,0)$) -- ($(s |- 0,-1.4)+(0.2,0)$); \draw ($(M |- 0,-1.4)+(0.5,0)$) node[ground] {};
+\end{tikzpicture}

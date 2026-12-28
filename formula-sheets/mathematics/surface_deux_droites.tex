@@ -1,0 +1,11 @@
+% Hyperboloïde x^2 + y^2 - z^2 = 1 : par chaque point passe une droite de chacune des deux familles
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[shift={(0cm,0cm)}, x={(-0.3249cm,-0.2610cm)}, y={(0.8927cm,-0.0950cm)}, z={(0cm,0.9085cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(-0.3249cm,-0.2610cm)}, y={(0.8927cm,-0.0950cm)}, z={(0cm,0.9085cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!45, line width=0.25pt, domain=-1.1086:1.1086, y domain=0:2*pi, samples=13, samples y=31] ({cosh(x)*cos(y)},{cosh(x)*sin(y)},{sinh(x)});
+    \end{axis}
+    \draw[rayon trois, very thick] (1.517,-0.723,-1.350) -- (0.249,1.661,1.350); \draw[rayon deux, very thick] (1.517,-0.723,1.350) -- (0.249,1.661,-1.350); \node[point] at (0.883,0.469,0.000) {}; \node[above, inner sep=1pt, fill=white, fill opacity=0.8, text opacity=1, outer sep=7pt] at (0.883,0.469,0.000) {$M$};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,24 @@
+% Amplificateur inverseur à gain programmable : chaque interrupteur fermé court-circuite sa résistance
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \ctikzset{bipoles/cuteswitch/thickness=0.15}
+    \coordinate (E) at (0,0); \coordinate (A) at (2.2,0);
+    \draw (E) to[R, l=$R$] (A);
+    \foreach \k in {1,2,3} {
+        \pgfmathsetmacro\x{2.2+2.6*(\k-1)}
+        \draw (\x,0) to[R, l_=$R_\k$] ++(2.6,0) (\x,0) -- (\x,1.4) to[cute open switch, l=$K_\k$] ++(2.6,0) -- ++(0,-1.4);
+        \ifnum\k>1 \node[circ] at (\x,0) {}; \node[circ] at (\x,1.4) {}; \fi}
+    \coordinate (F) at (10,0);
+    \draw (6.6,-2.2) node[op amp] (ali) {};
+    \node at ([xshift=2mm]ali.center) {$\infty$};
+    \coordinate (S) at (F |- ali.out);
+    \draw (A) |- (ali.-);
+    \draw (ali.+) -- ++(-0.6,0) -- ++(0,-0.4) node[ground] {};
+    \draw (ali.out) -- (S) -- (F) (S) -- ++(0.7,0) coordinate (s);
+    \foreach \p in {A,F,S} \node[circ] at (\p) {};
+    \node[ocirc] at (E) {}; \node[ocirc] at (s) {};
+    \node[above left] at (A) {$A$};
+    \draw[fleche tension] ($(E)+(0,-1.4)$) -- ($(E)+(0,-0.15)$) node[midway, left] {$e$};
+    \draw[fleche tension] ($(s)+(0,-1.2)$) -- ($(s)+(0,-0.15)$) node[midway, right] {$s$};
+\end{tikzpicture}

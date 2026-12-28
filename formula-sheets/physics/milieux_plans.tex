@@ -1,0 +1,8 @@
+% Contraintes planes : tôle mince chargée dans son plan. Déformations planes : barrage ou tunnel long, qui ne peut pas s'allonger selon z
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{scope} \draw[trait, fill=white] (0,0) -- (1.9,0) -- (2.05,0.12) -- (2.05,1.5) -- (0.15,1.5) -- (0,1.38) -- cycle; \draw[trait, fill=dzMatiere] (0,0) rectangle (1.9,1.38); \draw[trait, fill=dzMatiereDeux!70] (1.9,0) -- (2.05,0.12) -- (2.05,1.5) -- (1.9,1.38) -- cycle; \draw[vecteur, dzTrois] (2.0,0.75) -- (2.6,0.75); \draw[vecteur, dzTrois] (0,0.75) -- (-0.6,0.75); \draw[vecteur, dzTrois] (0.95,1.45) -- (0.95,2.0); \draw[vecteur, dzTrois] (0.95,0) -- (0.95,-0.5); \node[align=center] at (1.0,-1.05) {tôle mince\\ $\sigma_{zz}=0$}; \end{scope}
+  \begin{scope}[xshift=4.0cm] \draw[trait, fill=dzMatiereDeux!70] (0.55,1.5) -- (0.85,1.5) -- (2.75,2.25) -- (2.45,2.25) -- cycle; \draw[trait, fill=dzMatiereDeux!40] (1.5,0) -- (0.85,1.5) -- (2.75,2.25) -- (3.4,0.75) -- cycle; \draw[trait, fill=dzMatiere] (0,0) -- (1.5,0) -- (0.85,1.5) -- (0.55,1.5) -- cycle; \foreach \y/\l in {0.2/0.55,0.55/0.42,0.9/0.28} { \pgfmathsetmacro\x{\y*0.3667} \draw[thick, dzTrois, ->] (\x-\l,\y) -- (\x,\y); } \draw[axe] (1.75,-0.1) -- (2.7,0.275) node[right, inner sep=2pt] {$z$}; \node[align=center] at (1.3,-1.05) {ouvrage long\\ $\varepsilon_{zz}=0$}; \end{scope}
+\end{tikzpicture}

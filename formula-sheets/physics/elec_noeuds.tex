@@ -1,0 +1,9 @@
+% Exemple de la méthode des potentiels de nœuds : deux nœuds inconnus A et B
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw (0,0) to[european voltage source, l=$E$] (0,1.8) to[R, l=$R_1$] (1.6,1.8) to[R, l=$R_3$] (3.2,1.8) -- (4.4,1.8) (0,0) -- (4.4,0) to[american current source, l_=$\eta$] (4.4,1.8) (1.6,1.8) to[R, l_=$R_2$] (1.6,0) (3.2,1.8) to[R, l_=$R_4$] (3.2,0) (2.4,0) node[ground] {}; \foreach \p in {(1.6,1.8),(3.2,1.8),(1.6,0),(3.2,0)} \node[circ] at \p {}; \node[above] at (1.6,1.85) {$A$}; \node[above] at (3.2,1.85) {$B$};
+\end{tikzpicture}

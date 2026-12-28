@@ -1,0 +1,8 @@
+% Élément en coordonnées cylindriques : les deux forces dues à sigma theta ont une résultante vers l'axe
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiere] (64:1.6) arc[start angle=64, end angle=116, radius=1.6] -- (116:2.6) arc[start angle=116, end angle=64, radius=2.6] -- cycle; \draw[aide] (0,0) -- (64:1.6) (0,0) -- (116:1.6); \fill (0,0) circle (1.4pt) node[below, inner sep=3pt] {$O$}; \draw[thin] (64:0.7) arc[start angle=64, end angle=116, radius=0.7]; \node at (90:0.95) {$\dd\theta$};
+  \draw[vecteur, dzTrois] (0,2.6) -- (0,3.35) node[right, inner sep=3pt] {$\sigma_{rr}+\dd\sigma_{rr}$}; \draw[vecteur, dzTrois] (0,1.6) -- (0,1.1500000000000001); \node[dzTrois, right, inner sep=3pt] at (0,1.3800000000000001) {$\sigma_{rr}$}; \draw[vecteur, dzUn] (64:2.1) -- ++(-26:0.85) node[right, inner sep=2pt] {$\sigma_{\theta\theta}$}; \draw[vecteur, dzUn] (116:2.1) -- ++(206:0.85) node[left, inner sep=2pt] {$\sigma_{\theta\theta}$};
+\end{tikzpicture}

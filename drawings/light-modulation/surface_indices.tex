@@ -1,0 +1,36 @@
+% Surface des indices d'un cristal biaxe : les deux nappes, moitié z < 0, coupées par le plan y = 0
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % direction s, à l'angle \t de -z et à l'azimut \p de x : A n^4 - B n^2 + C = 0, A = somme de ni^2 si^2, C = (nx ny nz)^2 ; ici nx, ny, nz = 1 ; 1,5 ; 2
+    \pgfmathsetmacro\a{1}\pgfmathsetmacro\b{2.25}\pgfmathsetmacro\c{4}
+    % quart x > 0 calculé, quart x < 0 par symétrie
+    \foreach \l in {UnP,UnM,DeuxP,DeuxM} {\expandafter\gdef\csname pts\l\endcsname{}}
+    \def\ajoute#1#2{\expandafter\xdef\csname pts#1\endcsname{\csname pts#1\endcsname\space(#2)}}
+    \foreach \p in {0,7.5,...,90} \foreach \t in {0,6,...,90} {
+        \pgfmathsetmacro\sx{sin(\t)*cos(\p)}\pgfmathsetmacro\sy{sin(\t)*sin(\p)}\pgfmathsetmacro\sz{-cos(\t)}
+        \pgfmathsetmacro\A{\a*(\sx)^2+\b*(\sy)^2+\c*(\sz)^2}
+        \pgfmathsetmacro\B{\a*(\b+\c)*(\sx)^2+\b*(\a+\c)*(\sy)^2+\c*(\a+\b)*(\sz)^2}
+        \pgfmathsetmacro\R{sqrt(max(0,\B*\B-4*\A*\a*\b*\c))}
+        \foreach \l/\s in {Un/1,Deux/-1} {
+            \pgfmathsetmacro\n{sqrt((\B+\s*\R)/2/\A)}
+            \pgfmathsetmacro\X{\n*\sx}\pgfmathsetmacro\Y{\n*\sy}\pgfmathsetmacro\Z{\n*\sz}
+            \ajoute{\l P}{\X,\Y,\Z}\ajoute{\l M}{-\X,\Y,\Z}}}
+    % bords. Plan z = 0 : cercle nz, ellipse (ny selon x, nx selon y). Plan y = 0 : cercle ny et ellipse (nz selon x, nx selon z), la plus grande des deux distances au dehors
+    \tikzset{declare function={ell(\u)=1/sqrt(cos(\u)^2/\c+sin(\u)^2/\a); dehors(\u)=max(sqrt(\b),ell(\u)); dedans(\u)=min(sqrt(\b),ell(\u));}}
+    \begin{axis}[graphetechnique, width=20cm, height=13cm, view={20}{34}, unit vector ratio=1 1 1, axis lines=box,
+        xmin=-2, xmax=2, ymin=0, ymax=2, zmin=-1.5, zmax=0, xtick={-2,-1,0,1,2}, ytick={0,1,2}, ztick={-1.5,-1,-0.5,0}, minor tick num=1,
+        xlabel={$x$ [--]}, ylabel={$y$ [--]}, zlabel={$z$ [--]}, ylabel style={rotate=-90}, zlabel style={rotate=-90}, /pgf/number format/use comma,
+        xticklabel style={xshift=1.5mm, yshift=-1.2mm}, yticklabel style={xshift=3mm, yshift=1mm}, zticklabel style={xshift=-0.5mm, yshift=1.4mm},
+        nappe/.style={surf, shader=faceted, z buffer=sort, mesh/cols=16, line width=0.25pt}, colormap={un}{color=(blue!7) color=(blue!7)}, colormap={deux}{color=(orange!12) color=(orange!12)}]
+        % la nappe intérieure, devant l'autre pour ce point de vue, est tracée après
+        \def\trace#1#2{\edef\commande{\noexpand\addplot3[#2] coordinates {\csname pts#1\endcsname};}\commande}
+        \foreach \l/\m/\k in {Un/un/dzUn, Deux/deux/dzDeux} {
+            \edef\tout{\noexpand\trace{\l P}{nappe, colormap name=\m, faceted color=\k}\noexpand\trace{\l M}{nappe, colormap name=\m, faceted color=\k}}\tout}
+        \addplot3[very thick, dzUn, domain=0:180, samples=181, samples y=0] ({sqrt(\c)*cos(x)},{sqrt(\c)*sin(x)},0);
+        \addplot3[very thick, dzUn, domain=0:180, samples=181, samples y=0] ({dehors(x)*cos(x)},0,{-dehors(x)*sin(x)});
+        \addplot3[very thick, dzDeux, domain=0:180, samples=181, samples y=0] ({sqrt(\b)*cos(x)},{sqrt(\a)*sin(x)},0);
+        \addplot3[very thick, dzDeux, domain=0:180, samples=181, samples y=0] ({dedans(x)*cos(x)},0,{-dedans(x)*sin(x)});
+    \end{axis}
+    \node[align=left, anchor=west] at ([yshift=9mm]current axis.east) {$n_x=1$\\ $n_y=1{,}5$\\ $n_z=2$};
+\end{tikzpicture}

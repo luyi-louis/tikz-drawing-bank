@@ -1,0 +1,7 @@
+% Liaison radio : la puissance émise se répartit sur une sphère, l'antenne de réception en prend l'aire effective A
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \foreach \r in {0.7,1.2,...,3.7} \draw[fin, dzUn] (-14:\r) arc[start angle=-14, end angle=14, radius=\r];
+  \draw[trait] (0,-1.1) -- (0,0) -- (-0.28,0.5) (0,0) -- (0.28,0.5) (0,0) -- (0,0.5) (4.4,-1.1) -- (4.4,0) -- (4.12,0.5) (4.4,0) -- (4.68,0.5) (4.4,0) -- (4.4,0.5); \node[left] at (-0.22,-0.85) {$P_e,\ G_e$}; \node[right] at (4.62,-0.85) {$P_r,\ G_r$}; \draw[rayon deux, dash pattern=on 4pt off 2.5pt] (4.4,0.02) ellipse (0.24 and 0.72); \node[dzDeux, above] at (4.4,0.75) {$A$}; \draw[cote] (0,-1.35) -- (4.4,-1.35) node[midway, below] {$d$};
+\end{tikzpicture}

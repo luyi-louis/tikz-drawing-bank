@@ -1,0 +1,11 @@
+% Circuit thermique d'un composant sur son radiateur : la puissance est un courant, la température un potentiel
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw (0,0) to[european current source, invert] (0,1.8) to[R, l=$R_{jb}$] (1.9,1.8) to[R, l=$R_{br}$] (3.8,1.8) to[R, l=$R_{ra}$] (5.7,1.8) -- (5.7,0) -- (0,0); \draw (2.85,0) -- (2.85,-0.12) node[ground] {}; \draw[fleche courant] (0,1.42) -- (0,1.75); \node[left] at (-0.3,0.9) {$P$};
+  \foreach \x/\n/\t in {0/T_j/jonction, 1.9/T_b/boîtier, 3.8/T_r/radiateur, 5.7/T_a/air} {\node[circ] at (\x,1.8) {};} \node[above left, inner sep=2pt] at (0,1.85) {$T_j$}; \node[below, inner sep=4pt] at (1.9,1.8) {$T_b$}; \node[below, inner sep=4pt] at (3.8,1.8) {$T_r$}; \node[right, inner sep=4pt] at (5.7,1.8) {$T_a$};
+  \node[font=\footnotesize] at (0,2.55) {jonction}; \node[font=\footnotesize] at (1.9,1.05) {boîtier}; \node[font=\footnotesize] at (3.8,1.05) {radiateur}; \node[font=\footnotesize] at (5.7,2.3) {air};
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+% Méthode de Newton : l'abscisse où la tangente coupe l'axe donne l'itéré suivant ; f(x) = 0,3 x^2 - 0,5, x0 = 3,2
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\xo}{3.2}\pgfmathsetmacro{\xu}{\xo-(0.3*\xo*\xo-0.5)/(0.6*\xo)}\pgfmathsetmacro{\xd}{\xu-(0.3*\xu*\xu-0.5)/(0.6*\xu)}\pgfmathsetmacro{\s}{sqrt(0.5/0.3)}
+  \draw[axe] (-0.3,0) -- (4,0) node[below] {$x$}; \draw[axe] (0,-0.8) -- (0,3.2) node[left] {$y$};
+  \draw[rayon] plot[domain=0:3.35, samples=50] (\x,{0.3*\x*\x-0.5}) node[above] {$f$};
+  \foreach \x/\z in {\xo/\xu, \xu/\xd} {\pgfmathsetmacro{\y}{0.3*\x*\x-0.5}\draw[aide] (\x,0) -- (\x,\y); \draw[rayon trois] (\z,0) -- (\x,\y); \node[point] at (\x,\y) {};}
+  \node[below] at (\xo,0) {$x_0$}; \node[below] at (\xu,0) {$x_1$}; \node[below] at (\xd,0) {$x_2$}; \draw[fin] (\s,0) -- (0.9,0.55) node[above, inner sep=1pt] {$\alpha$}; \fill[dzUn] (\s,0) circle (1.4pt);
+\end{tikzpicture}

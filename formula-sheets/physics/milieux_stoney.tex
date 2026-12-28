@@ -1,0 +1,8 @@
+% Couche mince en traction sur un substrat : elle le courbe, rayon R ; épaisseurs et courbure exagérées
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \coordinate (O) at (0,0); \draw[trait, fill=dzMatiere] (230:2.6) arc[start angle=230, end angle=310, radius=2.6] -- (310:3.05) arc[start angle=310, end angle=230, radius=3.05] -- cycle; \draw[trait, fill=dzDeux!50] (230:2.45) arc[start angle=230, end angle=310, radius=2.45] -- (310:2.6) arc[start angle=310, end angle=230, radius=2.6] -- cycle;
+  \fill (O) circle (1.4pt); \draw[axe optique] (0,0.2) -- (0,-3.3); \draw[thin, ->] (O) -- (292:2.45) node[midway, right, inner sep=3pt] {$R$}; \draw[thick, dzTrois, ->] (264:2.2) arc[start angle=264, end angle=244, radius=2.2]; \draw[thick, dzTrois, ->] (276:2.2) arc[start angle=276, end angle=288, radius=2.2]; \node[dzTrois, left, inner sep=3pt] at (-0.45,-1.85) {$\sigma_c$}; \draw[thin, ->] (-2.35,-0.95) node[above, inner sep=2pt] {couche, $h_c$} -- (232:2.5); \draw[thin, ->] (2.35,-0.95) node[above, inner sep=2pt] {substrat, $h_s$} -- (308:2.85);
+\end{tikzpicture}

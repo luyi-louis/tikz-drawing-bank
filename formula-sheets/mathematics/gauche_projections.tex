@@ -1,0 +1,11 @@
+% Projections d'une courbe gauche, près de M, sur les trois plans du trièdre : x = s, y = 0,55 s^2, z = 0,42 s^3
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[shift={(0,0)}] \draw[fin, dzAide] (-1.5,0) -- (1.7,0) (0,-1.25) -- (0,1.45); \draw[rayon, black] plot[domain=-1.45:1.45, samples=60, variable=\u] ({\u},{0.55*\u*\u});
+    \draw[vecteur, dzUn] (0,0) -- (0.95,0) node[below right, inner sep=2pt] {$\vv T$}; \draw[vecteur, dzDeux] (0,0) -- (0,0.95) node[above left, inner sep=2pt] {$\vv N$}; \node[point] at (0,0) {}; \node[align=center] at (0.1,-1.85) {plan osculateur\\parabole}; \end{scope}
+  \begin{scope}[shift={(4.4,0)}] \draw[fin, dzAide] (-1.5,0) -- (1.7,0) (0,-1.25) -- (0,1.45); \draw[rayon, black] plot[domain=-1.4:1.4, samples=60, variable=\u] ({\u},{0.42*\u^3});
+    \draw[vecteur, dzUn] (0,0) -- (0.95,0) node[below right, inner sep=2pt] {$\vv T$}; \draw[vecteur, dzTrois] (0,0) -- (0,0.95) node[above left, inner sep=2pt] {$\vv B$}; \node[point] at (0,0) {}; \node[align=center] at (0.1,-1.85) {plan rectifiant\\cubique, inflexion}; \end{scope}
+  \begin{scope}[shift={(8.8,0)}] \draw[fin, dzAide] (-0.5,0) -- (1.7,0) (0,-1.25) -- (0,1.45); \draw[rayon, black] plot[domain=-1.45:1.45, samples=60, variable=\u] ({0.55*\u*\u},{0.42*\u^3});
+    \draw[vecteur, dzDeux] (0,0) -- (0.95,0) node[below right, inner sep=2pt] {$\vv N$}; \draw[vecteur, dzTrois] (0,0) -- (0,0.95) node[above left, inner sep=2pt] {$\vv B$}; \node[point] at (0,0) {}; \node[align=center] at (0.6,-1.85) {plan normal\\rebroussement}; \end{scope}
+\end{tikzpicture}

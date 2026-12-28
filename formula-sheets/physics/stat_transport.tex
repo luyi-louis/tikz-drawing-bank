@@ -1,0 +1,10 @@
+% Sphère de Fermi d'un métal décalée par un champ électrique, à l'opposé du champ ; décalage très exagéré
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (-2.1,0) -- (2.0,0) node[right] {$k_x$}; \draw[axe] (0,-1.5) -- (0,1.75) node[above] {$k_y$};
+  \fill[dzUn, fill opacity=0.22] (-0.42,0) circle (1.25); \draw[thick, dzUn] (-0.42,0) circle (1.25); \draw[thick, dashed] (0,0) circle (1.25); \fill (0,0) circle (1.4pt); \fill[dzUn] (-0.42,0) circle (1.6pt);
+  \draw[aide] (0,0) -- (0,-1.85) (-0.42,0) -- (-0.42,-1.85); \draw[thin, ->] (0.55,-1.75) -- (0.02,-1.75); \draw[thin, ->] (-0.97,-1.75) -- (-0.44,-1.75); \node[right, inner sep=2pt] at (0.55,-1.75) {$e\,\mathcal E\,\tau/\hbar$};
+  \draw[vecteur, dzDeux] (1.45,1.45) -- (2.35,1.45) node[midway, above] {$\vv{\mathcal E}$};
+\end{tikzpicture}

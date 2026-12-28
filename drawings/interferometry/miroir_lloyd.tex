@@ -1,0 +1,28 @@
+% Miroir de Lloyd : source S, image S' par le miroir, rayon direct et rayon réfléchi vers P, champ d'interférences
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\a}{1.9}\pgfmathsetmacro{\D}{5.4}\pgfmathsetmacro{\P}{2.8}% S(a,D), S'(-a,D), P(P,0)
+    \pgfmathsetmacro{\bas}{1}\pgfmathsetmacro{\haut}{3.6}% extrémités du miroir
+    \pgfmathsetmacro{\I}{\D*\P/(\P+\a)}\pgfmathsetmacro{\angle}{atan(\a/(\D-\I))}% point d'incidence, angle avec le miroir
+    \coordinate (S) at (\a,\D); \coordinate (S') at (-\a,\D); \coordinate (P) at (\P,0); \coordinate (I) at (0,\I);
+    % champ d'interférences : entre les rayons de S' qui passent par les bords du miroir
+    \pgfmathsetmacro{\g}{\a*\bas/(\D-\bas)}\pgfmathsetmacro{\d}{\a*\haut/(\D-\haut)}
+    \fill[dzUn!12] (0,\bas) -- (0,\haut) -- (\d,0) -- (\g,0) -- cycle;
+    \draw[thin, dashed, dzUn] (S') -- (0,\haut) (S') -- (0,\bas);
+    \draw[thin, dzUn, ->] (0,\haut) -- (\d,0); \draw[thin, dzUn, ->] (0,\bas) -- (\g,0);
+    \draw[aide, black, ->] (-0.5,0) -- (4.9,0) node[right] {$x$};
+    \draw[aide, black, ->] (0,\haut) -- (0,\D+0.9) node[above] {$y$};
+    \Miroir{(0,\haut)}{(0,\bas)} \node at (-0.65,\bas+0.35) {$\mathcal{R}$};
+    % rayons
+    \draw[rayon trois, fleche] (S) -- (P);
+    \draw[rayon trois] (S) -- (I); \draw[rayon trois, fleche=0.6] (I) -- (P);
+    \draw[rayon, dashed] (S') -- (I);
+    \draw[vecteur, dzTrois] ($(S)!0.3!(I)$) -- ($(S)!0.7!(I)$) node[midway, below right=-1pt] {$\vec k$};
+    \draw[vecteur, dzUn] ($(S')!0.3!(I)$) -- ($(S')!0.7!(I)$) node[midway, above right=3pt] {$\vec k\,'$};
+    \draw[thin, <->] (I) ++(90:1.75) arc[start angle=90, end angle=90-\angle, radius=1.75];
+    \node at ($(I)+(90-0.5*\angle:2.08)$) {$\theta$};
+    \node[point, dzTrois, label={[dzTrois]above:$S\left(a,D,o\right)$}] at (S) {};
+    \node[point, dzUn, label={[dzUn]above:$S'\left(-a,D,o\right)$}] at (S') {};
+    \node[point, dzTrois, label={[dzTrois]below:$P\left(x,o,z\right)$}] at (P) {};
+\end{tikzpicture}

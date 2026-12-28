@@ -1,0 +1,12 @@
+% Formes usuelles face au vent, venant de la gauche, à grand nombre de Reynolds
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[xshift=0.00cm]\draw[thin, dzDeux, ->] (-0.95,0) -- (-0.6,0); \draw[trait, fill=dzMatiere] (-0.2,0.5) arc[start angle=90, end angle=-90, radius=0.5] -- (-0.2,-0.44) arc[start angle=-90, end angle=90, radius=0.44] -- cycle; \node[align=center, font=\footnotesize] at (0,-1.0) {demi-sphère\\ creuse};\end{scope}
+  \begin{scope}[xshift=2.15cm]\draw[thin, dzDeux, ->] (-0.95,0) -- (-0.6,0); \draw[trait, fill=dzMatiere] (-0.05,-0.5) rectangle (0.05,0.5); \node[align=center, font=\footnotesize] at (0,-1.0) {disque};\end{scope}
+  \begin{scope}[xshift=4.30cm]\draw[thin, dzDeux, ->] (-0.95,0) -- (-0.6,0); \draw[trait, fill=dzMatiere] (-0.45,-0.45) rectangle (0.45,0.45); \node[align=center, font=\footnotesize] at (0,-1.0) {cube};\end{scope}
+  \begin{scope}[xshift=6.45cm]\draw[thin, dzDeux, ->] (-0.95,0) -- (-0.6,0); \draw[trait, fill=dzMatiereDeux] ($(-0.12,-0.1)+(130:0.4)$) -- ++(40:0.5) arc[start angle=130, end angle=-50, radius=0.4] -- ++(220:0.5) -- cycle; \draw[trait, fill=dzMatiere] (-0.12,-0.1) circle (0.4); \node[align=center, font=\footnotesize] at (0,-1.0) {cylindre\\ long};\end{scope}
+  \begin{scope}[xshift=8.60cm]\draw[thin, dzDeux, ->] (-0.95,0) -- (-0.6,0); \draw[trait, fill=dzMatiere] (0,0) circle (0.5); \draw[thin, dashed] (0,0.5) arc[start angle=90, end angle=-90, x radius=0.14, y radius=0.5]; \node[align=center, font=\footnotesize] at (0,-1.0) {sphère};\end{scope}
+  \begin{scope}[xshift=10.75cm]\draw[thin, dzDeux, ->] (-0.95,0) -- (-0.6,0); \draw[trait, fill=dzMatiere] (0.25,0.5) arc[start angle=90, end angle=270, radius=0.5] -- cycle; \node[align=center, font=\footnotesize] at (0,-1.0) {demi-sphère\\ bombée};\end{scope}
+  \begin{scope}[xshift=12.90cm]\draw[thin, dzDeux, ->] (-0.95,0) -- (-0.6,0); \draw[trait, fill=dzMatiere] (-0.35,0) .. controls (-0.35,0.36) and (0.1,0.3) .. (0.95,0) .. controls (0.1,-0.3) and (-0.35,-0.36) .. (-0.35,0); \node[align=center, font=\footnotesize] at (0,-1.0) {corps\\ profilé};\end{scope}
+\end{tikzpicture}

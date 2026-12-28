@@ -1,0 +1,15 @@
+% Tension d'une génératrice à courant continu selon le courant débité, excitations séparée, shunt et série
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{axis}[scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad,
+    width=6.15cm, height=3.80cm, xmin=0, xmax=40, ymin=0, ymax=350, xtick={0,10,...,40}, ytick={0,50,...,350}, minor x tick num=4, minor y tick num=4, xlabel={$I$ [A]}, ylabel={$U$ [V]}, legend pos=north west, legend columns=3, legend style={/tikz/every even column/.append style={column sep=1mm}}]
+    \addplot[dzUn, line width=1.3pt] coordinates {(0,218.7) (40,178.7)}; \addlegendentry{séparée}
+    \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt] coordinates {(8,0) (10.32,5.446) (12.62,10.89) (14.9,16.34) (17.12,21.79) (19.29,27.23) (21.37,32.68) (23.37,38.12) (25.27,43.57) (27.05,49.02) (28.71,54.46) (30.22,59.91) (31.6,65.36) (32.81,70.8) (33.87,76.25) (34.75,81.7) (35.46,87.14) (35.99,92.59) (36.34,98.03) (36.5,103.5) (36.48,108.9) (36.27,114.4) (35.87,119.8) (35.29,125.3) (34.52,130.7) (33.57,136.2) (32.43,141.6) (31.12,147.1) (29.64,152.5) (27.99,157.9) (26.17,163.4) (24.2,168.8) (22.06,174.3) (19.78,179.7) (17.35,185.2) (14.78,190.6) (12.07,196.1) (9.236,201.5) (6.275,207) (3.195,212.4) (1.132e-14,217.9)}; \addlegendentry{shunt}
+    \addplot[dzTrois, dash pattern=on 2pt off 2pt, line width=1.3pt] coordinates {(0,8) (1,22.06) (2,35.99) (3,49.67) (4,63) (5,75.87) (6,88.19) (7,99.89) (8,110.9) (9,121.2) (10,130.8) (11,139.6) (12,147.7) (13,155.1) (14,161.7) (15,167.7) (16,173) (17,177.7) (18,181.9) (19,185.5) (20,188.7) (21,191.4) (22,193.7) (23,195.7) (24,197.3) (25,198.6) (26,199.7) (27,200.5) (28,201.1) (29,201.6) (30,201.8) (31,202) (32,201.9) (33,201.8) (34,201.6) (35,201.2) (36,200.8) (37,200.3) (38,199.8) (39,199.2) (40,198.5)}; \addlegendentry{série}
+  \end{axis}
+\end{tikzpicture}

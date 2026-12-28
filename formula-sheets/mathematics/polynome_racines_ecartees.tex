@@ -1,0 +1,14 @@
+% Module des deux racines de x^2 + x + c en fonction de c : racines exactes et approximations -b/a et -c/b ; confondues pour c = 1/4
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    title style={font=\small, yshift=-1.5mm}, /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\small, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}}}
+  \begin{loglogaxis}[graphetechnique, width=5.99cm, height=3.70cm, xmin=0.001, xmax=1, ymin=0.001, ymax=2, xlabel={$ac/b^2$ [--]}, ylabel={$a\,\abs{x}/b$ [--]}, legend style={at={(0.97,0.03)}, anchor=south east}, log ticks with fixed point/.style={}, ytick={0.001,0.01,0.1,1}, xtick={0.001,0.01,0.1,1}]
+    \addplot[dzUn, line width=1.1pt, domain=-3:-0.60206, samples=90] ({10^x},{(1-sqrt(abs(1-4*10^x)))/2}); \addplot[dzUn, line width=1.1pt, domain=-3:-0.60206, samples=90, forget plot] ({10^x},{(1+sqrt(abs(1-4*10^x)))/2});
+    \addplot[dzDeux, line width=1.1pt, dash pattern=on 7pt off 4pt, domain=0.001:0.25, samples=2] {x}; \addplot[dzDeux, line width=1.1pt, dash pattern=on 7pt off 4pt, domain=0.001:0.25, samples=2, forget plot] {1};
+    \legend{exactes,approchées}
+  \end{loglogaxis}
+\end{tikzpicture}

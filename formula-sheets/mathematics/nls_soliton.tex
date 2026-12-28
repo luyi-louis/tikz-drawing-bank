@@ -1,0 +1,14 @@
+% Impulsion en 1/ch après quatre longueurs de dispersion : soliton inchangé, ou étalée sans effet Kerr
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.8},
+    scale only axis, xlabel={$T/T_0$ [--]}, ylabel={$P/P_0$ [--]}, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    width=6.15cm, height=3.80cm, xmin=-10, xmax=10, ymin=0, ymax=1.4, xtick distance=5, ytick distance=0.2, minor x tick num=4, minor y tick num=4, legend style={font=\footnotesize}, legend columns=1, legend pos=north east, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}]
+    \addplot[dzUn, line width=1.2pt] coordinates {(-10,0.0000) (-4.8438,0.0002) (-3.5547,0.0033) (-3.0469,0.0090) (-2.6953,0.0181) (-2.3828,0.0335) (-2.1484,0.0530) (-1.9141,0.0833) (-1.6797,0.1298) (-1.4844,0.1859) (-1.2891,0.2623) (-0.97656,0.4351) (-0.3125,0.9084) (-0.15625,0.9760) (-0.078125,0.9939) (0,1.0000) (0.078125,0.9939) (0.15625,0.9760) (0.3125,0.9084) (0.97656,0.4351) (1.2891,0.2623) (1.4844,0.1859) (1.6797,0.1298) (1.9141,0.0833) (2.1484,0.0530) (2.3828,0.0335) (2.6953,0.0181) (3.0469,0.0090) (3.5547,0.0033) (4.8438,0.0002) (10,0.0000)}; \addlegendentry{soliton}
+    \addplot[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt] coordinates {(-10,0.0006) (-7.8906,0.0032) (-6.6016,0.0085) (-5.7422,0.0185) (-5.0391,0.0356) (-4.4141,0.0609) (-3.75,0.0994) (-3.1641,0.1420) (-1.875,0.2453) (-1.25,0.2871) (-0.9375,0.3031) (-0.625,0.3150) (-0.3125,0.3223) (0,0.3248) (0.3125,0.3223) (0.625,0.3150) (0.9375,0.3031) (1.25,0.2871) (1.875,0.2453) (3.1641,0.1420) (3.75,0.0994) (4.4141,0.0609) (5.0391,0.0356) (5.7422,0.0185) (6.6016,0.0085) (7.8906,0.0032) (10,0.0006)}; \addlegendentry{sans Kerr}
+  \end{axis}
+\end{tikzpicture}

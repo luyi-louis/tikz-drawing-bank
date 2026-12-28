@@ -1,0 +1,16 @@
+% Théorème de Rolle : f(a) = f(b), tangente horizontale en c
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  % f(x) = L(x) + k (x-a)(x-b)(x-m), L : corde ; f'(c) = pente de la corde : 3 c^2 - 2 (a+b+m) c + ab + m(a+b) = 0
+
+  \pgfmathsetmacro{\a}{0.6}\pgfmathsetmacro{\b}{4}\pgfmathsetmacro{\m}{-1.25}\pgfmathsetmacro{\k}{-0.14}\pgfmathsetmacro{\h}{0.8}
+  \pgfmathsetmacro{\c}{((\a+\b+\m)+sqrt((\a+\b+\m)^2-3*(\a*\b+\m*(\a+\b))))/3}
+  \pgfmathdeclarefunction*{frolle}{1}{\pgfmathparse{\h+\k*(#1-\a)*(#1-\b)*(#1-\m)}}
+  \pgfmathsetmacro{\fc}{frolle(\c)}
+  \draw[axe] (-0.3,0) -- (4.6,0) node[below] {$x$}; \draw[axe] (0,-0.3) -- (0,3.4) node[left] {$y$};
+  \draw[aide] (0,\h) -- (\b,\h) (\a,0) -- (\a,\h) (\b,0) -- (\b,\h) (\c,0) -- (\c,\fc);
+  \draw[rayon] plot[domain=\a:\b, samples=60] (\x,{frolle(\x)}); \draw[rayon trois] (\c-1,\fc) -- (\c+1,\fc);
+  \foreach \p in {(\a,\h),(\b,\h),(\c,\fc)} {\node[point] at \p {};}
+  \node[below] at (\a,0) {$a$}; \node[below] at (\b,0) {$b$}; \node[below] at (\c,0) {$c$}; \node[left] at (0,\h) {$f(a)$};
+\end{tikzpicture}

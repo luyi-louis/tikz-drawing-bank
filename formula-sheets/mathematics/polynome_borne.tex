@@ -1,0 +1,8 @@
+% Racines de X^5 + X^4 - X^3 + 1,5 X^2 + X - 2 : toutes dans le disque de Cauchy, rayon 1 + 2 = 3
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \fill[dzUn!8] (0,0) circle (2.160); \draw[trait, dzUn] (0,0) circle (2.160); \draw[axe] (-2.45,0) -- (2.6,0) node[below, xshift=-1mm] {$\operatorname{Re}z$}; \draw[axe] (0,-2.4) -- (0,2.55) node[left] {$\operatorname{Im}z$};
+  \draw[vecteur, thick] (0,0) -- (125:2.160) node[pos=0.72, right, inner sep=3pt] {$3$};
+  \foreach \p in {(-1.1987,0.0000),(-0.8106,0.0000),(0.3557,0.7502),(0.3557,-0.7502),(0.5779,0.0000)} {\fill[dzDeux] \p circle (2pt);}
+\end{tikzpicture}

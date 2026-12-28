@@ -1,0 +1,9 @@
+% Torsion d'un cylindre : une génératrice devient une hélice, la section tourne de theta ; contrainte proportionnelle au rayon
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiere] (0,0.75) arc[start angle=90, end angle=270, x radius=0.28, y radius=0.75] -- (3.0,-0.75) arc[start angle=-90, end angle=90, x radius=0.28, y radius=0.75] -- cycle; \draw[trait, fill=dzMatiereDeux!60] (3.0,0) ellipse (0.28 and 0.75); \Hachures{(-0.28,1.0)}{(-0.28,-1.0)} \draw[trait] (-0.28,1.0) -- (-0.28,-1.0);
+  \draw[aide] (-0.24,0.3) -- (2.76,0.3); \draw[rayon] (-0.24,0.3) .. controls (0.9,0.2) and (1.9,-0.05) .. (2.78,-0.42); \draw[thin] (3.0,0) -- (2.76,0.3) (3.0,0) -- (2.78,-0.42); \node[dzUn, below] at (1.2,0.07) {$\gamma$}; \node[left, inner sep=2pt] at (2.72,-0.02) {$\theta$}; \draw[vecteur, dzTrois] (3.5,-0.6) arc[start angle=-60, end angle=60, x radius=0.32, y radius=0.7] node[above, inner sep=3pt] {$M_t$}; \draw[cote] (-0.28,-1.15) -- (3.0,-1.15) node[midway, below=-1pt] {$L$};
+  \begin{scope}[xshift=1.5cm, yshift=-2.9cm] \draw[trait, fill=dzMatiere] (0,0) circle (1.05); \draw[thin] (-1.05,0) -- (1.05,0); \foreach \r in {0.35,0.7,1.05} { \draw[thick, dzTrois, ->] (\r,0) -- (\r,0.8*\r); \draw[thick, dzTrois, ->] (-\r,0) -- (-\r,-0.8*\r); } \draw[aide] (-1.25,-1.0) -- (1.25,1.0); \node[right, dzTrois] at (1.2,0.55) {$\tau_{max}$}; \draw[thin, <->] (0,0) -- (0,-1.05) node[midway, right, inner sep=2pt] {$R$}; \end{scope}
+\end{tikzpicture}

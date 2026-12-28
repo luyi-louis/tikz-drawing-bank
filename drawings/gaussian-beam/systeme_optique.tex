@@ -1,0 +1,9 @@
+% Système optique : cascade de n sous-systèmes élémentaires S1 à Sn, du point A au point A'n ; rayons Ro à l'entrée, Rn à la sortie
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, S/.style={draw, densely dotted, thick, rounded corners=6pt, minimum width=1.3cm, minimum height=1.3cm}]
+    \node[S] (a) at (0,0) {$S_1$};\node[S] (b) at (2.1,0) {$S_2$};\node (p) at (4.1,0) {$\cdots$};\node[S] (n) at (6.3,0) {$S_n$};
+    \draw[rayon, ->] (-1.7,0) node[left, black] {$A$} -- node[above] {$R_o$} (a);
+    \draw[rayon, ->] (a) -- node[above] {$R_1$} (b);\draw[rayon, ->] (b) -- node[above] {$R_2$} (p);
+    \draw[rayon, ->] (p) -- node[above] {$R_{n-1}$} (n);\draw[rayon, ->] (n) -- node[above] {$R_n$} ++(1.7,0) node[right, black] {$A'_n$};
+\end{tikzpicture}

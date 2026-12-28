@@ -1,0 +1,14 @@
+% Filtres de Bessel d'ordre 1 à 3 : gain, polynômes 1 + s, 3 + 3s + s^2, 15 + 15s + 6s^2 + s^3
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}    \begin{semilogxaxis}[graphetechnique,
+        xlabel={Pulsation réduite $\tilde{x}$ [--]}, xmin=0.1, xmax=10, ymin=-40, ymax=10, ytick={-40,-30,...,10}, minor y tick num=4,
+        ylabel={Gain $G_{dB}$ [dB]}, legend pos=south west]
+    \addplot[courbea, domain=0.1:10, samples=300] {-10*log10(1+x^2)};
+    \addlegendentry{ordre $n=1$}
+    \addplot[courbeb, domain=0.1:10, samples=300] {20*log10(3)-10*log10(9+3*x^2+x^4)};
+    \addlegendentry{ordre $n=2$}
+    \addplot[courbec, domain=0.1:10, samples=300] {20*log10(15)-10*log10(225+45*x^2+6*x^4+x^6)};
+    \addlegendentry{ordre $n=3$}
+    \end{semilogxaxis}
+\end{tikzpicture}

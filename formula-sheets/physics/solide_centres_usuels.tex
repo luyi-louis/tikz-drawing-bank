@@ -1,0 +1,9 @@
+% Centre d'inertie du triangle, du demi-disque, de la demi-boule et du cône
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\begin{scope}\draw[trait, fill=dzMatiere] (-1,0) -- (1.1,0) -- (0.35,1.65) -- cycle; \draw[aide] (0.05,0) -- (0.35,1.65) (-1,0) -- (0.725,0.825); \fill (0.15,0.55) circle (1.8pt); \node[left, inner sep=4pt] at (0.15,0.62) {$G$}; \draw[aide] (0.15,0.55) -- (1.35,0.55); \Cote[right]{(1.25,0)}{(1.25,0.55)}{$h/3$}\end{scope}
+  \begin{scope}[xshift=3.35cm]\pgfmathsetmacro{\R}{1.05}\pgfmathsetmacro{\g}{4*\R/3/pi}\draw[trait, fill=dzMatiere] (\R,0) arc[start angle=0, end angle=180, radius=\R] -- cycle; \draw[aide] (0,0) -- (0,\R); \fill (0,\g) circle (1.8pt); \node[left, inner sep=4pt] at (0,\g) {$G$}; \draw[aide] (0,\g) -- (1.35,\g); \Cote[right]{(1.25,0)}{(1.25,\g)}{$4R/3\pi$}\end{scope}
+  \begin{scope}[yshift=-2.2cm]\pgfmathsetmacro{\R}{1.05}\pgfmathsetmacro{\g}{3*\R/8}\draw[trait, fill=dzMatiere] (\R,0) arc[start angle=0, end angle=180, radius=\R] arc[start angle=180, end angle=360, x radius=\R, y radius=0.25]; \draw[aide] (-\R,0) arc[start angle=180, end angle=0, x radius=\R, y radius=0.25]; \draw[aide] (0,0) -- (0,\R); \fill (0,\g) circle (1.8pt); \node[left, inner sep=4pt] at (0,\g+0.1) {$G$}; \draw[aide] (0,\g) -- (1.35,\g); \Cote[right]{(1.25,0)}{(1.25,\g)}{$3R/8$}\end{scope}
+  \begin{scope}[xshift=3.35cm, yshift=-2.2cm]\draw[trait, fill=dzMatiere] (-0.85,0) -- (0,1.6) -- (0.85,0) arc[start angle=0, end angle=-180, x radius=0.85, y radius=0.2]; \draw[aide] (-0.85,0) arc[start angle=180, end angle=0, x radius=0.85, y radius=0.2]; \draw[aide] (0,0) -- (0,1.6); \fill (0,0.4) circle (1.8pt); \node[left, inner sep=3pt] at (0,0.5) {$G$}; \draw[aide] (0,0.4) -- (1.35,0.4); \Cote[right]{(1.25,0)}{(1.25,0.4)}{$h/4$}\end{scope}
+\end{tikzpicture}

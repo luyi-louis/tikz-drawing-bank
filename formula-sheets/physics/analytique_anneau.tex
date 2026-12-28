@@ -1,0 +1,9 @@
+% Bille sur un cerceau vertical qui tourne autour de son diamètre vertical
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\R}{1.8}\pgfmathsetmacro{\t}{52}\pgfmathsetmacro{\p}{0.55}
+  \draw[axe optique] (0,-2.2) -- (0,2.55); \draw[trait] (0,0) circle (\R); \draw[->, thick, dzTrois] (-0.42,2.3) arc[start angle=200, end angle=340, x radius=0.45, y radius=0.16] node[right, inner sep=3pt] {$\omega$}; \draw[aide] (0,0) -- (150:\R) node[midway, above right, inner sep=1pt] {$R$}; \coordinate (M) at (-90+\t:\R);
+  \draw[aide] (0,0) -- (M); \draw[aide] (M) -- (0,{\R*sin(-90+\t)}) node[left, inner sep=3pt] {$H$}; \draw[->, thick] (0,-0.6) arc[start angle=-90, end angle=-90+\t, radius=0.6]; \node at (-90+0.48*\t:0.86) {$\theta$};
+  \draw[vecteur, dzUn] (M) -- ++(0,-\p) node[below, inner sep=3pt] {$m\,\vv g$}; \draw[vecteur, dzTrois] (M) -- ++({\p*tan(\t)},0) node[right, inner sep=3pt] {$m\,\omega^2\,\vv{HM}$}; \draw[vecteur, dzDeux] (M) -- ++(90+\t:{\p/cos(\t)}) node[above right, inner sep=2pt] {$\vv N$}; \fill (M) circle (2.8pt); \fill (0,0) circle (1.3pt);
+\end{tikzpicture}

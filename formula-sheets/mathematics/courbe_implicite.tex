@@ -1,0 +1,8 @@
+% Points singuliers de f(x,y) = 0 : noeud, rebroussement, point isolé
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[shift={(0,0)}, x=1.15cm, y=1cm] \draw[axe] (-1.4,0) -- (1.95,0); \draw[axe] (0,-1.5) -- (0,1.6); \draw[rayon] plot[domain=-1.45:1.45, samples=100, variable=\t] ({\t*\t-1},{\t*(\t*\t-1)}); \draw[aide] (-0.8,-0.8) -- (0.8,0.8) (-0.8,0.8) -- (0.8,-0.8); \node[point, dzTrois] at (0,0) {}; \node[align=center] at (0.25,-2.35) {nœud, $\det H_f<0$\\$y^2=x^2(x+1)$}; \end{scope}
+  \begin{scope}[shift={(4.3,0)}, x=1.15cm, y=1cm] \draw[axe] (-1.4,0) -- (1.95,0); \draw[axe] (0,-1.5) -- (0,1.6); \draw[rayon] plot[domain=-1.1:1.1, samples=80, variable=\t] ({\t*\t},{\t^3}); \draw[aide] (-0.9,0) -- (1.3,0); \node[point, dzTrois] at (0,0) {}; \node[align=center] at (0.25,-2.35) {rebroussement, $\det H_f=0$\\$y^2=x^3$}; \end{scope}
+  \begin{scope}[shift={(8.6,0)}, x=1.15cm, y=1cm] \draw[axe] (-1.4,0) -- (1.95,0); \draw[axe] (0,-1.5) -- (0,1.6); \draw[rayon] plot[domain=-0.86:0.86, samples=80, variable=\t] ({\t*\t+1},{\t*(\t*\t+1)}); \node[point, dzTrois] at (0,0) {}; \node[align=center] at (0.25,-2.35) {point isolé, $\det H_f>0$\\$y^2=x^2(x-1)$}; \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+% Énergie de première ionisation des atomes neutres, Z = 1 à 40, valeurs NIST ASD
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \begin{axis}[graphetechnique, scale only axis, width=13.6cm, height=8.4cm, xmin=0, xmax=42, ymin=0, ymax=28, xtick={0,5,...,40}, ytick={0,5,...,25}, minor x tick num=4, minor y tick num=4,
+        xlabel={Numéro atomique $Z$ [–]}, ylabel={Énergie d'ionisation $V_i$ [eV]}]
+        \addplot[black, line width=1.2pt, mark=*, mark size=1.5pt] coordinates {
+            (1,13.598) (2,24.587) (3,5.392) (4,9.323) (5,8.298) (6,11.260) (7,14.534) (8,13.618) (9,17.423) (10,21.565) (11,5.139) (12,7.646) (13,5.986) (14,8.152) (15,10.487) (16,10.360) (17,12.968) (18,15.760) (19,4.341) (20,6.113) (21,6.561) (22,6.828) (23,6.746) (24,6.767) (25,7.434) (26,7.902) (27,7.881) (28,7.640) (29,7.726) (30,9.394) (31,5.999) (32,7.899) (33,9.789) (34,9.752) (35,11.814) (36,14.000) (37,4.177) (38,5.695) (39,6.217) (40,6.634)};
+        \foreach \x/\y/\e/\a in {1/13.598/H/north, 2/24.587/He/south, 3/5.392/Li/north, 4/9.323/Be/south, 5/8.298/B/north, 6/11.260/C/north west, 7/14.534/N/south, 8/13.618/O/north west, 9/17.423/F/south east, 10/21.565/Ne/south, 11/5.139/Na/north, 12/7.646/Mg/south, 13/5.986/Al/north, 14/8.152/Si/north west, 15/10.487/P/south east, 16/10.360/S/north west, 17/12.968/Cl/south east, 18/15.760/Ar/south, 19/4.341/K/north, 20/6.113/Ca/{south, yshift=2.5pt}, 21/6.561/Sc/north, 22/6.828/Ti/south, 23/6.746/V/north, 24/6.767/Cr/south, 25/7.434/Mn/{north, yshift=-4pt}, 26/7.902/Fe/south, 27/7.881/Co/north, 28/7.640/Ni/south, 29/7.726/Cu/north west, 30/9.394/Zn/south, 31/5.999/Ga/north, 32/7.899/Ge/north west, 33/9.789/As/south east, 34/9.752/Se/north west, 35/11.814/Br/south east, 36/14.000/Kr/south, 37/4.177/Rb/north, 38/5.695/Sr/north west, 39/6.217/Y/south east, 40/6.634/Zr/south} \edef\marque{\noexpand\node[inner sep=2.6pt, font=\noexpand\small, anchor=\a] at (axis cs:\x,\y) {\e};}\marque
+        \node[anchor=north east, draw=black!18, fill=white, inner sep=4pt, font=\small] at (axis cs:41.5,27.4) {atomes neutres, valeurs du NIST};
+    \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,66 @@
+% Effet chélate : trois éthylènediamines remplacent six ammoniacs, le nombre d'espèces augmente
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thick, black] (0.000,0.200) -- (0.000,0.750);
+  \draw[thick, black] (0.000,-0.200) -- (0.000,-0.750);
+  \fill[black] (-0.186,-0.075) -- (-0.633,-0.334) -- (-0.689,-0.195) -- cycle;
+  \fill[black] (0.186,-0.075) -- (0.689,-0.195) -- (0.633,-0.334) -- cycle;
+  \draw[thick, black] (-0.274,0.084) -- (-0.257,0.128);
+  \draw[thick, black] (-0.358,0.105) -- (-0.332,0.171);
+  \draw[thick, black] (-0.441,0.126) -- (-0.406,0.213);
+  \draw[thick, black] (-0.525,0.147) -- (-0.481,0.256);
+  \draw[thick, black] (-0.608,0.167) -- (-0.556,0.298);
+  \draw[thick, black] (-0.692,0.188) -- (-0.631,0.341);
+  \draw[thick, black] (0.257,0.128) -- (0.274,0.084);
+  \draw[thick, black] (0.332,0.171) -- (0.358,0.105);
+  \draw[thick, black] (0.406,0.213) -- (0.441,0.126);
+  \draw[thick, black] (0.481,0.256) -- (0.525,0.147);
+  \draw[thick, black] (0.556,0.298) -- (0.608,0.167);
+  \draw[thick, black] (0.631,0.341) -- (0.692,0.188);
+  \node[inner sep=0pt, text=black] at (0.000,0.000) {$\mathrm{Ni}$};
+  \node[inner sep=0pt, text=black] at (0.000,0.950) {$\mathrm{NH_3}$};
+  \node[inner sep=0pt, text=black] at (0.000,-0.950) {$\mathrm{NH_3}$};
+  \node[inner sep=0pt, text=black] at (-0.953,-0.323) {$\mathrm{H_3N}$};
+  \node[inner sep=0pt, text=black] at (0.953,-0.323) {$\mathrm{NH_3}$};
+  \node[inner sep=0pt, text=black] at (-0.953,0.323) {$\mathrm{H_3N}$};
+  \node[inner sep=0pt, text=black] at (0.953,0.323) {$\mathrm{NH_3}$};
+  \node[inner sep=0pt] at (1.750,0.000) {$+\ 3$};
+  \draw[thick, black] (2.517,-0.469) -- (2.350,-0.280);
+  \draw[thick, black] (2.350,-0.280) -- (2.350,0.280);
+  \draw[thick, black] (2.350,0.280) -- (2.517,0.469);
+  \node[inner sep=0pt, text=black] at (2.795,-0.620) {$\mathrm{NH_2}$};
+  \node[inner sep=0pt, text=black] at (2.795,0.620) {$\mathrm{NH_2}$};
+  \draw[thick, -{Stealth[harpoon]}] (3.350,0.045) -- (4.250,0.045);
+  \draw[thick, -{Stealth[harpoon]}] (4.250,-0.045) -- (3.350,-0.045);
+  \draw[thick, black] (5.600,0.200) -- (5.600,0.750);
+  \draw[thick, black] (5.600,-0.200) -- (5.600,-0.750);
+  \fill[black] (5.414,-0.075) -- (4.962,-0.336) -- (4.906,-0.197) -- cycle;
+  \fill[black] (5.786,-0.075) -- (6.294,-0.197) -- (6.238,-0.336) -- cycle;
+  \draw[thick, black] (5.325,0.085) -- (5.342,0.129);
+  \draw[thick, black] (5.241,0.106) -- (5.267,0.171);
+  \draw[thick, black] (5.156,0.127) -- (5.191,0.214);
+  \draw[thick, black] (5.072,0.148) -- (5.116,0.257);
+  \draw[thick, black] (4.988,0.169) -- (5.040,0.300);
+  \draw[thick, black] (4.903,0.190) -- (4.964,0.343);
+  \draw[thick, black] (5.858,0.129) -- (5.875,0.085);
+  \draw[thick, black] (5.933,0.171) -- (5.959,0.106);
+  \draw[thick, black] (6.009,0.214) -- (6.044,0.127);
+  \draw[thick, black] (6.084,0.257) -- (6.128,0.148);
+  \draw[thick, black] (6.160,0.300) -- (6.212,0.169);
+  \draw[thick, black] (6.236,0.343) -- (6.297,0.190);
+  \node[inner sep=0pt, text=black] at (5.600,0.000) {$\mathrm{Ni}$};
+  \node[inner sep=0pt, text=black] at (5.600,0.950) {$\mathrm{N}$};
+  \node[inner sep=0pt, text=black] at (5.600,-0.950) {$\mathrm{N}$};
+  \node[inner sep=0pt, text=black] at (4.792,-0.323) {$\mathrm{N}$};
+  \node[inner sep=0pt, text=black] at (6.407,-0.323) {$\mathrm{N}$};
+  \node[inner sep=0pt, text=black] at (4.792,0.323) {$\mathrm{N}$};
+  \node[inner sep=0pt, text=black] at (6.407,0.323) {$\mathrm{N}$};
+  \draw[very thick, dzTrois] (5.770,0.970) -- (6.220,0.900) -- (6.728,0.297) -- (6.487,-0.153);
+  \draw[very thick, dzTrois] (5.430,-0.970) -- (4.980,-0.900) -- (4.472,-0.943) -- (4.712,-0.493);
+  \draw[very thick, dzTrois!55] (4.742,0.493) -- (4.992,0.873) -- (5.907,0.743) -- (6.287,0.473);
+  \node[inner sep=0pt] at (7.550,0.000) {$+\ 6\,\mathrm{NH_3}$};
+  \node[inner sep=0pt] at (1.200,-1.600) {\footnotesize $4$ espèces};
+  \node[inner sep=0pt] at (6.400,-1.600) {\footnotesize $7$ espèces};
+\end{tikzpicture}

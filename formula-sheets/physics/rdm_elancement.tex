@@ -1,0 +1,17 @@
+% Contrainte critique d'une barre comprimée en acier S235 selon son élancement : Euler, limite élastique, Rankine
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma, /pgf/number format/1000 sep={\,},
+    legend style={font=\footnotesize, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.8},
+    trig format plots=rad, scale only axis, xlabel style={yshift=1mm}, ylabel style={yshift=-1mm},
+    width=5.82cm, height=3.60cm, xmin=0, xmax=220, ymin=0, ymax=400, xtick={0,50,...,200}, ytick={0,100,...,400}, minor x tick num=4, minor y tick num=4, xlabel={Élancement $\lambda=L_f/i$ [--]}, ylabel={$\sigma_c$ [MPa]}, legend pos=north east]
+    \addplot[dzUn, line width=1.3pt] coordinates {(70.85,412.9) (73.56,383) (76.27,356.3) (78.98,332.2) (81.69,310.5) (84.41,290.9) (87.12,273.1) (89.83,256.8) (92.54,242) (95.25,228.4) (97.97,216) (100.7,204.5) (103.4,193.9) (106.1,184.1) (108.8,175) (111.5,166.6) (114.2,158.8) (116.9,151.5) (119.7,144.7) (122.4,138.4) (125.1,132.5) (127.8,126.9) (130.5,121.7) (133.2,116.8) (135.9,112.2) (138.6,107.8) (141.4,103.7) (144.1,99.86) (146.8,96.2) (149.5,92.74) (152.2,89.47) (154.9,86.36) (157.6,83.42) (160.3,80.62) (163.1,77.96) (165.8,75.43) (168.5,73.02) (171.2,70.73) (173.9,68.54) (176.6,66.45) (179.3,64.45) (182,62.55) (184.7,60.73) (187.5,58.98) (190.2,57.31) (192.9,55.71) (195.6,54.18) (198.3,52.7) (201,51.29) (203.7,49.94) (206.4,48.63) (209.2,47.38) (211.9,46.17) (214.6,45.01) (217.3,43.9) (220,42.82)}; \addlegendentry{Euler}
+    \addplot[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt] coordinates {(0,235) (220,235)}; \addlegendentry{$R_e$}
+    \addplot[dzTrois, dash pattern=on 2pt off 3pt, line width=1.3pt] coordinates {(0,235) (3.729,234.6) (7.458,233.5) (11.19,231.7) (14.92,229.2) (18.64,226.1) (22.37,222.4) (26.1,218.1) (29.83,213.5) (33.56,208.4) (37.29,203) (41.02,197.4) (44.75,191.5) (48.47,185.6) (52.2,179.5) (55.93,173.5) (59.66,167.4) (63.39,161.4) (67.12,155.5) (70.85,149.8) (74.58,144.1) (78.31,138.6) (82.03,133.3) (85.76,128.1) (89.49,123.2) (93.22,118.4) (96.95,113.8) (100.7,109.3) (104.4,105.1) (108.1,101) (111.9,97.15) (115.6,93.44) (119.3,89.89) (123.1,86.5) (126.8,83.26) (130.5,80.17) (134.2,77.22) (138,74.41) (141.7,71.72) (145.4,69.16) (149.2,66.72) (152.9,64.38) (156.6,62.15) (160.3,60.03) (164.1,57.99) (167.8,56.05) (171.5,54.2) (175.3,52.43) (179,50.73) (182.7,49.11) (186.4,47.56) (190.2,46.07) (193.9,44.65) (197.6,43.29) (201.4,41.99) (205.1,40.74) (208.8,39.54) (212.5,38.39) (216.3,37.28) (220,36.22)}; \addlegendentry{Rankine}
+    \draw[thin, dashed] (axis cs:93.9,235) -- (axis cs:93.9,0) node[pos=0.88, right, inner sep=2pt, font=\footnotesize, fill=white] {$94$};
+  \end{axis}
+\end{tikzpicture}

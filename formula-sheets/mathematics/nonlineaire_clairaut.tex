@@ -1,0 +1,22 @@
+% Clairaut, y = x y' - y'^2 : droites y = Cx - C^2 et leur enveloppe y = x^2/4, solution singulière
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.8},
+    scale only axis, xlabel={$x$ [--]}, ylabel={$y$ [--]}, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    width=6.96cm, height=4.30cm, xmin=-4, xmax=4, ymin=-3, ymax=5, xtick distance=2, ytick distance=2, minor x tick num=3, minor y tick num=3]
+    \addplot[dzUn, line width=0.7pt] coordinates {(-4,4) (4,-12)};
+    \addplot[dzUn, line width=0.7pt] coordinates {(-4,3.75) (4,-8.25)};
+    \addplot[dzUn, line width=0.7pt] coordinates {(-4,3) (4,-5)};
+    \addplot[dzUn, line width=0.7pt] coordinates {(-4,1.75) (4,-2.25)};
+    \addplot[dzUn, line width=0.7pt] coordinates {(-4,-0) (4,0)};
+    \addplot[dzUn, line width=0.7pt] coordinates {(-4,-2.25) (4,1.75)};
+    \addplot[dzUn, line width=0.7pt] coordinates {(-4,-5) (4,3)};
+    \addplot[dzUn, line width=0.7pt] coordinates {(-4,-8.25) (4,3.75)};
+    \addplot[dzUn, line width=0.7pt] coordinates {(-4,-12) (4,4)};
+    \addplot[dzDeux, line width=1.6pt, domain=-4:4, samples=49] {x*x/4};
+  \end{axis}
+\end{tikzpicture}

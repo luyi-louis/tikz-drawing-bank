@@ -1,0 +1,8 @@
+% Diagramme de Kapp du secondaire, charge inductive ; triangle des chutes très agrandi
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[vecteur, dzUn] (0,0) -- (4.200,0.000) node[pos=0.62, below, inner sep=3pt] {$\underline{U_2}$}; \draw[vecteur, line width=1.2pt] (4.200,0.000) -- (4.920,-0.540); \node at (3.68,-0.45) {$R_s\underline{I_2}$}; \draw[vecteur, line width=1.2pt] (4.920,-0.540) -- (5.670,0.460); \node[right] at (5.670,-0.2) {$\mathrm{j}X_s\underline{I_2}$}; \draw[vecteur, dzTrois] (0,0) -- (5.670,0.460) node[pos=0.55, above, inner sep=4pt] {$\underline{U_{20}}$};
+  \draw[vecteur, dzDeux] (0,0) -- (-36.87:1.9) node[below, inner sep=2pt] {$\underline{I_2}$}; \draw[fin, ->] (-36.87:1.1) arc[start angle=-36.87, end angle=0, radius=1.1]; \node at (-18.435:1.35) {$\varphi_2$}; \draw[aide] (5.670,0.460) -- (5.670,-1.15) (4.2,0) -- (4.2,-1.15) (4.2,0) -- (5.670,0); \draw[cote] (4.2,-1.1) -- (5.670,-1.1) node[midway, below] {$\Delta U_2$};
+\end{tikzpicture}

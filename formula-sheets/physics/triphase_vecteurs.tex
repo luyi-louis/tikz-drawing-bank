@@ -1,0 +1,15 @@
+% Vecteurs de tension d'un onduleur triphasé : six vecteurs actifs, deux nuls, et cercle des tensions sinusoïdales possibles
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiere!50] (0:1.8) \foreach \a in {60,120,...,300} {-- (\a:1.8)} -- cycle; \draw[dzUn, thick, dashed] (0,0) circle ({1.8*cos(30)}); \draw[dzTrois, thick, dash pattern=on 2pt off 2pt] (0,0) circle (1.35);
+  \draw[vecteur, line width=1.2pt] (0,0) -- (0:1.8); \node at (0:2.12) {$100$};
+  \draw[vecteur, line width=1.2pt] (0,0) -- (60:1.8); \node at (60:2.12) {$110$};
+  \draw[vecteur, line width=1.2pt] (0,0) -- (120:1.8); \node at (120:2.12) {$010$};
+  \draw[vecteur, line width=1.2pt] (0,0) -- (180:1.8); \node at (180:2.12) {$011$};
+  \draw[vecteur, line width=1.2pt] (0,0) -- (240:1.8); \node at (240:2.12) {$001$};
+  \draw[vecteur, line width=1.2pt] (0,0) -- (300:1.8); \node at (300:2.12) {$101$};
+  \fill (0,0) circle (0.8mm); \draw[thin] (-0.06,-0.03) -- (-2.3,-0.95) node[left, font=\footnotesize] {$000,\ 111$}; \draw[vecteur, dzUn, line width=1.6pt] (0,0) -- (28:{1.8*cos(30)}) ; \node[dzUn, inner sep=1pt] at (43:0.98) {$\vv v$};
+  \draw[thin] (-52:{1.8*cos(30)}) -- (2.3,-1.5) node[right, font=\footnotesize, dzUn] {$E/\sqrt3$, vectorielle}; \draw[thin] (-68:1.35) -- (2.3,-2) node[right, font=\footnotesize, dzTrois] {$E/2$, sinusoïdale}; \draw[thin] (60:1.6) -- (2.3,1.65) node[right, font=\footnotesize] {$2E/3$};
+\end{tikzpicture}

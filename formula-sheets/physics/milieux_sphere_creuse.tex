@@ -1,0 +1,8 @@
+% Sphère creuse ou tube épais : rayons a et b, pression intérieure p, déplacement radial u
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiere] (0,0) circle (1.7); \draw[trait, fill=white] (0,0) circle (0.8); \foreach \a in {0,45,90,135,180,270,315} { \draw[thin, dzTrois, -{Stealth[length=1.6mm, width=1.2mm]}] (\a:0.42) -- (\a:0.79); } \node[dzTrois] at (0,0) {$p$};
+  \draw[thin, ->] (0,0) ++(112:0.2) -- (112:1.7); \node at (100:1.25) {$b$}; \draw[thin, ->] (0,0) ++(225:0.2) -- (225:0.8); \node at (246:0.58) {$a$}; \fill (25:1.2) circle (1.2pt); \draw[vecteur, dzUn] (25:1.2) -- (25:2.05) node[right, inner sep=2pt] {$\vv u=u(r)\,\vv{u_r}$};
+\end{tikzpicture}

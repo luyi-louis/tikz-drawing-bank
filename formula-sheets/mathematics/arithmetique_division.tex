@@ -1,0 +1,15 @@
+% Division euclidienne par 5 sur la droite des entiers : 17 = 3 x 5 + 2 et -17 = -4 x 5 + 3 ; le reste se compte toujours vers la droite
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[x=0.235cm]
+    \draw[axe] (-1.5,0) -- (22,0); \foreach \n in {0,...,20} {\draw[thin] (\n,0.06) -- (\n,-0.06);} \foreach \n in {0,5,10,15,20} {\draw[trait] (\n,0.12) -- (\n,-0.12) node[below, font=\small] {$\n$};}
+    \foreach \n in {0,5,10} {\draw[thick, dzUn, ->] (\n,0.15) to[bend left=45] (\n+4.85,0.15);}
+    \draw[very thick, dzDeux, ->] (15,0) -- (16.75,0); \fill[dzTrois] (17,0) circle (1.8pt) node[above=2pt] {$17$}; \node at (10,1.1) {$17=3\times5+2$};
+  \end{scope}
+  \begin{scope}[x=0.235cm, shift={(20,-2.35)}]
+    \draw[axe] (-21.5,0) -- (2,0); \foreach \n in {-20,...,0} {\draw[thin] (\n,0.06) -- (\n,-0.06);} \foreach \n in {-20,-15,-10,-5,0} {\draw[trait] (\n,0.12) -- (\n,-0.12) node[below, font=\small] {$\n$};}
+    \foreach \n in {0,-5,-10,-15} {\draw[thick, dzUn, ->] (\n,0.15) to[bend right=45] (\n-4.85,0.15);}
+    \draw[very thick, dzDeux, ->] (-20,0) -- (-17.25,0); \draw[thin, dzTrois] (-17,0) -- (-17,0.55) node[above=-1pt] {$-17$}; \fill[dzTrois] (-17,0) circle (1.8pt); \node at (-7.5,1.1) {$-17=-4\times5+3$};
+  \end{scope}
+\end{tikzpicture}

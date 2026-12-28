@@ -1,0 +1,10 @@
+% Cellule photovoltaïque : jonction PN éclairée, champ interne et séparation des porteurs, contacts
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzDeux!25] (0,0) rectangle (5,1.3); \fill[dzUn!20] (0,1.8) rectangle (5,2.2); \fill[gray!12] (0,1.3) rectangle (5,1.8); \draw[trait] (0,0) rectangle (5,2.2); \draw[fin, dashed] (0,1.3) -- (5,1.3) (0,1.8) -- (5,1.8); \fill[gray!70] (0,-0.18) rectangle (5,0); \foreach \x in {0.35,1.8,3.25,4.4} \fill[gray!70] (\x,2.2) rectangle (\x+0.25,2.38);
+  \node at (0.5,2) {N}; \node at (0.5,0.7) {P}; \foreach \x in {1.15,2.6,3.95} \draw[dzTrois, thick, decorate, decoration={snake, amplitude=0.5mm, segment length=2.2mm, post length=1.5mm}, ->] (\x-0.35,3.4) -- (\x,2.5); \node[dzTrois] at (0.2,3) {$h\nu$};
+  \draw[fin, dzUn, fill=white] (2.3,0.95) circle (0.13) node[font=\tiny, black] {$-$}; \draw[fin, dzDeux, fill=white] (2.75,0.95) circle (0.13) node[font=\tiny, black] {$+$}; \draw[vecteur, dzUn] (2.3,1.1) -- (2.3,2.05); \draw[vecteur, dzDeux] (2.75,0.8) -- (2.75,0.15);
+  \draw[vecteur] (4.25,1.8) -- (4.25,1.3) node[midway, right, inner sep=3pt] {$\vv E$}; \draw[trait] (5,2.29) -- (6.2,2.29) -- (6.2,1.6) (6.2,0.6) -- (6.2,-0.09) -- (5,-0.09); \draw[trait, fill=white] (6.05,0.6) rectangle (6.35,1.6); \node[right] at (6.4,1.1) {$R$}; \draw[fleche courant] (5.2,-0.09) -- (6,-0.09) node[midway, below=1pt] {$I$};
+\end{tikzpicture}

@@ -1,0 +1,15 @@
+% Orientation des champs avant rotation, vue selon les z croissants : E selon y, composante de H selon z
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, baseline={(0,0)}]
+    % regard selon les z croissants : x vers le haut, y vers la droite, z vers le fond
+    % composante selon z de H = k x E, pour E selon +y : -cos i (vers nous), +cos r (vers le fond), -cos t (vers nous)
+    \pgfmathsetmacro\e{1.25}
+    \fill[dzMatiere!60] (-2.3,-3.4) rectangle (2.6,0);
+    \draw[axe] (-2.3,0) -- (2.8,0) node[right] {$y$};
+    \draw[axe] (0,-3.4) -- (0,3.1) node[above] {$x$};
+    \foreach \h/\c/\j in {2.05/dzUn/i, 0.95/dzDeux/r, -1.6/dzTrois/t}
+        {\draw[vecteur, \c] (0,\h) -- (\e,\h) node[right] {$\overrightarrow{E_{\j\perp}}$}; \node[\c, left=5pt] at (0,\h) {$\overrightarrow{H_{\j\perp}}$};}
+    \VersNous[dzUn]{(0,2.05)} \VersFond[dzDeux]{(0,0.95)} \VersNous[dzTrois]{(0,-1.6)}
+    \Milieu{(-1.85,0.4)}{$n_1$} \Milieu{(-1.85,-0.4)}{$n_2$}
+\end{tikzpicture}

@@ -1,0 +1,22 @@
+% Niveaux s et p couplés, énergies linéaires en 1/d ; états occupés à T = 0 K en gris foncé, 4 électrons par atome, densité uniforme dans chaque bande (N états S, 3N états P)
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \fill[white] (0.00,-3.45) rectangle (4.84,5.75); \node[anchor=north] at (2.42,5.7) {métal};
+    \fill[dzMatiere!45] (4.84,-3.45) rectangle (6.20,5.75); \node[anchor=north] at (5.52,5.7) {SC};
+    \fill[dzMatiere!95] (6.20,-3.45) rectangle (8.00,5.75); \node[anchor=north] at (7.10,5.7) {isolant};
+    % états occupés
+    \fill[dzUn!30] (0.00,1.87) -- (0.16,1.83) -- (0.36,1.78) -- (0.57,1.73) -- (0.77,1.67) -- (0.97,1.62) -- (1.18,1.57) -- (1.38,1.51) -- (1.58,1.46) -- (1.79,1.41) -- (1.99,1.36) -- (2.19,1.30) -- (2.40,1.25) -- (2.60,1.20) -- (2.80,1.15) -- (3.01,1.11) -- (3.21,1.09) -- (3.41,1.07) -- (3.62,1.05) -- (3.82,1.03) -- (4.02,1.01) -- (4.23,1.00) -- (4.43,0.98) -- (4.63,0.96) -- (4.84,0.94) -- (8.00,0.32) -- (8.00,-1.25) -- cycle;
+    \fill[dzUn!30] (0.00,0.00) -- (0.16,0.06) -- (0.36,0.14) -- (0.57,0.22) -- (0.77,0.30) -- (0.97,0.38) -- (1.18,0.46) -- (1.38,0.54) -- (1.58,0.62) -- (1.79,0.70) -- (1.99,0.78) -- (2.19,0.86) -- (2.40,0.93) -- (2.60,1.01) -- (2.80,1.09) -- (3.01,1.11) -- (3.21,1.09) -- (3.41,1.07) -- (3.62,1.05) -- (3.82,1.03) -- (4.02,1.01) -- (4.23,1.00) -- (4.43,0.98) -- (4.63,0.96) -- (4.84,0.94) -- cycle;
+    \fill[dzUn!30] (0,0) -- (8.0,-1.548) -- (8.0,-3.120) -- cycle;
+    \draw[thick, dzUn] (0.16,1.83) -- (0.36,1.78) -- (0.57,1.73) -- (0.77,1.67) -- (0.97,1.62) -- (1.18,1.57) -- (1.38,1.51) -- (1.58,1.46) -- (1.79,1.41) -- (1.99,1.36) -- (2.19,1.30) -- (2.40,1.25) -- (2.60,1.20) -- (2.80,1.15) -- (3.01,1.11) -- (3.21,1.09) -- (3.41,1.07) -- (3.62,1.05) -- (3.82,1.03) -- (4.02,1.01) -- (4.23,1.00) -- (4.43,0.98) -- (4.63,0.96) -- (4.84,0.94);
+    \draw[fin, ->, dzUn] (2.4,3.85) node[above] {niveau de remplissage} -- (1.92,1.42);
+    % bords des bandes
+    \foreach \p in {-3.12, -1.548, 1.548, 3.12} {\draw[fin] (0,1.872) -- (8.0,1.872+\p); \draw[fin] (0,0) -- (8.0,\p);}
+    % axes
+    \draw[axe] (0,-3.45) -- (0,6.2) node[left] {$E$}; \draw[axe] (0,-3.45) -- (8.6,-3.45) node[below] {$d^{-1}$};
+    \node[left] at (0,1.872) {$E_P$}; \node[left] at (0,0) {$E_S$}; \node[right] at (0.1,6.1) {$T=0$ K};
+    \draw[cote, thick] (6.4,0.634) -- (6.4,1.238) node[pos=0.5, right] {$E_{\text{gap}}$};
+    \draw[thick, decorate, decoration={brace, amplitude=5pt}] (8.25,4.99) -- (8.25,1.55) node[midway, right=8pt, align=left] {orbitales\\ anti-liantes};
+    \draw[thick, decorate, decoration={brace, amplitude=5pt}] (8.25,0.32) -- (8.25,-3.12) node[midway, right=8pt, align=left] {orbitales\\ liantes};
+\end{tikzpicture}

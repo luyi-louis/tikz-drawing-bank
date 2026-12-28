@@ -1,0 +1,24 @@
+% Marges de gain et de phase de la fonction 1/(s(1+s)^2)
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}
+    \pgfmathsetmacro\wc{0.682328}\pgfmathsetmacro\phic{-90-2*atan(\wc)}   % gain 1 à \wc rad/s ; phase -180 degrés à 1 rad/s
+    \pgfmathsetmacro\Gp{-20*log10(2)}                                     % gain à 1 rad/s, en dB
+    \begin{semilogxaxis}[graphetechnique, name=gain,
+        width=14cm, height=6.4cm, xmin=0.01, xmax=100, ymin=-150, ymax=50, ytick={-150,-100,...,50}, minor y tick num=4,
+        ylabel={Gain [dB]}, xticklabels=\empty]
+    \draw[black, dashed, line width=0.6pt] (axis cs:0.01,0) -- (axis cs:100,0) (axis cs:\wc,50) -- (axis cs:\wc,-150) (axis cs:1,0) -- (axis cs:1,-150);
+    \addplot[black, line width=1.2pt, domain=0.01:100, samples=161] {-20*log10(x)-20*log10(1+x^2)};
+    \draw[dzTrois, line width=2pt] (axis cs:1,0) -- (axis cs:1,\Gp);
+    \node[anchor=south west, font=\small, fill=white, inner sep=2pt, text=dzTrois] at (axis cs:1.15,8) {marge : $6.02$ dB à $1.00$ rad/s};
+    \node[anchor=south west, font=\small, fill=white, inner sep=3pt] at (axis cs:0.014,-138) {$H=\dfrac{1}{s\cdot(1+s)^2}$};
+    \end{semilogxaxis}
+    \begin{semilogxaxis}[graphetechnique, at={(gain.south west)}, anchor=north west, yshift=-5mm,
+        width=14cm, height=6.4cm, xmin=0.01, xmax=100, ymin=-300, ymax=-50, ytick={-300,-250,...,-50}, minor y tick num=4,
+        xlabel={Pulsation $\omega$ [rad/s]}, ylabel={Phase [\textdegree]}]
+    \draw[black, dashed, line width=0.6pt] (axis cs:0.01,-180) -- (axis cs:100,-180) (axis cs:\wc,-50) -- (axis cs:\wc,-180) (axis cs:1,-50) -- (axis cs:1,-180);
+    \addplot[black, line width=1.2pt, domain=0.01:100, samples=161] {-90-2*atan(x)};
+    \draw[dzTrois, line width=2pt] (axis cs:\wc,-180) -- (axis cs:\wc,\phic);
+    \node[anchor=north east, font=\small, fill=white, inner sep=2pt, text=dzTrois] at (axis cs:0.6,-186) {marge : $21.39$\textdegree\ à $0.68$ rad/s};
+    \end{semilogxaxis}
+\end{tikzpicture}

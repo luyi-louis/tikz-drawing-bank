@@ -1,0 +1,27 @@
+% Impulsions gaussiennes, sigma_t = 0,25 t0 et 2 t0, et leurs spectres, sigma_omega = 2/t0 et 0,25/t0 : produit 1/2 dans les deux cas ; flèches : plus ou moins un écart type
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    title style={font=\small, yshift=-1.8mm}, /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\small, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, at={(0cm,0cm)}, width=1.75cm, height=1.7cm, xmin=-6, xmax=6, ymin=0, ymax=1.2, title={courte}, xtick={-5,0,5}, ytick={0,1}, minor x tick num=4, minor y tick num=4, ylabel={$\abs{f}^2$ [--]}, xticklabels={}, ]
+    \addplot[black, thick, domain=-6:6, samples=81] {exp(-x*x/(2*0.0625))};
+    \draw[->, thin] (axis cs:-2.6,0.607) -- (axis cs:-0.25,0.607);
+    \draw[->, thin] (axis cs:2.6,0.607) -- (axis cs:0.25,0.607);
+  \end{axis}
+  \begin{axis}[graphetechnique, at={(2.75cm,0cm)}, width=1.75cm, height=1.7cm, xmin=-6, xmax=6, ymin=0, ymax=1.2, title={large}, xtick={-5,0,5}, ytick={0,1}, yticklabels={}, minor x tick num=4, minor y tick num=4, ylabel={$\abs{\hat f}^2$ [--]}, xticklabels={}, ]
+    \addplot[dzUn, thick, domain=-6:6, samples=81] {exp(-x*x/(2*4))};
+    \draw[<->, thin] (axis cs:-2,0.607) -- (axis cs:2,0.607);
+  \end{axis}
+  \begin{axis}[graphetechnique, at={(0cm,-2.45cm)}, width=1.75cm, height=1.7cm, xmin=-6, xmax=6, ymin=0, ymax=1.2, title={longue}, xtick={-5,0,5}, ytick={0,1}, minor x tick num=4, minor y tick num=4, ylabel={$\abs{f}^2$ [--]}, xlabel={$t/\tau$ [--]}, ]
+    \addplot[black, thick, domain=-6:6, samples=81] {exp(-x*x/(2*4))};
+    \draw[<->, thin] (axis cs:-2,0.607) -- (axis cs:2,0.607);
+  \end{axis}
+  \begin{axis}[graphetechnique, at={(2.75cm,-2.45cm)}, width=1.75cm, height=1.7cm, xmin=-6, xmax=6, ymin=0, ymax=1.2, title={étroit}, xtick={-5,0,5}, ytick={0,1}, yticklabels={}, minor x tick num=4, minor y tick num=4, ylabel={$\abs{\hat f}^2$ [--]}, xlabel={$\omega\tau$ [--]}, ]
+    \addplot[dzUn, thick, domain=-6:6, samples=81] {exp(-x*x/(2*0.0625))};
+    \draw[->, thin] (axis cs:-2.6,0.607) -- (axis cs:-0.25,0.607);
+    \draw[->, thin] (axis cs:2.6,0.607) -- (axis cs:0.25,0.607);
+  \end{axis}
+\end{tikzpicture}

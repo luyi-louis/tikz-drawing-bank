@@ -1,0 +1,9 @@
+% Particule de charge positive entre deux plaques : parabole, puis droite qui semble venir du milieu O
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait, fill=dzMatiereDeux] (0,1.05) rectangle (2.0,1.2); \draw[trait, fill=dzMatiereDeux] (0,-1.2) rectangle (2.0,-1.05); \node[font=\footnotesize] at (0.3,0.9) {$-\ -$}; \node[font=\footnotesize] at (0.3,-0.9) {$+\ +$}; \draw[vecteur, dzUn] (1.55,-0.95) -- (1.55,-0.1) node[pos=0.35, right, inner sep=2pt] {$\vv{E}$};
+  \draw[aide] (-0.9,0) -- (4.4,0); \draw[rayon trois] (-0.9,0) -- (0,0) plot[domain=0:2.0, samples=30] (\x,{0.15*\x^2}) -- (4.4,2.0400); \draw[aide] (1.0,0) -- (2.0,0.6000); \draw[vecteur] (-0.9,0) -- (-0.1,0) node[midway, above] {$\vv{v_0}$};
+  \draw[very thick] (4.4,-1.3) -- (4.4,2.5) node[above] {écran}; \draw[cote] (4.65,0) -- (4.65,2.0400) node[midway, right] {$Y$}; \draw[->, fin] (2.75,0) arc[start angle=0, end angle=30.964, radius=1.75]; \node at (3.0,0.55) {$\alpha$}; \node[point] at (1.0,0) {}; \node[below, inner sep=3pt] at (1.0,0) {$O$};
+  \Cote[below]{(0,-1.5)}{(2.0,-1.5)}{$L$} \Cote[below]{(1.0,-2.1)}{(4.4,-2.1)}{$D$}
+\end{tikzpicture}

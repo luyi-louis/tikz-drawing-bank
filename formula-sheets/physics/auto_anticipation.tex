@@ -1,0 +1,15 @@
+% Anticipation sur la consigne (F) et compensation d'une perturbation mesurée (Fd)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \tikzset{b/.style={draw, thick, fill=gray!15, minimum height=7mm, minimum width=9mm, inner sep=3pt}, s/.style={draw, thick, circle, fill=white, minimum size=4.5mm, inner sep=0pt}, f/.style={thick, ->}, q/.style={font=\footnotesize, inner sep=1pt}}
+  \node[s] (s1) at (0,0) {}; \node[q] at ($(s1)+(145:0.40)$) {$+$}; \node[q] at ($(s1)+(-55:0.40)$) {$-$};
+  \node[s] (s2) at (2.75,0) {}; \node[q] at ($(s2)+(207:0.42)$) {$+$}; \node[q, text=dzUn] at ($(s2)+(128:0.50)$) {$+$}; \node[q, text=dzTrois] at ($(s2)+(52:0.50)$) {$+$};
+  \node[s] (s3) at (5.6,0) {}; \node[q] at ($(s3)+(145:0.40)$) {$+$}; \node[q] at ($(s3)+(35:0.40)$) {$+$};
+
+  \node[b] (c) at (1.3,0) {$C$}; \node[b] (g) at (4.2,0) {$G$}; \node[b, draw=dzUn] (f) at (1.3,1.2) {$F$}; \node[b, draw=dzTrois] (h) at (4.2,1.2) {$F_d$}; \node[b] (i) at (5.6,1.2) {$G_d$};
+  \draw[f] (-1.5,0) node[left] {$E$} -- (s1); \draw[f] (s1) -- (c) node[midway, above] {$\varepsilon$}; \draw[f] (c) -- (s2); \draw[f] (s2) -- (g) node[pos=0.55, above] {$U$}; \draw[f] (g) -- (s3); \draw[f] (s3) -- (7.4,0) node[right] {$S$};
+  \node[point, fill=dzUn] at (-0.85,0) {}; \draw[f, dzUn] (-0.85,0) |- (f); \draw[f, dzUn] (f) -| ($(s2.north)+(-0.09,0)$); \draw[f, dzTrois] (h) -| ($(s2.north)+(0.09,0)$);
+  \draw[f, dzTrois] (5.6,2.3) node[above] {$D$ mesurée} -- (i); \node[point, fill=dzTrois] at (5.6,2.0) {}; \draw[f, dzTrois] (5.6,2.0) -| (h); \draw[f] (i) -- (s3);
+  \node[point] at (6.7,0) {}; \draw[f] (6.7,0) -- (6.7,-0.95) -| (s1);
+\end{tikzpicture}

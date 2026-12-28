@@ -1,0 +1,17 @@
+% Interaction de deux orbitales d'énergies différentes ; B est le plus électronégatif
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (-2.5,-1.5) -- (-2.5,1.6) node[above] {$E$};
+  \draw[niveau] (-2.0,0.55) -- (-1.3,0.55) node[midway, below=1.5mm] {$\alpha_A$}; \draw[niveau] (1.3,-0.55) -- (2.0,-0.55) node[midway, below=1.5mm] {$\alpha_B$};
+  \draw[niveau, dzUn] (-.35,-0.930) -- (.35,-0.930) node[midway, below=1.5mm, black] {$E_+$, liante}; \draw[niveau, dzDeux] (-.35,0.930) -- (.35,0.930) node[midway, above, black] {$E_-$, antiliante};
+  \draw[aide] (-1.3,0.55) -- (-0.35,0.930);
+  \draw[aide] (-1.3,0.55) -- (-0.35,-0.930);
+  \draw[aide] (1.3,-0.55) -- (0.35,0.930);
+  \draw[aide] (1.3,-0.55) -- (0.35,-0.930);
+  \draw[thick, dzTrois, ->] (-1.65,0.380) -- (-1.65,0.760);
+  \draw[thick, dzTrois, ->] (1.65,-0.720) -- (1.65,-0.340);
+  \draw[thick, dzTrois, ->] (-0.08,-1.100) -- (-0.08,-0.720);
+  \draw[thick, dzTrois, ->] (0.08,-0.760) -- (0.08,-1.140);
+\end{tikzpicture}

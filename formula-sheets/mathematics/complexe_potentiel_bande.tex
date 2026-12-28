@@ -1,0 +1,19 @@
+% Bande -a < x < a au potentiel V0, le reste du plan à 0 : équipotentielles V/V0 = 0,1 à 0,9, arcs de cercle passant par ±a ; V est l'angle marqué en z, divisé par pi
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{scope}[scale=0.9]\clip (-2.9,-0.45) rectangle (2.95,3.3);
+    \draw[dzUn, thick] (1,0) arc[start angle=-72.00, end angle=252.00, radius=3.2361];
+    \draw[dzUn, thick] (1,0) arc[start angle=-54.00, end angle=234.00, radius=1.7013];
+    \draw[dzUn, thick] (1,0) arc[start angle=-36.00, end angle=216.00, radius=1.2361];
+    \draw[dzUn, thick] (1,0) arc[start angle=-18.00, end angle=198.00, radius=1.0515];
+    \draw[dzDeux, very thick] ({-1},0) arc[start angle=180.00, end angle=0.00, radius=1.0000];
+    \draw[dzUn, thick] (1,0) arc[start angle=18.00, end angle=162.00, radius=1.0515];
+    \draw[dzUn, thick] (1,0) arc[start angle=36.00, end angle=144.00, radius=1.2361];
+    \draw[dzUn, thick] (1,0) arc[start angle=54.00, end angle=126.00, radius=1.7013];
+    \draw[dzUn, thick] (1,0) arc[start angle=72.00, end angle=108.00, radius=3.2361];
+    \draw[line width=2.2pt] (-2.9,0) -- (-1.04,0) (1.04,0) -- (2.9,0); \draw[line width=2.2pt, dzTrois] (-0.97,0) -- (0.97,0); \node[anchor=north] at (0,-0.02) {$V_0$}; \node[anchor=north] at (2.2,-0.02) {$0$}; \node[anchor=north] at (-2.2,-0.02) {$0$}; \node[anchor=north, inner sep=3pt] at (1,-0.03) {$a$}; \node[anchor=north, inner sep=3pt] at (-1.1,-0.03) {$-a$};
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (0,1) {$0{,}5$}; \node[font=\footnotesize, fill=white, inner sep=1pt] at (0,3.078) {$0{,}2$}; \fill (2,1.45) circle (1.4pt) node[right, inner sep=3pt] {$z$}; \draw[thin] (-1,0) -- (2,1.45) -- (1,0); \draw[thick, dzTrois] (2,1.45) ++(205.8:0.5) arc[start angle=205.8, end angle=235.4, radius=0.5];
+  \end{scope}
+\end{tikzpicture}

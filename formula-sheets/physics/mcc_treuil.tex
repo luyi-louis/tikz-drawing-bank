@@ -1,0 +1,9 @@
+% Treuil : moteur, réducteur, tambour de rayon r, charge de masse m
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiere] (-3.3,-0.45) rectangle (-2.1,0.45) node[midway] {M}; \draw[line width=2.5pt, black!65] (-2.1,0) -- (-1.55,0); \draw[boite] (-1.55,-0.4) rectangle (-0.6,0.4) node[midway] {$k$}; \draw[line width=2.5pt, black!65] (-0.6,0) -- (0,0); \draw[trait, fill=dzMatiere] (0,-0.55) rectangle (1.3,0.55); \foreach \x in {0.12,0.24,...,0.75} \draw[thin] (\x,-0.55) -- (\x+0.06,0.55); \draw[line width=2.5pt, black!65] (1.3,0) -- (1.6,0);
+  \draw[cote] (0.95,0) -- (0.95,0.55) node[midway, right, inner sep=1.5pt] {$r$}; \draw[thick] (0.8,-0.55) -- (0.8,-1.6); \draw[matiere] (0.4,-2.3) rectangle (1.2,-1.6) node[midway] {$m$}; \draw[vecteur, dzTrois] (0.8,-2.3) -- (0.8,-3) node[right, inner sep=2pt] {$m\,\vv g$}; \draw[vecteur, dzUn] (1.5,-2.2) -- (1.5,-1.5) node[right, inner sep=2pt] {$v$};
+  \draw[->, thick] (-1.95,-0.35) arc[start angle=-110, end angle=110, x radius=0.13, y radius=0.37]; \node at (-1.82,0.62) {$\Omega$}; \node[below] at (-2.7,-0.45) {$C_u$}; \node[below, align=center, font=\footnotesize] at (-1.07,-0.42) {réducteur\\rendement $\eta_r$};
+\end{tikzpicture}

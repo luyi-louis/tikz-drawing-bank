@@ -1,0 +1,27 @@
+% Théorème de Gauss : charge ponctuelle au centre d'une sphère fermée, champ radial de même norme en tout point de la surface
+% Copyright 2026 ℓouis ; écrit en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\Ray}{1.85}\pgfmathsetmacro{\lE}{1.25}% rayon de la sphère, longueur commune des champs
+    \pgfmathsetmacro{\phiS}{45}\pgfmathsetmacro{\elS}{22}% élément de surface : direction dans la page, angle vers le lecteur
+    \pgfmathsetmacro{\dS}{11}% demi-ouverture de l'élément vue du centre
+    \draw[trait, fill=dzMatiere, fill opacity=.45] (0,0) circle (\Ray);
+    \draw[aide] (\Ray,0) arc[start angle=0, end angle=180, x radius=\Ray, y radius={.24*\Ray}];
+    \draw[fin, dzAide] (\Ray,0) arc[start angle=0, end angle=-180, x radius=\Ray, y radius={.24*\Ray}];
+    \foreach \t in {0,90,...,270} \draw[vecteur, dzUn] (\t:\Ray) -- (\t:\Ray+\lE);
+    \foreach \t in {135,225,315} \draw[vecteur, dzUn] (\t:\Ray) -- (\t:\Ray+\lE);
+    % rayon, de la charge à la surface
+    \draw[cote] (135:.24) -- (135:\Ray) node[pos=.55, above right=-1pt] {$r$};
+    % élément de surface : quadrilatère sphérique, projeté sur la page
+    \begin{scope}[rotate=\phiS]
+        \pgfmathsetmacro{\xS}{\Ray*cos(\elS)}
+        \draw[aide] (0,0) -- (\xS,0);
+        \draw[trait, fill=dzMatiereDeux] plot[domain=-\dS:\dS, samples=9, variable=\u] ({\Ray*cos(\u)*cos(\elS-\dS)},{\Ray*sin(\u)})
+            -- plot[domain=\dS:-\dS, samples=9, variable=\u] ({\Ray*cos(\u)*cos(\elS+\dS)},{\Ray*sin(\u)}) -- cycle;
+        \draw[vecteur] (.24,0) -- (.95,0) node[pos=.8, above left=-1pt] {$\hat{r}$};
+        \draw[vecteur, dzUn] (\xS,0) -- ({(\Ray+\lE)*cos(\elS)},0) node[above right=-2pt] {$\vec{E}$};
+        \draw[vecteur] (\xS,0) -- (\xS+.62,0) node[pos=.6, below right=1pt] {$\vec{d^2S}$};
+    \end{scope}
+    \node[draw, thick, circle, fill=white, inner sep=0pt, minimum size=4.6mm] at (0,0) {$+$};
+    \node[left=1pt] at (-.23,-.03) {$q$};
+\end{tikzpicture}

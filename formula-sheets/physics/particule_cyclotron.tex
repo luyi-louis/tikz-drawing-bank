@@ -1,0 +1,18 @@
+% Cyclotron : deux dés dans un champ vers le lecteur, demi-cercles de rayon proportionnel à la racine du nombre de passages
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait, fill=dzMatiere] (0.14,-1.6) -- (0.14,1.6) arc[start angle=90, end angle=-90, radius=1.6] -- cycle; \draw[trait, fill=dzMatiere] (-0.14,-1.6) -- (-0.14,1.6) arc[start angle=90, end angle=270, radius=1.6] -- cycle;
+  \draw[rayon trois] (0,0.3300) -- (0.14,0.3300) arc[start angle=90, end angle=-90, radius=0.3300];
+  \draw[rayon trois] (0.14,-0.3300) -- (-0.14,-0.3300) arc[start angle=270, end angle=90, radius=0.4667];
+  \draw[rayon trois] (-0.14,0.6034) -- (0.14,0.6034) arc[start angle=90, end angle=-90, radius=0.5716];
+  \draw[rayon trois] (0.14,-0.5398) -- (-0.14,-0.5398) arc[start angle=270, end angle=90, radius=0.6600];
+  \draw[rayon trois] (-0.14,0.7802) -- (0.14,0.7802) arc[start angle=90, end angle=-90, radius=0.7379];
+  \draw[rayon trois] (0.14,-0.6956) -- (-0.14,-0.6956) arc[start angle=270, end angle=90, radius=0.8083];
+  \draw[rayon trois] (-0.14,0.9211) -- (0.14,0.9211) arc[start angle=90, end angle=-90, radius=0.8731];
+  \draw[rayon trois] (0.14,-0.8251) -- (-0.14,-0.8251) arc[start angle=270, end angle=90, radius=0.9334];
+  \draw[rayon trois] (-0.14,1.0417) -- (0.14,1.0417) arc[start angle=90, end angle=-90, radius=0.9900];
+  \draw[rayon trois] (0.14,-0.9383) -- (-0.14,-0.9383) arc[start angle=270, end angle=90, radius=1.0436];
+  \draw[rayon trois] (-0.14,1.1488) -- (0.14,1.1488) arc[start angle=90, end angle=-90, radius=1.0945];
+  \draw[rayon trois] (0.14,-1.0402) -- (-0.14,-1.0402) arc[start angle=270, end angle=200, radius=1.1432] coordinate (S); \draw[vecteur, dzTrois] (S) -- ++(-0.6669,1.8324); \node[point] at (0,0.33) {}; \VersNous[dzUn]{(1.95,1.35)} \node[dzUn, right, inner sep=5pt] at (1.95,1.35) {$\vv{B}$}; \draw[thick] (-0.49,1.52) -- ++(0,0.55) -- (-0.22,2.07) (0.49,1.52) -- ++(0,0.55) -- (0.22,2.07); \draw[thick, fill=white] (0,2.07) circle (0.22); \node at (0,2.07) {$\sim$}; \node[right] at (0.5,2.1) {$u(t)$};
+\end{tikzpicture}

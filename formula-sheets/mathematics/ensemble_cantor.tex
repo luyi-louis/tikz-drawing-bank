@@ -1,0 +1,36 @@
+% Numérotation de N x N par diagonales : (i, j) reçoit (i+j)(i+j+1)/2 + j
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe] (-0.6,-0.55) -- (4.7,-0.55) node[below] {$i$}; \draw[axe] (-0.6,-0.55) -- (-0.6,4.1) node[left] {$j$};
+  \node[black!60, font=\footnotesize] at (0.00,-0.78) {$0$}; \node[black!60, font=\footnotesize] at (-0.82,0.00) {$0$};
+  \node[black!60, font=\footnotesize] at (0.98,-0.78) {$1$}; \node[black!60, font=\footnotesize] at (-0.82,0.86) {$1$};
+  \node[black!60, font=\footnotesize] at (1.96,-0.78) {$2$}; \node[black!60, font=\footnotesize] at (-0.82,1.72) {$2$};
+  \node[black!60, font=\footnotesize] at (2.94,-0.78) {$3$}; \node[black!60, font=\footnotesize] at (-0.82,2.58) {$3$};
+  \node[black!60, font=\footnotesize] at (3.92,-0.78) {$4$}; \node[black!60, font=\footnotesize] at (-0.82,3.44) {$4$};
+  \node[draw, thin, circle, fill=white, inner sep=0pt, minimum size=5.4mm, font=\footnotesize] (n00) at (0.00,0.00) {$0$};
+  \node[draw, thin, circle, fill=white, inner sep=0pt, minimum size=5.4mm, font=\footnotesize] (n10) at (0.98,0.00) {$1$};
+  \node[draw, thin, circle, fill=white, inner sep=0pt, minimum size=5.4mm, font=\footnotesize] (n01) at (0.00,0.86) {$2$};
+  \node[draw, thin, circle, fill=white, inner sep=0pt, minimum size=5.4mm, font=\footnotesize] (n20) at (1.96,0.00) {$3$};
+  \node[draw, thin, circle, fill=white, inner sep=0pt, minimum size=5.4mm, font=\footnotesize] (n11) at (0.98,0.86) {$4$};
+  \node[draw, thin, circle, fill=white, inner sep=0pt, minimum size=5.4mm, font=\footnotesize] (n02) at (0.00,1.72) {$5$};
+  \node[draw, thin, circle, fill=white, inner sep=0pt, minimum size=5.4mm, font=\footnotesize] (n30) at (2.94,0.00) {$6$};
+  \node[draw, thin, circle, fill=white, inner sep=0pt, minimum size=5.4mm, font=\footnotesize] (n21) at (1.96,0.86) {$7$};
+  \node[draw, thin, circle, fill=white, inner sep=0pt, minimum size=5.4mm, font=\footnotesize] (n12) at (0.98,1.72) {$8$};
+  \node[draw, thin, circle, fill=white, inner sep=0pt, minimum size=5.4mm, font=\footnotesize] (n03) at (0.00,2.58) {$9$};
+  \node[draw, thin, circle, fill=white, inner sep=0pt, minimum size=5.4mm, font=\footnotesize] (n40) at (3.92,0.00) {$10$};
+  \node[draw, thin, circle, fill=white, inner sep=0pt, minimum size=5.4mm, font=\footnotesize] (n31) at (2.94,0.86) {$11$};
+  \node[draw, thin, circle, fill=white, inner sep=0pt, minimum size=5.4mm, font=\footnotesize] (n22) at (1.96,1.72) {$12$};
+  \node[draw, thin, circle, fill=white, inner sep=0pt, minimum size=5.4mm, font=\footnotesize] (n13) at (0.98,2.58) {$13$};
+  \node[draw, thin, circle, fill=white, inner sep=0pt, minimum size=5.4mm, font=\footnotesize] (n04) at (0.00,3.44) {$14$};
+  \draw[trait, dzUn, ->] (n10) -- (n01);
+  \draw[trait, dzUn, ->] (n20) -- (n11);  \draw[trait, dzUn, ->] (n11) -- (n02);
+  \draw[trait, dzUn, ->] (n30) -- (n21);  \draw[trait, dzUn, ->] (n21) -- (n12);  \draw[trait, dzUn, ->] (n12) -- (n03);
+  \draw[trait, dzUn, ->] (n40) -- (n31);  \draw[trait, dzUn, ->] (n31) -- (n22);  \draw[trait, dzUn, ->] (n22) -- (n13);  \draw[trait, dzUn, ->] (n13) -- (n04);
+  \begin{scope}[on background layer]
+    \draw[thin, dashed, dzUn, ->] (n00) -- (n10);
+    \draw[thin, dashed, dzUn, ->] (n01) -- (n20);
+    \draw[thin, dashed, dzUn, ->] (n02) -- (n30);
+    \draw[thin, dashed, dzUn, ->] (n03) -- (n40);
+  \end{scope}
+\end{tikzpicture}

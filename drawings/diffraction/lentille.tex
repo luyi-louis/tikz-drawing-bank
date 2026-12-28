@@ -1,0 +1,24 @@
+% Lentille épaisse biconvexe : rayon réel de A à A', centres et rayons de courbure des deux faces, centre optique O
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, scale=1.05]
+    % S1 en x = 0, S2 en x = e ; rayons Ra et Rb, indice n = 2 ; réfractions exactes en I et J (Snell)
+    \pgfmathsetmacro{\n}{2}\pgfmathsetmacro{\Ra}{5.6}\pgfmathsetmacro{\Rb}{3}\pgfmathsetmacro{\e}{1.7}\pgfmathsetmacro{\h}{1.85}\pgfmathsetmacro{\xA}{-4.6}\pgfmathsetmacro{\a}{13}
+    \pgfmathsetmacro{\t}{(\Ra-(\xA))*cos(\a)-sqrt(\Ra^2-((\Ra-(\xA))*sin(\a))^2)}\pgfmathsetmacro{\xI}{\xA+\t*cos(\a)}\pgfmathsetmacro{\yI}{\t*sin(\a)}
+    \pgfmathsetmacro{\wa}{asin(\yI/\Ra)}\pgfmathsetmacro{\q}{asin(sin(\a+\wa)/\n)-\wa}% direction du rayon dans le verre
+    \pgfmathsetmacro{\ux}{\xI-(\e-\Rb)}\pgfmathsetmacro{\ud}{\ux*cos(\q)+\yI*sin(\q)}\pgfmathsetmacro{\s}{-\ud+sqrt((\ud)^2-(\ux)^2-(\yI)^2+(\Rb)^2)}
+    \pgfmathsetmacro{\xJ}{\xI+\s*cos(\q)}\pgfmathsetmacro{\yJ}{\yI+\s*sin(\q)}\pgfmathsetmacro{\wb}{asin(\yJ/\Rb)}\pgfmathsetmacro{\ap}{asin(\n*sin(\wb-(\q)))-\wb}
+    \coordinate (A) at (\xA,0);\coordinate (I) at (\xI,\yI);\coordinate (J) at (\xJ,\yJ);\coordinate (Ap) at ({\xJ+\yJ/tan(\ap)},0);
+    \coordinate (S1) at (0,0);\coordinate (S2) at (\e,0);\coordinate (C1) at (\Ra,0);\coordinate (C2) at (\e-\Rb,0);\coordinate (O) at ({\e*\Ra/(\Ra+\Rb)},0);% OS1/OS2 = R1/R2
+    \pgfmathsetmacro{\ta}{asin(\h/\Ra)}\pgfmathsetmacro{\tb}{asin(\h/\Rb)}
+    \draw[matiere] ($(C1)+(180-\ta:\Ra)$) arc[start angle=180-\ta, end angle=180+\ta, radius=\Ra] -- ($(C2)+(-\tb:\Rb)$) arc[start angle=-\tb, end angle=\tb, radius=\Rb] -- cycle;
+    \draw[axe optique, ->] (\xA-.7,0) -- (\Ra+.8,0);
+    \draw[aide] ($(O)+(0,\h+.4)$) -- ($(O)-(0,\h+.4)$);
+    \draw[thin, ->] (C1) -- ($(C1)+(194:\Ra)$) node[pos=.4, below] {$R_1$};\draw[thin, ->] (C2) -- ($(C2)+(-26:\Rb)$) node[pos=.3, below] {$R_2$};
+    \draw[rayon, fleche=.5] (A) -- (I);\draw[rayon] (I) -- (J);\draw[rayon, fleche=.55] (J) -- (Ap);
+    \pic[draw, thin, ->, angle radius=20mm] {angle=C1--A--I};\node at ($(A)+(6:23mm)$) {$\alpha$};
+    \pic[draw, thin, <-, angle radius=14mm] {angle=J--Ap--C2};\node at ($(Ap)+(172:17mm)$) {$\alpha'$};
+    \foreach \p in {A,C2,S1,O,S2,Ap,C1} \node[point] at (\p) {};
+    \node[below=2pt] at (A) {$A$};\node[below left] at (C2) {$C_2$};\node[above left] at (S1) {$S_1$};\node[above left] at (O) {$O$};\node[below right] at (S2) {$S_2$};\node[above right] at (Ap) {$A'$};\node[above right] at (C1) {$C_1$};
+    \path (current bounding box.north) -- ++(0,.25);% marge sous un bandeau de tableau
+\end{tikzpicture}

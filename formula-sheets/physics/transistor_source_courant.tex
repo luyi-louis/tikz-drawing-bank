@@ -1,0 +1,10 @@
+% Source de courant à transistor : la base est tenue par une diode Zener ou deux diodes, la résistance d'émetteur fixe le courant
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw (0,3) -- (2.6,3) (0,3) to[R, l_=$R_B$] (0,1.4) to[zD, invert, l_=$V_B$] (0,-0.7) node[ground] {} (2.2,1.4) node[npn] (T) {} (0,1.4) -- (T.B) (T.E) to[R, l=$R_E$] (T.E |- 0,-0.7) node[ground] {} (T.C) to[generic, l_=charge] (T.C |- 0,3); \draw (2.6,3) -- (2.6,3) node[ocirc] {} node[right] {$V_{CC}$};
+  \node[circ] at (0,1.4) {}; \node[circ] at (T.C |- 0,3) {}; \draw[fleche courant] ($(T.C)+(-0.45,0.95)$) -- ++(0,-0.6) node[midway, left] {$I$};
+\end{tikzpicture}

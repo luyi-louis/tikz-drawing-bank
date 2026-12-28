@@ -1,0 +1,33 @@
+% Michelson en lame d'air : images successives de la source S par la séparatrice et par les deux miroirs
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\s}{2.5}\pgfmathsetmacro{\Lun}{2.6}\pgfmathsetmacro{\Ldeux}{1.6}% distance de S à la séparatrice, bras 1 et 2
+    \pgfmathsetmacro{\e}{\Lun-\Ldeux}
+    \coordinate (S) at (-\s,0); \coordinate (S1) at (0,-\s);                    % symétrique de S par la séparatrice, droite y = x
+    \coordinate (S2) at (0,2*\Ldeux+\s);                                        % symétrique de S1 par M2
+    \coordinate (S1p) at (2*\Lun+\s,0); \coordinate (S2p) at (0,2*\Lun+\s);     % symétrique de S par M1, puis par la séparatrice
+    % axes optiques, plan de la séparatrice, éléments
+    \draw[axe optique] (-\s-0.6,0) -- (2*\Lun+\s+0.4,0) (0,-\s-0.4) -- (0,2*\Lun+\s+0.5);
+    \draw[aide] (-2.4,-2.4) -- (5.2,5.2);
+    \Lame{(0,0)}{0.16}{2}{-45} \node[right] at (0.75,0.62) {Sep};
+    \Miroir{(\Lun,-0.95)}{(\Lun,0.95)} \node[above] at (\Lun,0.95) {$M_1$};
+    \Miroir{(0.95,\Ldeux)}{(-0.95,\Ldeux)} \node[above right] at (0.3,\Ldeux+0.25) {$M_2$};
+    % d'une image à la suivante : bras 2, puis bras 1
+    \draw[rayon] (S) -- (S1);
+    \draw[rayon deux] (S1) -- (S2);
+    \draw[rayon trois] (S) -- (S1p) -- (S2p);
+    \node[point, dzUn, inner sep=1.8pt, label={above:$S$}] at (S) {};
+    \node[point, dzDeux, inner sep=1.8pt, label={[dzDeux]right:$S_1=\mathrm{sym}_{\perp,\mathrm{Sep}}\left(S\right)$}] at (S1) {};
+    \node[point, dzDeux, inner sep=1.8pt] at (S2) {}; \node[dzDeux, left] at ($(S2)+(-0.7,0)$) {$S_2=\mathrm{sym}_{\perp,M_2}\left(S_1\right)$};
+    \node[point, dzTrois, inner sep=1.8pt, label={[dzTrois]below:$S_1'=\mathrm{sym}_{\perp,M_1}\left(S\right)$}] at (S1p) {};
+    \node[point, dzTrois, inner sep=1.8pt] at (S2p) {}; \node[dzTrois, left] at ($(S2p)+(-0.7,0)$) {$S_2'=\mathrm{sym}_{\perp,\mathrm{Sep}}\left(S_1'\right)$};
+    % longueurs : L1 = L2 + e, donc S2 S2' = 2 e
+    \draw[aide] (-1.05,\Ldeux) -- (-1.5,\Ldeux);
+    \Cote[left]{(-1.35,0)}{(-1.35,\Ldeux)}{$L_2$}
+    \draw[aide] (\Lun,-0.95) -- (\Lun,-1.8) (\Ldeux,-1.55) -- (\Ldeux,-1.8);
+    \Cote[above]{(0,-1.15)}{(\Lun,-1.15)}{$L_1$}
+    \Cote[below]{(0,-1.7)}{(\Ldeux,-1.7)}{$L_2$} \Cote[below]{(\Ldeux,-1.7)}{(\Lun,-1.7)}{$e$}
+    \draw[aide] (S2) -- ++(-0.6,0) (S2p) -- ++(-0.6,0);
+    \foreach \k in {0,1} {\Cote[left]{(-0.35,2*\Ldeux+\s+\k*\e)}{(-0.35,2*\Ldeux+\s+\e+\k*\e)}{$e$}}
+\end{tikzpicture}

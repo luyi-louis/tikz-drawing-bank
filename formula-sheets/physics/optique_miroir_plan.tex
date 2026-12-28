@@ -1,0 +1,12 @@
+% Miroir plan : image A'B' virtuelle, droite, symétrique de l'objet AB par rapport au plan du miroir
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\d}{1.9}\pgfmathsetmacro{\h}{0.95}
+  \draw[axe optique] (-2.6,0) -- (2.6,0) node[right] {$\Delta$}; \Miroir{(0,-1.35)}{(0,1.5)}
+  \draw[vecteur, dzUn] (-\d,0) -- (-\d,\h); \draw[vecteur, dzDeux, dashed] (\d,0) -- (\d,\h);
+  \foreach \y in {-0.75,-1.2}{ \pgfmathsetmacro{\m}{\h+(\y-\h)*\d/(\d+2.4)}
+    \draw[rayon, fleche] (-\d,\h) -- (0,\m); \draw[rayon, fleche=0.6] (0,\m) -- (-2.4,\y); \draw[aide, dzDeux] (0,\m) -- (\d,\h);}
+  \node[below] at (-\d,0) {$A$}; \node[above] at (-\d,\h) {$B$}; \node[below] at (\d,0) {$A'$}; \node[above] at (\d,\h) {$B'$}; \node[below right=1pt and 4pt] at (0,0) {$H$};
+  \node[below] at (-2.2,-1.25) {vers l'œil};
+\end{tikzpicture}

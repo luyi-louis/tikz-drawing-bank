@@ -1,0 +1,17 @@
+% Effet Raman : la pompe diffuse sur la vibration de la maille et cède ou prend un phonon
+% Copyright 2020-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \begin{scope}[x={(1cm,0cm)}, y={(0cm,1cm)}, z={(0.5cm,0.42cm)}, scale=1.15]
+        \draw[trait] (0,0,0) -- (1,0,0) -- (1,0,1) -- (1,1,1) -- (0,1,1) -- (0,1,0) -- cycle (0,1,0) -- (1,1,0) -- (1,0,0) (1,1,0) -- (1,1,1);
+        \draw[thick, dashed] (0,0,0) -- (0,0,1) -- (1,0,1) (0,0,1) -- (0,1,1);
+        \foreach \a in {0,1} \foreach \b in {0,1} \foreach \c in {0,1} \node[point, inner sep=1.7pt] (n\a\b\c) at (\a,\b,\c) {};
+    \end{scope}
+    % vibration de deux noyaux
+    \foreach \n in {n000,n111} \foreach \r in {0.17,0.25} {
+        \draw[thin] (\n) ++(160:\r) arc[start angle=160, end angle=220, radius=\r];
+        \draw[thin] (\n) ++(-20:\r) arc[start angle=-20, end angle=40, radius=\r];}
+    \draw[onde] (-1.75,0.85) -- (-0.3,0.85) node[midway, above=2pt] {pompe};
+    \draw[onde, dzUn] (2.05,0.95) -- (3.5,0.95) node[pos=0, anchor=south west, align=left, inner xsep=0pt, xshift=5pt, yshift=2pt] {Stokes ou\\anti-Stokes};
+    \draw[onde, dzDeux] (1.0,0.55) -- (2.9,-0.75) node[pos=0.62, above right=1pt and 1pt] {phonon};
+\end{tikzpicture}

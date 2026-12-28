@@ -1,0 +1,9 @@
+% Réseau R-2R, bout de ligne : à droite de A1, R en série avec deux 2R en parallèle, soit 2R
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw (0,0) coordinate (A1) to[R, l=$R$] (2.4,0) coordinate (A0) to[R, l=$2R$] (4.8,0) -- ++(0,-0.4) node[ground] {};
+    \draw (A0) to[R, l=$2R$] ++(0,-2.1) node[ground] {};
+    \node[ocirc] at (A1) {}; \node[circ] at (A0) {};
+    \node[above] at (A1) {$A_1$}; \node[above] at (A0) {$A_o$};
+\end{tikzpicture}

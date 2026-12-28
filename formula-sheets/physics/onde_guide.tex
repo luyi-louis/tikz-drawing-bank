@@ -1,0 +1,7 @@
+% Guide à plans métalliques : profil des modes n = 1 et 2 ; onde plane qui rebondit avec l'angle i
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \fill[dzMatiereDeux] (0,-0.2) rectangle (5.4,0) (0,2) rectangle (5.4,2.2); \draw[very thick] (0,0) -- (5.4,0) (0,2) -- (5.4,2); \draw[aide] (0.55,0) -- (0.55,2) (1.6,0) -- (1.6,2); \draw[rayon] plot[domain=0:2, samples=41, smooth] ({0.55+0.5*sin(90*\x)},\x); \draw[rayon deux] plot[domain=0:2, samples=41, smooth] ({1.6+0.4*sin(180*\x)},\x);
+  \node[dzUn, font=\small, above] at (0.7,2.2) {$n=1$}; \node[dzDeux, font=\small, above] at (1.75,2.2) {$n=2$}; \pgfmathsetmacro{\i}{38}\pgfmathsetmacro{\d}{2*tan(\i)} \draw[rayon trois, postaction={decorate, decoration={markings, mark=at position 0.2 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}, mark=at position 0.58 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (2.3,0) -- ({2.3+\d},2) -- ({min(2.3+2*\d,5.4)},0); \draw[axe optique] ({2.3+\d},2) -- ({2.3+\d},0.75); \draw[->, fin] ({2.3+\d},1.2) arc[start angle=-90, end angle=-90-\i, radius=0.8]; \node at ({2.3+\d-0.38},0.95) {$i$}; \draw[vecteur] (4.7,1.25) -- ++(0.7,0) node[above, inner sep=2pt, pos=0.5] {$\vv{k_g}$}; \Cote[left]{(-0.25,0)}{(-0.25,2)}{$a$} \draw[axe] (-0.0,-0.55) -- (1.0,-0.55) node[right] {$z$};
+\end{tikzpicture}

@@ -1,0 +1,8 @@
+% Oscillation de plasma : nuage d'électrons déplacé de x, charges apparues aux deux faces, champ de rappel
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \fill[dzMatiere] (0,0) rectangle (4.2,2); \fill[black!55] (0,0) rectangle (0.5,2); \fill[dzUn!45] (4.2,0) rectangle (4.7,2); \draw[trait] (0,0) rectangle (4.2,2); \draw[trait, dzUn, dash pattern=on 4pt off 2.5pt] (0.5,0) rectangle (4.7,2);
+  \foreach \y in {0.35,1.0,1.65} { \node[white, font=\bfseries] at (0.25,\y) {$+$}; \node[font=\bfseries] at (4.45,\y) {$-$}; } \foreach \y in {0.55,1.0,1.45} \draw[vecteur, dzTrois] (1.0,\y) -- (3.6,\y); \node[dzTrois, fill=dzMatiere, inner sep=1.5pt] at (2.3,1.0) {$\vv{E}$};
+  \draw[cote] (0,2.25) -- (0.5,2.25) node[midway, above=2.2pt, inner sep=2pt] {$x$}; \node[below] at (0.25,-0.05) {ions}; \node[dzUn, below] at (4.45,-0.05) {électrons};
+\end{tikzpicture}

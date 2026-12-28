@@ -1,0 +1,20 @@
+% Oscillateur à relaxation : e = +-V_sat = +-15 V et tension s du condensateur entre +-V_seuil = +-7.5 V ; tau = 0.45 s, t_1 = tau ln 3 = 0.494 s
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}    \begin{axis}[graphetechnique, declare function={tu=0.45*ln(3);},
+        width=12.00cm, height=8.02cm, xmin=0, xmax=2, ymin=-20, ymax=30, xtick={0,0.5,...,2}, ytick={-20,-10,...,30}, minor x tick num=4, minor y tick num=4,
+        xticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1},
+        xlabel={Temps $t$ [s]}, ylabel={Tension [V]}, legend pos=north west, legend columns=3]
+    \addplot[courbea] coordinates {(0,15) ({tu},15) ({tu},-15) ({2*tu},-15) ({2*tu},15) ({3*tu},15) ({3*tu},-15) ({4*tu},-15)};
+    \addlegendentry{$e$}
+    \addplot[courbeb, domain=0:tu, samples=60] {15-22.5*exp(-x/0.45)};
+    \addlegendentry{$s$ : charge}
+    \addplot[courbec, domain=tu:2*tu, samples=60] {-15+22.5*exp(-(x-tu)/0.45)};
+    \addlegendentry{$s$ : décharge}
+    \addplot[courbeb, domain=2*tu:3*tu, samples=60, forget plot] {15-22.5*exp(-(x-2*tu)/0.45)};
+    \addplot[courbec, domain=3*tu:4*tu, samples=60, forget plot] {-15+22.5*exp(-(x-3*tu)/0.45)};
+    \draw[black, dashed, line width=0.6pt] (axis cs:0,7.5) -- (axis cs:2,7.5) (axis cs:0,-7.5) -- (axis cs:2,-7.5);
+    \node[anchor=south, font=\small, fill=white, inner sep=1.5pt] at (axis cs:0.75,8.2) {$+V_{seuil}=7.5~V$};
+    \node[anchor=north, font=\small, fill=white, inner sep=1.5pt] at (axis cs:1.24,-8.2) {$-V_{seuil}=-7.5~V$};
+    \end{axis}
+\end{tikzpicture}

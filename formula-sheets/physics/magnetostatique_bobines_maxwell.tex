@@ -1,0 +1,8 @@
+% Trois bobines de Maxwell en coupe, sur une même sphère de rayon R ; nombres de spires N et 49 N/64
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[aide] (0,0) circle (1.6); \draw[axe] (-2.2,0) -- (2.3,0) node[right] {$z$}; \draw[aide] (0,-1.6) -- (0,1.6) (1.0474,-1.2095) -- (1.0474,1.2095) (-1.0474,-1.2095) -- (-1.0474,1.2095);
+  \draw[trait, fill=white] (0.000,1.600) circle (0.15); \fill (0.000,1.600) circle (0.050); \draw[trait, fill=white] (0.000,-1.600) circle (0.15) ++(-45:0.15) -- ++(135:0.3) (0.000,-1.600) ++(45:0.15) -- ++(-135:0.3); \draw[trait, fill=white] (1.047,1.209) circle (0.15); \fill (1.047,1.209) circle (0.050); \draw[trait, fill=white] (1.047,-1.209) circle (0.15) ++(-45:0.15) -- ++(135:0.3) (1.047,-1.209) ++(45:0.15) -- ++(-135:0.3); \draw[trait, fill=white] (-1.047,1.209) circle (0.15); \fill (-1.047,1.209) circle (0.050); \draw[trait, fill=white] (-1.047,-1.209) circle (0.15) ++(-45:0.15) -- ++(135:0.3) (-1.047,-1.209) ++(45:0.15) -- ++(-135:0.3); \node[above, inner sep=6pt] at (0,1.6) {$N$}; \node[above right, inner sep=5pt] at (1.0474,1.2095) {$\tfrac{49}{64}N$}; \node[above left, inner sep=5pt] at (-1.0474,1.2095) {$\tfrac{49}{64}N$};
+  \draw[cote] (0,0) -- (1.0474,1.2095) node[pos=0.55, fill=white, inner sep=1pt] {$R$}; \draw[cote] (-1.0474,-0.0) ++(-0.22,0) -- ++(0,1.2095) node[midway, left, inner sep=3.5pt, fill=white] {$\sqrt{\tfrac47}R$}; \draw[cote] (0,-0.35) -- (1.0474,-0.35) node[midway, below, inner sep=5pt] {$\sqrt{\tfrac37}R$}; \node[point] at (0,0) {};
+\end{tikzpicture}

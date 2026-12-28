@@ -1,0 +1,12 @@
+% Recombinaison par un centre profond : après la création de la paire par un photon, l'électron puis le trou sont capturés par le niveau du centre, l'énergie part en phonons
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw[niveau] (0,2.4) -- (4.4,2.4) (0,0) -- (4.4,0); \node[left] at (0,2.4) {$E_C$}; \node[left] at (0,0) {$E_V$}; \path (0,3.53);
+    \draw[thick, dashed] (0,1.2) -- (4.4,1.2) node[right, align=left] {centres\\ profonds};
+    \draw[onde, dzTrois] (-1.75,1.85) -- (-0.80,1.85) node[midway, above=3pt] {$h\nu$};
+    \draw[thin, dashed, ->] (0.5,0.1) -- (0.5,2.3) node[pos=0.24, right, inner sep=2pt] {création};
+    \draw[thick, densely dotted, dzUn, fill=white] (2.4,2.4) circle (0.13); \fill[dzUn] (2.4,1.2) circle (0.13); \draw[transition, dzUn] (2.4,2.2) -- (2.4,1.4); \node[dzUn, right] at (2.45,1.85) {$e^-$};
+    \draw[thick, densely dotted, dzDeux, fill=white] (3.0,0) circle (0.13); \draw[very thick, dzDeux, fill=white] (3.0,1.2) circle (0.13); \draw[transition, dzDeux] (3.0,0.2) -- (3.0,1.0); \node[dzDeux!85!black, right] at (3.05,0.55) {$h^+$};
+    \draw[onde, black!70] (3.2,1.62) -- (4.3,1.62) node[midway, above=3pt, black] {phonon};
+\end{tikzpicture}

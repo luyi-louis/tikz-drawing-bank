@@ -1,0 +1,10 @@
+% Horloge de lumière, au repos puis en mouvement à beta = 0,6 : triangle 3-4-5, gamma = 1,25
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+
+  \draw[very thick] (-0.4,0) -- (0.4,0) (-0.4,2) -- (0.4,2); \draw[rayon, ->] (-0.08,0.03) -- (-0.08,1.97); \draw[rayon, ->] (0.08,1.97) -- (0.08,0.03); \draw[cote] (-0.62,0) -- (-0.62,2) node[midway, left, inner sep=2pt] {$c\,\frac{\Delta\tau}{2}$}; \node[below] at (0,-0.15) {dans $\mathcal R'$};
+  \foreach \x in {1.9,3.4,4.9} \draw[very thick] (\x-0.4,0) -- (\x+0.4,0) (\x-0.4,2) -- (\x+0.4,2);
+  \draw[rayon, fleche] (1.9,0.03) -- (3.4,1.97) node[pos=0.6, above left, inner sep=1pt, text=black] {$c\,\frac{\Delta t}{2}$}; \draw[rayon, fleche] (3.4,1.97) -- (4.9,0.03); \draw[aide] (3.4,0) -- (3.4,2); \draw[cote] (1.9,-0.2) -- (3.4,-0.2) node[midway, below, inner sep=2pt] {$V\frac{\Delta t}{2}$}; \draw[vecteur, dzDeux] (4.55,1.1) -- (5.35,1.1) node[above, text=black] {$V$}; \node[below] at (4.55,-0.15) {dans $\mathcal R$};
+\end{tikzpicture}

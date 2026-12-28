@@ -1,0 +1,15 @@
+% Ressort de masse m avec une masse M au bout : pulsation propre rapportée à celle du ressort sans masse
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[yshift=4.6cm, xshift=0.4cm] \draw[trait] (0,-0.45) -- (0,0.45); \Hachures[1.6mm]{(0,0.45)}{(0,-0.45)} \draw[thick, dzUn, decorate, decoration={coil, aspect=0.55, amplitude=2mm, segment length=2.1mm, pre length=2mm, post length=2mm}] (0,0) -- (3.4,0); \draw[trait, fill=dzMatiere] (3.4,-0.42) rectangle (4.3,0.42); \node at (3.85,0) {$M$}; \node[above, dzUn] at (1.7,0.22) {$k$, $m$}; \draw[thick, dzDeux, <->] (3.45,0.68) -- (4.25,0.68); \end{scope}
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma, /pgf/number format/1000 sep={\,},
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.9},
+    trig format plots=rad, scale only axis, xlabel style={yshift=1mm}, ylabel style={yshift=-1mm}, width=5.34cm, height=3.30cm, xmin=0, xmax=3, ymin=0.6, ymax=1.1, xtick distance=1, ytick distance=0.1, minor x tick num=4, minor y tick num=4, xlabel={$m/M$ [--]}, ylabel={$\omega_1/\sqrt{k/M}$ [--]}, yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, legend style={at={(0.03,0.04)}, anchor=south west}]
+    \addplot[dzUn, line width=1.3pt] coordinates {(0.0001,0.99998) (0.077021,0.98734) (0.15394,0.97505) (0.23086,0.96311) (0.30778,0.9515) (0.3847,0.94021) (0.46162,0.92923) (0.53854,0.91855) (0.61546,0.90817) (0.69238,0.89807) (0.76931,0.88825) (0.84623,0.87869) (0.92315,0.86938) (1.0001,0.86033) (1.077,0.85151) (1.1539,0.84292) (1.2308,0.83455) (1.3077,0.82639) (1.3847,0.81844) (1.4616,0.81069) (1.5385,0.80313) (1.6154,0.79576) (1.6924,0.78857) (1.7693,0.78155) (1.8462,0.77469) (1.9231,0.768) (2,0.76146) (2.077,0.75507) (2.1539,0.74883) (2.2308,0.74273) (2.3077,0.73676) (2.3846,0.73092) (2.4616,0.72522) (2.5385,0.71963) (2.6154,0.71416) (2.6923,0.70881) (2.7692,0.70356) (2.8462,0.69843) (2.9231,0.6934) (3,0.68847)}; \addlegendentry{exact}
+    \addplot[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt, domain=0:3, samples=40] {1/sqrt(1+x/3)}; \addlegendentry{$M+m/3$}
+    \addplot[dzTrois, dash pattern=on 2pt off 3pt, line width=1.3pt] coordinates {(0,1) (3,1)}; \addlegendentry{$M$ seule}
+  \end{axis}
+\end{tikzpicture}

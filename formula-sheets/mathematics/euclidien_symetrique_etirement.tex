@@ -1,0 +1,18 @@
+% Endomorphisme symétrique : chaque composante sur un axe propre est multipliée par sa valeur propre, ici 2 et 1/2
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[thin, dzUn] (-0.556,-0.225) -- (3.431,1.386) node[above, inner sep=3pt] {$E_{\lambda_1}$};
+  \draw[thin, dzDeux] (0.187,-0.464) -- (-0.862,2.133) node[left, inner sep=3pt] {$E_{\lambda_2}$};
+  \draw[thin] (0.241,0.097) -- (0.144,0.338) -- (-0.097,0.241);
+  \draw[aide] (1.391,0.562) -- (0.754,2.138) -- (-0.637,1.576) (2.782,1.124) -- (2.463,1.912) -- (-0.318,0.788);
+  \draw[vecteur, dzUn] (0.000,0.000) -- (1.391,0.562) node[below right, inner sep=3pt] {$p_1(x)$};
+  \draw[vecteur, dzDeux] (0.000,0.000) -- (-0.637,1.576) node[left, inner sep=3pt] {$p_2(x)$};
+  \draw[vecteur] (0.000,0.000) -- (0.754,2.138) node[above right, inner sep=2pt] {$x$};
+  \draw[vecteur, dzTrois] (0.000,0.000) -- (2.463,1.912) node[above right, inner sep=2pt] {$f(x)$};
+  \node[point, dzUn] at (2.782,1.124) {};
+  \node[point, dzDeux] at (-0.318,0.788) {};
+  \node[dzUn, below right, inner sep=3pt] at (2.782,1.124) {$\lambda_1\,p_1(x)$};
+  \node[dzDeux, left, inner sep=4pt] at (-0.318,0.788) {$\lambda_2\,p_2(x)$};
+  \node[point] at (0.000,0.000) {};
+\end{tikzpicture}

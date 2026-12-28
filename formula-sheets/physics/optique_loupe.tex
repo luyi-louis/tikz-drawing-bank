@@ -1,0 +1,11 @@
+% Loupe : objet AB dans le plan focal objet, image à l'infini vue sous l'angle alpha' = AB / f'
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\f}{2.2}\pgfmathsetmacro{\h}{0.8}\pgfmathsetmacro{\p}{-\h/\f}\pgfmathsetmacro{\a}{atan(\h/\f)}
+  \draw[axe optique] (-2.6,0) -- (3.0,0); \LentilleConvergente{(0,0)}{1.35}
+  \draw[rayon, fleche] (-\f,\h) -- (0,\h); \draw[rayon, fleche] (0,\h) -- (2.8,{\h+2.8*\p}); \draw[rayon, fleche=0.3] (-\f,\h) -- (2.8,{2.8*\p});
+  \draw[vecteur] (-\f,0) -- (-\f,\h); \node[below] at (-\f,0) {$A=F$}; \node[above] at (-\f,\h) {$B$}; \fill (\f,0) circle (1.3pt); \node[above right=-1pt and 0pt] at (\f,0) {$F'$};
+  \node[above left=0pt and 0pt] at (0,0) {$O$}; \draw[thin] (0:1.2) arc[start angle=0, end angle=-\a, radius=1.2]; \node at (-\a/2:1.5) {$\alpha'$};
+  \draw[cote] (-\f,-1.1) -- (0,-1.1) node[midway, below] {$f'$};
+\end{tikzpicture}

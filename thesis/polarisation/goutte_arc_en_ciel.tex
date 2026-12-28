@@ -1,0 +1,23 @@
+% Arc-en-ciel primaire : une goutte, deux réfractions et une réflexion ; angles calculés au minimum de déviation du rouge
+% Copyright 2026 ℓouis ; écrit de zéro avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\R}{2.6}\pgfmathsetmacro{\nr}{1.331}\pgfmathsetmacro{\nv}{1.343}% eau, 700 nm et 400 nm
+    \pgfmathsetmacro{\i}{asin(sqrt((4-\nr*\nr)/3))}% incidence du minimum de déviation
+    \pgfmathsetmacro{\rr}{asin(sin(\i)/\nr)}\pgfmathsetmacro{\rv}{asin(sin(\i)/\nv)}
+    \pgfmathsetmacro{\tr}{4*\rr-2*\i}\pgfmathsetmacro{\tv}{4*\rv-2*\i}% angle avec la direction du Soleil
+    \draw[trait, fill=dzUn!7] (0,0) circle[radius=\R];
+    \coordinate (A) at (180-\i:\R);
+    \draw[very thick, fleche=.5] ($(A)+(-3.6,0)$) -- (A);\node[above] at ($(A)+(-2.6,0)$) {lumière blanche};
+    \draw[aide] (0,0) -- ($(0,0)!1.5!(A)$);\fill (0,0) circle[radius=1.2pt];
+    \draw[fin] ($(A)+(180:.75)$) arc[start angle=180, end angle=180-\i, radius=.75];\node at ($(A)+(180-\i/2:1)$) {$i$};
+    \foreach \r/\t/\coul in {\rv/\tv/violet, \rr/\tr/dzTrois} {
+        \coordinate (B) at (180-\i-180+2*\r:\R);\coordinate (C) at (180-\i-360+4*\r:\R);
+        \draw[thick, \coul, fleche=.5] (A) -- (B);\draw[thick, \coul, fleche=.5] (B) -- (C);\draw[thick, \coul, fleche=.75] (C) -- ++(-180+\t:3.9) coordinate (S\coul);}
+    \coordinate (C) at (180-\i-360+4*\rr:\R);
+    \draw[aide] (C) -- ++(-4.2,0);
+    \draw[fin, dzTrois] ($(C)+(180:1.5)$) arc[start angle=180, end angle=180+\tr, radius=1.5];
+    \node[dzTrois, anchor=east] at ($(C)+(180+.42*\tr:1.6)$) {\pgfmathprintnumber[fixed, precision=1, use comma]{\tr}\textdegree};
+    \node[dzTrois, anchor=north] at (SdzTrois) {rouge, \pgfmathprintnumber[fixed, precision=1, use comma]{\tr}\textdegree};
+    \node[violet, anchor=east] at (Sviolet) {violet, \pgfmathprintnumber[fixed, precision=1, use comma]{\tv}\textdegree};
+\end{tikzpicture}

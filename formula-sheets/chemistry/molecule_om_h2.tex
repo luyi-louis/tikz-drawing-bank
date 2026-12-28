@@ -1,0 +1,20 @@
+% Diagramme d'orbitales moléculaires du dihydrogène : l'antiliante monte plus que la liante ne descend
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (-0.75,-1.5) -- (-0.75,2.2) node[left] {$E$};
+  \draw[very thick, black] (-0.250,0.000) -- (0.250,0.000);
+  \draw[very thick, black] (3.150,0.000) -- (3.650,0.000);
+  \draw[very thick, dzUn] (1.450,-0.800) -- (1.950,-0.800);
+  \draw[very thick, dzDeux] (1.450,1.450) -- (1.950,1.450);
+  \draw[thick, dzTrois, ->] (0.000,-0.190) -- (0.000,0.210);
+  \draw[thick, dzTrois, ->] (3.400,-0.190) -- (3.400,0.210);
+  \draw[thick, dzTrois, ->] (1.630,-0.990) -- (1.630,-0.590);
+  \draw[thick, dzTrois, <-] (1.770,-0.990) -- (1.770,-0.590);
+  \draw[aide] (0.25,0) -- (1.45,-0.8);
+  \draw[aide] (0.25,0) -- (1.45,1.45);
+  \draw[aide] (3.15,0) -- (1.95,-0.8);
+  \draw[aide] (3.15,0) -- (1.95,1.45);
+  \node[below] at (0,-0.2) {$1s_A$}; \node[below] at (3.4,-0.2) {$1s_B$}; \node[below] at (1.7,-1.0) {$\sigma$, liante}; \node[above] at (1.7,1.45) {$\sigma^*$, antiliante}; \node[left] at (-0.75,0) {$\alpha$};
+\end{tikzpicture}

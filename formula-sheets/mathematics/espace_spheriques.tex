@@ -1,0 +1,13 @@
+% Coordonnées sphériques : r = 3, colatitude theta = 42 degrés, longitude phi = 55 degrés, base locale au point M
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}]
+  \pgfmathsetmacro{\r}{3}\pgfmathsetmacro{\t}{42}\pgfmathsetmacro{\f}{55}\pgfmathsetmacro{\mx}{\r*sin(\t)*cos(\f)}\pgfmathsetmacro{\my}{\r*sin(\t)*sin(\f)}\pgfmathsetmacro{\mz}{\r*cos(\t)}
+  \SphereReperage{\r}
+  \draw[axe] (0,0,0) -- (4.9,0,0) node[left] {$x$}; \draw[axe] (0,0,0) -- (0,4,0) node[right] {$y$}; \draw[axe] (0,0,0) -- (0,0,4) node[left] {$z$}; \node[above left, inner sep=2pt] at (0,0,0) {$O$};
+  \draw[aide] (0,0,0) -- (\mx,\my,0) -- (\mx,\my,\mz); \draw[aide] plot[domain=0:90, samples=40] ({\r*sin(\x)*cos(\f)},{\r*sin(\x)*sin(\f)},{\r*cos(\x)});
+  \draw[trait] (0,0,0) -- (\mx,\my,\mz) node[pos=0.62, below right, inner sep=1pt] {$r$}; \draw[->, fin] plot[domain=0:\t, samples=20] ({1.1*sin(\x)*cos(\f)},{1.1*sin(\x)*sin(\f)},{1.1*cos(\x)}); \node at ({1.4*sin(\t/2)*cos(\f)},{1.4*sin(\t/2)*sin(\f)},{1.4*cos(\t/2)}) {$\theta$};
+  \draw[->, fin] plot[domain=0:\f, samples=20] ({0.9*cos(\x)},{0.9*sin(\x)},0); \node at ({1.55*cos(\f/2)},{1.55*sin(\f/2)},0) {$\varphi$};
+  \draw[vecteur, dzUn] (\mx,\my,\mz) -- ({(\r+1)*sin(\t)*cos(\f)},{(\r+1)*sin(\t)*sin(\f)},{(\r+1)*cos(\t)}) node[above, inner sep=2pt] {$\vv{u_r}$}; \draw[vecteur, dzDeux] (\mx,\my,\mz) -- ({\mx+cos(\t)*cos(\f)},{\my+cos(\t)*sin(\f)},{\mz-sin(\t)}) node[right, inner sep=2pt] {$\vv{u_\theta}$}; \draw[vecteur, dzTrois] (\mx,\my,\mz) -- ({\mx-sin(\f)},{\my+cos(\f)},\mz) node[right, inner sep=2pt] {$\vv{u_\varphi}$};
+  \node[point] at (\mx,\my,\mz) {}; \node[above left, inner sep=2pt] at (\mx,\my,\mz) {$M$};
+\end{tikzpicture}

@@ -1,0 +1,15 @@
+% Essai de ralentissement : vitesse après coupure de l'induit, et tangente à la vitesse nominale ; J = 0,1 kg.m2, couple de pertes 1,27 N.m
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{axis}[scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad,
+    width=5.50cm, height=3.40cm, xmin=0, xmax=20, ymin=0, ymax=2000, xtick={0,4,...,20}, ytick={0,500,...,2000}, minor x tick num=3, minor y tick num=4, xlabel={$t$ [s]}, ylabel={$n$ [tr/min]}]
+    \addplot[dzUn, line width=1.3pt, forget plot] coordinates {(0,1500) (0.25,1470) (0.5,1440) (0.75,1410) (1,1381) (1.25,1351) (1.5,1322) (1.75,1293) (2,1265) (2.25,1236) (2.5,1208) (2.75,1180) (3,1152) (3.25,1124) (3.5,1097) (3.75,1070) (4,1043) (4.25,1016) (4.5,989.4) (4.75,963) (5,936.8) (5.25,910.8) (5.5,885) (5.75,859.4) (6,833.9) (6.25,808.7) (6.5,783.6) (6.75,758.8) (7,734.1) (7.25,709.6) (7.5,685.3) (7.75,661.1) (8,637.2) (8.25,613.4) (8.5,589.8) (8.75,566.4) (9,543.1) (9.25,520.1) (9.5,497.2) (9.75,474.4) (10,451.9) (10.25,429.5) (10.5,407.2) (10.75,385.2) (11,363.3) (11.25,341.5) (11.5,320) (11.75,298.6) (12,277.3) (12.25,256.2) (12.5,235.3) (12.75,214.5) (13,193.9) (13.25,173.4) (13.5,153.1) (13.75,132.9) (14,112.9) (14.25,93.02) (14.5,73.3) (14.75,53.72) (15,34.3) (15.25,15.01) (15.5,0) (15.75,0) (16,0) (16.25,0) (16.5,0) (16.75,0) (17,0) (17.25,0) (17.5,0) (17.75,0) (18,0) (18.25,0) (18.5,0) (18.75,0) (19,0) (19.25,0) (19.5,0) (19.75,0) (20,0)};
+    \addplot[dzTrois, dashed, line width=0.8pt, forget plot] coordinates {(0,1500) (12.37,0)};
+    \node[point] at (axis cs:0,1500) {}; \node[dzTrois, font=\footnotesize, fill=white, inner sep=1pt, align=center] at (axis cs:5,300) {tangente}; \node[font=\footnotesize, fill=white, inner sep=1.5pt] at (axis cs:12,1500) {$J\,\left\vert\dfrac{\mathrm{d}\Omega}{\mathrm{d}t}\right\vert=C_p$};
+  \end{axis}
+\end{tikzpicture}

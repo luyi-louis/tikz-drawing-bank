@@ -1,0 +1,16 @@
+% Couple d'une machine synchrone selon l'angle interne : 230 V, E = 301 V, 5 ohms, 1500 tours par minute ; partie stable et partie instable
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{axis}[scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad,
+    width=6.31cm, height=3.90cm, xmin=-180, xmax=180, ymin=-300, ymax=300, xtick={-180,-90,...,180}, ytick={-300,-200,...,300}, minor x tick num=5, minor y tick num=4, xlabel={$\delta$ [$^\circ$]}, ylabel={$C$ [N$\cdot$m]}]
+    \addplot[dzUn, line width=1.6pt, forget plot] coordinates {(-90,-264.3) (-87,-263.9) (-84,-262.8) (-81,-261) (-78,-258.5) (-75,-255.3) (-72,-251.4) (-69,-246.7) (-66,-241.4) (-63,-235.5) (-60,-228.9) (-57,-221.7) (-54,-213.8) (-51,-205.4) (-48,-196.4) (-45,-186.9) (-42,-176.8) (-39,-166.3) (-36,-155.3) (-33,-143.9) (-30,-132.1) (-27,-120) (-24,-107.5) (-21,-94.71) (-18,-81.67) (-15,-68.4) (-12,-54.95) (-9,-41.34) (-6,-27.63) (-3,-13.83) (0,0) (3,13.83) (6,27.63) (9,41.34) (12,54.95) (15,68.4) (18,81.67) (21,94.71) (24,107.5) (27,120) (30,132.1) (33,143.9) (36,155.3) (39,166.3) (42,176.8) (45,186.9) (48,196.4) (51,205.4) (54,213.8) (57,221.7) (60,228.9) (63,235.5) (66,241.4) (69,246.7) (72,251.4) (75,255.3) (78,258.5) (81,261) (84,262.8) (87,263.9) (90,264.3)};
+    \addplot[dzUn, dash pattern=on 3pt off 3pt, line width=1pt, forget plot] coordinates {(90,264.3) (93,263.9) (96,262.8) (99,261) (102,258.5) (105,255.3) (108,251.4) (111,246.7) (114,241.4) (117,235.5) (120,228.9) (123,221.7) (126,213.8) (129,205.4) (132,196.4) (135,186.9) (138,176.8) (141,166.3) (144,155.3) (147,143.9) (150,132.1) (153,120) (156,107.5) (159,94.71) (162,81.67) (165,68.4) (168,54.95) (171,41.34) (174,27.63) (177,13.83) (180,3.237e-14)};
+    \addplot[dzUn, dash pattern=on 3pt off 3pt, line width=1pt, forget plot] coordinates {(-180,-3.237e-14) (-177,-13.83) (-174,-27.63) (-171,-41.34) (-168,-54.95) (-165,-68.4) (-162,-81.67) (-159,-94.71) (-156,-107.5) (-153,-120) (-150,-132.1) (-147,-143.9) (-144,-155.3) (-141,-166.3) (-138,-176.8) (-135,-186.9) (-132,-196.4) (-129,-205.4) (-126,-213.8) (-123,-221.7) (-120,-228.9) (-117,-235.5) (-114,-241.4) (-111,-246.7) (-108,-251.4) (-105,-255.3) (-102,-258.5) (-99,-261) (-96,-262.8) (-93,-263.9) (-90,-264.3)};
+    \node[point] at (axis cs:15.4,70.3) {}; \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:-120,-60) {moteur}; \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:105,60) {alternateur};
+  \end{axis}
+\end{tikzpicture}

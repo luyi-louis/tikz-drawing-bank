@@ -1,0 +1,22 @@
+% Moments dipolaires : ceux des liaisons s'ajoutent dans l'eau, se compensent dans le dioxyde de carbone
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \node[inner sep=0pt] at (0.000,0.000) {O};
+  \node[inner sep=0pt] at (-0.988,-0.765) {H};
+  \draw[thick] (-0.182,-0.141) -- (-0.807,-0.624);
+  \node[inner sep=0pt] at (0.988,-0.765) {H};
+  \draw[thick] (0.182,-0.141) -- (0.807,-0.624);
+  \draw[vecteur, dzUn, thick] (-0.384,0.006) -- (-0.953,-0.435);
+  \draw[vecteur, dzUn, thick] (0.384,0.006) -- (0.953,-0.435);
+  \draw[vecteur, dzTrois] (0,-0.25) -- (0,-1.2) node[pos=0.8, right, inner sep=3pt] {$\vv{p}$}; \node[above] at (0,0.12) {\footnotesize $2\delta-$}; \node[below] at (-0.99,-0.95) {\footnotesize $\delta+$}; \node[below] at (0.99,-0.95) {\footnotesize $\delta+$}; \node at (0,-1.6) {$p=1{,}85$ D};
+  \node[inner sep=0pt] at (3.200,0.000) {C};
+  \node[inner sep=0pt] at (2.250,0.000) {O};
+  \draw[thick] (2.970,0.050) -- (2.480,0.050);
+  \draw[thick] (2.970,-0.050) -- (2.480,-0.050);
+  \node[inner sep=0pt] at (4.150,0.000) {O};
+  \draw[thick] (3.430,-0.050) -- (3.920,-0.050);
+  \draw[thick] (3.430,0.050) -- (3.920,0.050);
+  \draw[vecteur, dzUn, thick] (2.4,0.32) -- (3.0,0.32); \draw[vecteur, dzUn, thick] (4.0,0.32) -- (3.4,0.32); \node[below] at (3.2,-0.15) {\footnotesize $2\delta+$}; \node[below] at (2.25,-0.15) {\footnotesize $\delta-$}; \node[below] at (4.15,-0.15) {\footnotesize $\delta-$}; \node[text=dzTrois] at (3.2,0.85) {$\vv{p}=\vv{0}$};
+\end{tikzpicture}

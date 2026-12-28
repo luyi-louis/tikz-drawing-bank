@@ -1,0 +1,12 @@
+% Diagramme de Minkowski pour beta = 0,5 : axes de R et de R', hyperboles qui portent l'unité, lecture des coordonnées de M par des parallèles aux axes
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe] (0,0) -- (4.17,0) node[below] {$x$}; \draw[axe] (0,0) -- (0,3.88) node[left] {$ct$}; \draw[aide] (0,0) -- (3.56,3.56) node[above, black, inner sep=1pt] {$x=ct$};
+  \draw[thin, dzTrois] (0.000,1.250) -- (0.127,1.256) -- (0.256,1.276) -- (0.387,1.309) -- (0.488,1.342) -- (0.736,1.451) -- (1.007,1.605) -- (1.311,1.811) -- (1.709,2.117) -- (2.115,2.456) -- (2.662,2.941);
+  \draw[thin, dzTrois] (1.250,0.000) -- (1.256,0.127) -- (1.276,0.256) -- (1.309,0.387) -- (1.342,0.488) -- (1.451,0.736) -- (1.605,1.007) -- (1.811,1.311) -- (2.117,1.709) -- (2.456,2.115) -- (2.941,2.662);
+  \draw[thick, dzUn, ->] (0,0) -- (3.969,1.985) node[right] {$x'$}; \draw[thick, dzUn, ->] (0,0) -- (1.840,3.681) node[left, inner sep=4pt] {$ct'$};
+  \draw[aide, black] (3.062,0) -- (3.062,2.312) -- (0,2.312); \draw[thin, dashed, dzUn] (2.542,1.271) -- (3.062,2.312) -- (0.521,1.042); \fill (3.062,2.312) circle (2pt) node[right, inner sep=4pt] {$M$};
+  \fill (0,1.25) circle (1.5pt) node[left] {$1$} (1.25,0) circle (1.5pt) node[below] {$1$}; \fill[dzUn] (0.722,1.443) circle (1.7pt) node[above left, inner sep=1.5pt] {$1$} (1.443,0.722) circle (1.7pt) node[below right, inner sep=1.5pt] {$1$};
+  \draw[thin, ->] (3.44,0) arc[start angle=0, end angle=26.57, radius=3.44]; \node at (13.3:3.64) {$\alpha$}; \draw[thin, ->] (0,2.94) arc[start angle=90, end angle=63.43, radius=2.94]; \node at (76.7:3.14) {$\alpha$};
+\end{tikzpicture}

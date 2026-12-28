@@ -1,0 +1,16 @@
+% Isolateur optique : polariseur, rotateur de Faraday de 45 degrés, analyseur ; au retour la rotation s'ajoute, la lumière arrive croisée ; plans vus dans un repère fixe
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[axe optique] (-0.6,0) -- (8.6,0);
+  \filldraw[matiere] (1.3,-0.7) rectangle (1.55,0.7); \filldraw[matiere] (3.0,-0.45) rectangle (5.0,0.45); \filldraw[matiere] (6.45,-0.7) rectangle (6.7,0.7);
+  \node[above] at (1.42,0.7) {$P_1$, à $0^\circ$}; \node[above] at (6.57,0.7) {$P_2$, à $45^\circ$}; \node[above] at (4.0,0.5) {rotateur de Faraday}; \draw[vecteur] (3.25,0) -- (4.3,0) node[right, inner sep=2pt] {$\vv{B}$};
+  \draw[rayon, ->] (-0.6,-1.35) -- (0.1,-1.35); \node[left] at (-0.6,-1.35) {aller}; \draw[rayon deux, <-] (-0.6,-2.6) -- (0.1,-2.6); \node[left] at (-0.6,-2.6) {retour};
+  \draw[thin] (2.3,-1.35) circle (0.42); \draw[very thick, <->, dzTrois] (2.300,-0.970) -- (2.300,-1.730);
+  \draw[thin] (5.75,-1.35) circle (0.42); \draw[very thick, <->, dzTrois] (5.481,-1.081) -- (6.019,-1.619);
+  \draw[thin] (7.6,-1.35) circle (0.42); \draw[very thick, <->, dzTrois] (7.331,-1.081) -- (7.869,-1.619);
+  \draw[thin] (7.6,-2.6) circle (0.42); \draw[very thick, <->, dzDeux] (7.331,-2.331) -- (7.869,-2.869);
+  \draw[thin] (5.75,-2.6) circle (0.42); \draw[very thick, <->, dzDeux] (5.481,-2.331) -- (6.019,-2.869);
+  \draw[thin] (2.3,-2.6) circle (0.42); \draw[very thick, <->, dzDeux] (1.920,-2.600) -- (2.680,-2.600);
+  \node at (4.0,-1.35) {$+45^\circ$}; \node at (4.0,-2.6) {$+45^\circ$ encore}; \node at (0.72,-2.6) {bloqué};
+\end{tikzpicture}

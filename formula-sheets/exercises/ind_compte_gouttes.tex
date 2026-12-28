@@ -1,0 +1,14 @@
+% Goutte suspendue à un compte-gouttes
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzUn!25] (-.35,1.1) rectangle (.35,2.2);
+  \draw[thick, dzUn, fill=dzUn!25] (-.35,1.1) .. controls (-.35,.7) and (-.75,.6) .. (-.75,.1) arc[start angle=180, end angle=360, radius=.75] .. controls (.75,.6) and (.35,.7) .. (.35,1.1);
+  \draw[trait, fill=dzMatiereDeux] (-.5,1.1) rectangle (-.35,2.2) (.35,1.1) rectangle (.5,2.2);
+  \draw[vecteur, dzTrois] (0,.05) -- (0,-1.15) node[right] {$m\,\vec g$};
+  \draw[thick, dzDeux, ->] (-.35,1.1) -- (-.35,1.75);
+  \draw[thick, dzDeux, ->] (.35,1.1) -- (.35,1.75);
+  \node[right, font=\footnotesize, inner sep=2pt] at (0.550,1.450) {$\gamma$, tout le long du bord};
+  \draw[cote] (-0.350,2.400) -- (0.350,2.400) node[midway, above, inner sep=2pt] {$2\,r$};
+\end{tikzpicture}

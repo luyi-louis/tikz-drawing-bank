@@ -1,0 +1,22 @@
+% Position d'un point de l'écran : r_moy du milieu des sources au centre O de l'écran, puis r' dans l'écran
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(0.75cm,0.42cm)}, y={(0cm,1cm)}, z={(1cm,0cm)}]
+    % z dans le sens de la lumière, y vers le haut, x vers l'arrière : repère direct, les plans sont vus de la droite
+    \pgfmathsetmacro{\ecran}{7.5}
+    \def\plan#1{\draw[trait, fill=dzMatiere, fill opacity=0.6] (-1.9,-1.6,#1) -- (1.9,-1.6,#1) -- (1.9,1.6,#1) -- (-1.9,1.6,#1) -- cycle;
+        \draw[axe] (0,-2.1,#1) -- (0,2.3,#1); \draw[axe] (-2.5,0,#1) -- (2.8,0,#1);}
+    \draw[aide] (0,0,-2.4) -- (0,0,0);
+    \plan{0}
+    \draw[vecteur, -, dzDeux] (0,0,0) -- (0,0,\ecran-1.425);
+    \plan{\ecran}
+    \draw[aide] (0,0,\ecran) -- (0,0,\ecran+2.2);
+    \draw[vecteur, dzDeux, dashed] (0,0,\ecran-1.425) -- (0,0,\ecran-0.07);% derrière l'écran
+    \node[below, dzDeux] at (0,0,0.52*\ecran) {$\overrightarrow{r_{\mathrm{moy}}}$};
+    \draw[vecteur, dzTrois] (0,0,\ecran) -- (1,1,\ecran) node[pos=0.5, right=2pt] {$\vec r\,'$};
+    \node[right] at (0,2.3,\ecran) {$y$}; \node[right] at (2.8,0,\ecran) {$x$};
+    \node[point, dzUn, inner sep=1.8pt, label={below right:$O$}] at (0,0,\ecran) {};
+    \node[point, dzUn, inner sep=1.8pt] at (1,1,\ecran) {};
+    \node[point, dzUn, inner sep=1.8pt, label={above:$S_1$}] at (0.95,0,0) {};
+    \node[point, dzUn, inner sep=1.8pt, label={below:$S_2$}] at (-0.95,0,0) {};
+\end{tikzpicture}

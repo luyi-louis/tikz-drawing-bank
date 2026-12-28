@@ -1,0 +1,9 @@
+% Bilan en cylindrique : couronne entre r et r + dr dans la paroi d'un tube, flux entrant et flux sortant
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzMatiere!60, even odd rule] (0,0) circle (1.7) circle (0.55); \fill[dzMatiereDeux!90!black, even odd rule] (0,0) circle (1.25) circle (1.0); \draw[trait] (0,0) circle (1.7) circle (0.55); \draw[fin] (0,0) circle (1.25) circle (1.0); \fill (0,0) circle (0.8pt);
+  \draw[thin, ->] (0,0) -- (125:1.0) node[pos=0.28, right=1pt] {$r$}; \foreach \a in {0,-60,60,180,240} { \draw[thick, dzTrois, ->] (\a:0.62) -- (\a:0.97); \draw[thick, dzTrois, ->] (\a:1.28) -- (\a:1.66); }
+  \draw[thin] (35:1.12) -- (2.1,1.25) node[right] {$\mathrm dr$}; \draw[thin] (0:0.8) -- (2.1,0.35) node[right] {$j_Q(r)$}; \draw[thin] (-0:1.45) -- (2.1,-0.35) node[right] {$j_Q(r{+}\mathrm dr)$};
+\end{tikzpicture}

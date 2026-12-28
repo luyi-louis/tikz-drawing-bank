@@ -1,0 +1,26 @@
+% Dipôle rigide dans un champ uniforme : forces opposées en N et P, moment qui ramène p sur le champ
+% Copyright 2026 ℓouis ; écrit en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\pas}{1.35}\pgfmathsetmacro{\th}{45}% intervalle des lignes de champ, angle entre le champ et p
+    \pgfmathsetmacro{\m}{1.5*\pas/sin(\th)}\pgfmathsetmacro{\F}{2}\pgfmathsetmacro{\e}{1}% OP, tel que P soit entre deux lignes ; force ; écart de la cote
+    \def\Charge#1#2{\node[draw, thick, circle, fill=white, inner sep=0pt, minimum size=4.6mm] at #1 {$#2$};}% #1 point, #2 signe
+    \coordinate (O) at (0,0); \coordinate (P) at (\th:\m); \coordinate (N) at (\th+180:\m);
+    \foreach \k in {-2,...,2} \draw[thin, dzUn!60, ->] (-4.5,\k*\pas) -- (4.5,\k*\pas);
+    \node[dzUn, right] at (4.5,2*\pas) {$\vec{E}_{ext}$};
+    % tige, moment dipolaire
+    \draw[trait, fill=dzMatiereDeux, rotate=\th] (-\m,-.09) rectangle (\m,.09);
+    \draw[vecteur] ($(\th+180:.6*\m)+(\th+90:.32)$) -- ($(\th:.6*\m)+(\th+90:.32)$) node[pos=.6, above left=-1pt] {$\vec{p}$};
+    \draw[fin, ->] (1.15,0) arc[start angle=0, end angle=\th, radius=1.15]; \node at (\th/2:.85) {$\theta$};
+    % forces : même longueur, sens opposés
+    \draw[vecteur, dzTrois] (P) -- ++(\F,0) node[pos=.68, above] {$\vec{F_e}=+q\vec{E}_{ext}$};
+    \draw[vecteur, dzTrois] (N) -- ++(-\F,0) node[pos=.68, below] {$\vec{F_e}=-q\vec{E}_{ext}$};
+    \Charge{(P)}{+}\Charge{(N)}{-}\node[point] at (O) {}; \node[below=2pt, xshift=1pt] at (O) {$O$};
+    \node[above left=2pt] at (P) {$P$}; \node[above left=2pt] at (N) {$N$};
+    % cote a, parallèle à la tige
+    \foreach \X in {N,P} \draw[fin, dzAide] ($(\X)+(\th-90:.3)$) -- ($(\X)+(\th-90:\e+.08)$);
+    \draw[cote] ($(N)+(\th-90:\e)$) -- ($(P)+(\th-90:\e)$) node[pos=.5, below right=-1pt] {$a$};
+    % moment : rotation horaire, vecteur vers le fond
+    \draw[very thick, dzTrois, ->] (134:2.05) arc[start angle=134, end angle=80, radius=2.05];
+    \VersFond[dzTrois]{(-3.25,1.5*\pas)}\node[dzTrois, right=3pt] at (-3.2,1.5*\pas) {$\vec{M}(\vec{F_e})$};
+\end{tikzpicture}

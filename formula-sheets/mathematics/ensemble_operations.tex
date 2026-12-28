@@ -1,0 +1,25 @@
+% Réunion, intersection, complémentaire, différence, différence symétrique de deux parties A et B de E
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[shift={(0.00,0)}] \fill[dzUn!35] (-0.42,0) circle (0.68) (0.42,0) circle (0.68);
+    \draw[thin] (-1.25,-0.95) rectangle (1.25,0.95); \draw[trait] (-0.42,0) circle (0.68); \draw[trait] (0.42,0) circle (0.68);
+    \node[font=\footnotesize] at (-0.72,0) {$A$}; \node[font=\footnotesize] at (0.72,0) {$B$}; \node[font=\footnotesize] at (-1.08,0.76) {$E$}; \node at (0,-1.3) {$A\cup B$};
+  \end{scope}
+  \begin{scope}[shift={(2.72,0)}] \begin{scope}\clip (-0.42,0) circle (0.68);\fill[dzUn!35] (0.42,0) circle (0.68);\end{scope}
+    \draw[thin] (-1.25,-0.95) rectangle (1.25,0.95); \draw[trait] (-0.42,0) circle (0.68); \draw[trait] (0.42,0) circle (0.68);
+    \node[font=\footnotesize] at (-0.72,0) {$A$}; \node[font=\footnotesize] at (0.72,0) {$B$}; \node[font=\footnotesize] at (-1.08,0.76) {$E$}; \node at (0,-1.3) {$A\cap B$};
+  \end{scope}
+  \begin{scope}[shift={(5.44,0)}] \fill[dzUn!35, even odd rule] (-1.25,-0.95) rectangle (1.25,0.95) (-0.42,0) circle (0.68);
+    \draw[thin] (-1.25,-0.95) rectangle (1.25,0.95); \draw[trait] (-0.42,0) circle (0.68); \draw[trait] (0.42,0) circle (0.68);
+    \node[font=\footnotesize] at (-0.72,0) {$A$}; \node[font=\footnotesize] at (0.72,0) {$B$}; \node[font=\footnotesize] at (-1.08,0.76) {$E$}; \node at (0,-1.3) {$\overline{A}$};
+  \end{scope}
+  \begin{scope}[shift={(8.16,0)}] \begin{scope}\clip (-0.42,0) circle (0.68);\fill[dzUn!35, even odd rule] (-1.25,-0.95) rectangle (1.25,0.95) (0.42,0) circle (0.68);\end{scope}
+    \draw[thin] (-1.25,-0.95) rectangle (1.25,0.95); \draw[trait] (-0.42,0) circle (0.68); \draw[trait] (0.42,0) circle (0.68);
+    \node[font=\footnotesize] at (-0.72,0) {$A$}; \node[font=\footnotesize] at (0.72,0) {$B$}; \node[font=\footnotesize] at (-1.08,0.76) {$E$}; \node at (0,-1.3) {$A\setminus B$};
+  \end{scope}
+  \begin{scope}[shift={(10.88,0)}] \fill[dzUn!35, even odd rule] (-0.42,0) circle (0.68) (0.42,0) circle (0.68);
+    \draw[thin] (-1.25,-0.95) rectangle (1.25,0.95); \draw[trait] (-0.42,0) circle (0.68); \draw[trait] (0.42,0) circle (0.68);
+    \node[font=\footnotesize] at (-0.72,0) {$A$}; \node[font=\footnotesize] at (0.72,0) {$B$}; \node[font=\footnotesize] at (-1.08,0.76) {$E$}; \node at (0,-1.3) {$A\,\Delta\,B$};
+  \end{scope}
+\end{tikzpicture}

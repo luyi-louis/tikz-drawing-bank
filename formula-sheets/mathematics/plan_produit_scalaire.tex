@@ -1,0 +1,8 @@
+% Produit scalaire : projeté H de v sur u
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\t}{48}\pgfmathsetmacro{\n}{3.1}\pgfmathsetmacro{\h}{\n*cos(\t)}
+  \begin{scope}[rotate=10] \draw[vecteur, dzUn] (0,0) -- (4,0) node[below] {$\vv{u}$}; \draw[vecteur, dzDeux] (0,0) -- (\t:\n) node[above] {$\vv{v}$}; \draw[aide] (\t:\n) -- (\h,0);
+    \draw[fin] (\h-0.2,0) -- (\h-0.2,0.2) -- (\h,0.2); \draw[->, fin] (0.8,0) arc (0:\t:0.8); \node at (\t/2:1.1) {$\theta$}; \draw[cote] (0,-0.35) -- (\h,-0.35) node[midway, below, sloped, yshift=-1.2mm] {$\norme{\vv{v}}\cos\theta$}; \end{scope}
+\end{tikzpicture}

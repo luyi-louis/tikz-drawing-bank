@@ -1,0 +1,16 @@
+% Trois formules de quadrature sur un pas h : point milieu, trapèze, parabole de Simpson ; f(x) = 0,5 + 2,4 sin(0,95 x)^2 exp(-0,25 x)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathdeclarefunction*{fnum}{1}{\pgfmathparse{0.5+2.4*sin(deg(0.95*(#1)))^2*exp(-0.25*(#1))}}
+  \pgfmathsetmacro{\a}{0.5}\pgfmathsetmacro{\b}{2.9}\pgfmathsetmacro{\m}{(\a+\b)/2}\pgfmathsetmacro{\fa}{fnum(\a)}\pgfmathsetmacro{\fb}{fnum(\b)}\pgfmathsetmacro{\fm}{fnum(\m)}
+  \foreach \dx/\nom in {0/{point milieu}, 4.6/trapèzes, 9.2/{Simpson}} {\begin{scope}[shift={(\dx,0)}]
+    \ifdim\dx pt=0pt \fill[dzDeux!20] (\a,0) rectangle (\b,\fm); \draw[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt] (\a,\fm) -- (\b,\fm); \fi
+    \ifdim\dx pt=4.6pt \fill[dzDeux!20] (\a,0) -- (\a,\fa) -- (\b,\fb) -- (\b,0) -- cycle; \draw[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt] (\a,\fa) -- (\b,\fb); \fi
+    \ifdim\dx pt=9.2pt \fill[dzDeux!20] (\a,0) -- plot[domain=-1:1, samples=30] ({\m+\x*(\b-\a)/2},{\fm+(\fb-\fa)/2*\x+((\fa+\fb)/2-\fm)*\x*\x}) -- (\b,0) -- cycle; \draw[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt] plot[domain=-1:1, samples=30] ({\m+\x*(\b-\a)/2},{\fm+(\fb-\fa)/2*\x+((\fa+\fb)/2-\fm)*\x*\x}); \fi
+    \draw[axe] (-0.2,0) -- (3.5,0) node[below] {$x$}; \draw[axe] (0,-0.2) -- (0,2.7) node[left] {$y$};
+    \draw[aide] (\a,0) -- (\a,\fa) (\b,0) -- (\b,\fb) (\m,0) -- (\m,\fm); \draw[rayon] plot[domain=0.05:3.2, samples=60] (\x,{fnum(\x)}); \node[right] at (2.45,1.75) {$f$};
+    \node[below] at (\a,0) {$x_k$}; \node[below] at (\b,0) {$x_{k+1}$}; \node[below] at (\m,0.03) {$m_k$}; \node at (1.7,-0.85) {\nom};
+    \ifdim\dx pt=4.6pt\else \node[point] at (\m,\fm) {}; \fi \ifdim\dx pt=0pt\else \node[point] at (\a,\fa) {}; \node[point] at (\b,\fb) {}; \fi
+  \end{scope}}
+\end{tikzpicture}

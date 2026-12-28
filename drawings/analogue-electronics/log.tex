@@ -1,0 +1,21 @@
+% Logarithme : transistor NPN en rétroaction, collecteur en A, base à la masse, émetteur à la sortie
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw (0,0) node[op amp] (ali) {};
+    \node at ([xshift=2mm]ali.center) {$\infty$};
+    \coordinate (A) at ($(ali.-)+(-0.9,0)$);
+    \coordinate (E) at ($(A)+(-2.5,0)$);
+    \coordinate (S) at ($(ali.out)+(0.35,0)$);
+    \coordinate (H) at ($(A)+(0,2)$);
+    \draw ($(H)!0.5!(H -| S)+(-0.55,0)$) node[npn, scale=1.25, rotate=90, anchor=C] (T) {};
+    \draw (A) -- (H) -- (T.C) (T.E) -- (H -| S) -- (S) (T.B) node[ground] {};
+    \draw (E) to[R, l=$R$] ++(1.7,0) -- (A) -- (ali.-);
+    \draw (ali.+) -- (ali.+ -| A) -- ++(0,-0.4) node[ground] {};
+    \draw (ali.out) -- (S) -- ++(0.6,0) coordinate (s);
+    \draw[fleche courant] ($(A)+(-0.85,0)$) -- ($(A)+(-0.15,0)$) node[midway, above] {$i_C$};
+    \node[circ] at (A) {}; \node[circ] at (S) {}; \node[ocirc] at (E) {}; \node[ocirc] at (s) {};
+    \node[below] at (A) {$A$};
+    \draw[fleche tension] ($(E)+(0,-1.4)$) -- ($(E)+(0,-0.15)$) node[midway, left] {$e$};
+    \draw[fleche tension] ($(s)+(0,-1.03)$) -- ($(s)+(0,-0.15)$) node[midway, right] {$s$};
+\end{tikzpicture}

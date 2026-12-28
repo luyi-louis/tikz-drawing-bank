@@ -1,0 +1,49 @@
+% Porte, triangle, arche de cosinus, cosinus carré, sinus cardinal et son carré (gauche), et leurs transformées de Fourier (droite), en variables réduites t/T et nu T ; pour les sinus cardinaux, a = pi/T
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    title style={font=\small, yshift=-1.8mm}, /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\small, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, at={(0cm,0.0cm)}, width=3.7cm, height=1.3cm, xmin=-4, xmax=4, ymin=-0.35, ymax=1.25, title={porte}, xtick={-4,-2,0,2,4}, minor x tick num=3, xticklabels={}, ylabel={$f$ [--]}, ytick={0,1}, minor y tick num=4, ]
+    \addplot[black, thick] coordinates {(-4,0)(-0.5,0)(-0.5,1)(0.5,1)(0.5,0)(4,0)};
+  \end{axis}
+  \begin{axis}[graphetechnique, at={(5.0cm,0.0cm)}, width=3.7cm, height=1.3cm, xmin=-4, xmax=4, ymin=-0.35, ymax=1.25, title={$\operatorname{sinc}(\pi\nu T)$}, xtick={-4,-2,0,2,4}, minor x tick num=3, xticklabels={}, ylabel={$\tilde f/T$ [--]}, ytick={0,1}, minor y tick num=4, ]
+    \addplot[dzUn, thick, domain=-4.003:4.001, samples=161] {(sin(pi*x)/(pi*x))^1};
+  \end{axis}
+  \begin{axis}[graphetechnique, at={(0cm,-2.0cm)}, width=3.7cm, height=1.3cm, xmin=-4, xmax=4, ymin=-0.35, ymax=1.25, title={triangle}, xtick={-4,-2,0,2,4}, minor x tick num=3, xticklabels={}, ylabel={$f$ [--]}, ytick={0,1}, minor y tick num=4, ]
+    \addplot[black, thick] coordinates {(-4,0)(-1,0)(0,1)(1,0)(4,0)};
+  \end{axis}
+  \begin{axis}[graphetechnique, at={(5.0cm,-2.0cm)}, width=3.7cm, height=1.3cm, xmin=-4, xmax=4, ymin=-0.35, ymax=1.25, title={$\operatorname{sinc}^2(\pi\nu T)$}, xtick={-4,-2,0,2,4}, minor x tick num=3, xticklabels={}, ylabel={$\tilde f/T$ [--]}, ytick={0,1}, minor y tick num=4, ]
+    \addplot[dzUn, thick, domain=-4.003:4.001, samples=161] {(sin(pi*x)/(pi*x))^2};
+  \end{axis}
+  \begin{axis}[graphetechnique, at={(0cm,-4.0cm)}, width=3.7cm, height=1.3cm, xmin=-4, xmax=4, ymin=-0.35, ymax=1.25, title={arche de cosinus}, xtick={-4,-2,0,2,4}, minor x tick num=3, xticklabels={}, ylabel={$f$ [--]}, ytick={0,1}, minor y tick num=4, ]
+    \addplot[black, thick] coordinates {(-4,0)(-0.5,0)};
+    \addplot[black, thick, domain=-0.5:0.5, samples=41] {cos(pi*x)};
+    \addplot[black, thick] coordinates {(0.5,0)(4,0)};
+  \end{axis}
+  \begin{axis}[graphetechnique, at={(5.0cm,-4.0cm)}, width=3.7cm, height=1.3cm, xmin=-4, xmax=4, ymin=-0.35, ymax=1.25, title={$\cos(\pi\nu T)/(1-4\nu^2T^2)$}, xtick={-4,-2,0,2,4}, minor x tick num=3, xticklabels={}, ylabel={$\tilde f/T$ [--]}, ytick={0,1}, yticklabels={0,$\frac2\pi$}, minor y tick num=4, ]
+    \addplot[dzUn, thick, domain=-4.003:4.001, samples=161] {cos(pi*x)/(1-4*x*x)};
+  \end{axis}
+  \begin{axis}[graphetechnique, at={(0cm,-6.0cm)}, width=3.7cm, height=1.3cm, xmin=-4, xmax=4, ymin=-0.35, ymax=1.25, title={cosinus carré}, xtick={-4,-2,0,2,4}, minor x tick num=3, xticklabels={}, ylabel={$f$ [--]}, ytick={0,1}, minor y tick num=4, ]
+    \addplot[black, thick] coordinates {(-4,0)(-0.5,0)};
+    \addplot[black, thick, domain=-0.5:0.5, samples=41] {cos(pi*x)^2};
+    \addplot[black, thick] coordinates {(0.5,0)(4,0)};
+  \end{axis}
+  \begin{axis}[graphetechnique, at={(5.0cm,-6.0cm)}, width=3.7cm, height=1.3cm, xmin=-4, xmax=4, ymin=-0.35, ymax=1.25, title={$\operatorname{sinc}(\pi\nu T)/(1-\nu^2T^2)$}, xtick={-4,-2,0,2,4}, minor x tick num=3, xticklabels={}, ylabel={$\tilde f/T$ [--]}, ytick={0,1}, yticklabels={0,$\frac12$}, minor y tick num=4, ]
+    \addplot[dzUn, thick, domain=-4.003:4.001, samples=160] {sin(pi*x)/(pi*x)/(1-x*x)};
+  \end{axis}
+  \begin{axis}[graphetechnique, at={(0cm,-8.0cm)}, width=3.7cm, height=1.3cm, xmin=-4, xmax=4, ymin=-0.35, ymax=1.25, title={$\operatorname{sinc}(\pi t/T)$}, xtick={-4,-2,0,2,4}, minor x tick num=3, xticklabels={}, ylabel={$f$ [--]}, ytick={0,1}, minor y tick num=4, ]
+    \addplot[black, thick, domain=-4.003:4.001, samples=161] {(sin(pi*x)/(pi*x))^1};
+  \end{axis}
+  \begin{axis}[graphetechnique, at={(5.0cm,-8.0cm)}, width=3.7cm, height=1.3cm, xmin=-4, xmax=4, ymin=-0.35, ymax=1.25, title={porte de largeur $1/T$}, xtick={-4,-2,0,2,4}, minor x tick num=3, xticklabels={}, ylabel={$\tilde f/T$ [--]}, ytick={0,1}, minor y tick num=4, ]
+    \addplot[dzUn, thick] coordinates {(-4,0)(-0.5,0)(-0.5,1)(0.5,1)(0.5,0)(4,0)};
+  \end{axis}
+  \begin{axis}[graphetechnique, at={(0cm,-10.0cm)}, width=3.7cm, height=1.3cm, xmin=-4, xmax=4, ymin=-0.35, ymax=1.25, title={$\operatorname{sinc}^2(\pi t/T)$}, xtick={-4,-2,0,2,4}, minor x tick num=3, xlabel={Temps $t/T$ [--]}, ylabel={$f$ [--]}, ytick={0,1}, minor y tick num=4, ]
+    \addplot[black, thick, domain=-4.003:4.001, samples=161] {(sin(pi*x)/(pi*x))^2};
+  \end{axis}
+  \begin{axis}[graphetechnique, at={(5.0cm,-10.0cm)}, width=3.7cm, height=1.3cm, xmin=-4, xmax=4, ymin=-0.35, ymax=1.25, title={triangle de base $2/T$}, xtick={-4,-2,0,2,4}, minor x tick num=3, xlabel={Fréquence $\nu T$ [--]}, ylabel={$\tilde f/T$ [--]}, ytick={0,1}, minor y tick num=4, ]
+    \addplot[dzUn, thick] coordinates {(-4,0)(-1,0)(0,1)(1,0)(4,0)};
+  \end{axis}
+\end{tikzpicture}

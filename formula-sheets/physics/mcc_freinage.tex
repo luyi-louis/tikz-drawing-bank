@@ -1,0 +1,17 @@
+% Vitesse d'un moteur à courant continu pendant un freinage rhéostatique et un freinage à contre-courant, même courant de départ
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \begin{axis}[scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad,
+    width=6.15cm, height=3.80cm, xmin=0, xmax=1.2, ymin=-500, ymax=2000, xtick={0,0.2,...,1.2}, ytick={-500,0,...,2000}, minor x tick num=3, minor y tick num=4, xlabel={$t$ [s]}, ylabel={$n$ [tr/min]}, legend pos=north east, xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}]
+    \addplot[dzUn, line width=1.3pt] coordinates {(0,1500) (0.02,1397) (0.04,1301) (0.06,1211) (0.08,1128) (0.1,1050) (0.12,977.9) (0.14,910.6) (0.16,847.9) (0.18,789.6) (0.2,735.2) (0.22,684.6) (0.24,637.5) (0.26,593.7) (0.28,552.8) (0.3,514.8) (0.32,479.3) (0.34,446.3) (0.36,415.6) (0.38,387) (0.4,360.4) (0.42,335.6) (0.44,312.5) (0.46,291) (0.48,271) (0.5,252.3) (0.52,235) (0.54,218.8) (0.56,203.7) (0.58,189.7) (0.6,176.7) (0.62,164.5) (0.64,153.2) (0.66,142.6) (0.68,132.8) (0.7,123.7) (0.72,115.2) (0.74,107.2) (0.76,99.86) (0.78,92.99) (0.8,86.59) (0.82,80.63) (0.84,75.08) (0.86,69.91) (0.88,65.1) (0.9,60.62) (0.92,56.45) (0.94,52.57) (0.96,48.95) (0.98,45.58) (1,42.44) (1.02,39.52) (1.04,36.8) (1.06,34.27) (1.08,31.91) (1.1,29.71) (1.12,27.67) (1.14,25.77) (1.16,23.99) (1.18,22.34) (1.2,20.8)}; \addlegendentry{rhéostatique}
+    \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt] coordinates {(0,1500) (0.01908,1400) (0.03815,1302) (0.05723,1208) (0.07631,1117) (0.09538,1029) (0.1145,943.9) (0.1335,861.3) (0.1526,781.4) (0.1717,704) (0.1908,629.1) (0.2098,556.6) (0.2289,486.4) (0.248,418.5) (0.2671,352.7) (0.2862,289) (0.3052,227.4) (0.3243,167.8) (0.3434,110) (0.3625,54.11) (0.3815,2.714e-13)}; \addlegendentry{contre-courant}
+    \addplot[dzDeux, densely dotted, line width=0.8pt, forget plot] coordinates {(0.3815,2.714e-13) (0.4034,-59.84) (0.4252,-117.5) (0.4471,-173) (0.4689,-226.6) (0.4908,-278.1) (0.5126,-327.8) (0.5345,-375.7) (0.5563,-421.8) (0.5782,-466.2)};
+    \draw[black!70, line width=0.6pt] (axis cs:0,0) -- (axis cs:1.2,0);
+    \node[point] at (axis cs:0.382,0) {};
+  \end{axis}
+\end{tikzpicture}

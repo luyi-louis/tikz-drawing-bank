@@ -1,0 +1,10 @@
+% Décalage gravitationnel : un photon qui monte perd de l'énergie, une horloge en haut avance
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+
+  \fill[dzMatiere] (-0.5,0) rectangle (3.4,-0.3); \draw[trait] (-0.5,0) -- (3.4,0); \draw[matiere] (0,0) rectangle (0.9,3); \draw[cote] (-0.25,0) -- (-0.25,3) node[midway, left] {$h$}; \draw[aide] (-0.35,3) -- (0,3);
+  \draw[thick, dzUn, ->] plot[domain=0.1:2.85, samples=160] ({1.55+0.11*sin(360*(5.2*\x-0.62*\x*\x))},\x) -- (1.55,3.1); \node[right] at (1.75,2.75) {$\nu_B<\nu_A$}; \node[right] at (1.75,0.35) {$\nu_A$}; \fill (1.55,0.05) circle (1.8pt);
+  \draw[trait, fill=white] (0.45,2.55) circle (0.28); \draw[thick] (0.45,2.55) -- ++(90:0.2) (0.45,2.55) -- ++(20:0.15); \draw[trait, fill=white] (0.45,0.45) circle (0.28); \draw[thick] (0.45,0.45) -- ++(90:0.2) (0.45,0.45) -- ++(60:0.15); \draw[vecteur, dzDeux] (3.1,1.9) -- (3.1,1.1) node[right, text=black] {$\vv g$};
+\end{tikzpicture}

@@ -1,0 +1,22 @@
+% Cellule de Rauch : impédances Z1 à Z5, noeud central B, borne inverseuse A
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw (0,0) node[op amp] (ali) {};
+    \node at ([xshift=2mm]ali.center) {$\infty$};
+    \coordinate (A) at ($(ali.-)+(-1,0)$);
+    \coordinate (B) at ($(A)+(-2.2,0)$);
+    \coordinate (E) at ($(B)+(-2.2,0)$);
+    \coordinate (S) at ($(ali.out)+(0.4,0)$);
+    \draw (E) to[R, l=$Z_1$] (B) to[R, l=$Z_3$] (A) -- (ali.-);
+    \draw (B) to[R, l_=$Z_4$] ++(0,-2.2) node[ground] {};
+    \draw (B) to[R, l=$Z_2$] ++(0,2) coordinate (H) -- (H -| S) -- (S);
+    \draw (A) to[R, l_=$Z_5$] (A |- H) coordinate (K);
+    \draw (ali.+) -- ++(-0.3,0) -- ++(0,-0.7) node[ground] {};
+    \draw (ali.out) -- (S) -- ++(0.6,0) coordinate (s);
+    \foreach \p in {A,B,S,K} \node[circ] at (\p) {};
+    \node[ocirc] at (E) {}; \node[ocirc] at (s) {};
+    \node[below] at (A) {$A$}; \node[above left] at (B) {$B$};
+    \draw[fleche tension] ($(E)+(0,-1.4)$) -- ($(E)+(0,-0.15)$) node[midway, left] {$e$};
+    \draw[fleche tension] ($(s)+(0,-1.03)$) -- ($(s)+(0,-0.15)$) node[midway, right] {$s$};
+\end{tikzpicture}

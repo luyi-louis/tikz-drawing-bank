@@ -1,0 +1,9 @@
+% La droite de pente t issue de -1 recoupe le cercle unité au point d'argument theta, avec t = tan(theta/2)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\R}{1.7}\pgfmathsetmacro{\t}{58}
+  \draw[trait] (0,0) circle (\R); \draw[axe] (-2.2,0) -- (2.4,0) node[below] {$\operatorname{Re}$}; \draw[axe] (0,-2) -- (0,2.3) node[left] {$\operatorname{Im}$}; \draw[rayon] (-\R,0) -- (\t:\R); \draw[rayon deux] (0,0) -- (\t:\R);
+  \draw[thin, ->] (0.5,0) arc (0:\t:0.5); \node[dzDeux] at (\t/2:0.75) {$\theta$}; \draw[thin, ->] (-\R+0.85,0) arc (0:\t/2:0.85); \node[dzUn] at ($(-\R,0)+(\t/4:1.08)$) {$\frac\theta2$};
+  \node[point] at (-\R,0) {}; \node[point] at (\t:\R) {}; \node[above right, inner sep=2pt] at (\t:\R) {$M(z)$}; \node[below left, inner sep=2pt] at (-\R,0) {$-1$}; \node[point, dzUn] at (0,{\R*tan(\t/2)}) {}; \node[left, dzUn, inner sep=4pt] at (0,{\R*tan(\t/2)+0.12}) {$t$}; \node[below right, inner sep=2pt] at (\R,0) {$1$};
+\end{tikzpicture}

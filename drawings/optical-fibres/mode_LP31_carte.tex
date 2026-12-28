@@ -1,0 +1,22 @@
+% Mode LP31 d'une fibre à saut d'indice : carte du champ, en niveaux de gris ; gris moyen : champ nul
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % R = 30 µm, V = 8,158 : u = 5.6365, v = 5.8975, b = 0.5226 ; J_3(u.r/R) dans le coeur, J_3(u)/K_3(v).K_3(v.r/R) dans la gaine, maximum 1
+    \pgfplotsset{carte/.style={view={0}{90}, scale only axis, height=3.5cm, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=outside, tickwidth=1mm, minor tick length=0.6mm,
+        major tick style={black!67}, minor tick style={black!50}, label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67},
+        colormap={champ}{gray(0cm)=(0); gray(1cm)=(1)}, point meta min=-1, point meta max=1}}
+    % maillage polaire : rayon en µm / partie radiale ; 48 pas d'angle ; champ = partie radiale x cos(3.theta)
+    \gdef\points{}\foreach \k in {0,...,48} {\expandafter\xdef\csname angle\k\endcsname{\fpeval{cosd(360*3*\k/48)}}}
+    \foreach \r/\f in {0/0, 2/0.0025, 4/0.0196, 6/0.0634, 8/0.1411, 10/0.2538, 12/0.3957, 14/0.5548, 16/0.714, 18/0.8537, 20/0.9542, 22/0.9989, 24/0.9763, 26/0.8824, 28/0.7216, 30/0.5062, 32/0.3182, 35/0.1604, 39/0.0654, 45/0.0175, 52/0.0039, 60/0.0007, 85/0} {\gdef\rang{}
+        \foreach \k in {0,...,48} {\xdef\rang{\rang(\fpeval{360*\k/48},\r,\fpeval{round(\f*\csname angle\k\endcsname,4)})}}\xdef\points{\points\rang}}
+    \begin{axis}[carte, width=3.5cm, tick pos=left, xmin=-60, xmax=60, ymin=-60, ymax=60, xtick={-50,0,50}, ytick={-50,0,50}, minor x tick num=4, minor y tick num=4,
+        ylabel style={yshift=-2.5mm}, xlabel={$x$ [µm]}, ylabel={$y$ [µm]}]
+        \edef\trace{\noexpand\addplot3[surf, shader=interp, mesh/cols=49, data cs=polar] coordinates {\points};}\trace
+        \draw[dzDeux, thick, dash pattern=on 3pt off 2pt] (axis cs:0,0) circle[radius=30];% bord du coeur
+    \end{axis}
+    \begin{axis}[carte, at={(3.75cm,0)}, width=0.22cm, xmin=0, xmax=1, ymin=-1, ymax=1, xtick=\empty, ytick={-1,-0.5,0,0.5,1}, minor y tick num=4, ytick pos=right, yticklabel pos=right,
+        yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1}, ylabel style={yshift=1.5mm}, ylabel={Champ [u.~a.]}]
+        \addplot3[surf, shader=interp, samples=2, samples y=11, domain=0:1, y domain=-1:1] {y};
+    \end{axis}
+\end{tikzpicture}

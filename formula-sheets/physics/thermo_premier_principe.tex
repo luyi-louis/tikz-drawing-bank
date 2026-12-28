@@ -1,0 +1,8 @@
+% Système fermé : travail et chaleur reçus, énergie qui varie d'autant
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiere!60, rounded corners=8pt] (0,0) rectangle (2.9,1.5); \node[align=center] at (1.45,0.75) {$\Delta U+\Delta E_c$\\$+\,\Delta E_p$};
+  \draw[vecteur, dzDeux] (-1.35,0.75) -- (-0.05,0.75) node[midway, above, black] {$W$}; \draw[vecteur, dzTrois] (1.45,-1.1) -- (1.45,-0.05) node[midway, right, black] {$Q$}; \node[above] at (1.45,1.5) {système fermé};
+\end{tikzpicture}

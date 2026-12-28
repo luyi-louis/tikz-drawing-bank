@@ -1,0 +1,8 @@
+% Spire vue par la tranche dans un champ uniforme : forces opposées, couple qui aligne m sur B
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\t}{38}\pgfmathsetmacro{\a}{1.05} \foreach \y in {-2.1,2.1} \draw[vecteur, dzUn, thick] (-1.7,\y) -- (2.4,\y); \node[dzUn, below] at (2.1,2.1) {$\vv{B}$};
+  \coordinate (A) at ({-\a*sin(\t)},{\a*cos(\t)}); \coordinate (B) at ({\a*sin(\t)},{-\a*cos(\t)}); \draw[line width=1.6pt, black!60] (A) -- (B); \draw[aide] (0,0) -- (1.9,0); \draw[vecteur, dzTrois] (0,0) -- (\t:1.6) node[right, inner sep=3pt] {$\vv{m}$}; \draw[<-, thick] (1.05,0) arc[start angle=0, end angle=\t, radius=1.05]; \node at (0.5*\t:1.35) {$\vv{\Gamma}$};
+  \draw[vecteur, dzDeux] (A) -- ++(0,0.85) node[right, inner sep=3pt] {$\vv{F}$}; \draw[vecteur, dzDeux] (B) -- ++(0,-0.85) node[right, inner sep=3pt] {$-\vv{F}$}; \VersNous{(A)} \VersFond{(B)} \node[left, inner sep=5pt] at (A) {$I$};
+\end{tikzpicture}

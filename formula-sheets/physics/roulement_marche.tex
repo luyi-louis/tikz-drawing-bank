@@ -1,0 +1,8 @@
+% Roue contre une marche : au départ, poids, traction et réaction de l'arête se coupent au centre
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\R}{1.4}\pgfmathsetmacro{\h}{0.55}\pgfmathsetmacro{\x}{sqrt(\h*(2*\R-\h))}\pgfmathsetmacro{\P}{1.25}
+  \draw[trait, fill=dzMatiere] (-1.8,0) -- (\x,0) -- (\x,\h) -- (2.6,\h) -- (2.6,-0.3) -- (-1.8,-0.3) -- cycle; \draw[trait, fill=white] (0,\R) circle (\R); \fill (0,\R) circle (1.6pt);
+  \draw[vecteur, dzTrois] (0,\R) -- ++(0,-\P) node[pos=0.8, left, inner sep=3pt] {$\vv P$}; \draw[vecteur, dzUn] (0,\R) -- ++({\P*\x/(\R-\h)},0) node[above, inner sep=3pt] {$\vv F$}; \draw[vecteur, dzDeux] (\x,\h) -- (0,\R); \node[dzDeux, below, inner sep=4pt] at ({\x*0.5},{\R-(\R-\h)*0.62}) {$\vv R$}; \fill (\x,\h) circle (1.9pt); \draw[cote] (2.35,0) -- (2.35,\h); \node[right, inner sep=2pt] at (2.62,\h/2) {$h$}; \draw[thin] (\x,0) -- (2.6,0); \node[above, inner sep=4pt] at (0,\R) {$G$};
+\end{tikzpicture}

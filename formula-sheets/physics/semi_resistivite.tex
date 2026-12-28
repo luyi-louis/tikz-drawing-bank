@@ -1,0 +1,14 @@
+% Résistivité du silicium à 300 K selon le dopage, mobilités de Masetti
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=6.15cm, height=3.80cm, xmin=13, xmax=20, ymin=-4, ymax=4, xtick={13,14,...,20}, xticklabels={$10^{13}$,$10^{14}$,$10^{15}$,$10^{16}$,$10^{17}$,$10^{18}$,$10^{19}$,$10^{20}$}, xticklabel style={font=\footnotesize}, ytick={-4,-2,...,4}, yticklabels={$10^{-4}$,$10^{-2}$,$10^{0}$,$10^{2}$,$10^{4}$}, minor x tick num=0, minor y tick num=1, xlabel={Dopage [$\mathrm{cm^{-3}}$]}, ylabel={$\rho$ [$\Omega\cdot$cm]}, legend pos=north east]
+    \addplot[dzUn, line width=1.2pt] coordinates {(13,2.645) (13.17,2.479) (13.33,2.313) (13.5,2.146) (13.67,1.98) (13.83,1.814) (14,1.648) (14.17,1.482) (14.33,1.317) (14.5,1.152) (14.67,0.9877) (14.83,0.8239) (15,0.6611) (15.17,0.4994) (15.33,0.3392) (15.5,0.1808) (15.67,0.02473) (15.83,-0.1284) (16,-0.278) (16.17,-0.4233) (16.33,-0.5636) (16.5,-0.6982) (16.67,-0.8264) (16.83,-0.948) (17,-1.063) (17.17,-1.171) (17.33,-1.273) (17.5,-1.371) (17.67,-1.465) (17.83,-1.556) (18,-1.647) (18.17,-1.739) (18.33,-1.834) (18.5,-1.933) (18.67,-2.037) (18.83,-2.148) (19,-2.265) (19.17,-2.388) (19.33,-2.518) (19.5,-2.653) (19.67,-2.792) (19.83,-2.933) (20,-3.069)}; \addlegendentry{N, phosphore}
+    \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt] coordinates {(13,3.123) (13.17,2.956) (13.33,2.79) (13.5,2.623) (13.67,2.457) (13.83,2.291) (14,2.124) (14.17,1.958) (14.33,1.792) (14.5,1.627) (14.67,1.461) (14.83,1.296) (15,1.132) (15.17,0.9676) (15.33,0.8046) (15.5,0.6426) (15.67,0.4821) (15.83,0.3234) (16,0.167) (16.17,0.01341) (16.33,-0.1371) (16.5,-0.2847) (16.67,-0.4297) (16.83,-0.5714) (17,-0.7086) (17.17,-0.8402) (17.33,-0.9652) (17.5,-1.084) (17.67,-1.197) (17.83,-1.305) (18,-1.41) (18.17,-1.513) (18.33,-1.617) (18.5,-1.724) (18.67,-1.834) (18.83,-1.949) (19,-2.069) (19.17,-2.195) (19.33,-2.328) (19.5,-2.466) (19.67,-2.608) (19.83,-2.754) (20,-2.902)}; \addlegendentry{P, bore}
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,7 @@
+% Énergie qui traverse la section S pendant dt : celle du cylindre de longueur c dt
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\fill[dzUn!14] (0,0.7) -- (3.2,0.7) arc[start angle=90, end angle=-90, x radius=0.25, y radius=0.7] -- (0,-0.7) arc[start angle=-90, end angle=-270, x radius=0.25, y radius=0.7] -- cycle; \draw[trait] (0,0.7) -- (3.2,0.7) (0,-0.7) -- (3.2,-0.7) (0,0) ellipse[x radius=0.25, y radius=0.7]; \draw[trait, fill=dzUn!32] (3.2,0) ellipse[x radius=0.25, y radius=0.7];
+  \node at (1.6,0) {$e\,S\,c\,\dd t$}; \node at (3.2,1.0) {$S$}; \draw[vecteur, dzTrois] (3.2,0) -- (4.5,0) node[above, inner sep=4pt] {$\vv\Pi$}; \draw[cote] (0,-1.0) -- (3.2,-1.0) node[midway, below] {$c\,\dd t$};
+\end{tikzpicture}

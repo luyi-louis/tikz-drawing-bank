@@ -1,0 +1,20 @@
+% Diagramme de Frost du manganèse à pH = 0 : n E° en fonction du nombre d'oxydation ; une espèce au-dessus de la corde de ses voisines se dismute
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=7.44cm, height=4.60cm, xmin=-0.5, xmax=8.5, xtick={0,...,8}, minor x tick num=1, ymin=-4, ymax=8, ytick={-4,-2,...,8}, minor y tick num=3, xlabel={Nombre d'oxydation [--]}, ylabel={$n\,E^\circ$ [V]}]
+    \addplot[dzUn, line width=1.2pt, mark=*, mark size=1.4pt] coordinates {(0,0.00) (2,-2.36) (3,-0.85) (4,0.10) (6,4.62) (7,5.19)};
+    \addplot[dzTrois, dash pattern=on 2pt off 2pt, line width=0.9pt] coordinates {(2,-2.36) (4,0.1)}; \addplot[dzTrois, dash pattern=on 2pt off 2pt, line width=0.9pt] coordinates {(4,0.1) (7,5.19)};
+    \node[above, inner sep=3pt, font=\footnotesize] at (axis cs:0,0.00) {$\mathrm{Mn}$};
+    \node[below, inner sep=3pt, font=\footnotesize] at (axis cs:2,-2.36) {$\mathrm{Mn^{2+}}$};
+    \node[left, inner sep=3pt, font=\footnotesize] at (axis cs:3,-0.85) {$\mathrm{Mn^{3+}}$};
+    \node[below right, inner sep=3pt, font=\footnotesize] at (axis cs:4,0.10) {$\mathrm{MnO_2}$};
+    \node[left, inner sep=3pt, font=\footnotesize] at (axis cs:6,4.62) {$\mathrm{MnO_4^{2-}}$};
+    \node[above, inner sep=3pt, font=\footnotesize] at (axis cs:7,5.19) {$\mathrm{MnO_4^-}$};
+  \end{axis}
+\end{tikzpicture}

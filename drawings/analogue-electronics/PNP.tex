@@ -1,0 +1,17 @@
+% Transistor bipolaire PNP : courants et tensions, positifs quand il conduit
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw (0,0) node[pnp, scale=1.7] (T) {};
+    \coordinate (E) at ($(T.E)+(0,0.25)$);
+    \coordinate (C) at ($(T.C)+(0,-0.25)$);
+    \coordinate (B) at ($(T.B)+(-0.25,0)$);
+    \draw (T.E) -- (E) -- ++(0,1) (T.C) -- (C) -- ++(0,-1) (T.B) -- (B) -- ++(-1.1,0);
+    \draw[fleche courant] ($(E)+(0,0.9)$) -- ($(E)+(0,0.2)$) node[midway, right] {$i_E=i_C+i_B$};
+    \draw[fleche courant] ($(C)+(0,-0.2)$) -- ($(C)+(0,-0.9)$) node[midway, right] {$i_C$};
+    \draw[fleche courant] ($(B)+(-0.2,0)$) -- ($(B)+(-0.95,0)$) node[midway, above] {$i_B$};
+    \foreach \p in {E,B,C} \node[circ] at (\p) {};
+    \node[right] at ($(E)+(0.05,0)$) {$E$}; \node[right] at ($(C)+(0.05,0)$) {$C$}; \node[below] at ($(B)+(0,-0.05)$) {$B$};
+    \draw[fleche tension] ($(B)+(0.05,0.15)$) to[out=85, in=180] node[midway, above left] {$V_{EB}$} ($(E)+(-0.15,0)$);
+    \draw[fleche tension] ($(C)+(0.75,0)$) -- ($(E)+(0.75,0)$) node[midway, right] {$V_{EC}$};
+\end{tikzpicture}

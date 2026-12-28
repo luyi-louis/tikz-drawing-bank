@@ -1,0 +1,22 @@
+% Grandissement angulaire d'un dioptre sphérique : le rayon AI, de pente a, sort en I avec la pente a'
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % n'/p' - n/p = (n'-n)/R et gamma = n p'/(n' p) : pour n = 1, n' = 1,5 et p = -5R, p' = 5R et gamma = -2/3
+    \pgfmathsetmacro\n{1}\pgfmathsetmacro\np{1.5}\pgfmathsetmacro\R{1.34}\pgfmathsetmacro\p{-5*\R}
+    \pgfmathsetmacro\pp{\np/((\np-\n)/\R+\n/\p)}\pgfmathsetmacro\y{1.65}\pgfmathsetmacro\yp{\y*\n*\pp/(\np*\p)}
+    \coordinate (S) at (0,0); \coordinate (A) at (\p,0); \coordinate (B) at (\p,\y); \coordinate (Ap) at (\pp,0); \coordinate (Bp) at (\pp,\yp);
+    \fill[dzMatiere] ($(\R,0)+(100:\R)$) arc[start angle=100, end angle=260, radius=\R] -- (\pp+1,{-\R*sin(80)}) -- (\pp+1,{\R*sin(80)}) -- cycle;
+    \draw[axe optique, ->] (\p-0.6,0) -- (\pp+1.4,0);
+    \draw[very thick] ($(\R,0)+(100:\R)$) arc[start angle=100, end angle=260, radius=\R];
+    \pgfmathsetmacro\h{0.95}\coordinate (I) at ({\R-sqrt(\R*\R-\h*\h)},\h); \coordinate (H) at (I |- S);% I sur la face, à la hauteur h
+    \draw[aide] (I) -- (H);
+    \draw[rayon, fleche=0.35] (A) -- (I); \draw[rayon, fleche=0.6] (I) -- (Ap);
+    \pic[draw, thin, ->, angle radius=44mm, angle eccentricity=1.06, "$a$"] {angle=S--A--I};
+    \pic[draw, thin, <-, angle radius=44mm, angle eccentricity=1.06, "$a'$"] {angle=I--Ap--S};
+    \draw[vecteur] (A) -- (B); \draw[vecteur] (Ap) -- (Bp);
+    \foreach \q in {A,S,Ap,I,H} \node[point] at (\q) {};
+    \node[above left] at (I) {I}; \node[below right=1pt and 0pt] at (H) {H}; \node[below left] at (S) {S};
+    \node[below=2pt] at (A) {A}; \node[left=1pt] at (B) {B}; \node[above=2pt] at (Ap) {$\mathrm{A'}$}; \node[right=1pt] at (Bp) {$\mathrm{B'}$};
+    \Milieu{(-2.2,1.2)}{$n$} \Milieu{(2.6,1.05)}{$n'$}
+\end{tikzpicture}

@@ -1,0 +1,27 @@
+% Dipôle électrostatique : charges -q en N et +q en P, distantes de a, vues d'un point M éloigné
+% Copyright 2026 ℓouis ; écrit en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \pgfmathsetmacro{\NP}{2.4}\pgfmathsetmacro{\OM}{9.8}\pgfmathsetmacro{\th}{35}% NP, OM, angle entre NP et OM ; r = 4,1 a
+    \def\Charge#1#2{\node[draw, thick, circle, fill=white, inner sep=0pt, minimum size=4.6mm] at #1 {$#2$};}% #1 point, #2 signe
+    \coordinate (O) at (0,0); \coordinate (N) at (-\NP/2,0); \coordinate (P) at (\NP/2,0); \coordinate (M) at (\th:\OM);
+    \draw[aide] (-\NP/2-.7,0) -- (\NP/2+1.6,0);
+    % distances à M
+    \draw[trait] (O) -- (M) node[pos=.4, fill=white, inner sep=1.5pt] {$r$};
+    \draw[fin] (P) -- (M) node[pos=.42, below right=-1pt] {$r_1$};
+    \draw[fin] (N) -- (M) node[pos=.42, above left=-1pt] {$r_2$};
+    \draw[fin, ->] (.58,0) arc[start angle=0, end angle=\th, radius=.58];
+    \node at (\th/2:.8) {$\theta$};
+    % base locale en M
+    \draw[fin] (M) ++(\th:.2) -- ++(\th+90:.2) -- ++(\th+180:.2);
+    \draw[vecteur] (M) -- ++(\th:1.1) node[right=-1pt] {$\hat{r}$};
+    \draw[vecteur] (M) -- ++(\th+90:1.1) node[above=-1pt] {$\hat{\theta}$};
+    \node[point] at (M) {}; \node[below right=1pt] at (M) {$M$};
+    % charges, moment dipolaire, cote
+    \Charge{(N)}{-}\Charge{(P)}{+}\node[point] at (O) {};
+    \node[above=4pt] at (N) {$N$}; \node[above left=1pt and -2pt] at (O) {$O$}; \node[below right=2pt and 1pt] at (P) {$P$};
+    \node[left=5pt, yshift=-7pt] at (N) {$-q$}; \node[right=14pt, yshift=-9pt] at (P) {$+q$};
+    \draw[vecteur] ($(N)+(0,-.62)$) -- ($(P)+(0,-.62)$) node[midway, below] {$\vec{p}$};
+    \foreach \X in {N,P} \draw[fin, dzAide] ($(\X)+(0,-.3)$) -- ($(\X)+(0,-1.42)$);
+    \draw[cote] ($(N)+(0,-1.34)$) -- ($(P)+(0,-1.34)$) node[midway, below] {$a$};
+\end{tikzpicture}

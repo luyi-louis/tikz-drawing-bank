@@ -1,0 +1,22 @@
+% Surfaces d'onde sphériques issues de S, planes au voisinage de M
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % fronts centrés sur S, pas p ; M sur le cinquième front, dans la direction th ; loupe de grossissement G
+    \pgfmathsetmacro\p{0.17}\pgfmathsetmacro\Ro{2.75}\pgfmathsetmacro\th{40}\pgfmathsetmacro\RM{\Ro+4*\p}
+    \pgfmathsetmacro\rl{0.42}\pgfmathsetmacro\Rl{1.45}\pgfmathsetmacro\G{\Rl/\rl}
+    \coordinate (S) at (0,0); \coordinate (M) at (\th:\RM); \coordinate (Z) at (6.1,3.3);
+    \draw[aide] (S) -- (M);
+    \foreach \q in {0,...,8} \draw[thin] (-18:\Ro+\q*\p) arc[start angle=-18, end angle=82, radius=\Ro+\q*\p];
+    \node[point] at (S) {}; \node[above left] at (S) {$S$};
+    \node[point, dzUn] at (M) {}; \draw[thick, dzDeux] (M) circle (\rl); \node[dzUn, right=0.95cm, fill=white, inner sep=1.5pt] at (M) {$M$};
+    % loupe : les fronts y sont confondus avec leurs plans tangents, normaux à SM
+    \begin{scope}[shift={(Z)}, rotate=\th]
+        \clip (0,0) circle (\Rl);
+        \foreach \q in {-2,...,2} \draw[thick] (\q*\p*\G,-2) -- (\q*\p*\G,2);
+    \end{scope}
+    \draw[thick, dzDeux] (Z) circle (\Rl);
+    \draw[thick, dzDeux, ->] ($(M)+(80:\rl)$) .. controls +(80:1) and +(180:1) .. ($(Z)+(170:\Rl)$);
+    \draw[vecteur, dzUn] (Z) -- ++(\th:2.25) node[above right=-2pt] {$\vec{k}$};
+    \node[point, dzUn] at (Z) {}; \node[dzUn, inner sep=0pt] at ($(Z)+(\th+180:0.31)$) {$M$};
+\end{tikzpicture}

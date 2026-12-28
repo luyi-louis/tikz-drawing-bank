@@ -1,0 +1,49 @@
+% Surfaces réglées : hyperboloïde et ses deux familles de droites, paraboloïde hyperbolique, hélicoïde droit, ruban de Möbius
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{scope}[shift={(0cm,0cm)}, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!30, line width=0.25pt, domain=-1.2:1.2, y domain=0:2*pi, samples=11, samples y=25] ({0.62*cosh(x)*cos(y)},{0.62*cosh(x)*sin(y)},{0.85*sinh(x)});
+    \end{axis}
+    \draw[thick, dzDeux] (0.620,-0.936,-1.283) -- (0.620,0.936,1.283);
+    \draw[thick, dzDeux] (1.005,-0.500,-1.283) -- (0.069,1.120,1.283);
+    \draw[thick, dzDeux] (1.120,0.069,-1.283) -- (-0.197,0.829,0.802);
+    \draw[thick, dzDeux] (0.936,0.620,-1.283) -- (-0.211,0.620,0.289);
+    \draw[thick, dzDeux] (0.500,1.005,-1.283) -- (-0.269,0.560,-0.064);
+    \draw[thick, dzDeux] (-0.069,1.120,-1.283) -- (-0.361,0.614,-0.481);
+    \draw[thick, dzDeux] (-0.620,0.936,-1.283) -- (-0.620,0.819,-1.123);
+    \draw[thick, dzDeux] (0.421,-0.620,0.577) -- (0.936,-0.620,1.283);
+    \draw[thick, dzDeux] (0.249,-0.572,-0.096) -- (1.120,-0.069,1.283);
+    \draw[thick, dzDeux] (0.221,-0.857,-0.866) -- (1.005,0.500,1.283);
+    \draw[thick, dzTrois] (0.620,0.936,-1.283) -- (0.620,-0.795,1.091);
+    \draw[thick, dzTrois] (0.069,1.120,-1.283) -- (1.005,-0.500,1.283);
+    \draw[thick, dzTrois] (-0.500,1.005,-1.283) -- (1.120,0.069,1.283);
+    \draw[thick, dzTrois] (-0.398,0.620,-0.545) -- (0.936,0.620,1.283);
+    \draw[thick, dzTrois] (-0.229,0.584,0.128) -- (0.500,1.005,1.283);
+    \draw[thick, dzTrois] (-0.209,0.877,0.898) -- (-0.069,1.120,1.283);
+    \draw[thick, dzTrois] (0.500,-1.005,-1.283) -- (0.217,-0.841,-0.834);
+    \draw[thick, dzTrois] (0.936,-0.620,-1.283) -- (0.234,-0.620,-0.321);
+    \draw[thick, dzTrois] (1.120,-0.069,-1.283) -- (0.290,-0.549,0.032);
+    \draw[thick, dzTrois] (1.005,0.500,-1.283) -- (0.373,-0.594,0.449);
+    \node[align=center] at (0,0,-2.2) {hyperboloïde\\à une nappe};
+  \end{scope}
+  \begin{scope}[shift={(3.7cm,0cm)}, x={(-0.8388cm,-0.1814cm)}, y={(0.4460cm,-0.3412cm)}, z={(0cm,0.8679cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(-0.8388cm,-0.1814cm)}, y={(0.4460cm,-0.3412cm)}, z={(0cm,0.8679cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzDeux, line width=0.25pt, domain=-1.15:1.15, y domain=-1.15:1.15, samples=11, samples y=11] ({x},{y},{0.75*x*y});
+    \end{axis}
+    \node[align=center] at (0,0,-2.2) {paraboloïde\\hyperbolique};
+  \end{scope}
+  \begin{scope}[shift={(7.4cm,0cm)}, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(-0.4226cm,-0.3100cm)}, y={(0.9063cm,-0.1445cm)}, z={(0cm,0.9397cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!60, line width=0.25pt, domain=-1:1, y domain=0:3*pi, samples=9, samples y=49] ({x*cos(y)},{x*sin(y)},{0.3*y-1.35});
+    \end{axis}
+    \node[align=center] at (0,0,-2.2) {hélicoïde\\droit};
+  \end{scope}
+  \begin{scope}[shift={(10.8cm,0cm)}, x={(-0.4226cm,-0.5198cm)}, y={(0.9063cm,-0.2424cm)}, z={(0cm,0.8192cm)}]
+    \begin{axis}[anchor=origin, at={(0,0)}, axis lines=none, clip=false, disabledatascaling, trig format plots=rad, x={(-0.4226cm,-0.5198cm)}, y={(0.9063cm,-0.2424cm)}, z={(0cm,0.8192cm)}, xmin=-9, xmax=9, ymin=-9, ymax=9, zmin=-9, zmax=9]
+      \addplot3[surf, z buffer=sort, shader=faceted, fill=white, faceted color=dzUn!60, line width=0.25pt, domain=-0.42:0.42, y domain=0:2*pi, samples=5, samples y=49] ({(1.05+x*cos(y/2))*cos(y)},{(1.05+x*cos(y/2))*sin(y)},{x*sin(y/2)});
+    \end{axis}
+    \node[align=center] at (0,0,-2.35) {ruban de Möbius\\une seule face};
+  \end{scope}
+\end{tikzpicture}

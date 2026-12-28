@@ -1,0 +1,8 @@
+% Champ virtuel : n'importe quel mouvement régulier, nul là où le déplacement est imposé
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[trait, fill=dzMatiere] (0,-0.35) rectangle (3.6,0.35); \Hachures{(0,0.7)}{(0,-0.7)} \draw[trait] (0,0.7) -- (0,-0.7); \draw[thin, dashed, dzUn] (0.000,0.350) -- (0.090,0.351) -- (0.180,0.352) -- (0.270,0.355) -- (0.360,0.359) -- (0.450,0.365) -- (0.540,0.371) -- (0.630,0.379) -- (0.720,0.388) -- (0.810,0.398) -- (0.900,0.409) -- (0.990,0.422) -- (1.080,0.435) -- (1.170,0.450) -- (1.260,0.466) -- (1.350,0.484) -- (1.440,0.502) -- (1.530,0.522) -- (1.620,0.542) -- (1.710,0.564) -- (1.800,0.587) -- (1.890,0.612) -- (1.980,0.637) -- (2.070,0.664) -- (2.160,0.692) -- (2.250,0.721) -- (2.340,0.751) -- (2.430,0.783) -- (2.520,0.815) -- (2.610,0.849) -- (2.700,0.884) -- (2.790,0.921) -- (2.880,0.958) -- (2.970,0.997) -- (3.060,1.036) -- (3.150,1.077) -- (3.240,1.119) -- (3.330,1.163) -- (3.420,1.207) -- (3.510,1.253) -- (3.600,1.300); \foreach \x in {1.8,2.7,3.6} { \draw[vecteur, dzUn] (\x,0.35) -- (\x,{0.35+0.95*(\x/3.6)*(\x/3.6)}); } \node[dzUn, right, inner sep=4pt] at (3.6,1.0) {$\vv{v}^*$};
+  \draw[vecteur, dzTrois] (3.62,0) -- (4.5,0) node[right, inner sep=3pt] {$\vv T$}; \draw[vecteur, dzDeux] (1.8,0.1) -- (1.8,-0.95) node[right, inner sep=3pt] {$\vv f\,\dd V$}; \node[left, inner sep=9pt] at (0,0) {$\vv{v}^*=\vv0$};
+\end{tikzpicture}

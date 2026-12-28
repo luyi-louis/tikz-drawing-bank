@@ -1,0 +1,19 @@
+% Arbre d'un doublet de triplets : la plus grande constante de couplage d'abord
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[very thick] (0,3.0) -- (0,3.5);
+  \draw[thin] (0,3.0) -- (-0.950,2.4); \draw[very thick] (-0.950,2.4) -- (-0.950,1.9);
+  \draw[thin] (-0.950,1.9) -- (-1.500,1.3); \draw[very thick, dzUn] (-1.500,0) -- (-1.500,0.600);
+  \draw[thin] (-0.950,1.9) -- (-0.950,1.3); \draw[very thick, dzUn] (-0.950,0) -- (-0.950,1.200);
+  \draw[thin] (-0.950,1.9) -- (-0.400,1.3); \draw[very thick, dzUn] (-0.400,0) -- (-0.400,0.600);
+  \draw[thin] (0,3.0) -- (0.950,2.4); \draw[very thick] (0.950,2.4) -- (0.950,1.9);
+  \draw[thin] (0.950,1.9) -- (0.400,1.3); \draw[very thick, dzUn] (0.400,0) -- (0.400,0.600);
+  \draw[thin] (0.950,1.9) -- (0.950,1.3); \draw[very thick, dzUn] (0.950,0) -- (0.950,1.200);
+  \draw[thin] (0.950,1.9) -- (1.500,1.3); \draw[very thick, dzUn] (1.500,0) -- (1.500,0.600);
+  \draw[thin] (-2.0,0) -- (2.0,0);
+  \draw[cote, dzTrois] (-0.95,2.62) -- (0.95,2.62); \node[right, dzTrois] at (1.0,2.75) {\footnotesize $J_1$, un voisin};
+  \draw[cote, dzTrois] (0.95,1.2) -- (1.5,1.2); \node[right, dzTrois] at (1.550,1.35) {\footnotesize $J_2$,}; \node[right, dzTrois] at (1.550,1.0) {\footnotesize deux voisins};
+  \node[inner sep=0pt] at (0.000,-0.300) {\footnotesize $1\ :\ 2\ :\ 1\ :\ 1\ :\ 2\ :\ 1$};
+\end{tikzpicture}

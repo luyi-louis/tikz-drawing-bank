@@ -1,0 +1,11 @@
+% Théorème de Malus : rayons normaux aux surfaces d'onde, sphériques avant la lentille, planes après ; S au foyer objet
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\f}{2.2}
+  \draw[axe optique] (-2.6,0) -- (2.7,0);
+  \foreach \r in {0.55,1.0,1.45,1.9} \draw[thin, dzDeux] ($(-\f,0)+(-30:\r)$) arc[start angle=-30, end angle=30, radius=\r];
+  \foreach \x in {0.45,0.9,1.35,1.8} \draw[thin, dzDeux] (\x,-1.25) -- (\x,1.25);
+  \foreach \y in {-1.05,-0.5,0.5,1.05}{ \draw[rayon, fleche=0.6] (-\f,0) -- (0,\y); \draw[rayon, fleche=0.95] (0,\y) -- (2.35,\y);}
+  \LentilleConvergente{(0,0)}{1.5} \node[point] at (-\f,0) {}; \node[below] at (-\f,0) {$S$}; \node[above] at (1.35,1.25) {surfaces d'onde $\Sigma$};
+\end{tikzpicture}

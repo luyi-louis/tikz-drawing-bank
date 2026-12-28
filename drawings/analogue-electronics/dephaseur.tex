@@ -1,0 +1,23 @@
+% Déphaseur : e attaque la borne - par R1 et la borne + par R3 et C ; gain unité si R1 = R2
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \draw (0,0) node[op amp] (ali) {};
+    \node at ([xshift=2mm]ali.center) {$\infty$};
+    \coordinate (A) at ($(ali.-)+(-0.7,0)$);
+    \coordinate (B) at ($(ali.+)+(-0.7,0)$);
+    \coordinate (S) at ($(ali.out)+(0.35,0)$);
+    \coordinate (H) at ($(A)+(0,1.3)$);
+    \coordinate (N) at ($(B)+(-2.2,0.8)$);                % e se partage entre R1 et R3
+    \draw (N) -- (N |- H) to[R, l=$R_1$] (H) to[R, l=$R_2$] (H -| S) -- (S);
+    \draw (N) -- (N |- B) to[R, l=$R_3$] (B) -- (ali.+);
+    \draw (H) -- (A) -- (ali.-);
+    \draw (B) to[C, l=$C$] ++(0,-1.5) node[ground] {};
+    \draw (N) -- ++(-0.9,0) coordinate (E);
+    \draw (ali.out) -- (S) -- ++(0.6,0) coordinate (s);
+    \foreach \p in {A,B,S,N,H} \node[circ] at (\p) {};
+    \node[ocirc] at (E) {}; \node[ocirc] at (s) {};
+    \node[left] at (A) {$A$}; \node[below left] at (B) {$B$};
+    \draw[fleche tension] ($(E)+(0,-1.4)$) -- ($(E)+(0,-0.15)$) node[midway, left] {$e$};
+    \draw[fleche tension] ($(s)+(0,-1.4)$) -- ($(s)+(0,-0.15)$) node[midway, right] {$s$};
+\end{tikzpicture}

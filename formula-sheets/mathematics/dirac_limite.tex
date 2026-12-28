@@ -1,0 +1,15 @@
+% Gaussiennes d'aire 1 et d'écart type epsilon = 0,4 ; 0,2 ; 0,1 : de plus en plus hautes et étroites
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    title style={font=\small, yshift=-1.8mm}, /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\small, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, at={(0cm,0cm)}, width=5.18cm, height=3.20cm, xmin=-1, xmax=1, ymin=0, ymax=5, xtick={-1,-0.5,0,0.5,1}, ytick={0,1,...,5}, minor x tick num=4, minor y tick num=1, xticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1}, xlabel={Temps $t$ [unité]}, ylabel={$f_\varepsilon$ [1/unité]}, legend pos=north west, legend style={font=\footnotesize}, ]
+    \addplot[dzDeux, thick, dash pattern=on 7pt off 3pt, domain=-1:1, samples=61] {exp(-x*x/0.32)/(0.4*sqrt(2*pi))};
+    \addplot[dzTrois, thick, dash pattern=on 2pt off 2pt, domain=-1:1, samples=81] {exp(-x*x/0.08)/(0.2*sqrt(2*pi))};
+    \addplot[dzUn, thick, domain=-1:1, samples=121] {exp(-x*x/0.02)/(0.1*sqrt(2*pi))};
+    \legend{$\varepsilon=0{,}4$,$\varepsilon=0{,}2$,$\varepsilon=0{,}1$}
+  \end{axis}
+\end{tikzpicture}

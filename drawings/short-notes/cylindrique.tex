@@ -1,0 +1,20 @@
+% Coordonnées cylindriques (r, theta, z) d'un point M et base locale (e_r, e_theta, e_z), sur le cylindre de rayon r
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x={(-.4226cm,-.31cm)}, y={(.9063cm,-.1445cm)}, z={(0cm,.9397cm)}]
+    \pgfmathsetmacro{\r}{2}\pgfmathsetmacro{\t}{58}\pgfmathsetmacro{\h}{2.1}% r, theta, z de M
+    \pgfmathsetmacro{\mx}{\r*cos(\t)}\pgfmathsetmacro{\my}{\r*sin(\t)}
+    % cylindre : génératrices du contour en u = -65 et 115 degrés, bas arrière en tirets
+    \draw[thin, dzAide, fill=dzMatiere, fill opacity=.35] plot[domain=0:360, samples=91, variable=\u] ({\r*cos(\u)},{\r*sin(\u)},\h) -- cycle;
+    \draw[thin, dashed, dzAide] plot[domain=115:295, samples=61, variable=\u] ({\r*cos(\u)},{\r*sin(\u)},0);
+    \draw[thin, dzAide] plot[domain=-65:115, samples=61, variable=\u] ({\r*cos(\u)},{\r*sin(\u)},0);
+    \foreach \u in {-65,115} \draw[thin, dzAide] ({\r*cos(\u)},{\r*sin(\u)},0) -- ({\r*cos(\u)},{\r*sin(\u)},\h);
+    \draw[axe] (0,0,0) -- (3.1,0,0) node[below left=-2pt] {$x$}; \draw[axe] (0,0,0) -- (0,3.1,0) node[right=-1pt] {$y$}; \draw[axe] (0,0,0) -- (0,0,3.2) node[above=-1pt] {$z$};
+    \draw[aide] (0,0,0) -- (\mx,\my,0) -- (\mx,\my,\h) -- cycle;
+    \draw[thin, ->] plot[domain=0:\t, samples=25, variable=\u] ({.75*cos(\u)},{.75*sin(\u)},0); \node at ({1.25*cos(\t/2)},{1.25*sin(\t/2)},0) {$\theta$};
+    \draw[trait] (0,0,\h) -- (\mx,\my,\h) node[midway, above right=-1pt] {$r$}; \draw[trait] (0,0,0) -- (0,0,\h) node[pos=.55, left] {$z$};
+    \draw[vecteur, dzUn] (\mx,\my,\h) -- ({(\r+1)*cos(\t)},{(\r+1)*sin(\t)},\h) node[below=0pt, xshift=-1pt] {$\overrightarrow{e_r}$};
+    \draw[vecteur, dzDeux] (\mx,\my,\h) -- ({\mx-1.15*sin(\t)},{\my+1.15*cos(\t)},\h) node[right=1pt, yshift=1pt] {$\overrightarrow{e_\theta}$};
+    \draw[vecteur, dzTrois] (\mx,\my,\h) -- (\mx,\my,\h+1) node[right=1pt] {$\overrightarrow{e_z}$};
+    \node[point] at (0,0,\h) {}; \node[point] at (\mx,\my,0) {}; \node[point] at (\mx,\my,\h) {}; \node[xshift=-6.6mm, yshift=-3.1mm] at (\mx,\my,\h) {$M$}; \node[above left=-1pt] at (0,0,0) {$O$};
+\end{tikzpicture}

@@ -1,0 +1,24 @@
+% Cercle de Frost, de rayon 2 beta : polygone posé sur un sommet, un niveau par sommet ; benzène, 6 électrons, cyclobutadiène, 4
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (-1.35,-1.35) -- (-1.35,1.45) node[above] {$E$};
+  \draw[thin] (-1.42,-1.1) -- (-1.28,-1.1) node[left=1.5mm] {\footnotesize $\alpha+2\beta$};
+  \draw[thin] (-1.42,0) -- (-1.28,0) node[left=1.5mm] {\footnotesize $\alpha$};
+  \draw[thin] (-1.42,1.1) -- (-1.28,1.1) node[left=1.5mm] {\footnotesize $\alpha-2\beta$};
+  \draw[aide] (0.3,0) circle (1.1); \draw[aide] (-0.95,0) -- (1.55,0); \draw[thin] (0.300,-1.100) -- (1.253,-0.550) -- (1.253,0.550) -- (0.300,1.100) -- (-0.653,0.550) -- (-0.653,-0.550) -- cycle;
+  \draw[niveau, dzUn] (0.060,-1.100) -- (0.540,-1.100); \draw[thick, dzTrois, ->] (0.230,-1.260) -- (0.230,-0.900); \draw[thick, dzTrois, ->] (0.370,-0.940) -- (0.370,-1.300);
+  \draw[niveau, dzUn] (-0.893,-0.550) -- (-0.413,-0.550); \draw[thick, dzTrois, ->] (-0.723,-0.710) -- (-0.723,-0.350); \draw[thick, dzTrois, ->] (-0.583,-0.390) -- (-0.583,-0.750);
+  \draw[niveau, dzUn] (1.013,-0.550) -- (1.493,-0.550); \draw[thick, dzTrois, ->] (1.183,-0.710) -- (1.183,-0.350); \draw[thick, dzTrois, ->] (1.323,-0.390) -- (1.323,-0.750);
+  \draw[niveau, dzUn] (-0.893,0.550) -- (-0.413,0.550);
+  \draw[niveau, dzUn] (1.013,0.550) -- (1.493,0.550);
+  \draw[niveau, dzUn] (0.060,1.100) -- (0.540,1.100);
+  \node[below, align=center] at (0.3,-1.5) {benzène\\aromatique};
+  \draw[aide] (3.1,0) circle (1.1); \draw[aide] (1.85,0) -- (4.35,0); \draw[thin] (3.100,-1.100) -- (4.200,-0.000) -- (3.100,1.100) -- (2.000,0.000) -- cycle;
+  \draw[niveau, dzUn] (2.860,-1.100) -- (3.340,-1.100); \draw[thick, dzTrois, ->] (3.030,-1.260) -- (3.030,-0.900); \draw[thick, dzTrois, ->] (3.170,-0.940) -- (3.170,-1.300);
+  \draw[niveau, dzUn] (1.760,-0.000) -- (2.240,-0.000); \draw[thick, dzTrois, ->] (2.000,-0.160) -- (2.000,0.200);
+  \draw[niveau, dzUn] (3.960,-0.000) -- (4.440,-0.000); \draw[thick, dzTrois, ->] (4.200,-0.160) -- (4.200,0.200);
+  \draw[niveau, dzUn] (2.860,1.100) -- (3.340,1.100);
+  \node[below, align=center] at (3.1,-1.5) {cyclobutadiène\\antiaromatique};
+\end{tikzpicture}

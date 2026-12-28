@@ -1,0 +1,9 @@
+% Potentiel chimique d'un corps pur sous ses trois phases, à pression fixée : pentes -S croissantes en valeur absolue, la phase stable est la plus basse
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x=0.86cm]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[axe] (0,0) -- (5.0,0) node[below left] {$T$}; \draw[axe] (0,0) -- (0,3.3) node[left] {$\mu$};
+  \draw[trait, dzUn] (0.2,2.8) -- (1.8,2.4); \draw[thin, dzUn, dashed] (1.8,2.4) -- (4.4,1.75) node[right, text=dzUn] {solide}; \draw[thin, dzTrois, dashed] (0.5,3.05) -- (1.8,2.4); \draw[trait, dzTrois] (1.8,2.4) -- (3.4,1.6); \draw[thin, dzTrois, dashed] (3.4,1.6) -- (4.4,1.1) node[right, text=dzTrois] {liquide}; \draw[thin, dzDeux, dashed] (2.55,3.1) -- (3.4,1.6); \draw[trait, dzDeux] (3.4,1.6) -- (4.1,0.365) node[right, text=dzDeux] {gaz};
+  \fill (1.8,2.4) circle (1.5pt) (3.4,1.6) circle (1.5pt); \draw[aide] (1.8,2.4) -- (1.8,0) node[below] {$T_{\mathrm{fus}}$} (3.4,1.6) -- (3.4,0) node[below] {$T_{\text{éb}}$};
+\end{tikzpicture}

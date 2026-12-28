@@ -1,0 +1,16 @@
+% Erreur sur l'intégrale de exp(-x^2) de 0 à 1, qui vaut 0,7468, selon le nombre de points de calcul : trapèzes, Simpson, Gauss-Legendre
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.8},
+    scale only axis, xlabel={Nombre de points [--]}, ylabel={Erreur [--]}, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm},
+    width=5.82cm, height=3.60cm, xmin=0, xmax=20, ymin=1e-12, ymax=100000.0, xtick distance=5, ytick distance=1, minor x tick num=4, minor y tick num=4, at={(0cm,0cm)}, legend style={at={(0.97,0.97)}, anchor=north east}, ymode=log, ytick={1e-12,1e-9,1e-6,1e-3,1}]
+    \addplot[dzUn, line width=1.2pt, mark=*, mark size=1.2pt] coordinates {(2,0.06288441222671) (3,0.01545388098386) (4,0.00683765753574) (5,0.00384003501205) (6,0.00245579304876) (7,0.00170472037625) (8,0.00125214098233) (9,0.00095851796673) (10,0.00075726489976) (11,0.00061333668068) (12,0.00050686053031) (13,0.00042588491899) (14,0.00036287177574) (15,0.00031287584217) (16,0.00027254365202) (17,0.00023953602421) (18,0.00021218100660) (19,0.00018925786176) (20,0.00016985845117)};
+    \addplot[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt, mark=square*, mark size=1.2pt, mark options={solid}] coordinates {(3,0.00035629609708) (5,0.00003124697856) (7,0.00000625867692) (9,0.00000198771504) (11,0.00000081544202) (13,0.00000039356677) (15,0.00000021253789) (17,0.00000012462330) (19,0.00000007781757)};
+    \addplot[dzTrois, dash pattern=on 2pt off 3pt, line width=1.2pt, mark=triangle*, mark size=1.6pt, mark options={solid}] coordinates {(1,0.03197665025898) (2,0.00022944452957) (3,0.00000954862117) (4,0.00000033531857) (5,0.00000000604618) (6,0.00000000007773)};
+    \legend{{trapèzes},{Simpson},{Gauss}}
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,70 @@
+% Règles de transformation des schémas-blocs : à gauche du signe égal le schéma de départ, à droite l'équivalent
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \tikzset{b/.style={draw, thick, fill=gray!15, minimum height=7mm, minimum width=9mm, inner sep=3pt}, s/.style={draw, thick, circle, fill=white, minimum size=4.5mm, inner sep=0pt}, f/.style={thick, ->}, q/.style={font=\footnotesize, inner sep=1pt}}
+  \begin{scope}[shift={(0.0,-0.0)}]
+    \node[q, anchor=west] at (-0.5,1.2) {série};
+    \node[b] (a) at (0.9,0) {$G$}; \node[b] (b) at (2.3,0) {$H$}; \draw[f] (-0.3,0) -- (a); \draw[f] (a) -- (b); \draw[f] (b) -- (3.4,0);
+    \node at (3.75,0) {$=$};
+    \begin{scope}[xshift=4.3cm]
+    \node[b] (a) at (1.2,0) {$G\,H$}; \draw[f] (0,0) -- (a); \draw[f] (a) -- (2.5,0);
+    \end{scope}
+  \end{scope}
+  \begin{scope}[shift={(8.75,-0.0)}]
+    \node[q, anchor=west] at (-0.5,1.2) {parallèle};
+    \node[b] (a) at (1.2,0.55) {$G$}; \node[b] (b) at (1.2,-0.55) {$H$}; \node[s] (s) at (2.5,0) {}; \node[point] at (0.1,0) {}; \draw[thick] (-0.3,0) -- (0.1,0); \draw[f] (0.1,0) |- (a); \draw[f] (0.1,0) |- (b); \draw[f] (a) -| (s); \draw[f] (b) -| (s); \draw[f] (s) -- (3.4,0); \node[q] at (2.76,0.36) {$+$}; \node[q] at (2.76,-0.36) {$+$};
+    \node at (3.75,0) {$=$};
+    \begin{scope}[xshift=4.3cm]
+    \node[b] (a) at (1.2,0) {$G+H$}; \draw[f] (0,0) -- (a); \draw[f] (a) -- (2.5,0);
+    \end{scope}
+  \end{scope}
+  \begin{scope}[shift={(0.0,-2.8)}]
+    \node[q, anchor=west] at (-0.5,1.02) {boucle};
+    \node[s] (s) at (0.35,0) {}; \node[b] (a) at (1.6,0) {$G$}; \node[b] (b) at (1.6,-0.95) {$B$}; \draw[f] (-0.45,0) -- (s); \draw[f] (s) -- (a); \draw[f] (a) -- (3.4,0); \node[point] at (2.7,0) {}; \draw[f] (2.7,0) |- (b); \draw[f] (b) -| (s); \node[q] at (0.0,0.24) {$+$}; \node[q] at (0.58,-0.34) {$-$};
+    \node at (3.75,0) {$=$};
+    \begin{scope}[xshift=4.3cm]
+    \node[b] (a) at (1.2,0) {$\dfrac{G}{1+G\,B}$}; \draw[f] (-0.1,0) -- (a); \draw[f] (a) -- (2.5,0);
+    \end{scope}
+  \end{scope}
+  \begin{scope}[shift={(8.75,-2.8)}]
+    \node[q, anchor=west] at (-0.5,1.02) {retour ramené à l'unité};
+    \node[s] (s) at (0.35,0) {}; \node[b] (a) at (1.6,0) {$G$}; \node[b] (b) at (1.6,-0.95) {$B$}; \draw[f] (-0.45,0) -- (s); \draw[f] (s) -- (a); \draw[f] (a) -- (3.4,0); \node[point] at (2.7,0) {}; \draw[f] (2.7,0) |- (b); \draw[f] (b) -| (s); \node[q] at (0.0,0.24) {$+$}; \node[q] at (0.58,-0.34) {$-$};
+    \node at (3.75,0) {$=$};
+    \begin{scope}[xshift=4.3cm]
+    \node[b, inner sep=1.5pt] (i) at (0.85,0) {$\frac1B$}; \node[s] (s) at (1.95,0) {}; \node[b] (a) at (3.05,0) {$G\,B$}; \draw[f] (-0.1,0) -- (i); \draw[f] (i) -- (s); \draw[f] (s) -- (a); \draw[f] (a) -- (4.5,0); \node[point] at (3.95,0) {}; \draw[f] (3.95,0) -- (3.95,-0.75) -| (s); \node[q] at (1.62,0.24) {$+$}; \node[q] at (2.18,-0.34) {$-$};
+    \end{scope}
+  \end{scope}
+  \begin{scope}[shift={(0.0,-5.6)}]
+    \node[q, anchor=west] at (-0.5,1.02) {prélèvement passé en aval};
+    \node[b] (a) at (1.6,0) {$G$}; \node[point] at (0.3,0) {}; \draw[f] (-0.45,0) -- (a); \draw[f] (a) -- (3.4,0); \draw[f] (0.3,0) |- (3.4,-0.8);
+    \node at (3.75,0) {$=$};
+    \begin{scope}[xshift=4.3cm]
+    \node[b] (a) at (0.8,0) {$G$}; \node[b, inner sep=1.5pt] (i) at (2.4,-0.8) {$\frac1G$}; \node[point] at (1.65,0) {}; \draw[f] (-0.1,0) -- (a); \draw[f] (a) -- (3.4,0); \draw[f] (1.65,0) |- (i); \draw[f] (i) -- (3.4,-0.8);
+    \end{scope}
+  \end{scope}
+  \begin{scope}[shift={(8.75,-5.6)}]
+    \node[q, anchor=west] at (-0.5,1.02) {prélèvement passé en amont};
+    \node[b] (a) at (1.2,0) {$G$}; \node[point] at (2.3,0) {}; \draw[f] (-0.3,0) -- (a); \draw[f] (a) -- (3.4,0); \draw[f] (2.3,0) |- (3.4,-0.8);
+    \node at (3.75,0) {$=$};
+    \begin{scope}[xshift=4.3cm]
+    \node[b] (a) at (1.8,0) {$G$}; \node[b] (i) at (1.8,-0.85) {$G$}; \node[point] at (0.7,0) {}; \draw[f] (-0.1,0) -- (a); \draw[f] (a) -- (3.2,0); \draw[f] (0.7,0) |- (i); \draw[f] (i) -- (3.2,-0.85);
+    \end{scope}
+  \end{scope}
+  \begin{scope}[shift={(0.0,-8.399999999999999)}]
+    \node[q, anchor=west] at (-0.5,1.02) {sommateur passé en aval};
+    \node[s] (s) at (0.6,0) {}; \node[b] (a) at (2.0,0) {$G$}; \draw[f] (-0.3,0) -- (s); \draw[f] (s) -- (a); \draw[f] (a) -- (3.4,0); \draw[f] (-0.3,-0.8) -| (s); \node[q] at (0.25,0.24) {$+$}; \node[q] at (0.84,-0.36) {$+$};
+    \node at (3.75,0) {$=$};
+    \begin{scope}[xshift=4.3cm]
+    \node[b] (a) at (0.9,0) {$G$}; \node[b] (i) at (0.9,-0.85) {$G$}; \node[s] (s) at (2.3,0) {}; \draw[f] (-0.1,0) -- (a); \draw[f] (a) -- (s); \draw[f] (s) -- (3.2,0); \draw[f] (-0.1,-0.85) -- (i); \draw[f] (i) -| (s); \node[q] at (1.95,0.24) {$+$}; \node[q] at (2.54,-0.36) {$+$};
+    \end{scope}
+  \end{scope}
+  \begin{scope}[shift={(8.75,-8.399999999999999)}]
+    \node[q, anchor=west] at (-0.5,1.02) {sommateur passé en amont};
+    \node[b] (a) at (0.9,0) {$G$}; \node[s] (s) at (2.4,0) {}; \draw[f] (-0.3,0) -- (a); \draw[f] (a) -- (s); \draw[f] (s) -- (3.4,0); \draw[f] (-0.3,-0.8) -| (s); \node[q] at (2.05,0.24) {$+$}; \node[q] at (2.64,-0.36) {$+$};
+    \node at (3.75,0) {$=$};
+    \begin{scope}[xshift=4.3cm]
+    \node[b, inner sep=1.5pt] (i) at (0.65,-0.85) {$\frac1G$}; \node[s] (s) at (1.6,0) {}; \node[b] (a) at (2.55,0) {$G$}; \draw[f] (-0.25,0) -- (s); \draw[f] (s) -- (a); \draw[f] (a) -- (3.55,0); \draw[f] (-0.25,-0.85) -- (i); \draw[f] (i) -| (s); \node[q] at (1.27,0.24) {$+$}; \node[q] at (1.84,-0.36) {$+$};
+    \end{scope}
+  \end{scope}
+\end{tikzpicture}

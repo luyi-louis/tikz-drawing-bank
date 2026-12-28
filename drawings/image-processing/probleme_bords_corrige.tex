@@ -1,0 +1,13 @@
+% Effet de bord d'une convolution : centré sur le premier pixel de l'image (5 x 5 pixels), le filtre (3 x 3) en sort par le haut et par la gauche
+% Copyright 2020-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, scale=0.9]
+    % un pixel par unité ; coin supérieur gauche de l'image en (0,0)
+    \fill[dzMatiere] (0,0) rectangle (5,-5);
+    \fill[dzUn!15] (-1,1) rectangle (2,-2);
+    \draw[fin] (0,0) grid (5,-5);
+    \draw[very thick, dzUn] (-1,1) grid (2,-2);
+    \draw[very thick] (0,0) rectangle (5,-5);% cadre de l'image, par-dessus le filtre
+    \node[dzUn, anchor=west] at (2,0.5) {filtre};
+    \node[fill=dzMatiere, inner sep=2pt] at (3,-3.5) {image};
+\end{tikzpicture}

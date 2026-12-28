@@ -1,0 +1,23 @@
+% Flux à l'interface : faisceaux incident, réfléchi et transmis, de même surface éclairée Sigma
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % n2/n1 = 1,5, Snell-Descartes ; w = largeur de la surface éclairée
+    \pgfmathsetmacro\i{52}\pgfmathsetmacro\n{1.5}\pgfmathsetmacro\t{asin(sin(\i)/\n)}\pgfmathsetmacro\w{1.6}\pgfmathsetmacro\L{2.9}
+    \coordinate (G) at (-\w/2,0); \coordinate (D) at (\w/2,0);
+    \fill[dzMatiere!60] (-3.3,-2.6) rectangle (3.3,0);
+    \fill[dzUn, opacity=.1] (G) -- ++(90+\i:\L) -- ++(\w,0) -- (D) -- cycle;
+    \fill[dzDeux, opacity=.14] (G) -- ++(90-\i:\L) -- ++(\w,0) -- (D) -- cycle;
+    \fill[dzTrois, opacity=.12] (G) -- ++(-90+\t:\L) -- ++(\w,0) -- (D) -- cycle;
+    \draw[axe] (-3.3,0) -- (3.6,0) node[right] {$z$};
+    \draw[trait, dzQuatre, fill=dzQuatre!35] (0,0) ellipse[x radius=\w/2, y radius=0.13];
+    \foreach \p in {G,D} {
+        \draw[rayon, ->] (\p) ++(90+\i:\L) -- (\p);
+        \draw[rayon deux, ->] (\p) -- ++(90-\i:\L);
+        \draw[rayon trois, ->] (\p) -- ++(-90+\t:\L);}
+    \node[dzUn] at (90+\i:2.35) {$\psi_i$};
+    \node[dzDeux] at (90-\i:2.35) {$\psi_r$};
+    \node[dzTrois] at (-90+\t:1.7) {$\psi_t$};
+    \node[dzQuatre, below left=2pt and -4pt] at (G) {$\Sigma$};
+    \Milieu{(-2.9,0.45)}{$n_1$} \Milieu{(-2.9,-0.45)}{$n_2$}
+\end{tikzpicture}

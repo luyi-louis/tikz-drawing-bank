@@ -1,0 +1,6 @@
+% Effet Doppler, source à la vitesse 0,5 c : fronts d'onde émis à chaque période, longueur d'onde plus courte devant
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, scale=0.8]
+\pgfmathsetmacro{\M}{0.5} \foreach \n in {1,2,3,4} \draw[rayon, thin] ({-\M*\n*0.52},0) circle ({\n*0.52}); \foreach \n in {1,2,3,4} \fill[dzUn] ({-\M*\n*0.52},0) circle (1.1pt); \fill[dzTrois] (0,0) circle (2.4pt); \draw[vecteur, dzTrois] (0,0) -- ++(1.45,0) node[below, inner sep=4pt] {$\vv{v_S}$}; \draw[cote] (-3.12,-2.3) -- (-2.34,-2.3) node[midway, below] {$\lambda_{ar}$}; \draw[thin, ->] (0.38,-2.3) -- (0.78,-2.3); \draw[thin, ->] (1.44,-2.3) -- (1.04,-2.3); \node[below] at (0.91,-2.33) {$\lambda_{av}$}; \draw[aide] (-3.12,0) -- (-3.12,-2.4) (-2.34,0) -- (-2.34,-2.4) (0.78,0) -- (0.78,-2.4) (1.04,0) -- (1.04,-2.4); \fill (2.45,0) circle (1.8pt) node[above, inner sep=4pt] {plus aigu}; \fill (-4.15,0) circle (1.8pt) node[above, inner sep=4pt] {plus grave};
+\end{tikzpicture}

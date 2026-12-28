@@ -1,0 +1,9 @@
+% Filtre universel : un sommateur et deux intégrateurs bouclés donnent ensemble passe-haut, passe-bande et passe-bas
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \node[draw, thick, circle, minimum size=6mm] (S) at (0,0) {}; \node[boite, minimum width=10mm] (I) at (2,0) {$-\frac{\omega_0}{\mathrm{j}\omega}$}; \node[boite, minimum width=10mm] (J) at (4,0) {$-\frac{\omega_0}{\mathrm{j}\omega}$}; \draw[thick, ->] (-0.95,0) node[left] {$V_e$} -- (S); \draw[thick, ->] (S) -- (I); \draw[thick, ->] (I) -- (J); \draw[thick, ->] (J) -- (5.4,0);
+  \node[boite, minimum width=8mm, minimum height=7mm] (q) at (1.6,-1.25) {$1/Q$}; \draw[thick, ->] (3,0) |- (q); \draw[thick, ->] (q) -| (0.12,-0.31); \draw[thick, ->] (4.95,0) |- (-0.12,-2.1) -- (-0.12,-0.31); \foreach \x/\n in {0.95/haut,3/bande,4.95/bas} { \node[circ] at (\x,0) {}; \draw[thin, ->] (\x,0) -- (\x,0.85) node[above, text depth=0.5ex] {\n}; }
+  \node[right, inner sep=1pt] at (0.2,-0.48) {$+$}; \node[left, inner sep=1pt] at (-0.2,-0.48) {$-$};
+\end{tikzpicture}

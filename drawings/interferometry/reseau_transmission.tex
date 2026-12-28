@@ -1,0 +1,46 @@
+% Réseau par transmission de pas a ; à droite, rayons 1 et 2 agrandis : plans d'onde (pi) et (pi')
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \def\angi{25}\def\angr{40}\def\pas{0.54}\def\grand{2.7} % angles ; pas à gauche ; pas à droite, cinq fois plus grand
+    \def\ReseauTransmission#1#2#3{% #1 première fente, en bas ; #2 pas ; #3 nombre de fentes, larges de 0,3 pas
+        \foreach \k in {0,...,#3} \draw[line width=1.6pt, line cap=butt] ($#1+(0,{(\k-0.85)*#2})$) -- ++(0,{0.7*#2});}
+    % réseau entier : huit rayons, 1 et 2 au milieu
+    \ReseauTransmission{(0,0)}{\pas}{8}
+    \foreach \k in {0,...,7} {
+        \draw[trait, fleche] ({-3},{\k*\pas-3*tan(\angi)}) -- (0,\k*\pas);
+        \draw[rayon, ->] (0,\k*\pas) -- ({2},{\k*\pas+2*tan(\angr)});}
+    \node[above] at (-2.6,{5*\pas-2.6*tan(\angi)}) {$1$};
+    \node[above] at (-2.6,{4*\pas-2.6*tan(\angi)}) {$2$};
+    \node at (-3.5,{3.5*\pas-3*tan(\angi)}) {$S_\infty$};
+    \node at (2.45,{7*\pas+2*tan(\angr)}) {$M_\infty$};
+    \node at (-1.2,{7*\pas+0.35}) {$n_{\text{air}}$};
+    \node at (1.3,-0.55) {$n_{\text{air}}$};
+    \draw[aide] (0.1,0) -- (1.5,0) (0.1,\pas) -- (1.5,\pas);
+    \draw[cote] (1.35,0) -- (1.35,\pas) node[midway, right] {$a$};
+    % loupe
+    \draw[aide] (0,4.5*\pas) circle (0.62);
+    \begin{scope}[shift={(7.6,{3.5*\pas})}]
+        \draw[aide] (0,0) circle (3.1);
+        \node at (-50:3.5) {$\times 5$};
+        \coordinate (A1) at (0,-\grand/2); \coordinate (A4) at (0,\grand/2);
+        \coordinate (A2) at ($(A4)+(180+\angi:{\grand*sin(\angi)})$); % projeté de A1 sur le rayon incident 1
+        \coordinate (A3) at ($(A1)+(\angr:{\grand*sin(\angr)})$);     % projeté de A4 sur le rayon sortant 2
+        \begin{scope}
+            \clip (0,0) circle (3.1);
+            \ReseauTransmission{(A1)}{\grand}{2}
+            \foreach \p/\x/\y in {A1/0.76/0.53, A4/0.55/0.33} { % \x et \y : place des flèches
+                \draw[trait, fleche=\x] ($(\p)+(180+\angi:5)$) -- (\p);
+                \draw[rayon, fleche=\y] (\p) -- ++(\angr:5);}
+        \end{scope}
+        \draw[aide] ($(A4)+(-2.3,0)$) -- ($(A4)+(1.9,0)$);
+        \draw[thick, dashed, dzDeux] ($(A1)!-0.2!(A2)$) -- ($(A1)!1.15!(A2)$) node[pos=0.5, left=1pt] {$(\pi)$};
+        \draw[thick, dashed, dzTrois] (A4) -- ($(A4)!1.3!(A3)$) node[right] {$(\pi')$};
+        \draw[thin, ->] ($(A4)+(180:1.75)$) arc[start angle=180, end angle=180+\angi, radius=1.75] node[pos=0.5, left] {$\theta_i$};
+        \draw[thin, ->] ($(A4)+(0:1)$) arc[start angle=0, end angle=\angr, radius=1] node[pos=0.5, right] {$\theta_r$};
+        \foreach \p/\o/\n/\c in {A1/-12/1/dzDeux, A2/-110/2/dzDeux, A3/-95/3/dzTrois, A4/142/4/dzTrois} {
+            \fill[\c] (\p) circle (1.6pt); \node[\c] at ($(\p)+(\o:0.48)$) {$A_\n$};}
+        \node[above] at ($(A4)+(180+\angi:2.65)$) {$1$};
+        \node[above] at ($(A1)+(180+\angi:2)$) {$2$};
+    \end{scope}
+\end{tikzpicture}

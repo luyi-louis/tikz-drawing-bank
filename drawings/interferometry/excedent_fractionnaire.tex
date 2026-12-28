@@ -1,0 +1,18 @@
+% Excédent fractionnaire : anneaux brillants de rayon R_n = R_o sqrt(n - 1 + epsilon), epsilon = 0,4 ; ordres décroissants depuis le centre
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, declare function={rayonAnneau(\n) = 1.15*sqrt(\n-1+0.4);}]
+    \begin{scope}
+        \clip (-3,-3) rectangle (3,3);
+        % éclairement : disques emboîtés, un tous les 0,02 ; fonction d'Airy 1 / (1 + 25 sin^2(pi p)), ordre p = j + epsilon - (R / R_o)^2
+        \foreach \R in {4.26,4.24,...,0.02} {
+            \pgfmathtruncatemacro{\I}{100/(1+25*sin(180*(0.4-((\R-0.01)/1.15)^2))^2)}
+            \fill[white!\I!black] (0,0) circle[radius=\R];}
+    \end{scope}
+    \draw[trait] (-3,-3) rectangle (3,3);
+    \node[point, dzDeux] at (0,0) {};
+    % rang de l'anneau ou nom, angle du point visé, hauteur de l'étiquette
+    \foreach \n/\angle/\y/\texte in {3/58/2.5/{anneau 3, ordre $l=j-2$}, 2/42/1.75/{anneau 2, ordre $l=j-1$}, 1/20/1/{anneau 1, ordre $l=j$}, 7/-38/-2.3/{anneau $n$, ordre $l=j-n+1$}}
+        \draw[rayon deux, ->] (3.4,\y) node[right, black] {\texte} -- ({rayonAnneau(\n)*cos(\angle)},{rayonAnneau(\n)*sin(\angle)});
+    \draw[rayon deux, ->] (3.4,-0.4) node[right, black] {centre : $\displaystyle\frac{2e\cos\left(\theta=o\right)}{\lambda}=\frac{2e}{\lambda}=j+\varepsilon$} -- (0.1,-0.01);
+\end{tikzpicture}

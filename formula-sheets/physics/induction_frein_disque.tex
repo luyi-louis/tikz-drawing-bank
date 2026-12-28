@@ -1,0 +1,9 @@
+% Frein à courants de Foucault : disque tournant, champ vers le lecteur sous les pôles, deux boucles de courant, force opposée à la vitesse
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait, fill=dzMatiere] (0,0) circle (1.75); \draw[trait, fill=white] (0,0) circle (0.12); \draw[->, thick] (150:0.6) arc[start angle=150, end angle=230, radius=0.6]; \node at (190:0.85) {$\omega$};
+  \draw[trait, dashed, fill=white, fill opacity=0.6] (0.75,-0.42) rectangle (1.6,0.42);
+  \draw[thick, dzDeux, rounded corners=5pt, postaction={decorate, decoration={markings, mark=at position 0.12 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (0.8,0.14) -- (1.52,0.14) -- (1.28,1.05) -- (0.62,1.05) -- cycle; \draw[thick, dzDeux, rounded corners=5pt, postaction={decorate, decoration={markings, mark=at position 0.12 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (0.8,-0.14) -- (1.52,-0.14) -- (1.28,-1.05) -- (0.62,-1.05) -- cycle; \node[dzDeux] at (0.4,0.95) {$\vv{j}$};
+  \VersNous[dzUn]{(2.05,0.42)} \node[dzUn, right, inner sep=5pt] at (2.05,0.42) {$\vv{B}$}; \draw[vecteur] (1.68,0.0) ++(0.25,0.75) -- ++(0,0.8) node[right, inner sep=2pt] {$\vv{v}$}; \draw[vecteur, dzTrois] (1.93,-0.1) -- ++(0,-0.95) node[right, inner sep=2pt] {$\vv{F}$};
+\end{tikzpicture}

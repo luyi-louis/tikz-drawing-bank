@@ -1,0 +1,8 @@
+% Boucle à verrouillage de phase : comparateur de phase, filtre, oscillateur commandé en tension, diviseur de fréquence
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \node[boite, minimum width=9mm] (P) at (0,0) {$K_d$}; \node[boite, minimum width=9mm] (F) at (1.9,0) {$F(p)$}; \node[boite, minimum width=9mm] (V) at (3.8,0) {$\frac{K_o}{p}$}; \node[boite, minimum width=9mm] (N) at (1.9,-1.45) {$\div N$}; \draw[thick, ->] (-1.2,0) node[above right, inner sep=2pt] {$f_{\mathrm{ref}}$} -- (P); \draw[thick, ->] (P) -- (F); \draw[thick, ->] (F) -- (V); \draw[thick, ->] (V) -- (5.4,0) node[above left, inner sep=2pt] {$f_s$}; \draw[thick, ->] (4.75,0) |- (N); \draw[thick, ->] (N) -| (P); \node[circ] at (4.75,0) {};
+  \node[above, font=\footnotesize, align=center] at (0,0.42) {phase}; \node[above, font=\footnotesize] at (1.9,0.42) {filtre}; \node[above, font=\footnotesize] at (3.8,0.42) {oscillateur};
+\end{tikzpicture}

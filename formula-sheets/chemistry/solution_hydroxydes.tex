@@ -1,0 +1,17 @@
+% Concentration maximale d'un cation métallique avant précipitation de son hydroxyde, en fonction du pH
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,210;green,210;blue,210}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={\,}, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.82cm, height=3.60cm, xmin=0, xmax=14, ymin=-7, ymax=0, xtick distance=2, ytick distance=1, minor x tick num=1, minor y tick num=1, xlabel={pH [--]}, ylabel={$\log c$ [--]}, clip=true]
+    \addplot[dzTrois, dash pattern=on 2pt off 2pt, line width=1.2pt] coordinates {(1.333,0) (3.667,-7)}; \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:2.20,-2.6) {$\mathrm{Fe^{3+}}$};
+    \addplot[dzUn, line width=1.2pt] coordinates {(4.000,0) (7.500,-7)}; \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:5.30,-2.6) {$\mathrm{Cu^{2+}}$};
+    \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt] coordinates {(6.500,0) (10.000,-7)}; \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:8.40,-3.8) {$\mathrm{Fe^{2+}}$};
+    \addplot[dzQuatre, dash pattern=on 7pt off 2pt on 2pt off 2pt, line width=1.2pt] coordinates {(8.500,0) (12.000,-7)}; \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:9.60,-2.2) {$\mathrm{Mg^{2+}}$};
+    \draw[aide] (axis cs:0,-6) -- (axis cs:14,-6); \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:1.6,-6.5) {éliminé};
+  \end{axis}
+\end{tikzpicture}

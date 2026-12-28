@@ -1,0 +1,9 @@
+% Filet déroulé sur un tour : une pente de base 2 pi r et de hauteur p ; écrou chargé F, poussé par C/r
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\a}{15}\pgfmathsetmacro{\B}{4.6}\coordinate (S) at (\B,{\B*tan(\a)});
+  \draw[trait, fill=dzMatiere] (0,0) -- (\B,0) -- (S) -- cycle; \draw[->, thin] (1.35,0) arc[start angle=0, end angle=\a, radius=1.35]; \node at (\a/2:1.62) {$\alpha$}; \draw[cote] (0,-0.3) -- (\B,-0.3) node[midway, below, inner sep=2pt] {$2\pi\,r$}; \draw[cote] (\B+0.25,0) -- ($(S)+(0.25,0)$) node[midway, right, inner sep=2pt] {$p$};
+  \begin{scope}[rotate=\a, shift={(3.0,0)}]\draw[trait, fill=dzUn!12] (-0.5,0.02) rectangle (0.5,0.5); \coordinate (G) at (0,0.5); \coordinate (H) at (-0.5,0.26);\end{scope}
+  \draw[vecteur, dzTrois] ($(G)+(0,1.1)$) -- (G) node[pos=0.25, right, inner sep=3pt] {$F$}; \draw[vecteur, dzUn] ($(H)+(-1.15,0)$) -- (H) node[pos=0.2, above, inner sep=3pt] {$C/r$};
+\end{tikzpicture}

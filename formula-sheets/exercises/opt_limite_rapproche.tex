@@ -1,0 +1,16 @@
+% Rayon qui se rapproche de la normale
+% Copyright 2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzMatiere] (-1.7,0) rectangle (1.7,1.4);
+  \draw[trait] (-1.7,0) -- (1.7,0);
+  \draw[aide] (0,-1.4) -- (0,1.4);
+  \node at (-1.45,.25) {$n_1$};
+  \node at (-1.45,-.25) {$n_2$};
+  \begin{scope}\clip (-1.7,-1.4) rectangle (1.7,1.4);
+  \draw[rayon, fleche=0.6] (-1.732,1.000) -- (0.000,0.000);
+  \draw[rayon, fleche=0.55] (0.000,0.000) -- (1.155,-1.633);
+  \end{scope}
+  \draw[thin] (-1.7,-1.4) rectangle (1.7,1.4);
+\end{tikzpicture}

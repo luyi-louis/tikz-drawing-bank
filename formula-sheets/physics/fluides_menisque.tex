@@ -1,0 +1,13 @@
+% Ménisque de l'eau contre une paroi verticale, forme exacte, longueur capillaire 2,73 mm, angles de contact 0 et 40 degrés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.8, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=1},
+    trig format plots=rad, scale only axis, xlabel style={yshift=1mm}, ylabel style={yshift=0.5mm}, width=5.99cm, height=3.70cm, xmin=0, xmax=10, ymin=0, ymax=5, xtick distance=2, ytick distance=1, minor x tick num=3, minor y tick num=4, xlabel={distance à la paroi [mm]}, ylabel={$z$ [mm]}, legend pos=north east]
+    \addplot[dzUn, line width=1.3pt] coordinates {(0.000,3.861) (0.005,3.722) (0.019,3.584) (0.043,3.446) (0.077,3.307) (0.120,3.169) (0.173,3.031) (0.235,2.892) (0.308,2.754) (0.391,2.616) (0.486,2.477) (0.593,2.339) (0.713,2.201) (0.846,2.062) (0.996,1.924) (1.162,1.786) (1.348,1.647) (1.557,1.509) (1.791,1.371) (2.056,1.232) (2.359,1.094) (2.708,0.955) (2.784,0.928) (3.138,0.811) (3.496,0.709) (3.856,0.619) (4.218,0.541) (4.581,0.473) (4.946,0.413) (5.312,0.361) (5.678,0.315) (6.044,0.276) (6.412,0.241) (6.779,0.210) (7.147,0.184) (7.514,0.161) (7.882,0.140) (8.250,0.123) (8.618,0.107) (8.986,0.094) (9.355,0.082) (9.723,0.072) (10.091,0.062) (10.459,0.055)}; \addlegendentry{$\theta=0$}
+    \addplot[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt] coordinates {(0.000,2.307) (0.055,2.243) (0.114,2.179) (0.175,2.114) (0.240,2.050) (0.308,1.986) (0.380,1.921) (0.455,1.857) (0.535,1.792) (0.618,1.728) (0.706,1.664) (0.799,1.599) (0.897,1.535) (1.000,1.471) (1.109,1.406) (1.225,1.342) (1.347,1.277) (1.477,1.213) (1.615,1.149) (1.763,1.084) (1.920,1.020) (2.090,0.955) (2.165,0.928) (2.519,0.811) (2.877,0.709) (3.237,0.619) (3.599,0.541) (3.963,0.473) (4.327,0.413) (4.693,0.361) (5.059,0.315) (5.426,0.276) (5.793,0.241) (6.160,0.210) (6.528,0.184) (6.895,0.161) (7.263,0.140) (7.631,0.123) (7.999,0.107) (8.368,0.094) (8.736,0.082) (9.104,0.072) (9.472,0.062) (9.840,0.055)}; \addlegendentry{$\theta=40^\circ$}
+  \end{axis}
+\end{tikzpicture}

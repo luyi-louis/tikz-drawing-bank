@@ -1,0 +1,20 @@
+% Concentrations des porteurs dans une jonction PN en polarisation directe, échelle logarithmique, longueurs arbitraires
+% Copyright 2021-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-27
+% SPDX-License-Identifier: Apache-2.0
+% N_A = N_D = 10^16 et n_i = 10^10 cm^-3 : 16 décades en haut, 4 en bas ; Va multiplie les minoritaires par 10^2.5 au bord de la zone
+\begin{tikzpicture}[dessin, declare function={
+    zone(\t) = 16-9.5*\t^2*(3-2*\t)+2.82*\t^2*(1-\t);% zone de charge d'espace, \t de 0 à 1 : 16 -> 6.5, raccordée en pente aux deux bords
+    excedent(\d) = 4+log10(1+(10^2.5-1)*exp(-\d/0.4));% minoritaires à la distance \d du bord, longueur de diffusion 0.4
+    haut(\c) = 0.8+(\c-4)/2.8;}]% décades -> hauteur
+    \pgfmathsetmacro{\xa}{3.2}\pgfmathsetmacro{\xb}{5.8}
+    \fill[dzMatiere] (0.5,-0.4) rectangle (\xa,6.4); \fill[dzMatiereDeux] (\xb,-0.4) rectangle (8.5,6.4);
+    \draw[axe] (0,0) -- (0,6.6) node[midway, above, rotate=90] {concentrations de porteurs ($cm^{-3}$, éch. log.)};
+    \draw[axe] (0,0) -- (9.1,0) node[right] {$x$};
+    \draw[rayon deux] (0.5,{haut(16)}) -- plot[domain=\xa:\xb, samples=80, variable=\x] (\x,{haut(zone((\x-\xa)/(\xb-\xa)))})
+        -- plot[domain=\xb:8.5, samples=60, variable=\x] (\x,{haut(excedent(\x-\xb))});
+    \draw[rayon] (8.5,{haut(16)}) -- plot[domain=\xa:\xb, samples=80, variable=\x] ({\xa+\xb-\x},{haut(zone((\x-\xa)/(\xb-\xa)))})
+        -- plot[domain=\xb:8.5, samples=60, variable=\x] ({\xa+\xb-\x},{haut(excedent(\x-\xb))});
+    \node[dzDeux, above right] at (0.6,{haut(16)}) {$p_{P,0}$}; \node[dzUn, above left] at (8.4,{haut(16)}) {$n_{N,0}$};
+    \node[dzUn, below right] at (0.6,{haut(4)}) {$n_{P,0}$}; \node[dzDeux, below left] at (8.4,{haut(4)}) {$p_{N,0}$};
+    \node[font=\Huge] at (1.7,3.3) {$P$}; \node[font=\Huge] at (7.3,3.3) {$N$};
+\end{tikzpicture}

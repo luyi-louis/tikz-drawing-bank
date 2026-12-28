@@ -1,0 +1,10 @@
+% Guide métallique rectangulaire de grand côté a et de petit côté b, propagation selon z, champ électrique du mode TE10
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\a}{2.6}\pgfmathsetmacro{\b}{1.2} \coordinate (d) at (2.1,1.15);
+  \fill[black!8] (0,0) rectangle (\a,\b); \fill[dzMatiereDeux] (0,\b) -- (\a,\b) -- ($(\a,\b)+(d)$) -- ($(0,\b)+(d)$) -- cycle; \fill[dzMatiere] (\a,0) -- (\a,\b) -- ($(\a,\b)+(d)$) -- ($(\a,0)+(d)$) -- cycle;
+  \draw[trait] (0,0) rectangle (\a,\b) (0,\b) -- ($(0,\b)+(d)$) -- ($(\a,\b)+(d)$) -- (\a,\b) (\a,0) -- ($(\a,0)+(d)$) -- ($(\a,\b)+(d)$);
+  \foreach \x in {0.35,0.83,1.3,1.77,2.25} { \pgfmathsetmacro{\l}{0.95*sin(180*\x/\a)} \draw[thick, dzUn, ->, >={Stealth[length=1.8mm, width=1.4mm]}] (\x,{0.6-\l/2}) -- (\x,{0.6+\l/2}); }
+  \node[dzUn, inner sep=1pt] at (0.58,0.93) {$\vv{E}$}; \draw[axe] (0,0) -- (3.5,0) node[below] {$x$}; \draw[axe] (0,0) -- (0,2.1) node[left] {$y$}; \draw[vecteur, dzTrois] ($(\a,0.6)+0.85*(d)$) -- ($(\a,0.6)+0.35*(d)$); \node[dzTrois, above left, inner sep=1pt] at ($(\a,0.6)+0.62*(d)$) {$z$}; \draw[cote] (0,-0.3) -- (\a,-0.3) node[midway, below] {$a$}; \draw[cote] (-0.3,0) -- (-0.3,\b) node[midway, left] {$b$};
+\end{tikzpicture}

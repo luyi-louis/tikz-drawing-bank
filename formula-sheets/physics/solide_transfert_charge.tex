@@ -1,0 +1,8 @@
+% Voiture qui freine : charges des essieux, forces de freinage au sol, force d'inertie en G
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait] (-0.4,0) -- (5.6,0); \Hachures{(-0.4,0)}{(5.6,0)} \draw[trait, fill=dzMatiere, rounded corners=3pt] (0.2,0.35) -- (0.2,0.95) -- (1.3,1.1) -- (1.9,1.65) -- (3.5,1.65) -- (4.2,1.1) -- (5.1,1.0) -- (5.1,0.35) -- cycle; \foreach \x in {1.0,4.2} {\draw[trait, fill=white] (\x,0.4) circle (0.39); \fill (\x,0.4) circle (1.4pt);}
+  \fill (2.75,0.95) circle (1.8pt); \node[above right, inner sep=3pt] at (2.75,0.95) {$G$}; \draw[vecteur, dzTrois] (2.75,0.95) -- (2.75,-0.65) node[right, inner sep=3pt] {$m\,\vv g$}; \draw[vecteur, dzTrois] (2.75,0.95) -- (1.6,0.95) node[pos=0.45, below, inner sep=3pt] {$m\,a$}; \draw[vecteur, dzUn] (1.0,-1.35) -- (1.0,-0.02) node[pos=0.15, left, inner sep=3pt] {$N_1$}; \draw[vecteur, dzUn] (4.2,-0.75) -- (4.2,-0.02) node[pos=0.15, right, inner sep=3pt] {$N_2$};
+  \draw[vecteur, dzDeux] (1.0,0) ++(0,0.0) -- (1.75,0); \draw[vecteur, dzDeux] (4.2,0) -- (4.65,0); \draw[thin] (1.0,-1.4) -- (1.0,-1.8) (4.2,-0.8) -- (4.2,-1.8) (2.75,-0.95) -- (2.75,-1.8); \draw[cote] (1.0,-1.7) -- (2.75,-1.7) node[midway, below, inner sep=2pt] {$b_1$}; \draw[cote] (2.75,-1.7) -- (4.2,-1.7) node[midway, below, inner sep=2pt] {$b_2$}; \draw[cote] (5.45,0) -- (5.45,0.95) node[midway, right, inner sep=2pt] {$h$}; \draw[thin, dashed] (2.75,0.95) -- (5.55,0.95); \draw[vecteur] (1.2,2.1) -- (0.2,2.1) node[midway, above, inner sep=3pt] {$\vv v$};
+\end{tikzpicture}

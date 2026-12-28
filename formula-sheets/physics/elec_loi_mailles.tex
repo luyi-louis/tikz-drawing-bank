@@ -1,0 +1,12 @@
+% Loi des mailles : sens de parcours choisi, u1 à u4 comptées selon ce sens
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[thick] (0,0) rectangle (3,1.9);
+  \foreach \x/\y/\h/\v in {0/0.95/0.17/0.4, 3/0.95/0.17/0.4, 1.5/1.9/0.4/0.17, 1.5/0/0.4/0.17} \draw[trait, fill=dzMatiere] (\x-\h,\y-\v) rectangle (\x+\h,\y+\v);
+  \draw[fleche tension] (-0.42,0.4) -- (-0.42,1.5) node[midway, left] {$u_1$};
+  \draw[fleche tension] (2.05,2.3) -- (0.95,2.3) node[midway, above] {$u_2$};
+  \draw[fleche tension] (3.42,0.4) -- (3.42,1.5) node[midway, right] {$u_3$};
+  \draw[fleche tension] (2.05,-0.4) -- (0.95,-0.4) node[midway, below] {$u_4$};
+  \draw[aide, ->] (1.5,0.95) ++(150:0.5) arc[start angle=150, end angle=-150, radius=0.5]; \node at (1.5,0.95) {$+$};
+\end{tikzpicture}

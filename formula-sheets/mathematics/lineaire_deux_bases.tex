@@ -1,0 +1,13 @@
+% Un même vecteur dans deux bases : x = 3 e1 + 3 e2 = 2 e1' + e2', avec e1' = 2 e1 + e2 et e2' = -e1 + e2
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, x=0.98cm, y=0.98cm]
+  \draw[thin] (0,0) -- (3,0) (0,0) -- (0,3); \foreach \i in {2,3} \draw[thin] (\i,-0.07) -- (\i,0.07) (-0.07,\i) -- (0.07,\i);
+  \draw[thin, dzUn] (0,0) -- (4,2); \draw[thin, dzUn] (3.968,2.063) -- (4.032,1.937);
+  \draw[aide] (3,0) -- (3,3) -- (0,3); \draw[aide, dzUn!60] (4,2) -- (3,3) -- (-1,1);
+  \draw[vecteur, dzTrois] (0,0) -- (3,3) node[above, inner sep=3pt] {$x$};
+  \draw[vecteur] (0,0) -- (1,0) node[below, inner sep=4pt] {$e_1$}; \draw[vecteur] (0,0) -- (0,1) node[right, inner sep=3pt] {$e_2$};
+  \draw[vecteur, dzUn] (0,0) -- (2,1) node[below right, inner sep=2pt] {$e'_1$}; \draw[vecteur, dzUn] (0,0) -- (-1,1) node[below left, inner sep=1.5pt] {$e'_2$};
+  \node[below, inner sep=4pt] at (3,0) {$3\,e_1$}; \node[left, inner sep=4pt] at (0,3) {$3\,e_2$}; \node[dzUn, below right, inner sep=1.5pt] at (4,2) {$2\,e'_1$};
+  \node[point] at (0,0) {}; \node[below, inner sep=4pt] at (0,0) {$0_E$};
+\end{tikzpicture}

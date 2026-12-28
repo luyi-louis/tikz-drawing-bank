@@ -1,0 +1,9 @@
+% La matrice de z envoie le carré unité sur le carré construit sur z et iz
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\u}{1.35}\pgfmathsetmacro{\x}{1.55}\pgfmathsetmacro{\y}{0.75}
+  \draw[axe] (-1.4,0) -- (2.8,0) node[below] {$\operatorname{Re}$}; \draw[axe] (0,-0.4) -- (0,3.4) node[left] {$\operatorname{Im}$};
+  \draw[trait, fill=dzMatiere] (0,0) rectangle (\u,\u); \draw[rayon, fill=dzUn, fill opacity=0.12] (0,0) -- (\u*\x,\u*\y) -- ({\u*(\x-\y)},{\u*(\y+\x)}) -- (-\u*\y,\u*\x) -- cycle;
+  \draw[vecteur, dzUn] (0,0) -- (\u*\x,\u*\y) node[right] {$z$}; \draw[vecteur, dzDeux] (0,0) -- (-\u*\y,\u*\x) node[left] {$\ii\,z$}; \node[below] at (\u,0) {$1$}; \node[right, inner sep=3pt] at (0,\u-0.2) {$\ii$};
+\end{tikzpicture}

@@ -1,0 +1,11 @@
+% Hacheur série entre deux sources de tension : la bobine L change la charge en source de courant
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8}
+  \draw (0,0) to[european voltage source] (0,1.9) to[Tnigbt, invert] (1.8,1.9) to[L, l=$L$] (3.5,1.9) to[european voltage source] (3.5,0) -- (0,0) (1.8,0) to[D] (1.8,1.9);
+  \draw[fleche tension] (-0.5,0.5) -- (-0.5,1.4) node[midway, left] {$e$}; \draw[fleche courant] (0.02,1.9) -- (0.42,1.9) node[midway, above=1pt] {$i_K$}; \draw[fleche tension] (1.4,1.32) -- (0.5,1.32) node[midway, below] {$u_K$};
+  \draw[fleche courant] (1.8,0.08) -- (1.8,0.48) node[midway, right=1pt] {$i_D$}; \draw[fleche courant] (3.02,1.9) -- (3.42,1.9) node[midway, above=1pt] {$i_L$}; \draw[fleche tension] (4.05,0.5) -- (4.05,1.4) node[midway, right] {$U_c$};
+  \node[circ] at (1.8,1.9) {}; \node[circ] at (1.8,0) {};
+\end{tikzpicture}

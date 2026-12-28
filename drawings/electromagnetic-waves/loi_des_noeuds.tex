@@ -1,0 +1,28 @@
+% Loi des noeuds : volume V limité par la surface fermée S, trois sections S1, S2, S3 traversées par les densités de courant entrantes j1, j2, j3
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % fil 1 selon x, fils 2 et 3 à +-45 degrés ; sections droites vues en ellipse, de rapport q
+    \pgfmathsetmacro\Ra{1.15}\pgfmathsetmacro\Rb{0.46}\pgfmathsetmacro\q{0.28}\pgfmathsetmacro\L{4.35}\pgfmathsetmacro\H{1.75}
+    \coordinate (C1) at (0,0); \coordinate (C2) at (\L,\H); \coordinate (C3) at (\L,-\H); \coordinate (F) at (2.95,0);
+    \coordinate (H2) at ($(C2)+(135:\Rb)$); \coordinate (B2) at ($(C2)+(-45:\Rb)$);
+    \coordinate (H3) at ($(C3)+(45:\Rb)$); \coordinate (B3) at ($(C3)+(-135:\Rb)$);
+    \fill[dzMatiere] (0,\Ra) .. controls (1.2,\Ra) and (1.2,0.6) .. (2.1,0.6) .. controls (2.75,0.6) and ($(H2)-(45:1)$) .. (H2) -- (B2) .. controls ($(B2)-(45:1)$) and ($(F)+(45:0.5)$) .. (F)
+        .. controls ($(F)+(-45:0.5)$) and ($(H3)-(-45:1)$) .. (H3) -- (B3) .. controls ($(B3)-(-45:1)$) and (2.75,-0.6) .. (2.1,-0.6) .. controls (1.2,-0.6) and (1.2,-\Ra) .. (0,-\Ra) -- cycle;
+    \draw[trait] (0,\Ra) .. controls (1.2,\Ra) and (1.2,0.6) .. (2.1,0.6) .. controls (2.75,0.6) and ($(H2)-(45:1)$) .. (H2);
+    \draw[trait] (0,-\Ra) .. controls (1.2,-\Ra) and (1.2,-0.6) .. (2.1,-0.6) .. controls (2.75,-0.6) and ($(B3)-(-45:1)$) .. (B3);
+    \draw[trait] (B2) .. controls ($(B2)-(45:1)$) and ($(F)+(45:0.5)$) .. (F) .. controls ($(F)+(-45:0.5)$) and ($(H3)-(-45:1)$) .. (H3);
+    % sections
+    \draw[trait, dzTrois, fill=dzTrois!25] (C1) ellipse[x radius=\q*\Ra, y radius=\Ra];
+    \draw[trait, dzDeux, fill=dzDeux!30, rotate around={45:(C2)}] (C2) ellipse[x radius=\q*\Rb*1.3, y radius=\Rb];
+    \draw[trait, dzUn, fill=dzUn!20, rotate around={-45:(C3)}] (C3) ellipse[x radius=\q*\Rb*1.3, y radius=\Rb];
+    % courants, tous entrants
+    \draw[vecteur, dzTrois] (-1.35,0) -- (C1) node[pos=0.3, above] {$\overrightarrow{j_1}$};
+    \draw[vecteur, dzDeux] ($(C2)+(45:1.2)$) -- (C2) node[pos=0.25, below right=-2pt] {$\overrightarrow{j_2}$};
+    \draw[vecteur, dzUn] ($(C3)+(-45:1.2)$) -- (C3) node[pos=0.25, above right=-2pt] {$\overrightarrow{j_3}$};
+    \node[dzTrois, above] at (-0.1,\Ra) {$S_1$};
+    \node[dzDeux, above left=-1pt] at (H2) {$S_2$};
+    \node[dzUn, below left=-1pt] at (B3) {$S_3$};
+    \node[above] at (1.45,0.8) {$S$};
+    \node at (1.4,0) {$V$};
+\end{tikzpicture}

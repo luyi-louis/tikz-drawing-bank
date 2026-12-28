@@ -1,0 +1,11 @@
+% Pile Daniell débitant dans une résistance : zinc à l'anode, borne négative ; cuivre à la cathode, borne positive ; pont salin au nitrate de potassium
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \fill[dzUn!10] (0,0) rectangle (1.7,1.2); \fill[dzUn!30] (3.2,0) rectangle (4.9,1.2); \draw[trait] (0,1.7) -- (0,0) -- (1.7,0) -- (1.7,1.7) (3.2,1.7) -- (3.2,0) -- (4.9,0) -- (4.9,1.7); \draw[thin] (0,1.2) -- (1.7,1.2) (3.2,1.2) -- (4.9,1.2);
+  \draw[trait, fill=gray!45] (0.35,0.25) rectangle (0.6,2.6); \draw[trait, fill=dzDeux!60] (4.3,0.25) rectangle (4.55,2.6); \draw[trait, fill=gray!15] (1.15,0.5) -- (1.15,2.15) -- (3.75,2.15) -- (3.75,0.5) -- (3.45,0.5) -- (3.45,1.85) -- (1.45,1.85) -- (1.45,0.5) -- cycle;
+  \draw[trait] (0.475,2.6) -- (0.475,3.4) -- (2.0,3.4) (2.9,3.4) -- (4.425,3.4) -- (4.425,2.6); \draw[trait, fill=white] (2.0,3.22) rectangle (2.9,3.58); \node at (2.45,3.4) {$R$};
+  \draw[fleche courant] (3.9,3.4) -- (3.3,3.4) node[midway, above] {$I$}; \draw[thick, dzUn, ->] (1.0,3.6) -- (1.6,3.6) node[midway, above=2.2pt, inner sep=2pt] {$e^-$}; \node[left] at (0.4,2.75) {$-$}; \node[right] at (4.5,2.75) {$+$}; \draw[thick, dzTrois, ->] (1.95,2.0) -- (1.5,2.0); \draw[thick, dzTrois, ->] (2.95,2.0) -- (3.4,2.0); \node[text=dzTrois] at (2.45,2.42) {\footnotesize $\mathrm{NO_3^-}\ \leftarrow\ \ \rightarrow\ \mathrm{K^+}$};
+  \node at (0.85,-0.3) {$\mathrm{Zn^{2+},SO_4^{2-}}$}; \node at (4.05,-0.3) {$\mathrm{Cu^{2+},SO_4^{2-}}$}; \node[font=\footnotesize] at (0.85,-0.75) {anode, oxydation}; \node[font=\footnotesize] at (4.05,-0.75) {cathode, réduction}; \node[left, inner sep=2pt] at (0.35,1.95) {Zn}; \node[right, inner sep=2pt] at (4.55,1.95) {Cu};
+\end{tikzpicture}

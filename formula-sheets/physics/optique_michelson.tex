@@ -1,0 +1,14 @@
+% Interféromètre de Michelson : séparatrice, compensatrice, miroirs M1 et M2, image M2' de M2 par la séparatrice
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\e}{0.65}
+  \draw[axe optique] (-3.0,0) -- (4.3,0); \draw[axe optique] (0,-2.3) -- (0,3.4);
+  \Lame{(0,0)}{0.14}{2.1}{-45} \Lame{(1.35,0)}{0.14}{2.1}{-45}
+  \Miroir{(3.6,-0.85)}{(3.6,0.85)} \Miroir{(0.95,{3.6-\e})}{(-0.95,{3.6-\e})} \draw[thick, dashed] ({3.6-\e},-0.85) -- ({3.6-\e},0.85);
+  \node[above] at (3.7,0.9) {$M_1$}; \node[above] at ({3.55-\e},0.9) {$M_2'$}; \node[right] at (1.0,{3.75-\e}) {$M_2$};
+  \draw[rayon, fleche] (-2.8,0.12) -- (0.12,0.12); \draw[rayon, fleche=0.65] (0.12,0.12) -- (3.6,0.12); \draw[rayon, fleche=0.35] (3.6,-0.2) -- (-0.2,-0.2); \draw[rayon, fleche=0.6] (-0.2,-0.2) -- (-0.2,-2.2);
+  \draw[rayon deux, fleche=0.7] (0.12,0.12) -- (0.12,{3.6-\e}); \draw[rayon deux, fleche=0.35] (-0.06,{3.6-\e}) -- (-0.06,-0.06); \draw[rayon deux, fleche=0.6] (-0.06,-0.06) -- (-0.06,-2.2);
+  \node[above] at (-2.7,0.12) {$S$}; \node[above left] at (-0.35,0.75) {séparatrice}; \node[below right] at (0.25,-0.8) {compensatrice}; \node[below] at (0,-2.3) {observation};
+  \draw[cote] ({3.6-\e},-1.05) -- (3.6,-1.05) node[midway, below] {$e$};
+\end{tikzpicture}

@@ -1,0 +1,13 @@
+% Cavité hémisphérique, laser Nd:YAG : milieu d'indice n et d'épaisseur d contre le miroir plan, puis l'air ; miroir concave de rayon R à la distance R
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \def\L{3.8}\def\h{1.35}\def\d{.8}\pgfmathsetmacro{\R}{\L}\pgfmathsetmacro{\a}{asin(\h/\R)}\pgfmathsetmacro{\s}{\R-sqrt(\R^2-.4^2)}% longueur, demi-hauteur, épaisseur, rayon, demi-ouverture, flèche à la hauteur .4
+    \fill[dzMatiere] (0,-\h) rectangle (\d,\h);\draw[thin] (\d,-\h) -- (\d,\h);
+    \Miroir{(0,\h)}{(0,-\h)}\MiroirSpherique{(\L-\R,0)}{\R}{-\a}{\a}
+    \node at (\d/2,\h-.35) {$n$};\node at (\L-.75,\h-.35) {$1$};
+    \Cote{(0,0)}{(\L,0)}{$R$}
+    \draw[thin, dzAide] (0,-\h-.08) -- (0,-\h-.42) (\d,-\h-.08) -- (\d,-\h-.42);\Cote[below]{(0,-\h-.3)}{(\d,-\h-.3)}{$d$}
+    \draw[->] (-.95,.95) node[above=-1pt] {$R_1=\infty$} to[out=-90, in=180] (-.05,.4);
+    \draw[->] (\L+.6,.95) node[above=-1pt] {$R$} to[out=-90, in=0] (\L-\s+.05,.4);
+\end{tikzpicture}

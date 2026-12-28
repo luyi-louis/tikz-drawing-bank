@@ -1,0 +1,23 @@
+% Rayon lumineux : abscisse curviligne s comptée depuis Omega, position r de A depuis O, tangente u
+% Copyright 2018-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    % solution de l'équation du rayon pour un gradient uniforme de n^2, dirigé vers la droite : parabole X(q), Y(q)
+    \pgfmathsetmacro\vx{0.45}\pgfmathsetmacro\vy{1.5}\pgfmathsetmacro\g{0.33}
+    \begin{scope}[declare function={X(\q)=\vx*\q+\g*\q*\q; Y(\q)=\vy*\q; N(\q)=sqrt((\vx+2*\g*\q)^2+\vy^2);
+        TX(\q)=(\vx+2*\g*\q)/N(\q); TY(\q)=\vy/N(\q);}]
+        \pgfmathsetmacro\qo{0.2}\pgfmathsetmacro\qa{1.0}\pgfmathsetmacro\qe{2.85}
+        \coordinate (W) at ({X(\qo)},{Y(\qo)}); \coordinate (A) at ({X(\qa)},{Y(\qa)}); \coordinate (E) at ({X(\qe)},{Y(\qe)}); \coordinate (O) at (5.4,0.75);
+        \draw[trait] plot[domain=0:\qe, samples=60, variable=\q] ({X(\q)},{Y(\q)});
+        \draw[vecteur, dzTrois] (E) -- ++({1.25*TX(\qe)},{1.25*TY(\qe)}) node[above left=0pt and -6pt] {$\overrightarrow{\mathrm{grad}}\left(\psi\right)$};
+        % s, le long du rayon, et sens positif
+        \draw[thin, ->] plot[domain=\qo:\qa-0.1, samples=30, variable=\q] ({X(\q)-0.3*TY(\q)},{Y(\q)+0.3*TX(\q)}); \node[left=1pt] at ({X(0.58)-0.3*TY(0.58)},{Y(0.58)+0.3*TX(0.58)}) {$s$};
+        \draw[thick, ->] plot[domain=2.15:2.5, samples=20, variable=\q] ({X(\q)+0.3*TY(\q)},{Y(\q)-0.3*TX(\q)}); \node[below right=0pt] at ({X(2.32)+0.3*TY(2.32)},{Y(2.32)-0.3*TX(2.32)}) {$+$};
+        % position et tangente
+        \draw[vecteur, dzDeux] (O) -- (A) node[midway, above] {$\vec{r}$};
+        \draw[vecteur, dzUn] (A) -- ++({1.7*TX(\qa)},{1.7*TY(\qa)}) node[left=8pt] {$\displaystyle\vec{u}=\frac{\mathrm{d}\vec{r}}{\mathrm{d}s}$};
+        \node[point] at (W) {}; \node[below right=-1pt] at (W) {$\Omega$};
+        \node[point] at (A) {}; \node[below right=1pt and 0pt] at (A) {$A$};
+        \node[point] at (O) {}; \node[right=1pt] at (O) {$O$};
+    \end{scope}
+\end{tikzpicture}

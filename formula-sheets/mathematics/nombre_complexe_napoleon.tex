@@ -1,0 +1,8 @@
+% Triangles équilatéraux construits à l'extérieur d'un triangle ABC : leurs centres forment un triangle équilatéral
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \coordinate (A) at (0,0); \coordinate (B) at (2.3,0); \coordinate (C) at (0.75,1.35); \pgfmathsetmacro{\q}{1/sqrt(3)}
+  \foreach \a/\b/\n in {A/B/R, B/C/P, C/A/Q} {\draw[thin, dzAide, fill=dzMatiere!35] (\a) -- (\b) -- ($(\a)!1!-60:(\b)$) -- cycle; \coordinate (\n) at ($(\a)!\q!-30:(\b)$);}
+  \draw[trait, fill=white] (A) -- (B) -- (C) -- cycle; \draw[rayon] (P) -- (Q) -- (R) -- cycle; \foreach \p in {P,Q,R} {\node[point, dzUn] at (\p) {};} \node[below left, inner sep=2pt] at (A) {$A$}; \node[below right, inner sep=2pt] at (B) {$B$}; \node[above, inner sep=4pt] at (C) {$C$}; \node[dzUn, above right, inner sep=2pt] at (P) {$P$}; \node[dzUn, left] at (Q) {$Q$}; \node[dzUn, below] at (R) {$R$};
+\end{tikzpicture}

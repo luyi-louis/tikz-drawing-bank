@@ -1,0 +1,9 @@
+% Triangle rectangle : côté adjacent, côté opposé à l'angle a, hypoténuse
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\h}{2.4}\pgfmathsetmacro{\l}{4.1}\pgfmathsetmacro{\a}{atan(\h/\l)}
+  \draw[fin] (\l-0.22,0) -- (\l-0.22,0.22) -- (\l,0.22);
+  \draw[rayon] (0,0) -- (\l,0) node[midway, below] {adjacent}; \draw[rayon deux] (\l,0) -- (\l,\h) node[midway, below, sloped] {opposé};
+  \draw[rayon trois] (0,0) -- (\l,\h) node[midway, above, sloped] {hypoténuse}; \draw[fin] (0.8,0) arc (0:\a:0.8); \node at (\a/2:1.05) {$a$};
+\end{tikzpicture}

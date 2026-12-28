@@ -1,0 +1,16 @@
+% De p à z = exp(p Te) : le demi-plan gauche devient l'intérieur du cercle unité ; verticales en cercles, horizontale Im p = pi/(3 Te) en rayon ; une bande de hauteur 2 pi/Te suffit
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \fill[dzUn!14] (-1.35,-1.2) rectangle (0,1.2);
+  \draw[thin, dzDeux, dash pattern=on 7pt off 3pt] (-0.3,-1.2) -- (-0.3,1.2); \draw[thin, dzDeux, dash pattern=on 2pt off 2pt] (-0.8,-1.2) -- (-0.8,1.2);
+  \draw[thin, dashed] (-1.35,1.2) -- (0.1,1.2) (-1.35,-1.2) -- (0.1,-1.2); \draw[thick, dzQuatre] (-1.35,0.4) -- (0,0.4);
+  \draw[axe] (-1.45,0) -- (0.6,0) node[below, xshift=-1mm] {$\operatorname{Re}p$}; \draw[axe] (0,-1.5) -- (0,1.75) node[left] {$\operatorname{Im}p$}; \draw[very thick, dzUn] (0,-1.2) -- (0,1.2);
+  \node[right, inner sep=1.5pt] at (0.05,1.0) {$\frac{\pi}{T_e}$}; \node[right, inner sep=1.5pt] at (0.05,-0.95) {$-\frac{\pi}{T_e}$};
+  \draw[thick, ->] (0.75,1.0) -- (1.55,1.0) node[midway, above] {$\e^{pT_e}$};
+  \begin{scope}[xshift=2.75cm]
+    \fill[dzUn!14] (0,0) circle (1); \draw[thick, dzUn] (0,0) circle (1); \draw[thin, dzDeux, dash pattern=on 7pt off 3pt] (0,0) circle ({exp(-0.3*pi/1.2)}); \draw[thin, dzDeux, dash pattern=on 2pt off 2pt] (0,0) circle ({exp(-0.8*pi/1.2)});
+    \draw[thick, dzQuatre] (0,0) -- (60:1); \draw[axe] (-1.2,0) -- (1.65,0) node[below, yshift=-0.5mm] {$\operatorname{Re}z$}; \draw[axe] (0,-1.5) -- (0,1.75) node[left] {$\operatorname{Im}z$};
+    \node[above right, inner sep=3pt] at (1,0) {$1$};
+  \end{scope}
+\end{tikzpicture}

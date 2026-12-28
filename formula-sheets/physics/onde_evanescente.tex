@@ -1,0 +1,9 @@
+% Réflexion totale : onde évanescente le long de la surface, amplitude en exp(-z/delta), rayon réfléchi décalé (Goos-Hänchen)
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\i}{52}\pgfmathsetmacro{\d}{0.5}\pgfmathsetmacro{\g}{2*\d*tan(\i)}
+  \fill[dzMatiere] (-2.6,-1.9) rectangle (3.4,0); \draw[trait] (-2.6,0) -- (3.4,0); \Milieu{(-2.3,-0.35)}{$n_1$} \Milieu{(-2.3,0.35)}{$n_2$} \draw[axe] (0,-1.9) -- (0,2.45) node[left] {$z$};
+  \draw[rayon, fleche=0.5] ({-2.3*sin(\i)},{-2.3*cos(\i)}) -- (0,0); \draw[aide] (0,0) -- (\g,0); \draw[rayon deux, fleche=0.55] (\g,0) -- ({\g+2.3*sin(\i)},{-2.3*cos(\i)}); \draw[fin, ->] (0,-0.8) arc[start angle=-90, end angle=-90-\i, radius=0.8]; \node at ({-1.02*sin(\i/2)},{-1.02*cos(\i/2)}) {$i_1$}; \draw[cote] (0,-0.17) -- (\g,-0.17) node[midway, below, inner sep=2pt] {$L$};
+  \fill[dzTrois!20] (0,0) -- plot[domain=0:2.2, samples=45, smooth] ({1.5*exp(-\x/\d)},\x) -- (0,2.2) -- cycle; \draw[rayon trois] plot[domain=0:2.2, samples=45, smooth] ({1.5*exp(-\x/\d)},\x); \draw[aide] (0,\d) -- (2.2,\d); \draw[cote] (2.2,0) -- (2.2,\d) node[midway, right] {$\delta$}; \draw[vecteur, dzTrois] (1.1,1.55) -- ++(1.1,0) node[right, inner sep=2pt] {$k_x$};
+\end{tikzpicture}

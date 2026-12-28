@@ -1,0 +1,23 @@
+% Bode de KG(p) = 4(1 + p/2)/((1 + p/8 + p^2/64)(1 + p/32)) : maxima du gain et de la phase
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, declare function={gain(\w)=20*log10(4)+10*log10(1+\w^2/4)-10*log10(1+\w^2/1024)-10*log10((1-\w^2/64)^2+\w^2/64);
+    phase(\w)=atan(\w/2)-atan(\w/32)-90+atan((1-\w^2/64)/(\w/8));}]
+    \tikzset{repere/.style={black!70, dash pattern=on 4pt off 2pt, line width=0.7pt}, valeur/.style={font=\small, fill=white, inner sep=2pt}}
+    \begin{semilogxaxis}[graphetechnique, name=gain, width=13.5cm, height=6.4cm, xmin=0.1, xmax=1000,
+        ymin=-60, ymax=40, ytick={-60,-40,...,40}, minor y tick num=3, ylabel={Gain $G_{dB}$ [dB]}]
+    \draw[repere] (axis cs:0.1,0) -- (axis cs:1000,0);
+    \draw[repere] (axis cs:7.77,-60) -- (axis cs:7.77,24.1);
+    \addplot[black, line width=1.2pt, domain=0.1:1000, samples=300] {gain(x)};
+    \node[valeur, anchor=south west] at (axis cs:9,26) {$(\omega, G_{dB}) = (7.8$ rad/s, 24 dB$)$};
+    \end{semilogxaxis}
+    \begin{semilogxaxis}[graphetechnique, at={(gain.below south west)}, anchor=above north west, yshift=-1mm, width=13.5cm, height=6.4cm, xmin=0.1, xmax=1000,
+        ymin=-225, ymax=45, ytick={-225,-180,...,45}, minor y tick num=2, xlabel={Pulsation $\omega$ [rad/s]}, ylabel={Phase $\varphi$ [\textdegree]}]
+    \draw[repere] (axis cs:0.1,0) -- (axis cs:1000,0);
+    \draw[repere] (axis cs:0.1,-180) -- (axis cs:1000,-180);
+    \draw[repere] (axis cs:2.62,-225) -- (axis cs:2.62,27.8);
+    \addplot[black, line width=1.2pt, domain=0.1:1000, samples=300] {phase(x)};
+    \node[valeur, anchor=west] at (axis cs:7,22.5) {$(\omega, \varphi) = (2.6$ rad/s, 28\textdegree$)$};
+    \node[valeur, anchor=south west] at (axis cs:0.12,-176) {$-180$\textdegree};
+    \end{semilogxaxis}
+\end{tikzpicture}

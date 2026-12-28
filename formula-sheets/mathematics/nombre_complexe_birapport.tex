@@ -1,0 +1,9 @@
+% Quatre points sur un cercle : C et D voient [AB] sous le même angle
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathsetmacro{\R}{1.8} \coordinate (A) at (205:\R); \coordinate (B) at (335:\R); \coordinate (C) at (60:\R); \coordinate (D) at (128:\R);
+  \draw[trait] (0,0) circle (\R); \draw[rayon] (A) -- (C) -- (B); \draw[rayon deux] (A) -- (D) -- (B); \draw[aide] (A) -- (B);
+  \draw pic[draw=dzUn, thin, angle radius=6mm] {angle=A--C--B} pic[draw=dzDeux, thin, angle radius=6mm] {angle=A--D--B};
+  \foreach \p in {A,B,C,D} {\node[point] at (\p) {};} \node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above right] at (C) {$C$}; \node[above left] at (D) {$D$};
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+% Intégrale double sur un domaine compris entre deux courbes : tranche à x fixé
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfmathdeclarefunction*{phid}{1}{\pgfmathparse{1.7+0.75*sin(deg(1.05*((#1)-0.4)))}}\pgfmathdeclarefunction*{phiu}{1}{\pgfmathparse{0.9-0.5*sin(deg(1.05*((#1)-0.4)))}}
+  \pgfmathsetmacro{\a}{0.6}\pgfmathsetmacro{\b}{3.7}\pgfmathsetmacro{\s}{2.3}\pgfmathsetmacro{\d}{0.2}
+  \draw[trait, fill=dzMatiere] plot[domain=\a:\b, samples=50] (\x,{phid(\x)}) -- plot[domain=\b:\a, samples=50] (\x,{phiu(\x)}) -- cycle;
+  \draw[axe] (-0.3,0) -- (4.4,0) node[below] {$x$}; \draw[axe] (0,-0.3) -- (0,3) node[left] {$y$};
+  \draw[thick, fill=dzTrois!25] (\s,{phiu(\s)}) rectangle (\s+\d,{phid(\s)}); \draw[aide] (\s,0) -- (\s,{phiu(\s)}) (\s+\d,0) -- (\s+\d,{phiu(\s)}) (\a,0) -- (\a,{phiu(\a)}) (\b,0) -- (\b,{phiu(\b)});
+  \draw[rayon] plot[domain=\a:\b, samples=50] (\x,{phid(\x)}); \draw[rayon deux] plot[domain=\a:\b, samples=50] (\x,{phiu(\x)});
+  \node[dzUn, above] at (1.35,2.35) {$\varphi_2$}; \node[dzDeux, below] at (1.35,0.45) {$\varphi_1$}; \node at (1.2,1.45) {$\mathcal{D}$}; \node[below] at (\a,0) {$a$}; \node[below] at (\b,0) {$b$}; \node[below] at (\s+\d/2,0) {$\mathrm{d}x$};
+\end{tikzpicture}

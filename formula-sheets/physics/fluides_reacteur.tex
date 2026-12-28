@@ -1,0 +1,7 @@
+% Réacteur : l'air entre à v_e, sort plus vite à v_s ; poussée dans l'autre sens
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\fill[dzUn!14] (-1.6,-0.62) .. controls (-0.9,-0.62) .. (-0.2,-0.75) -- (3.2,-0.75) -- (4.3,-0.45) -- (6.6,-0.4) -- (6.6,0.4) -- (4.3,0.45) -- (3.2,0.75) -- (-0.2,0.75) .. controls (-0.9,0.62) .. (-1.6,0.62) -- cycle; \foreach \s in {1,-1} \draw[trait, fill=dzMatiereDeux] (-0.2,\s*0.75) .. controls (0.3,\s*1.15) and (2.4,\s*1.15) .. (4.3,\s*0.45) -- (3.2,\s*0.75) -- cycle; \draw[trait, fill=dzMatiere] (0.1,0) .. controls (0.5,0.35) and (3.0,0.35) .. (3.9,0) .. controls (3.0,-0.35) and (0.5,-0.35) .. (0.1,0); \foreach \x/\h in {0.45/0.68,0.75/0.66,1.05/0.62,2.7/0.62,3.0/0.66} \draw[trait] (\x,-\h) -- (\x,-0.24) (\x,0.24) -- (\x,\h); \node[dzDeux, font=\footnotesize] at (1.85,0.5) {combustion};
+  \draw[vecteur, dzUn] (-1.5,0) -- ++(0.75,0) node[pos=0.2, above, inner sep=3pt] {$\vv{v_e}$}; \draw[vecteur, dzUn] (4.6,0) -- ++(1.7,0) node[above, inner sep=3pt, xshift=-6pt] {$\vv{v_s}$}; \draw[vecteur, dzTrois] (2.7,1.6) -- ++(-1.6,0) node[left, inner sep=3pt] {$\vv F$}; \draw[rayon trois, dashed] (-0.9,-1.25) rectangle (4.95,1.25);
+\end{tikzpicture}

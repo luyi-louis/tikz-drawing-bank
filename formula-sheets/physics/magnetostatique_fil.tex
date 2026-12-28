@@ -1,0 +1,8 @@
+% Fil infini : lignes de champ circulaires, sens donné par la main droite
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[very thick] (0,-1.5) -- (0,-0.29); \foreach \k in {0.8,1.35,1.9} \draw[rayon, postaction={decorate, decoration={markings, mark=at position 0.7 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (0,0) ellipse[x radius=\k, y radius=0.36*\k]; \fill[white] (-0.05,-0.25) rectangle (0.05,1.0);
+  \draw[very thick, postaction={decorate, decoration={markings, mark=at position 0.8 with {\arrow{Stealth[length=2.4mm, width=1.8mm]}}}}] (0,-0.05) -- (0,1.7) node[right] {$I$}; \draw[very thick] (0,-1.5) -- (0,0.1); \foreach \k in {0.8,1.35,1.9} \draw[rayon] ({\k*cos(255)},{0.36*\k*sin(255)}) arc[start angle=255, end angle=285, x radius=\k, y radius=0.36*\k];
+  \pgfmathsetmacro{\u}{-38}\coordinate (M) at ({1.35*cos(\u)},{0.486*sin(\u)}); \draw[fin] (0,0) -- (M) node[pos=0.55, above, inner sep=2pt] {$r$}; \draw[vecteur, dzTrois] (M) -- ++({-1.35*sin(\u)*0.95},{0.486*cos(\u)*0.95}) node[right, inner sep=2pt] {$\vv{B}$}; \node[point] at (M) {}; \node[below, inner sep=3pt] at (M) {$M$};
+\end{tikzpicture}

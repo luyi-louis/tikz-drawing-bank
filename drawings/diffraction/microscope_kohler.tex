@@ -1,0 +1,36 @@
+% Microscope à éclairage de Köhler en transmission : illuminateur, condenseur, microscope ; images calculées par la relation de conjugaison
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, scale=.98]
+    % lentilles I, C, Obj, Oc de focales fI, fC, fO, fE ; DO : image du dépoli par I et foyer objet de C ; Pr : image de DC par C ; Dc : image de Pr par Obj, foyer objet de Oc ; Pu : foyer image de Obj ; c.o. : image de Pu par Oc
+    \pgfmathsetmacro{\zD}{1.05}\pgfmathsetmacro{\zI}{2.25}\pgfmathsetmacro{\zDC}{2.6}\pgfmathsetmacro{\zDO}{5.75}\pgfmathsetmacro{\fC}{1.35}\pgfmathsetmacro{\fO}{.8}\pgfmathsetmacro{\p}{1.08}\pgfmathsetmacro{\fE}{.85}
+    \pgfmathsetmacro{\zC}{\zDO+\fC}\pgfmathsetmacro{\zP}{\zC+1/(1/\fC-1/(\zC-\zDC))}\pgfmathsetmacro{\zO}{\zP+\p}\pgfmathsetmacro{\zPu}{\zO+\fO}\pgfmathsetmacro{\zDc}{\zO+1/(1/\fO-1/\p)}\pgfmathsetmacro{\zE}{\zDc+\fE}\pgfmathsetmacro{\zco}{\zE+1/(1/\fE-1/(\zE-\zPu))}
+    % hauteurs : faisceau du dépoli (a), faisceau limité par DO (b), faisceau limité par Pu (c)
+    \pgfmathsetmacro{\aI}{.85}\pgfmathsetmacro{\aC}{\aI*\fC/(\zDO-\zI)}\pgfmathsetmacro{\aE}{\aC*(\zE-\zPu)/\fO}\pgfmathsetmacro{\rDC}{\aI*(\zDO-\zDC)/(\zDO-\zI)}
+    \pgfmathsetmacro{\rDO}{.62}\pgfmathsetmacro{\bC}{\rDO*(\zC-\zDC)/(\zDO-\zDC)}\pgfmathsetmacro{\bO}{\bC*\p/(\zP-\zC)}\pgfmathsetmacro{\bE}{\bO*\fE/(\zDc-\zO)}
+    \pgfmathsetmacro{\cO}{.95}\pgfmathsetmacro{\cE}{\cO*\fE/(\zDc-\zO)}\pgfmathsetmacro{\rPu}{\cO*(\zDc-\zPu)/(\zDc-\zO)}\pgfmathsetmacro{\rDc}{\aC*(\zDc-\zPu)/\fO}
+    \pgfmathsetmacro{\fin}{\zco+.35}
+    % boîtiers
+    \begin{scope}[line width=2.4pt, dzMatiereDeux, line cap=butt]
+        \draw (\zDC,1.75) -- (\zDC,2.2) -- (-.35,2.2) -- (-.35,-2.2) -- (\zDC,-2.2) -- (\zDC,-1.75);
+        \foreach \s in {-1,1} {\draw (\zDO,1.75*\s) -- (\zDO,2.2*\s) -- (\zC,2.2*\s) -- (\zC,1.75*\s);\draw (\zO,1.75*\s) -- (\zO,2.2*\s) -- (\zE,2.2*\s) -- (\zE,1.75*\s);}
+    \end{scope}
+    \foreach \z/\t in {.5*(\zDC-.35)/illuminator, .5*(\zDO+\zC)/condenser, .5*(\zO+\zE)/microscope} \node[anchor=north, font=\small\itshape] at ({\z},-2.35) {\t\vphantom{lp}};
+    \draw[axe optique] (0,0) -- (\fin+.15,0);
+    % faisceaux
+    \foreach \s in {-1,1} {
+        \draw[thick, dzUn] (\zD,0) -- (\zI,\s*\aI) -- (\zDO,0) -- (\zC,-\s*\aC) -- (\zO,-\s*\aC) -- (\zPu,0) -- (\zE,\s*\aE) -- (\zco,0) -- (\fin,{-\s*\aE*(\fin-\zco)/(\zco-\zE)});
+        \draw[thick, dzDeux, densely dashed] (\zDC,0) -- (\zC,\s*\bC) -- (\zP,0) -- (\zO,-\s*\bO) -- (\zDc,0) -- (\zE,\s*\bE) -- (\fin,\s*\bE);
+        \draw[thick, dzTrois] (\zP,0) -- (\zO,\s*\cO) -- (\zDc,0) -- (\zE,-\s*\cE) -- (\fin,-\s*\cE);
+        % diaphragmes : bord à la hauteur du faisceau qu'ils limitent
+        \foreach \z/\r/\e in {\zDC/\rDC/1.75, \zDO/\rDO/1.75, \zPu/\rPu/1.5, \zDc/\rDc/1.5} \draw[very thick] (\z,\s*\r) -- (\z,\s*\e) (\z-.1,\s*\r) -- (\z+.1,\s*\r);
+    }
+    % source, dépoli, préparation, lentilles
+    \draw[trait, fill=white] (.4,0) circle[radius=.34];\draw[thin] (.16,-.24) -- (.64,.24) (.16,.24) -- (.64,-.24);
+    \draw[trait, fill=dzMatiereDeux] (\zD-.05,-.5) rectangle (\zD+.05,.5);\draw[trait] (\zP,-1.5) -- (\zP,1.5);
+    \LentilleConvergente{(\zI,0)}{1.35}\LentilleConvergente{(\zC,0)}{1.35}\LentilleConvergente{(\zO,0)}{1.35}\LentilleConvergente{(\zE,0)}{1.55}
+    % noms
+    \node[below] at (\zD,-.5) {\textit{dep}};\node[left] at (\zI,-1.25) {$I$};\node[right] at (\zDC,-1.45) {\textit{DC}};\node[left] at (\zDO,-1.45) {\textit{DO}};\node[left] at (\zC,-1.25) {$C$};
+    \node[below] at (\zP,-1.5) {\textit{Pr}};\node[left] at (\zO,1.35) {\textit{Obj}};\node[above] at (\zPu,1.5) {\textit{Pu}};\node[above] at (\zDc,1.5) {\textit{Dc}};\node[right] at (\zE,-1.4) {\textit{Oc}};\node[above] at (\zco,.75) {\textit{c.o.}};
+    \draw[aide] (\zco,0) -- (\zco,.75);
+\end{tikzpicture}

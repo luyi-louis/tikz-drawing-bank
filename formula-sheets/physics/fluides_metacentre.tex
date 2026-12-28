@@ -1,0 +1,9 @@
+% Flotteur parallélépipédique incliné de 12 degrés : centre de gravité G, centre de carène C, métacentre M, calculés
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+\pgfmathsetmacro{\b}{3}\pgfmathsetmacro{\T}{0.8}\pgfmathsetmacro{\t}{12}\pgfmathsetmacro{\BM}{\b*\b/(12*\T)}\pgfmathsetmacro{\xC}{\BM*tan(\t)}\pgfmathsetmacro{\zC}{-\T/2+\BM/2*tan(\t)*tan(\t)}
+  \fill[dzUn!14] (-2.6,-1.6) rectangle (2.6,0); \begin{scope}[rotate=-\t]\draw[trait, fill=dzMatiere] (-1.5,-0.8) rectangle (1.5,0.85); \begin{scope}\clip (-1.5,-0.8) rectangle (1.5,0.85); \fill[dzMatiereDeux, rotate=\t] (-3,-2) rectangle (3,0);\end{scope} \draw[trait] (-1.5,-0.8) rectangle (1.5,0.85); \draw[axe optique] (0,-1.1) -- (0,1.75); \coordinate (G) at (0,0.05); \coordinate (C) at (\xC,\zC); \coordinate (M) at (0,{-\T/2+\BM});\end{scope}
+  \draw[trait, dzUn] (-2.6,0) -- (-1.5,0) (1.55,0) -- (2.6,0); \draw[aide] (C) -- ($(C)!1.95!(M)$); \draw[vecteur, dzTrois] (G) -- ++(0,-1.4) node[left, inner sep=3pt] {$m\,\vv g$}; \draw[vecteur, dzUn] (C) -- ++(0,1.4) node[above left, inner sep=2pt] {$\vv\Pi$};
+  \fill (G) circle (1.8pt) node[left, inner sep=4pt] {$G$}; \fill[dzUn] (C) circle (1.8pt) node[right, inner sep=4pt] {$C$}; \fill[dzDeux] (M) circle (2.2pt) node[left, inner sep=5pt] {$M$}; \draw[->, thick, dzQuatre] (-0.95,1.35) arc[start angle=125, end angle=165, radius=1.4]; \node[above, inner sep=1pt, dzQuatre] at (-1.35,1.45) {redresse};
+\end{tikzpicture}

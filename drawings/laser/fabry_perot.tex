@@ -1,0 +1,14 @@
+% Cavité Fabry-Perot en incidence normale : milieu actif d'indice n entre deux miroirs, en z = o et z = d
+% Copyright 2019-2026 ℓouis ; refait en TikZ avec Claude (Opus 5.6), 2026-12-28
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+    \def\d{4.4}\def\h{3.2}\def\e{0.16}% longueur, hauteur, épaisseur des miroirs
+    \fill[dzMatiere!60] (0,0) rectangle (\d,\h);
+    \node at (\d/2,\h/2) {$n$};
+    \Lame{(-\e/2,\h/2)}{\e}{\h}{0}
+    \Lame{(\d+\e/2,\h/2)}{\e}{\h}{0}
+    \node[left] at (-\e-0.05,\h/2) {$r_oe^{-\alpha_o}$};
+    \node[right] at (\d+\e+0.05,\h/2) {$r_de^{-\alpha_d}$};
+    \draw[axe] (0,-0.45) -- (\d+1.7,-0.45) node[right] {$z$};
+    \foreach \x/\t in {0/o, \d/d} {\draw[aide] (\x,0) -- (\x,-0.45); \draw[thin] (\x,-0.38) -- (\x,-0.52) node[below, text height=1.6ex, text depth=0.4ex] {$\t$};}
+\end{tikzpicture}

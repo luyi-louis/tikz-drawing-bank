@@ -1,0 +1,11 @@
+% Symétrie par rapport à F parallèlement à G : s(x) = x1 - x2 = 2 p(x) - x
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \coordinate (a) at (12:1); \coordinate (b) at (72:1); \coordinate (xa) at ($2.4*(a)$); \coordinate (xb) at ($1.35*(b)$);
+  \draw[rayon] ($-1.0*(a)$) -- ($3.9*(a)$) node[above left, inner sep=4pt] {$F$}; \draw[rayon deux] ($-1.75*(b)$) -- ($2.1*(b)$) node[left, inner sep=4pt] {$G$};
+  \draw[aide] ($(xa)+(xb)$) -- ($(xa)-(xb)$) (xb) -- ($(xa)+(xb)$) ($-1*(xb)$) -- ($(xa)-(xb)$);
+  \draw[vecteur] (0,0) -- ($(xa)+(xb)$) node[right, inner sep=4pt] {$x$}; \draw[vecteur, dzTrois] (0,0) -- ($(xa)-(xb)$) node[right, inner sep=4pt] {$s(x)$};
+  \draw[vecteur, dzUn] (0,0) -- (xa) node[below right, inner sep=3pt] {$x_1$}; \draw[vecteur, dzDeux] (0,0) -- (xb) node[left, inner sep=4pt] {$x_2$}; \draw[vecteur, dzDeux] (0,0) -- ($-1*(xb)$) node[left, inner sep=4pt] {$-x_2$};
+  \node[point] at (0,0) {}; \node[above left, inner sep=3pt] at (0,0) {$0_E$};
+\end{tikzpicture}

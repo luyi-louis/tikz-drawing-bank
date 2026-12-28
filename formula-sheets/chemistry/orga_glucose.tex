@@ -1,0 +1,46 @@
+% Mutarotation du D-glucose : anomère alpha, OH axial, et anomère bêta, tout équatorial ; pouvoirs rotatoires spécifiques
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[thick] (1.374,-0.221) -- (0.645,0.548);
+  \draw[thick] (0.645,0.548) -- (-0.728,0.068);
+  \draw[thick] (-0.728,0.068) -- (-1.374,0.221);
+  \draw[very thick] (-1.374,0.221) -- (-0.645,-0.548);
+  \draw[very thick] (-0.645,-0.548) -- (0.728,-0.068);
+  \draw[very thick] (0.728,-0.068) -- (1.374,-0.221);
+  \node[fill=white, inner sep=1.5pt] at (0.645,0.548) {O};
+  \draw[thick] (-0.728,0.068) -- (-1.105,0.468);
+  \node[inner sep=0pt] at (-1.520,0.556) {$\mathrm{HOH_2C}$};
+  \draw[thick] (-1.374,0.221) -- (-1.892,0.038);
+  \node[inner sep=0pt] at (-2.062,-0.002) {$\mathrm{HO}$};
+  \draw[thick] (-0.645,-0.548) -- (-1.179,-0.417);
+  \node[inner sep=0pt] at (-1.349,-0.388) {$\mathrm{HO}$};
+  \draw[thick] (0.728,-0.068) -- (1.020,-0.376);
+  \node[inner sep=0pt] at (0.970,-0.540) {$\mathrm{HO}$};
+  \draw[very thick, dzTrois] (1.374,-0.221) -- (1.374,-0.771);
+  \node[inner sep=0pt] at (1.474,-0.941) {\color{dzTrois}$\mathrm{OH}$};
+  \draw[thick] (7.674,-0.221) -- (6.945,0.548);
+  \draw[thick] (6.945,0.548) -- (5.572,0.068);
+  \draw[thick] (5.572,0.068) -- (4.926,0.221);
+  \draw[very thick] (4.926,0.221) -- (5.655,-0.548);
+  \draw[very thick] (5.655,-0.548) -- (7.028,-0.068);
+  \draw[very thick] (7.028,-0.068) -- (7.674,-0.221);
+  \node[fill=white, inner sep=1.5pt] at (6.945,0.548) {O};
+  \draw[thick] (5.572,0.068) -- (5.195,0.468);
+  \node[inner sep=0pt] at (4.780,0.556) {$\mathrm{HOH_2C}$};
+  \draw[thick] (4.926,0.221) -- (4.408,0.038);
+  \node[inner sep=0pt] at (4.238,-0.002) {$\mathrm{HO}$};
+  \draw[thick] (5.655,-0.548) -- (5.121,-0.417);
+  \node[inner sep=0pt] at (4.951,-0.388) {$\mathrm{HO}$};
+  \draw[thick] (7.028,-0.068) -- (7.320,-0.376);
+  \node[inner sep=0pt] at (7.270,-0.540) {$\mathrm{HO}$};
+  \draw[very thick, dzTrois] (7.674,-0.221) -- (8.192,-0.038);
+  \node[inner sep=0pt] at (8.392,-0.038) {\color{dzTrois}$\mathrm{OH}$};
+  \draw[thick, -{Stealth[harpoon]}] (2.550,0.045) -- (3.850,0.045);
+  \draw[thick, -{Stealth[harpoon]}] (3.850,-0.045) -- (2.550,-0.045);
+  \node[inner sep=0pt] at (0.000,-1.300) {\footnotesize $\alpha$ : $+112^\circ$, $36$ \%};
+  \node[inner sep=0pt] at (6.300,-1.300) {\footnotesize $\beta$ : $+18{,}7^\circ$, $64$ \%};
+  \node[inner sep=0pt] at (3.200,-0.400) {\footnotesize par la chaîne};
+  \node[inner sep=0pt] at (3.200,-0.700) {\footnotesize ouverte};
+\end{tikzpicture}
