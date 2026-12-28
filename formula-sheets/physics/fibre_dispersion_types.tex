@@ -1,0 +1,16 @@
+% Dispersion chromatique des fibres monomodes de télécommunications selon la longueur d'onde ; G.652 : formule de la recommandation, zéro à 1312 nm, pente 0,090 ; les autres : droites autour de 1550 nm
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,216;green,216;blue,216}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.8}}}
+  \begin{axis}[graphetechnique, width=5.82cm, height=3.6cm, xmin=1250, xmax=1650, ymin=-10, ymax=30, xtick distance=100, ytick distance=10, minor x tick num=4, minor y tick num=4, /pgf/number format/1000 sep={}, xlabel={$\lambda$ [nm]}, ylabel={$D$ [ps/(nm$\cdot$km)]}, legend style={at={(1.02,1)}, anchor=north west}]
+    \addplot[dzUn, line width=1.2pt] coordinates {(1250,-6.009)(1260,-4.978)(1270,-3.972)(1280,-2.99)(1290,-2.031)(1300,-1.095)(1310,-0.1804)(1320,0.7135)(1330,1.587)(1340,2.442)(1350,3.278)(1360,4.097)(1370,4.898)(1380,5.682)(1390,6.451)(1400,7.204)(1410,7.942)(1420,8.666)(1430,9.376)(1440,10.07)(1450,10.76)(1460,11.43)(1470,12.09)(1480,12.73)(1490,13.37)(1500,14)(1510,14.61)(1520,15.22)(1530,15.81)(1540,16.4)(1550,16.97)(1560,17.54)(1570,18.1)(1580,18.65)(1590,19.19)(1600,19.72)(1610,20.25)(1620,20.77)(1630,21.28)(1640,21.79)(1650,22.28)}; \addlegendentry{G.652}
+    \addplot[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt] coordinates {(1460,-6.3)(1475,-5.25)(1490,-4.2)(1505,-3.15)(1520,-2.1)(1535,-1.05)(1550,0)(1565,1.05)(1580,2.1)(1595,3.15)(1610,4.2)(1625,5.25)}; \addlegendentry{G.653}
+    \addplot[dzTrois, dash pattern=on 2pt off 2pt, line width=1.2pt] coordinates {(1460,15.51)(1475,16.43)(1490,17.34)(1505,18.25)(1520,19.17)(1535,20.09)(1550,21)(1565,21.91)(1580,22.83)(1595,23.75)(1610,24.66)(1625,25.57)}; \addlegendentry{G.654}
+    \addplot[dzQuatre, dash pattern=on 7pt off 2pt on 1.5pt off 2pt, line width=1.2pt] coordinates {(1460,0.35)(1475,1.025)(1490,1.7)(1505,2.375)(1520,3.05)(1535,3.725)(1550,4.4)(1565,5.075)(1580,5.75)(1595,6.425)(1610,7.1)(1625,7.775)}; \addlegendentry{G.655}
+    \draw[black, line width=0.6pt] (axis cs:1250,0) -- (axis cs:1650,0);
+  \end{axis}
+\end{tikzpicture}

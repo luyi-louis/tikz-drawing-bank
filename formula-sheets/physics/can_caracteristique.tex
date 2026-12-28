@@ -1,0 +1,24 @@
+% Convertisseur 3 bits, 0 à 4 V : tension représentée par chaque code, erreur comprise entre plus et moins un demi-pas
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,216;green,216;blue,216}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=5.82cm, height=3.6cm, name=a, xmin=0, xmax=4, ymin=0, ymax=4, xtick={0,1,...,4}, ytick={0,1,...,4}, minor x tick num=3, minor y tick num=3, xticklabels={}, ylabel={$\hat u$ [V]}]
+    \addplot[black!55, dash pattern=on 4pt off 2pt, line width=1.2pt, forget plot] coordinates {(0,0)(4,4)};
+    \addplot[dzUn, line width=1.2pt, forget plot] coordinates {(0,0.25)(0.5,0.25)(0.5,0.75)(1,0.75)(1,1.25)(1.5,1.25)(1.5,1.75)(2,1.75)(2,2.25)(2.5,2.25)(2.5,2.75)(3,2.75)(3,3.25)(3.5,3.25)(3.5,3.75)(4,3.75)};
+    \node[font=\footnotesize, inner sep=1pt, fill=white, anchor=west] at (axis cs:0.5700000000000001,0.25) {000};
+    \node[font=\footnotesize, inner sep=1pt, fill=white, anchor=west] at (axis cs:1.07,0.75) {001};
+    \node[font=\footnotesize, inner sep=1pt, fill=white, anchor=west] at (axis cs:1.57,1.25) {010};
+    \node[font=\footnotesize, inner sep=1pt, fill=white, anchor=west] at (axis cs:2.07,1.75) {011};
+    \node[font=\footnotesize, inner sep=1pt, fill=white, anchor=west] at (axis cs:2.57,2.25) {100};
+    \node[font=\footnotesize, inner sep=1pt, fill=white, anchor=west] at (axis cs:3.07,2.75) {101};
+    \node[font=\footnotesize, inner sep=1pt, fill=white, anchor=west] at (axis cs:3.57,3.25) {110};
+    \node[font=\footnotesize, inner sep=1pt, fill=white, anchor=east] at (axis cs:3.43,3.75) {111};
+  \end{axis}
+  \begin{axis}[graphetechnique, width=5.82cm, height=1.3cm, at={(a.below south west)}, anchor=north west, yshift=-1.5mm, xmin=0, xmax=4, ymin=-0.5, ymax=0.5, xtick={0,1,...,4}, ytick={-0.5,0,0.5}, minor x tick num=3, minor y tick num=1, yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=1, /pgf/number format/zerofill}, xlabel={tension d'entrée $u$ [V]}, ylabel={$u-\hat u$ [V]}]
+    \addplot[dzDeux, line width=1.2pt, forget plot] coordinates {(0,-0.25)(0.5,0.25)(0.5,-0.25)(1,0.25)(1,-0.25)(1.5,0.25)(1.5,-0.25)(2,0.25)(2,-0.25)(2.5,0.25)(2.5,-0.25)(3,0.25)(3,-0.25)(3.5,0.25)(3.5,-0.25)(4,0.25)};
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,13 @@
+% Fibre à double gaine : signal dans le coeur, pompe dans la gaine
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \draw[trait, fill=black!28] (0,0) circle (1.55); \draw[trait, fill=dzMatiere] (22.5:1.2) \foreach \a in {67.5,112.5,...,337.5} { -- (\a:1.2) } -- cycle; \draw[trait, fill=dzUn!35] (0,0) circle (0.2);
+  \begin{scope}[xshift=2.6cm]
+    \fill[black!28] (0,-1.55) rectangle (4.4,1.55); \fill[dzMatiere] (0,-1.2) rectangle (4.4,1.2); \fill[dzUn!35] (0,-0.2) rectangle (4.4,0.2);
+    \draw[trait] (0,-1.55) -- (4.4,-1.55) (0,1.55) -- (4.4,1.55); \draw[fin] (0,-1.2) -- (4.4,-1.2) (0,1.2) -- (4.4,1.2) (0,-0.2) -- (4.4,-0.2) (0,0.2) -- (4.4,0.2);
+    \draw[rayon deux] (0,0.5) -- (0.7,1.2) -- (3.1,-1.2) -- (4.4,0.1); \draw[rayon, very thick, ->] (-0.1,0) -- (5.0,0) node[right] {signal};
+    \node[dzDeux, fill=dzMatiere, inner sep=1pt] at (0.75,-0.7) {pompe};
+  \end{scope}
+  \draw[fin] (0.1,0.1) -- (1.0,1.95) node[above] {c\oe ur dopé}; \draw[fin] (-0.7,0.5) -- (-1.3,1.95) node[above] {gaine}; \draw[fin] (-1.0,-1.0) -- (-1.35,-1.75) node[below] {gaine externe};
+\end{tikzpicture}

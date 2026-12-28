@@ -1,0 +1,61 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[scale=1]
+    \begin{semilogyaxis}[
+        height=8cm,
+        width=8cm,
+    xlabel={$m$},
+    ylabel={$w_m=v_m/|u_1|$},%= \l(1-\frac{m}{N\sub{ISI}}\r)e^{-(m/2)^2}$},
+    legend entries	=	{{$\Nisi = 2\equiv D\sub{acc}=32$},
+    					 {$\Nisi = 5\equiv D\sub{acc}=80$},
+    					 {$\Nisi = 108\equiv D\sub{acc}=1~700$},
+    					 {$v_m$},
+    					 },
+    legend style	=	{draw = none}									,
+    legend style	=	{font=\scriptsize}									,
+	legend pos 		= 	south west,
+	grid 			= 	both,
+	grid style 		= 	{color=white!75!lightgray},
+	ymin 			= 	1e-3,
+	ymax 			= 	3,
+    ]
+    \pgfmathsetmacro{\N}{2}
+    \addplot[only marks, blue] coordinates {
+        (1, {(1+1/\N)*(exp(-(x^2-1)/(4*1)^2)})
+    };
+        
+    \pgfmathsetmacro{\N}{5}
+    \addplot [
+        gray,
+        mark 		= square*,
+        mark size 	= 1pt,
+        domain      = 1:5,
+        samples     = 5,
+        line width  = 1pt,
+    ]
+        {(1+1/(\N+1))*(exp(-(x^2-1)/4)};
+        
+    \pgfmathsetmacro{\N}{108}    
+    \addplot [
+        red,
+        mark 		= triangle*,
+        mark size 	= 2pt,
+        domain      = 1:11,
+        samples     = 11,
+        line width  = 1pt,
+    ]
+        {(1+1/(\N+1))*(exp(-(x^2-1)/4)};
+        
+    \pgfmathsetmacro{\N}{1088}    
+    \addplot [
+        black,
+        domain      = 1:11,
+        samples     = 50,
+        line width  = 2pt,
+    ]
+        {exp(-(x^2-1)/4)};
+\end{semilogyaxis}
+\end{tikzpicture}
+
+
+

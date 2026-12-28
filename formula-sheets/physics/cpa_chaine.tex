@@ -1,0 +1,12 @@
+% Amplification à dérive de fréquence : étirer, amplifier, comprimer
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, boite/.style={draw, thick, fill=dzMatiere, minimum height=0.95cm, minimum width=1.75cm, align=center}]
+  \node[boite] (e) at (2.2,0) {étireur}; \node[boite] (a) at (6.2,0) {amplis}; \node[boite] (c) at (10.2,0) {compresseur};
+  \draw[->, thick] (0.1,0) -- (e.west); \draw[->, thick] (e) -- (a); \draw[->, thick] (a) -- (c); \draw[->, thick] (c.east) -- (12.7,0);
+  \draw[rayon, very thick] plot[domain=-0.7:0.7, samples=61, smooth] ({0.55+\x},{0.55+0.75*exp(-(\x/0.09)^2)});
+  \draw[rayon] plot[domain=-0.85:0.85, samples=121, smooth] ({4.2+\x},{0.55+0.16*exp(-(\x/0.5)^2)*(1+cos(1500*\x+520*\x*\x))/1.2}); \node[above] at (4.2,0.95) {longue, faible crête};
+  \draw[rayon] plot[domain=-0.85:0.85, samples=121, smooth] ({8.2+\x},{0.55+0.42*exp(-(\x/0.5)^2)*(1+cos(1500*\x+520*\x*\x))/1.2}); \node[above] at (8.2,1.45) {longue, énergique};
+  \draw[rayon, very thick] plot[domain=-0.7:0.7, samples=61, smooth] ({12.1+\x},{0.55+1.6*exp(-(\x/0.09)^2)});
+  \node[below=2pt] at (e.south) {$+\mathrm{GDD}$}; \node[below=2pt] at (c.south) {$-\mathrm{GDD}$};
+\end{tikzpicture}

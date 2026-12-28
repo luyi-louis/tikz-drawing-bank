@@ -1,0 +1,80 @@
+% Diode, logarithme du courant présenté comme un courant ; mesures fabriquées
+% Copyright 2026 ℓouis ; écrit avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin, line cap=butt]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \draw[line width=.3pt, gray!30] (0.375,0) -- (0.375,3.708);
+  \draw[line width=.3pt, gray!30] (0.750,0) -- (0.750,3.708);
+  \draw[line width=.3pt, gray!30] (1.125,0) -- (1.125,3.708);
+  \draw[line width=.3pt, gray!30] (1.875,0) -- (1.875,3.708);
+  \draw[line width=.3pt, gray!30] (2.250,0) -- (2.250,3.708);
+  \draw[line width=.3pt, gray!30] (2.625,0) -- (2.625,3.708);
+  \draw[line width=.3pt, gray!30] (3.375,0) -- (3.375,3.708);
+  \draw[line width=.3pt, gray!30] (3.750,0) -- (3.750,3.708);
+  \draw[line width=.3pt, gray!30] (4.125,0) -- (4.125,3.708);
+  \draw[line width=.3pt, gray!30] (4.875,0) -- (4.875,3.708);
+  \draw[line width=.3pt, gray!30] (5.250,0) -- (5.250,3.708);
+  \draw[line width=.3pt, gray!30] (5.625,0) -- (5.625,3.708);
+  \draw[line width=.3pt, gray!30] (0,0.124) -- (6.000,0.124);
+  \draw[line width=.3pt, gray!30] (0,0.247) -- (6.000,0.247);
+  \draw[line width=.3pt, gray!30] (0,0.371) -- (6.000,0.371);
+  \draw[line width=.3pt, gray!30] (0,0.494) -- (6.000,0.494);
+  \draw[line width=.3pt, gray!30] (0,0.742) -- (6.000,0.742);
+  \draw[line width=.3pt, gray!30] (0,0.865) -- (6.000,0.865);
+  \draw[line width=.3pt, gray!30] (0,0.989) -- (6.000,0.989);
+  \draw[line width=.3pt, gray!30] (0,1.112) -- (6.000,1.112);
+  \draw[line width=.3pt, gray!30] (0,1.360) -- (6.000,1.360);
+  \draw[line width=.3pt, gray!30] (0,1.483) -- (6.000,1.483);
+  \draw[line width=.3pt, gray!30] (0,1.607) -- (6.000,1.607);
+  \draw[line width=.3pt, gray!30] (0,1.731) -- (6.000,1.731);
+  \draw[line width=.3pt, gray!30] (0,1.978) -- (6.000,1.978);
+  \draw[line width=.3pt, gray!30] (0,2.101) -- (6.000,2.101);
+  \draw[line width=.3pt, gray!30] (0,2.225) -- (6.000,2.225);
+  \draw[line width=.3pt, gray!30] (0,2.349) -- (6.000,2.349);
+  \draw[line width=.3pt, gray!30] (0,2.596) -- (6.000,2.596);
+  \draw[line width=.3pt, gray!30] (0,2.719) -- (6.000,2.719);
+  \draw[line width=.3pt, gray!30] (0,2.843) -- (6.000,2.843);
+  \draw[line width=.3pt, gray!30] (0,2.967) -- (6.000,2.967);
+  \draw[line width=.3pt, gray!30] (0,3.214) -- (6.000,3.214);
+  \draw[line width=.3pt, gray!30] (0,3.337) -- (6.000,3.337);
+  \draw[line width=.3pt, gray!30] (0,3.461) -- (6.000,3.461);
+  \draw[line width=.3pt, gray!30] (0,3.585) -- (6.000,3.585);
+  \draw[line width=.45pt, gray!80] (1.500,0) -- (1.500,3.708);
+  \draw[line width=.45pt, gray!80] (3.000,0) -- (3.000,3.708);
+  \draw[line width=.45pt, gray!80] (4.500,0) -- (4.500,3.708);
+  \draw[line width=.45pt, gray!80] (0,0.618) -- (6.000,0.618);
+  \draw[line width=.45pt, gray!80] (0,1.236) -- (6.000,1.236);
+  \draw[line width=.45pt, gray!80] (0,1.854) -- (6.000,1.854);
+  \draw[line width=.45pt, gray!80] (0,2.472) -- (6.000,2.472);
+  \draw[line width=.45pt, gray!80] (0,3.090) -- (6.000,3.090);
+  \begin{scope}\clip (0,0) rectangle (6.000,3.708);
+  \draw[line width=.9pt, dzUn, dash pattern=on 1.5pt off 2pt] plot coordinates {(0.675,0.238) (4.950,3.592)};
+  \end{scope}
+  \fill[dzUn] (0.750,0.297) circle (2pt);
+  \fill[dzUn] (1.125,0.614) circle (2pt);
+  \fill[dzUn] (1.500,0.843) circle (2pt);
+  \fill[dzUn] (1.875,1.196) circle (2pt);
+  \fill[dzUn] (2.250,1.467) circle (2pt);
+  \fill[dzUn] (2.625,1.760) circle (2pt);
+  \fill[dzUn] (3.000,2.077) circle (2pt);
+  \fill[dzUn] (3.375,2.361) circle (2pt);
+  \fill[dzUn] (3.750,2.660) circle (2pt);
+  \fill[dzUn] (4.125,2.956) circle (2pt);
+  \fill[dzUn] (4.500,3.222) circle (2pt);
+  \fill[dzUn] (4.875,3.528) circle (2pt);
+  \draw[line width=.7pt] (0,0) rectangle (6.000,3.708);
+  \node[below, font=\footnotesize, inner sep=2.5pt] at (0.000,0) {$0{,}2$};
+  \node[below, font=\footnotesize, inner sep=2.5pt] at (1.500,0) {$0{,}4$};
+  \node[below, font=\footnotesize, inner sep=2.5pt] at (3.000,0) {$0{,}6$};
+  \node[below, font=\footnotesize, inner sep=2.5pt] at (4.500,0) {$0{,}8$};
+  \node[below, font=\footnotesize, inner sep=2.5pt] at (6.000,0) {$1{,}0$};
+  \node[left, font=\footnotesize, inner sep=2.5pt] at (0,0.000) {$-6$};
+  \node[left, font=\footnotesize, inner sep=2.5pt] at (0,0.618) {$-5$};
+  \node[left, font=\footnotesize, inner sep=2.5pt] at (0,1.236) {$-4$};
+  \node[left, font=\footnotesize, inner sep=2.5pt] at (0,1.854) {$-3$};
+  \node[left, font=\footnotesize, inner sep=2.5pt] at (0,2.472) {$-2$};
+  \node[left, font=\footnotesize, inner sep=2.5pt] at (0,3.090) {$-1$};
+  \node[left, font=\footnotesize, inner sep=2.5pt] at (0,3.708) {$0$};
+  \node[below, font=\small\bfseries] at (3.000,-.36) {Tension [V]};
+  \node[rotate=90, font=\small\bfseries] at (-.98,1.854) {Courant [A]};
+\end{tikzpicture}

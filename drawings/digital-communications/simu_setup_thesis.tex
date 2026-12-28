@@ -1,0 +1,56 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[node distance=0.4cm and 0.8cm]
+
+% TX side
+\node[block]                    (symbol) {symbol mapping};
+\node[block, below=of symbol]   (pilot) {\Large $\substack{\text{pilot insertion}\\ \text{(if CMA+PA-CPR)}}$};
+\node[block, below=of pilot]    (pulse) {pulse shaping};
+\node[block, below=of pulse]    (phase) {phase rotation};
+
+% Optical link
+\node[block, right= 1cm of symbol]	(CD) 		{\Large $\substack{\text{chromatic}\\ \text{dispersion}}$};
+\node[block, below= of CD]   		(scrambler) {\Large $\substack{\text{polarisation}\\ \text{scrambler}}$};
+\node[block, below= of scrambler]   (PMD) 		{PMD};
+\node[block, below= of PMD]   		(noise) 	{AWGCN};
+
+
+% RX side
+\node[block, right=1.9cm of CD, yshift = 1cm] 					(CohDet) {Coh Det};
+\node[block, below=of CohDet, xshift=-1cm, yshift = -0.25cm] 	(cma) {CMA};
+\node[block, below=of cma]										(pacpr) {PA-CPR};
+\node[block, below=of pacpr] 									(pilot_rem) {\Large $\substack{\text{pilot}\\ \text{removal}}$};
+\node[block, right=of cma, xshift = -0.6cm] 					(vae) {VAE\textbf{-FIR}};
+\node[block, below=of CohDet, yshift = -3.75cm] 				(ber) {\Large $\substack{\text{BER}\\ \text{assessment}}$};
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% TX side
+\draw[arrow] (symbol) -- (pilot);
+\draw[arrow] (pilot) -- (pulse);
+\draw[arrow] (pulse) -- (phase);
+
+% Optical link
+\draw[arrow, rounded corners = 3pt] (phase.east) --++ (0.65,0) --++ (0,3.6) -- (CD.west);
+\draw[arrow] (CD) -- (scrambler);
+\draw[arrow] (scrambler) -- (PMD);
+\draw[arrow] (PMD) -- (noise);
+
+
+% RX side
+\draw[arrow] (cma) -- (pacpr);
+\draw[arrow] (pacpr) -- (pilot_rem);
+\draw[arrow, rounded corners = 3pt] (noise.east) --++ (0.62,0) --++ (0,4.6) -- (CohDet.west);
+\draw[arrow, rounded corners = 3pt] (CohDet.south) --++ (0,-0.2) --++ (-1,0) -- (cma.north);
+\draw[arrow, rounded corners = 3pt] (CohDet.south) --++ (0,-0.2) --++ (1,0) -- (vae.north);
+\draw[arrow, rounded corners = 3pt] (vae.south) --++ (0,-2.54) --++ (-1,0) -- (ber.north);
+\draw[arrow, rounded corners = 3pt] (pilot_rem.south) --++ (0,-0.125) --++ (1,0) -- (ber.north);
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\node[dspbox=(symbol)(phase), label=below:{transmitter DSP}] (tx_box) {};
+\node[dspbox=(CD)(noise), label=below:{optical link}] (opt_box) {};
+\node[dspbox=(cma)(ber)(vae), label=below:{receiver DSP}] (rx_box) {};
+
+
+\end{tikzpicture}

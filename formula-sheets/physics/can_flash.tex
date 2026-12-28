@@ -1,0 +1,14 @@
+% Convertisseur parallèle de 2 bits : une échelle de résistances, un comparateur par seuil
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw (0,4.5) node[vcc] {$V_{\mathrm{ref}}$} to[R, l_=$R$] (0,3.3) to[R, l_=$R$] (0,2.1) to[R, l_=$R$] (0,0.9) to[R, l_=$R$] (0,-0.3) node[ground] {};
+  \draw[trait, fill=gray!15] (4.6,0.2) rectangle (5.5,4.2); \node[rotate=90] at (5.05,2.2) {codeur};
+  \foreach \y/\k/\s in {3.3/3/\frac34,2.1/2/\frac12,0.9/1/\frac14} { \draw (3.0,\y) ++(0,0.28) node[op amp, scale=0.7, anchor=+, yscale=-1] (c\k) {}; \draw (0,\y) node[circ] {} -- (c\k.- -| 0,0) ; }
+  \foreach \y/\k in {3.3/3,2.1/2,0.9/1} { \draw (0,\y) -- (1.75,\y) |- (c\k.-); \draw (c\k.+) -- (c\k.+ -| 1.35,0) node[circ] {}; \draw (c\k.out) -- (c\k.out -| 4.6,0) node[midway, above] {$T_\k$}; }
+  \draw[dzUn, thick] (1.35,4.6) node[ocirc] {} node[above] {$u$} -- (c1.+ -| 1.35,0);
+  \foreach \y/\n in {2.8/1,1.6/0} \draw[->] (5.5,\y) -- (6.1,\y) node[right] {$b_\n$};
+\end{tikzpicture}

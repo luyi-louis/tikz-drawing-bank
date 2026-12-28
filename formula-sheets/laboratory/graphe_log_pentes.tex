@@ -1,0 +1,23 @@
+% Trafic mondial d'Internet, 1997 à 2017 (Cisco VNI, repris par Wikipédia, « Internet traffic ») : ordonnée linéaire en haut, logarithmique en bas
+% Copyright 2015-2026 ℓouis ; écrit avec Claude (Opus 5.6)
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.8, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.6},
+    scale only axis, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm}, width=6.31cm, height=3.90cm, xmin=1995, xmax=2020, xtick distance=5, minor x tick num=4, xticklabel style={/pgf/number format/1000 sep=}, ymin=0, ymax=150, ytick distance=25, minor y tick num=4, ylabel={Trafic [Eo/mois], lin.}]
+    \addplot[only marks, mark=*, mark size=1.6pt, dzUn] coordinates {(1997,0.0054) (1998,0.012) (1999,0.028) (2000,0.084) (2001,0.197) (2002,0.405) (2003,0.784) (2004,1.48) (2005,2.43) (2006,3.99) (2007,6.43) (2008,10.2) (2009,14.7) (2010,20.2) (2011,30.7) (2012,43.6) (2013,51.2) (2014,59.8) (2015,72.5) (2016,96.1) (2017,122)};
+  \end{axis}
+  \begin{axis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\small, draw=black!18, fill=white, fill opacity=0.8, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.6},
+    scale only axis, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm}, width=6.31cm, height=3.90cm, at={(0,-4.75cm)}, xmin=1995, xmax=2020, xtick distance=5, minor x tick num=4, xticklabel style={/pgf/number format/1000 sep=}, ymode=log, ymin=1e-3, ymax=1e3, ytick={1e-3,1e-2,1e-1,1,10,100,1000}, ylabel={Trafic [Eo/mois], log.}, xlabel={Année}]
+    \addplot[only marks, mark=*, mark size=1.6pt, dzUn] coordinates {(1997,0.0054) (1998,0.012) (1999,0.028) (2000,0.084) (2001,0.197) (2002,0.405) (2003,0.784) (2004,1.48) (2005,2.43) (2006,3.99) (2007,6.43) (2008,10.2) (2009,14.7) (2010,20.2) (2011,30.7) (2012,43.6) (2013,51.2) (2014,59.8) (2015,72.5) (2016,96.1) (2017,122)};
+    \addplot[dzDeux, dash pattern=on 4pt off 2pt, line width=.8pt] coordinates {(1996,0.00214) (2006,15.4)};
+    \addplot[dzDeux, dash pattern=on 4pt off 2pt, line width=.8pt] coordinates {(2007,14.8) (2019,176)};
+    \node[font=\small, text=black!80, fill=white, inner sep=1.5pt, anchor=east] at (axis cs:2002.6,40) {$\times2{,}4$ par an};
+    \node[font=\small, text=black!80, fill=white, inner sep=1.5pt, anchor=north] at (axis cs:2015.3,8) {$\times1{,}2$ par an};
+  \end{axis}
+\end{tikzpicture}

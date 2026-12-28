@@ -1,0 +1,11 @@
+% Convertisseur pipeline : étages en chaîne, et détail d'un étage
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \tikzset{b/.style={draw, thick, fill=gray!15, minimum height=7mm, minimum width=9mm, inner sep=3pt, align=center, font=\footnotesize}, s/.style={draw, thick, circle, fill=white, minimum size=4.5mm, inner sep=0pt}, f/.style={thick, ->}, q/.style={font=\footnotesize, inner sep=1pt}}
+
+  \foreach \i/\x in {1/0,2/2,3/4} { \node[b, minimum width=12mm] (e\i) at (\x,0) {étage \i}; \draw[f, dzUn] (e\i) -- ++(0,-0.85) node[below, q] {$M_\i$ bits}; }
+  \draw[f] (-1.4,0) node[left] {$x_1$} -- (e1); \draw[f] (e1) -- (e2) node[midway, above, q] {$x_2$}; \draw[f] (e2) -- (e3) node[midway, above, q] {$x_3$};
+  \begin{scope}[yshift=-2.6cm] \draw[thin, dashed, dzAide] (-1.0,0.75) rectangle (5.35,-1.75); \draw[f] (-1.4,0) node[left] {$x_i$} -- (2.65,0); \node[s] (s) at (2.9,0) {}; \node[q] at (2.55,0.22) {$+$}; \node[q] at (3.13,-0.38) {$-$}; \node[b] (g) at (4.35,0) {$\times2^{M_i}$}; \draw[f] (s) -- (g); \draw[f] (g) -- (5.8,0) node[right] {$x_{i+1}$};
+    \node[b] (a) at (0.35,-1.15) {CAN}; \node[b] (d) at (2,-1.15) {CNA}; \node[point] at (-0.6,0) {}; \draw[f] (-0.6,0) |- (a); \draw[f, dzUn] (a) -- (d); \draw[f] (d) -| (s); \node[point, dzUn] at (1.15,-1.15) {}; \draw[f, dzUn] (1.15,-1.15) -- (1.15,-2.15) node[right, q, xshift=1mm] {$M_i$ bits, code $N_i$}; \end{scope}
+\end{tikzpicture}

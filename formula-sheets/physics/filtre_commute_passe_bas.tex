@@ -1,0 +1,10 @@
+% Passe-bas du premier ordre à capacité commutée, et ses deux horloges sans recouvrement
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw (0,1.5) node[ocirc] {} node[left] {$v_e$} to[nos, l=$\varphi_1$] (1.5,1.5) to[nos, l=$\varphi_2$] (3.1,1.5) -- (3.7,1.5) node[ocirc] {} node[right] {$v_s$} (1.5,1.5) to[C, l=$C_1$] (1.5,0.2) node[ground] {} (3.1,1.5) to[C, l=$C_2$] (3.1,0.2) node[ground] {}; \node[circ] at (1.5,1.5) {}; \node[circ] at (3.1,1.5) {};
+  \begin{scope}[yshift=-1.55cm, x=1.5cm, y=0.5cm] \draw[thick, dzUn] (0,0) -- (0.05,0) \foreach \k in {0,1} { -- (\k+0.05,0) -- (\k+0.05,1) -- (\k+0.45,1) -- (\k+0.45,0) } -- (2.45,0) node[right] {$\varphi_1$}; \draw[thick, dzDeux] (0,-1.7) \foreach \k in {0,1} { -- (\k+0.55,-1.7) -- (\k+0.55,-0.7) -- (\k+0.95,-0.7) -- (\k+0.95,-1.7) } -- (2.45,-1.7) node[right] {$\varphi_2$}; \draw[cote] (0.05,-2.2) -- (1.05,-2.2) node[midway, below] {$T_h$}; \foreach \x in {0.05,1.05} \draw[aide] (\x,-2.4) -- (\x,0); \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,16 @@
+% Écart entre la méthode des perturbations, ordres 0, 1 et 2, et les pas fractionnés, selon la phase non linéaire
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \begin{loglogaxis}[axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={black!40, line width=0.45pt}, minor grid style={black!18, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, /pgf/number format/use comma,
+    legend style={font=\footnotesize, draw=black!18, fill=white, fill opacity=0.85, text opacity=1, inner sep=1.5pt}, legend cell align=left, legend image post style={xscale=0.8},
+    scale only axis, xlabel style={yshift=1mm}, ylabel style={yshift=-1.2mm}, width=6.8cm, height=4.2cm, xlabel={Phase non linéaire [rad]}, ylabel={Écart [\%]}, xmin=0.01, xmax=1, ymin=0.001, ymax=100,
+    xtick={0.01,0.1,1}, xticklabels={{0,01},{0,1},1}, ytick={0.001,0.01,0.1,1,10,100}, yticklabels={{0,001},{0,01},{0,1},1,10,100}, legend pos=north west]
+    \addplot[dzUn, line width=1.2pt] coordinates {(0.01,0.6632) (0.01468,0.9738) (0.02154,1.43) (0.03162,2.101) (0.04642,3.087) (0.06813,4.539) (0.1,6.679) (0.1468,9.839) (0.2154,14.52) (0.3162,21.47) (0.4642,31.83) (0.6813,47.38) (1,70.77)};
+    \addplot[dzDeux, dash pattern=on 7pt off 4pt, line width=1.2pt] coordinates {(0.01,0.002576) (0.01468,0.005554) (0.02154,0.01197) (0.03162,0.02583) (0.04642,0.05575) (0.06813,0.1204) (0.1,0.2604) (0.1468,0.5642) (0.2154,1.225) (0.3162,2.672) (0.4642,5.858) (0.6813,12.94) (1,28.92)};
+    \addplot[dzQuatre, dash pattern=on 2pt off 3pt, line width=1.2pt] coordinates {(0.06813,0.002369) (0.1,0.007527) (0.1468,0.02396) (0.2154,0.07654) (0.3162,0.2457) (0.4642,0.7941) (0.6813,2.594) (1,8.609)};
+    \legend{ordre 0, ordre 1, ordre 2}
+  \end{loglogaxis}
+\end{tikzpicture}

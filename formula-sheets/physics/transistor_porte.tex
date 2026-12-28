@@ -1,0 +1,10 @@
+% Interrupteur analogique : un NMOS seul, puis une porte de transmission, NMOS et PMOS en parallèle
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw (0,0) node[nigfete, rotate=-90] (N) {}; \draw (N.D) -- ++(0.35,0) node[ocirc] {} (N.S) -- ++(-0.35,0) node[ocirc] {} (N.G) -- ++(0,0.2) node[ocirc] {} node[above] {$\varphi$};
+  \begin{scope}[xshift=3.6cm] \draw (0,0.45) node[nigfete, rotate=-90] (A) {} (0,-0.45) node[pigfete, rotate=90] (B) {}; \draw (A.D) -- ++(0.3,0) coordinate (d) |- (B.S -| d) -- (B.S) (A.S) -- ++(-0.3,0) coordinate (g) |- (B.D -| g) -- (B.D); \draw ($(d)!0.5!(d |- B.S)$) node[circ] {} -- ++(0.45,0) node[ocirc] {} ($(g)!0.5!(g |- B.D)$) node[circ] {} -- ++(-0.45,0) node[ocirc] {}; \draw (A.G) -- ++(0,0.2) node[ocirc] {} node[above] {$\varphi$} (B.G) -- ++(0,-0.2) node[ocirc] {} node[below] {$\overline{\varphi}$}; \end{scope}
+\end{tikzpicture}

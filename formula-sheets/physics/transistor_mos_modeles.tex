@@ -1,0 +1,10 @@
+% Transistor MOS : interrupteur ouvert, résistance commandée ou source de courant commandée selon le régime
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \foreach \x/\t in {0/bloqué,2.9/ohmique,5.8/saturé} { \draw (\x,1.8) node[ocirc] {} node[above] {D} -- (\x,1.5) (\x,0.3) -- (\x,0) node[ocirc] {} node[below] {S} (\x-1.1,0.9) node[ocirc] {} node[above] {G}; \node[font=\small\itshape] at (\x,-0.75) {\t}; }
+  \draw (0,1.5) to[nos] (0,0.3) (2.9,1.5) to[R, l=$R_{\text{on}}$] (2.9,0.3) (5.8,1.5) to[american controlled current source] (5.8,0.3); \node[right] at (6.1,0.9) {$i_D(v_{GS})$};
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+% Modulateur sigma-delta du premier ordre, suivi du filtre de décimation
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \tikzset{b/.style={draw, thick, fill=gray!15, minimum height=7mm, minimum width=9mm, inner sep=3pt, align=center, font=\footnotesize}, s/.style={draw, thick, circle, fill=white, minimum size=4.5mm, inner sep=0pt}, f/.style={thick, ->}, q/.style={font=\footnotesize, inner sep=1pt}}
+
+  \node[s] (s) at (0,0) {}; \node[q] at (-0.38,0.22) {$+$}; \node[q] at (0.24,-0.38) {$-$}; \node[b] (i) at (1.6,0) {$\dfrac{z^{-1}}{1-z^{-1}}$}; \node[b] (c) at (3.5,0) {CAN\\1 bit}; \node[b, minimum height=9mm] (f) at (5.9,0) {passe-bas,\\décimation}; \node[b] (d) at (1.6,-1.5) {CNA 1 bit};
+  \draw[f] (-1.1,0) node[left] {$x$} -- (s); \draw[f] (s) -- (i); \draw[f] (i) -- (c); \draw[f, dzUn] (c) -- (f) node[pos=0.55, above] {$y$}; \draw[f, dzUn] (f) -- (7.5,0) node[right] {$n$ bits}; \node[point] at (4.45,0) {}; \draw[f, dzUn] (4.45,0) |- (d); \draw[f] (d) -| (s);
+  \draw[f, dzDeux] (3.5,1.15) node[above] {$e$, arrondi} -- (c);
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+% Condensateur et bobine en Laplace : la condition initiale devient une source
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \foreach \d/\s in {0/C,5.4/L} { \begin{scope}[xshift=\d cm] \draw (0,0) node[ocirc] {} -- (0.6,0) to[\s] (2,0) to[european voltage source] (3.4,0) -- (4,0) node[ocirc] {}; \draw[fleche tension] (3.95,-1.15) -- (0.05,-1.15) node[midway, below] {$U(p)$}; \draw[fleche courant] (0.05,0.3) -- (0.6,0.3) node[midway, above] {$I(p)$}; \end{scope} }
+  \node[above] at (1.4,0.3) {$\dfrac{1}{C\,p}$}; \node[above] at (6.7,0.3) {$L\,p$}; \draw[fleche tension] (3.2,-0.5) -- (2.2,-0.5) node[midway, below] {\footnotesize$u(0)/p$}; \draw[fleche tension] (7.6,-0.5) -- (8.6,-0.5) node[midway, below] {\footnotesize$L\,i(0)$};
+\end{tikzpicture}

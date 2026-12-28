@@ -1,0 +1,11 @@
+% Chaîne d'acquisition et de restitution d'un signal
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \tikzset{b/.style={draw, thick, fill=gray!15, minimum height=7mm, minimum width=9mm, inner sep=3pt, align=center, font=\footnotesize}, s/.style={draw, thick, circle, fill=white, minimum size=4.5mm, inner sep=0pt}, f/.style={thick, ->}, q/.style={font=\footnotesize, inner sep=1pt}}
+
+  \foreach \n/\x/\t in {c/0/capteur,a/1.75/gain,f/3.5/anti-\\repliement,e/5.35/échant.\\bloqueur,n/7.1/CAN} \node[b, minimum height=9mm] (\n) at (\x,0) {\t};
+  \node[b, minimum height=9mm, fill=dzUn!12] (t) at (7.1,-1.9) {calcul}; \node[b, minimum height=9mm] (d) at (5.35,-1.9) {CNA\\bloqueur}; \node[b, minimum height=9mm] (l) at (3.5,-1.9) {lissage}; \node[b, minimum height=9mm] (g) at (1.75,-1.9) {gain}; \node[b, minimum height=9mm] (o) at (0,-1.9) {action-\\neur};
+  \foreach \u/\v in {c/a,a/f,f/e,e/n,d/l,l/g,g/o} \draw[f] (\u) -- (\v); \draw[f, dzUn] (n) -- (t) node[midway, right] {$n$ bits}; \draw[f, dzUn] (t) -- (d);
+  \draw[aide] (5.35,0.85) node[above, black, q] (h) {horloge $f_e$} -- (e); \draw[aide] (h) -| (n);
+\end{tikzpicture}

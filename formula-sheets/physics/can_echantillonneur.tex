@@ -1,0 +1,11 @@
+% Échantillonneur-bloqueur : un interrupteur, un condensateur, un suiveur
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw (3.9,0) node[op amp, yscale=-1] (ali) {}; \node at ([xshift=1.8mm]ali.center) {$\infty$};
+  \draw (-1.2,0 |- ali.+) node[ocirc] (e) {} to[nos, l=$\varphi$] (0.5,0 |- ali.+) to[R, l=$R_{\text{on}}$] (1.9,0 |- ali.+) coordinate (A) -- (ali.+) (A) to[C, l_=$C$] ++(0,-1.5) node[ground] {};
+  \draw (ali.out) -- ++(0.45,0) node[ocirc] (s) {} ($(ali.out)+(0.15,0)$) coordinate (S) |- ++(-0.4,-0.95) -| (ali.-); \node[circ] at (A) {}; \node[circ] at (S) {}; \node[left] at (e) {$v_e$}; \node[right] at (s) {$v_s$};
+\end{tikzpicture}

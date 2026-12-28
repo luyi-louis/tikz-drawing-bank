@@ -1,0 +1,84 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[scale = 1]
+    \begin{axis}[
+    height=8cm,
+    width=8cm,
+    xlabel={$\LdB\myunit{dB}$},
+    ylabel={$\delta \LdB\myunit{dB}$},
+    legend entries	=	{$10\%$,$5\%$,$1\%$,$-10\%$,$-5\%$,$-1\%$},
+	legend style 	= 	%
+	{draw=none, legend columns = 3, legend pos = south west, font = \scriptsize},
+	grid 			= 	both,
+	xmin 			= 	0,
+	xmax 			= 	5,
+	ymin 			= 	-1.75,
+	ymax 			= 	1.75,
+]
+	\pgfmathsetmacro{\ratio}{0.1}
+	\addplot[
+		color 			=	gray						,
+		line width		=	1pt							,
+		samples 		= 	20 							,
+		domain 			= 	0:5							,
+		dashed											,
+		]
+		{-10/ln(10)*ln(1-(10^(x/10)-1)*\ratio)};
+		
+	\pgfmathsetmacro{\ratio}{0.05}
+	\addplot[
+		color 			=	blue						,
+		line width		=	1pt							,
+		samples 		= 	20 							,
+		domain 			= 	0:5							,
+		dashed											,
+		]
+		{-10/ln(10)*ln(1-(10^(x/10)-1)*\ratio)};
+		
+	\pgfmathsetmacro{\ratio}{0.01}
+	\addplot[
+		color 			=	red							,
+		line width		=	1pt							,
+		samples 		= 	20 							,
+		domain 			= 	0:5							,
+		dashed											,
+		]
+		{-10/ln(10)*ln(1-(10^(x/10)-1)*\ratio)};
+		
+	\pgfmathsetmacro{\ratio}{-0.1}
+	\addplot[
+		color 			=	gray						,
+		mark 			= 	triangle*					,
+		line width		=	1pt							,
+		samples 		= 	20 							,
+		domain 			= 	0:5							,
+		]
+		{-10/ln(10)*ln(1-(10^(x/10)-1)*\ratio)};
+		
+	\pgfmathsetmacro{\ratio}{-0.05}
+	\addplot[
+		color 			=	blue						,
+		mark 			= 	pentagon*					,
+		line width		=	1pt							,
+		samples 		= 	20 							,
+		domain 			= 	0:5							,
+		]
+		{-10/ln(10)*ln(1-(10^(x/10)-1)*\ratio)};
+		
+	\pgfmathsetmacro{\ratio}{-0.01}
+	\addplot[
+		color 			=	red							,
+		mark 			= 	*							,
+		line width		=	1pt							,
+		samples 		= 	20 							,
+		domain 			= 	0:5							,
+		]
+		{-10/ln(10)*ln(1-(10^(x/10)-1)*\ratio)};
+
+
+\end{axis}
+\end{tikzpicture}
+
+
+
+

@@ -1,0 +1,19 @@
+% Méthode des perturbations, premier ordre : la dispersion seule en haut, puis N branches calculées en parallèle, une par tranche ; d'après la figure RP-1 de la thèse de ℓouis, elle-même inspirée de Vannucci et al., 2002
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \tikzset{disp/.style={boite, fill=dzUn!12, minimum width=19mm}, kerr/.style={draw, thick, circle, fill=dzDeux!25, minimum size=8.5mm, inner sep=0pt}, op/.style={draw, thick, circle, fill=white, minimum size=6.5mm, inner sep=0pt}}
+  \node (in) at (-0.35,0) {$\widetilde A(0)$}; \coordinate (s) at (0.75,0);
+  \draw[thick] (in) -- (s);
+  \node[disp] (D) at (4.35,1.6) {$D_L$}; \draw[thick, ->, rounded corners=4pt] (s) |- (D);
+  \foreach \y/\z/\r/\n in {0/{z_1}/{L-z_1}/a, -1.3/{z_2}/{L-z_2}/b, -3.3/{z_N}/{L-z_N}/c} {
+    \node[disp] (p\n) at (2.35,\y) {$D_{\z}$}; \node[kerr] (k\n) at (4.35,\y) {$\mathcal N$}; \node[disp] (q\n) at (6.35,\y) {$D_{\r}$};
+    \draw[thick, ->] (p\n) -- (k\n); \draw[thick, ->] (k\n) -- (q\n); }
+  \draw[thick, ->] (s) -- (pa); \draw[thick, ->, rounded corners=4pt] (s) |- (pb); \draw[thick, ->, rounded corners=4pt] (s) |- (pc);
+  \foreach \x in {2.35,4.35,6.35} \node at (\x,-2.25) {$\vdots$};
+  \node[op] (S) at (8.35,-1.3) {$+$}; \node[op] (M) at (9.6,-1.3) {$\times$}; \node[op] (P) at (10.85,-1.3) {$+$};
+  \draw[thick, ->] (qb) -- (S); \draw[thick, ->, rounded corners=4pt] (qa) -| (S); \draw[thick, ->, rounded corners=4pt] (qc) -| (S);
+  \draw[thick, ->] (S) -- (M); \draw[thick, ->] (M) -- (P) node[midway, above=1mm] {}; \draw[thick, ->] (9.6,-2.35) node[below] {$-\ii\,\gamma\,\Delta z$} -- (M);
+  \draw[thick, ->, rounded corners=4pt] (D) -| (P) node[pos=0.25, above] {$\widetilde A_0(L)$, ordre 0}; \draw[thick, ->] (P) -- (11.85,-1.3) node[right] {$\widetilde A(L)$};
+  \node[anchor=west] at (9.1,-0.55) {ordre 1};
+\end{tikzpicture}

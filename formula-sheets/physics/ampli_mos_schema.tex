@@ -1,0 +1,10 @@
+% Source commune chargée par un condensateur, et son schéma équivalent en petits signaux
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw (0,0) node[nigfete] (T) {}; \draw (T.S) node[ground] {} (T.D) to[R, l_=$R_D$] ++(0,1.3) node[vcc] {$V_{DD}$} (T.G) -- ++(-0.35,0) node[ocirc] (e) {} (T.D) -- ++(0.9,0) coordinate (s) to[C, l=$C$] ++(0,-1.2) node[ground] {} (s) -- ++(0.55,0) node[ocirc] (o) {}; \node[circ] at (T.D) {}; \node[circ] at (s) {}; \node[left] at (e) {$V_e$}; \node[right] at (o) {$V_s$};
+  \begin{scope}[xshift=4.1cm, yshift=-0.6cm] \draw (-0.5,1.6) node[ocirc] {} (-0.5,0) node[ocirc] {} -- (4.1,0) node[ocirc] {} (1,0) to[american controlled current source, invert] (1,1.6) -- (4.1,1.6) node[ocirc] {} (2.2,1.6) to[R, l_=$R_D$] (2.2,0) (3.2,1.6) to[C, l_=$C$] (3.2,0); \foreach \x in {2.2,3.2} { \node[circ] at (\x,1.6) {}; \node[circ] at (\x,0) {}; } \node[circ] at (1,0) {}; \draw[fleche tension] (-0.5,0.2) -- (-0.5,1.4) node[midway, left] {$v_e$}; \draw[fleche tension] (4.1,0.2) -- (4.1,1.4) node[midway, right] {$v_s$}; \node[left] at (0.75,0.8) {$g_mv_e$}; \end{scope}
+\end{tikzpicture}

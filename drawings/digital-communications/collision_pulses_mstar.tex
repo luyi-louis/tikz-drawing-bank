@@ -1,0 +1,54 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[scale=1]
+    \begin{semilogxaxis}[
+        height=8cm,
+        width=8cm,
+        xlabel={$\beta\%$},
+        ylabel={$m^\star$},%=\sqrt{1+4\ln\l(\frac{N}{(N-1)\beta}\r)}$},
+    	xtick 		= {0.001,0.01,0.1},
+    	xticklabels = {$0.001$,$0.01$, $0.1$},
+        legend entries={{$\Nisi = 5\equiv D\sub{acc}= 80$},
+    					 {$\Nisi = 50\equiv D\sub{acc}= 780$},
+    					 {$\Nisi = 108\equiv D\sub{acc}= 1~700$}},
+        legend style={draw=none, font=\scriptsize},
+        legend pos=south west,
+        grid=both,
+        grid style 	= {color=white!75!lightgray},
+        xmin=0.001,
+        xmax=0.1,
+    ]	
+    \pgfmathsetmacro{\N}{5}	
+    \addplot [
+        gray,
+        mark 		= square*,
+        mark size 	= 1pt,
+        domain      = 0.001:0.1,
+        samples     = 5,
+        line width  = 1pt,
+    ]
+        {sqrt(1+4*ln((\N+1)/\N/x))};
+        
+    \pgfmathsetmacro{\N}{50}	
+    \addplot [
+        orange,
+        dashed,
+        domain=0.001:0.1,
+        samples=50,
+        line width=1.2pt,
+    ]
+        {sqrt(1+4*ln((\N+1)/\N/x))};
+        
+    \pgfmathsetmacro{\N}{108}	
+    \addplot [
+        red,
+        mark 		= triangle*,
+        mark size 	= 2pt,
+        domain      = 0.001:0.1,
+        samples     = 11,
+        line width  = 1pt,
+    ]
+        {sqrt(1+4*ln((\N+1)/\N/x))};
+    \end{semilogxaxis}
+    
+\end{tikzpicture}

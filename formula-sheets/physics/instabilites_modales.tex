@@ -1,0 +1,14 @@
+% Instabilités modales : battement de deux modes et réseau d'indice chaud
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \fill[dzMatiere] (0,-1.1) rectangle (7,1.1); \fill[white] (0,-0.62) rectangle (7,0.62); \draw[trait] (0,-1.1) -- (7,-1.1) (0,1.1) -- (7,1.1); \draw[fin] (0,-0.62) -- (7,-0.62) (0,0.62) -- (7,0.62);
+  \fill[dzDeux!55] (0.95,0.32) ellipse [x radius=0.5, y radius=0.2];
+  \fill[dzDeux!55] (2.35,-0.32) ellipse [x radius=0.5, y radius=0.2];
+  \fill[dzDeux!55] (3.75,0.32) ellipse [x radius=0.5, y radius=0.2];
+  \fill[dzDeux!55] (5.15,-0.32) ellipse [x radius=0.5, y radius=0.2];
+  \fill[dzDeux!55] (6.55,0.32) ellipse [x radius=0.5, y radius=0.2];
+  \draw[rayon, very thick, ->] plot[smooth] coordinates {(0.00,0.000) (0.25,0.176) (0.50,0.297) (0.75,0.328) (1.00,0.258) (1.25,0.109) (1.50,-0.073) (1.75,-0.233) (2.00,-0.322) (2.25,-0.311) (2.50,-0.206) (2.75,-0.037) (3.00,0.143) (3.25,0.279) (3.50,0.330) (3.75,0.279) (4.00,0.143) (4.25,-0.037) (4.50,-0.206) (4.75,-0.311) (5.00,-0.322) (5.25,-0.233) (5.50,-0.073) (5.75,0.109) (6.00,0.258) (6.25,0.328) (6.50,0.297) (6.75,0.176) (7.00,-0.000)};
+  \draw[cote] (0.7,-1.35) -- (3.5,-1.35) node[midway, below] {$L_b$}; \draw[aide] (0.7,-1.35) -- (0.7,0.33) (3.5,-1.35) -- (3.5,0.33);
+  \draw[fin] (3.75,0.38) -- (4.5,1.35) node[above] {verre plus chaud}; \draw[fin] (1.35,0.05) -- (1.2,1.35) node[above] {centre du faisceau}; \node[above] at (6.4,1.1) {gaine}; \node at (6.35,-0.42) {c\oe ur};
+\end{tikzpicture}

@@ -1,0 +1,32 @@
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[scale = 0.95]
+    \node (X) at (0,0) {$X$};
+    \node (Y)at (5,0){$Y$};
+    \node[orange] (Xtilde)at (0.5,2){$X'$};
+
+    \draw[->] (X) -- (Y);
+    \draw[blue,thick] (X) edge[bend right,->,in = -90,out = -90](Y);
+    \draw[orange,thick,dashed] (Y) edge[bend right,->](Xtilde);
+    \draw[dotted,ultra thick, blue] (Xtilde) -- (X)
+    node[midway,above = 3pt,color = black, sloped]
+    {$ 0\leftarrow D_{KL}(\psi||X)$};
+
+    \draw[rotate = -15,top color=orange,bottom color=black,color = white] (Xtilde.south) rectangle (X.north);
+    \draw[->,black, line width=1.5pt, shorten <=40pt, shorten >=-2pt] (Xtilde) -- (X);
+
+    \draw[rounded corners = 5pt,fill = white] (1.5,-0.5) rectangle (3.5,0.5)
+    node[blue,midway,left= 1.875cm,below = 30pt,rotate = -35]{$p_{Y|X}$}
+    node[blue,midway,left= 1.375cm, below = 50pt]{$\Theta_\vae$}
+    node[midway,above=-1mm]{channel}
+    node[midway,below]{$\Theta_{\channel}$};
+
+    \draw[top color=black,bottom color=blue,color = white,rotate around={-16:(2,-1)}]
+    (1.5,-1.625) rectangle (1.59,-0.75);
+    \draw[->,black, line width=1.5pt, shorten <=20pt, shorten >=-2pt,rotate around={-16:(2,-1)}]
+    (1.55,-1.5) -- (1.55,-0.75);
+
+    \draw[orange] (3.25,1.625) node[above,rotate = -25]{$\psi$};
+    \draw (3.15,-1) node{$|\bm{y-h_{\channel}\circledast x}|$};
+    \draw (3,-1.375) node{$\to 0$};
+\end{tikzpicture}

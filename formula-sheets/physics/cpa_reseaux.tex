@@ -1,0 +1,13 @@
+% Paire de réseaux parallèles de Treacy, en réflexion
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \fill[pattern=north east lines] (-1.3,-0.22) rectangle (1.3,0); \draw[very thick] (-1.3,0) -- (1.3,0);
+  \fill[pattern=north east lines] (1.37,2.20) rectangle (3.56,2.42); \draw[very thick] (1.37,2.20) -- (3.56,2.20);
+  \draw[thick, ->] (-1.762,1.478) -- (0,0); \draw[aide] (0,0) -- (0,1.75);
+  \draw[thick, dzUn, ->] (0,0) -- (2.072,2.20) -- (3.528,0.979);
+  \draw[thick, dzDeux, dash pattern=on 7pt off 4pt, ->] (0,0) -- (2.657,2.20) -- (4.112,0.979);
+  \draw[thin] (0,0.8) arc (90:140.0:0.8); \node at (115.0:1.08) {$\theta_i$};
+  \draw[thin] (0,1.3) arc (90:46.7:1.3); \node at (68.4:1.6) {$\theta_d$};
+  \node[dzDeux, right] at (1.77,1.23) {rouge}; \node[below] at (0,-0.25) {réseau, pas $\Lambda$};
+\end{tikzpicture}

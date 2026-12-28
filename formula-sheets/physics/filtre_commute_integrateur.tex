@@ -1,0 +1,11 @@
+% Intégrateur à capacité commutée insensible aux capacités parasites
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \ifdefined\shorthandoff\shorthandoff{;:!?}\fi
+  \ctikzset{resistor=european, inductor=american, bipoles/length=0.9cm, amplifiers/scale=0.8, grounds/scale=0.8, sources/scale=0.85, transistors/scale=0.8, diodes/scale=0.8}
+
+  \draw (5.0,-0.35) node[op amp] (ali) {}; \node at ([xshift=1.5mm]ali.center) {$\infty$}; \coordinate (h) at (0,0 |- ali.-);
+  \draw (h) ++(-0.2,0) node[ocirc] (e) {} to[nos, l=$\varphi_1$] (1.2,0 |- h) coordinate (a) to[C, l=$C_1$] (2.6,0 |- h) coordinate (b) to[nos, l=$\varphi_2$] (4.0,0 |- h) coordinate (c) -- (ali.-); \draw (a) to[nos, l_=$\varphi_2$] ++(0,-1.3) node[ground] {} (b) to[nos, l=$\varphi_1$] ++(0,-1.3) node[ground] {};
+  \draw (c) -- ++(0,1.0) coordinate (k) to[C, l=$C_2$] (k -| 6.1,0) coordinate (l) -- (l |- ali.out) coordinate (o) (ali.out) -- (o) -- ++(0.4,0) node[ocirc] (s) {} (ali.+) -- ++(-0.1,0) -- ++(0,-0.3) node[ground] {}; \foreach \p in {a,b,c,o} \node[circ] at (\p) {}; \node[left] at (e) {$v_e$}; \node[right] at (s) {$v_s$};
+\end{tikzpicture}

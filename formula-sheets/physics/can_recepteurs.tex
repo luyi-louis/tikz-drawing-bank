@@ -1,0 +1,12 @@
+% Récepteur hétérodyne, qui passe par une fréquence intermédiaire, et récepteur à conversion directe, en phase et en quadrature
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \tikzset{b/.style={draw, thick, fill=gray!15, minimum height=7mm, minimum width=9mm, inner sep=3pt, align=center, font=\footnotesize}, s/.style={draw, thick, circle, fill=white, minimum size=4.5mm, inner sep=0pt}, f/.style={thick, ->}, q/.style={font=\footnotesize, inner sep=1pt}}
+
+  \newcommand{\Melangeur}[3]{\node[s, minimum size=5.5mm] (#1) at (#2) {}; \draw[thick] (#1.45) -- (#1.225) (#1.135) -- (#1.315); \draw[f] ($(#1)+(0,#3)$) -- (#1);}
+  \draw[thick] (-0.9,0.9) -- (-0.9,0) (-1.2,1.2) -- (-0.9,0.9) -- (-0.6,1.2) (-0.9,1.25) -- (-0.9,0.9); \node[b] (f) at (0,0) {passe-\\bande}; \node[b] (g) at (1.4,0) {gain}; \Melangeur{m}{2.6,0}{0.85} \node[q, above] at (2.6,0.85) {$f_p-f_i$}; \node[b] (h) at (3.9,0) {filtre\\$f_i$}; \node[b] (c) at (5.4,0) {CAN};
+  \draw[f] (-0.9,0) -- (f); \draw[f] (f) -- (g); \draw[f] (g) -- (m); \draw[f] (m) -- (h); \draw[f] (h) -- (c); \draw[f, dzUn] (c) -- (6.5,0);
+  \begin{scope}[yshift=-2.7cm] \draw[thick] (-0.9,0.9) -- (-0.9,0) (-1.2,1.2) -- (-0.9,0.9) -- (-0.6,1.2) (-0.9,1.25) -- (-0.9,0.9); \node[b] (f) at (0,0) {passe-\\bande}; \node[b] (g) at (1.4,0) {gain}; \draw[f] (-0.9,0) -- (f); \draw[f] (f) -- (g); \node[point] at (2.1,0) {}; \draw[thick] (g) -- (2.1,0);
+    \Melangeur{a}{2.6,0.75}{0.7} \Melangeur{b}{2.6,-0.75}{-0.7} \node[q, right] at (2.7,1.35) {$\cos2\pi f_pt$}; \node[q, right] at (2.7,-1.35) {$-\sin2\pi f_pt$}; \foreach \u/\y/\n in {a/0.75/I,b/-0.75/Q} { \draw[f] (2.1,0) |- (\u); \node[b] (l) at (3.9,\y) {passe-bas}; \node[b] (c) at (5.4,\y) {CAN}; \draw[f] (\u) -- (l); \draw[f] (l) -- (c); \draw[f, dzUn] (c) -- (6.5,\y) node[right] {$\n$}; } \end{scope}
+\end{tikzpicture}

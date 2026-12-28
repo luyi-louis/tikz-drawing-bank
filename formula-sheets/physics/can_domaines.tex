@@ -1,0 +1,16 @@
+% Domaines d'emploi des convertisseurs analogique numérique, ordres de grandeur
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \pgfplotsset{graphetechnique/.style={scale only axis, axis lines=box, axis line style={black!93, line width=0.8pt}, tick align=inside, grid=both,
+    major grid style={draw={rgb,255:red,153;green,153;blue,153}, line width=0.45pt}, minor grid style={draw={rgb,255:red,216;green,216;blue,216}, line width=0.3pt},
+    label style={font=\small\bfseries, text=black!80}, tick label style={font=\small, text=black!67}, xlabel near ticks, ylabel near ticks, xlabel style={yshift=0.5mm}, ylabel style={yshift=-0.5mm},
+    /pgf/number format/use comma, legend style={draw=black!18, fill=white, fill opacity=0.85, text opacity=1, font=\footnotesize, inner sep=1.5pt, row sep=-1pt}, legend cell align=left, legend image post style={xscale=0.6}, trig format plots=rad}}
+  \begin{axis}[graphetechnique, width=8.2cm, height=5.07cm, xmode=log, xmin=1, xmax=1e11, ymin=0, ymax=28, xtick={1,1e3,1e6,1e9}, xticklabels={$1$,$10^3$,$10^6$,$10^9$}, extra x ticks={10,100,1e4,1e5,1e7,1e8,1e10}, extra x tick labels={}, ytick={0,4,...,28}, minor y tick num=1, xlabel={fréquence d'échantillonnage [Hz]}, ylabel={résolution [bits]}]
+    \draw[black, line width=1.2pt] (axis cs:1,12) rectangle (axis cs:100,22); \node[font=\footnotesize, align=center, fill=white, inner sep=1.2pt, text=black] at (axis cs:10,18.4) {double\\rampe};
+    \draw[dzUn, line width=1.2pt] (axis cs:10,15.8) rectangle (axis cs:1e+07,24); \node[font=\footnotesize, align=center, fill=white, inner sep=1.2pt, text=dzUn] at (axis cs:8000,22.6) {sigma-delta};
+    \draw[dzDeux, dash pattern=on 7pt off 3pt, line width=1.2pt] (axis cs:1000,8) rectangle (axis cs:1e+08,18); \node[font=\footnotesize, align=center, fill=white, inner sep=1.2pt, text=dzDeux] at (axis cs:120000,11.5) {approximations\\successives};
+    \draw[dzQuatre, dash pattern=on 7pt off 2pt on 1.5pt off 2pt, line width=1.2pt] (axis cs:1e+07,9) rectangle (axis cs:3e+09,16); \node[font=\footnotesize, align=center, fill=white, inner sep=1.2pt, text=dzQuatre] at (axis cs:1.7e+08,14.7) {pipeline};
+    \draw[dzTrois, dash pattern=on 2pt off 2pt, line width=1.2pt] (axis cs:1e+08,4) rectangle (axis cs:1e+10,8); \node[font=\footnotesize, align=center, fill=white, inner sep=1.2pt, text=dzTrois] at (axis cs:1e+09,6) {flash};
+  \end{axis}
+\end{tikzpicture}

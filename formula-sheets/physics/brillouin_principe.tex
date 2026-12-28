@@ -1,0 +1,11 @@
+% Diffusion Brillouin stimulée : réseau acoustique qui renvoie la pompe
+% Copyright 2015-2026 ℓouis
+% SPDX-License-Identifier: Apache-2.0
+\begin{tikzpicture}[dessin]
+  \fill[dzMatiere] (0,0) rectangle (7,1.1); \draw[trait] (0,0) -- (7,0) (0,1.1) -- (7,1.1);
+  \foreach \x in {0.4,0.9,...,6.7} \fill[black!45] (\x,0.02) rectangle (\x+0.16,1.08);
+  \draw[rayon, ->] (-1.3,0.8) -- (0.3,0.8); \node[dzUn, above] at (-0.75,0.85) {pompe $\nu_p$};
+  \draw[rayon deux, ->, dash pattern=on 7pt off 4pt] (0.3,0.3) -- (-1.3,0.3); \node[dzDeux, below] at (-0.75,0.2) {$\nu_p-\nu_B$};
+  \draw[rayon, thin, ->] (7,0.55) -- (7.9,0.55); \draw[vecteur] (2.4,1.45) -- (4.6,1.45) node[midway, above] {onde acoustique, $v_A$};
+  \draw[cote] (4.9,-0.25) -- (5.4,-0.25) node[midway, below] {$\lambda/2n$};
+\end{tikzpicture}

@@ -947,9 +947,37 @@
   "licence": "Apache-2.0",
   "sha256": "c2ed34c8525c3552735c4737a883c1ec14085ae54f8413c6e2bbedf53a79b476"
  },
+ "drawings/diffraction/reseau_1D_cercles.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "18aa402306a308d9b20d675ef601f8fcf901ad149cfc201466070cfe0aa38e6c"
+ },
+ "drawings/diffraction/reseau_1D_rect.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "92177fe6c5cd61cde883361a51cf8a9bec06929d853e8bb29a8b1256ced5bc07"
+ },
+ "drawings/diffraction/reseau_2D_cercles.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "bdd62bfc8e8a8b7d20876ebca3e36cfed97a035f7a1f09334cac946ee4cc49eb"
+ },
+ "drawings/diffraction/reseau_2D_circ_cercles.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "fac21d2e5d9922f2bc7a1c9821623666e8345c4a20971d88056bf58815e9be81"
+ },
+ "drawings/diffraction/reseau_2D_rect.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "d6ece6dec7f352295a921fa61bde5f2e33647cc564180a1bca19cf4678ae955e"
+ },
  "drawings/diffraction/reseau_biperiodique.tex": {
   "licence": "Apache-2.0",
   "sha256": "20d66a27d671085107d9868810b6f1fde7b1863f21bde6cc44b9170adbe26ba9"
+ },
+ "drawings/diffraction/reseau_diffraction.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "fd57d67897b2f18b9f14c6ecc6c6a34a03441f411fea95fc79edbacfd8fef3c8"
+ },
+ "drawings/diffraction/reseau_diffraction_ook.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "d69af0973f06af8ace2bea6f1a754f0ea35c1f468329883dba754428cca3cc48"
  },
  "drawings/diffraction/schema_microscope.tex": {
   "licence": "Apache-2.0",
@@ -978,6 +1006,246 @@
  "drawings/diffraction/trou_circulaire.tex": {
   "licence": "Apache-2.0",
   "sha256": "31b8a400b3a91be5b08cd6c943ace5d7a0a6c75b9163e793bee3ec36c57d06c5"
+ },
+ "drawings/digital-communications/AEV_ComNums_EN.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "0ccea37dbc1ed677055067c29ad2833a90b9529dfa41ebc3a08e07673fa8aead"
+ },
+ "drawings/digital-communications/AEV_ComNums_FR.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "ede69561ef23e6c089a9679ece58ff37b7cd206d6a450f5bac2ddcba256e8836"
+ },
+ "drawings/digital-communications/AEV_EN.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "c99652785310be0fb147cfddf6454fdb584a31afa7b728ff67d2b78f1f5ced1a"
+ },
+ "drawings/digital-communications/AEV_FR.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "49e11c94451e90646ba27d122288f0cd7b13e554f15f1131b1ba956cb027773c"
+ },
+ "drawings/digital-communications/AEV_IA-ComNums_FR.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "0b4841afac473559083727d4c430ab61507cd766529b28b755ebef65478a3f1a"
+ },
+ "drawings/digital-communications/AEV_IA-IA_FR.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "8567e3bb6a96d1507868c038de0a58306b69554d2711d83025b4306232372286"
+ },
+ "drawings/digital-communications/Classic_DSP.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "6a50a2f6e45e58afcbfc69a1ac765b2dcf6fab322c513484c8d96a6e99545721"
+ },
+ "drawings/digital-communications/Constellations.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "eda251482413828f3bfa69381951e2334b37eb4ab7cb51cb8639f4db641688cc"
+ },
+ "drawings/digital-communications/FrameComposition-FR.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "e976549f4139d5f0a93094e9fa7bff68f1b7be8113988f91c78e44eae84fd3e1"
+ },
+ "drawings/digital-communications/FrameComposition.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "f7a09f37607d7def77a7e46073b65ea4f422d4e2141d8739a510d7c41ed9735b"
+ },
+ "drawings/digital-communications/MZM_QPSK.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "95b6d6f4e7688671ee96e3a96e53786d0b3cf1b65850fa69f5426d1a5b74a62d"
+ },
+ "drawings/digital-communications/MZM_QPSK_PDM.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "a2e95aad7f0c33a40b25837eafd3c8a2a421db64deb387c68f1e7b7c52bf26e2"
+ },
+ "drawings/digital-communications/NN_243.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "204f64663df21dbf39d9bcbfb2987187fbe46d1001f12e281a320b5459d6b0fb"
+ },
+ "drawings/digital-communications/NN_342.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "7deb4630aa8bcf3e9b4b2a07c5beab8e045c52db3ef43d26087f5e3b3d2147e3"
+ },
+ "drawings/digital-communications/RP1.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "8465a11594f6c8bec385684fb97c791b024e476103b077be9892f60592ed328f"
+ },
+ "drawings/digital-communications/RP1_backward.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "ccdfe48b9ca2446fd159a5a613a44c8f49981520bc21f4c7bfaa1e43d76d1005"
+ },
+ "drawings/digital-communications/Rx_dsp.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "e3c5f5b53d584e8b9e72835a957c7c50a6b3086b6a64c75d1f106e6ef72752a3"
+ },
+ "drawings/digital-communications/algo_Tanimura_light.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "4823928973eac23d093d4c08721945f83231e317d998b6a994de1f5a6964c4da"
+ },
+ "drawings/digital-communications/algo_Tanimura_visu_Dacc.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "d089584fa9d3a3a8722481f158889d9268bf45c3fe5b437cc68591fe3fb6b1dc"
+ },
+ "drawings/digital-communications/algo_Tanimura_visu_Dacc_PD.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "2e7383b7636178a334257be4983e975c05b03eea15098ad246e774767d9a7bc4"
+ },
+ "drawings/digital-communications/algo_get_NLI_full.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "2551b5aa7d8c6baf0098744e16026f01920a160a005ba7070357e67dd89da947"
+ },
+ "drawings/digital-communications/algo_get_NLI_light.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "545c73e0669bc82ca67b98f7c15e2ad62d4f8b7bb09e258ccca184df19f93b1a"
+ },
+ "drawings/digital-communications/calc_angles_equater.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "fa1b54ddf55893b777eb8b42457f5c29c2dd18386cad8e55a3e9794d3d586ea5"
+ },
+ "drawings/digital-communications/calc_angles_qcq.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "607dee7b939bfb3ebb0f353c1998718df665746c9ed1cd2a125dbe8a7f9e28f3"
+ },
+ "drawings/digital-communications/cohdet_mat.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "1550f9a7c8fc6bafffd9b5c67fd24104813431ca1ac38f836fae00ddd11881bb"
+ },
+ "drawings/digital-communications/collision_pulses_mstar.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "4887e15572c1d1921a7c6a6aaa4cd524724712dc7cc508412e4ddd4c65910bc9"
+ },
+ "drawings/digital-communications/collision_pulses_ook.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "6b94032e6837fa4cd57b8a74d2ef396bbe1b53feeb96823080bffca742a113a1"
+ },
+ "drawings/digital-communications/collision_pulses_wm.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "72e83d62346221d96693dba357b66a8765cd97fb35be4be657a661f3f821be00"
+ },
+ "drawings/digital-communications/constellation_NLI.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "5ddaff44b5a43a7ca69838afd5d28746a72fb2a8c6598b0dcff12eaf12b07577"
+ },
+ "drawings/digital-communications/constellation_kerr.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "b18daa191a97d2536bce031685afc83d0de6c1aa17b18b7eafb231648202adaf"
+ },
+ "drawings/digital-communications/decoupage-symboles-ppt.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "60fc73043d8cdecbbb2a1353ea068e750b748887022d1efab70a9e02b913fea5"
+ },
+ "drawings/digital-communications/decoupage-symboles.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "1f460612807a9295b0a6f1fb15b418c383ae0033b68af154640d678cc0bc2957"
+ },
+ "drawings/digital-communications/detection_equilibree.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "7224e98175bfd32ea00f8ec32b74b73ad44dd125c834a6f47d0e36aafae14174"
+ },
+ "drawings/digital-communications/distance_decoder.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "62645359149787bb246aaae080e3b83ba9e78a7df86c4028e30149967fe3609c"
+ },
+ "drawings/digital-communications/dual_polarisation_receiver.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "3090a2d7d062c1ca2b18412e496d3727a572dc74b84c150edb4d43796c4d9d0c"
+ },
+ "drawings/digital-communications/err_ldB_Apeak.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "0bb3f16dfd9478721b541c2cff00593f1ac341de221ac9358e015307f1d7faae"
+ },
+ "drawings/digital-communications/err_ldB_zloss.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "2f1d7b2ab15d6749145535a88c8ffacc63640d6823daafbc14e6e7439ea4d338"
+ },
+ "drawings/digital-communications/gauss_maxwell-boltzman.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "ad60f5d9f8c850bccd40203fc71e043fd771a4da072e5c28b1c85472ba3a503d"
+ },
+ "drawings/digital-communications/gaussian_pulses_flow.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "9148a25c3c5e1922a1894d2760de94a2264513539e3c4b6e2c6b66b474be76b7"
+ },
+ "drawings/digital-communications/hybride_90.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "e166f8468cb6b96db5e5a7afb7114b32aab3f427150f17945ee49a6def25b958"
+ },
+ "drawings/digital-communications/link_power_profile.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "3d22287749461a6463282e17f5ce20cf594879f7eec470c698d29a1257f7172c"
+ },
+ "drawings/digital-communications/link_spans.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "b2b24ce2135107a812b22bf139dc114af25dab0030beb17fe0f09719b2f71aa7"
+ },
+ "drawings/digital-communications/mimo_butterfly.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "44a223bd69ce67608035d15862a3e7ce06adcf932c278c0cd327ffab20a3d459"
+ },
+ "drawings/digital-communications/noise_sig_sp.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "5343d8422e8faa6786fe11a10fd764d92ca705d57843d724eeac0e7c149d420f"
+ },
+ "drawings/digital-communications/noise_sp_sp.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "1e61396be5c067ed8ed7fbe5254e00e7563fbe0059573dc7183259c287ca77f4"
+ },
+ "drawings/digital-communications/pilot_aided.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "3194346f5da8564a995d00e13499e5ff27bb3fc463523cfacd7c335730982159"
+ },
+ "drawings/digital-communications/pilot_aided_phase.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "5696f3554e09c2d1348c713db6f56458cbaa011616263c8520e0de55dc49f00f"
+ },
+ "drawings/digital-communications/pilot_aided_phase_and_equation.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "cef8807f6ec67feb814ea42b21333e0f47710b9e48ff38ca9348788dd21d4e35"
+ },
+ "drawings/digital-communications/poincare_spheres.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "9acb5b9c75b94094c026f3e473c2011a800757bda343340bd4b687b3025b2c7b"
+ },
+ "drawings/digital-communications/process_IA.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "f9e5b0b38029490dc07c0c0f91d321d7cbbee0a9483f0c7d845ebd80ab8a1862"
+ },
+ "drawings/digital-communications/pulse_CD.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "fb3ed06ccef3d9bb3881400cbf9ababf8d22a8fdf7e015dd9f15eb76f8c962ee"
+ },
+ "drawings/digital-communications/pulse_duration_CD.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "28de197666cde6fed7ffb9a3a6bbeccf11d1ef71871d6917a91c58fcd1f45b0a"
+ },
+ "drawings/digital-communications/q_search.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "16179a2eb3166c88532ce3ff47c0238f8de5bffb48c982f087bcc0d03457ef45"
+ },
+ "drawings/digital-communications/rot_max.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "572ba90ccc7bc2845c5cc857764432184d45cbec2274e91743fb52d12575f7e0"
+ },
+ "drawings/digital-communications/rot_max_plot.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "1006769004241d1faa69af9194c716db7dfbe0e622afd5d079b29c90ee5e9c2e"
+ },
+ "drawings/digital-communications/schema_tx.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "12687121ae6e6a8b0b1c1a94ddca4d8abd67ea4eafd8c8cc2ccde8e6db16e0eb"
+ },
+ "drawings/digital-communications/simu_setup.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "a945326c52ab456ae6cfa5222fa24424aacea1684d31e03b0a519b94d1862b17"
+ },
+ "drawings/digital-communications/simu_setup_big.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "541c78c234cd48e02846c9e72d1c290885167f854615235effcb82ec68cf22c8"
+ },
+ "drawings/digital-communications/simu_setup_thesis.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "3671396444507f404116e202ee34f1f208502a93171912dc71c8d8120de30a76"
+ },
+ "drawings/digital-communications/trame_OTN.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "62141d031f1eabd4829a47067a0211963940e87812dab508d52be42ded72b36a"
  },
  "drawings/dispersion-and-optical-links/Chirp_Anormal.tex": {
   "licence": "Apache-2.0",
@@ -1795,6 +2063,10 @@
   "licence": "Apache-2.0",
   "sha256": "b4c9378be66e041d810a4e0f027d5456aa255c340f37ef5e97828440aa9bf895"
  },
+ "drawings/optical-fibres/BeatingVSCorrelation_lengths.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "eb5efbd426b2a4464c79de152b0ca38048480d4ccc7571e2a05bbef8a9e5ec49"
+ },
  "drawings/optical-fibres/angle_critique.tex": {
   "licence": "Apache-2.0",
   "sha256": "da6e19623186f312d12677ab873b9d9555934cbc53e88ca7935228450181834f"
@@ -1827,6 +2099,10 @@
   "licence": "Apache-2.0",
   "sha256": "0bdad8bea329612eb549d192b0bbb77a0a1fbb0f45131bc77bd96e15f4156f43"
  },
+ "drawings/optical-fibres/capa_nlin.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "5788ffdb64979545e440801492f5181c98280adf9ef187b582e8b6801fff84e1"
+ },
  "drawings/optical-fibres/compensation_dispersion.tex": {
   "licence": "Apache-2.0",
   "sha256": "c891a127e0fd5dec8be0bd46d9ecdf4e86b2417133d9f573a1a8caf6058d7bde"
@@ -1858,6 +2134,10 @@
  "drawings/optical-fibres/ecart_relatif_corrige.tex": {
   "licence": "Apache-2.0",
   "sha256": "8ccbf7581ca5ab90c4793ecd443efcdb9bf95422e041ee3a4a6f0ed096539018"
+ },
+ "drawings/optical-fibres/hollow_core_fibre.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "a6d5ce653ca17e6f5f64127195d04039b5c1d1a52df32909134c9c12e0ab0d73"
  },
  "drawings/optical-fibres/mode_LP01_carte.tex": {
   "licence": "Apache-2.0",
@@ -1935,6 +2215,18 @@
   "licence": "Apache-2.0",
   "sha256": "b77d8ecbb5833780af7ddee670f3dd6fcfc41dce87ffe440a6e74ff15bf3d200"
  },
+ "drawings/optical-fibres/monomode_fibre.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "d0eb7b3d05a37d98424575a07115a6fc7b5516ceeba7835b616fb631fd869e43"
+ },
+ "drawings/optical-fibres/multi_core_fibre.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "7309a71352bb2a471c14e24ce030c06e494891b62f776d3c91358009fa763c17"
+ },
+ "drawings/optical-fibres/phase_NL.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "de224447362da8c961b2c3cd6172d46f8bb7d2b6279297a7a6ac973d2ee99dc9"
+ },
  "drawings/optical-fibres/trajectoire_rayons.tex": {
   "licence": "Apache-2.0",
   "sha256": "346318cab5bdcd60fe0dca939dc3f469663711f88773ed92e104f1a249e485c2"
@@ -1971,6 +2263,10 @@
   "licence": "Apache-2.0",
   "sha256": "c0eee4bb3c81a459cb99f3c8bf1de7a8f23d7a152b7ac5722f744dd9c0684411"
  },
+ "drawings/polarisation/controleur_polarisation.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "20214d8022cc48e590e705e01ba60a424913a2a05f9d79dd319e42b0f9a66ad7"
+ },
  "drawings/polarisation/ellipse.tex": {
   "licence": "Apache-2.0",
   "sha256": "b06ec6cb166f19c440033b382b2272e8b6713fd6258c10ea807041de220192b5"
@@ -1979,9 +2275,37 @@
   "licence": "Apache-2.0",
   "sha256": "4200a58fc2eb2158651a02c487de14f077164e42e3038706bfeb5312a862de52"
  },
+ "drawings/polarisation/etats_de_polarisation.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "b1265ff2683c8db1ebb2b8ec9f3671de3079408d119593f06738bf05585fc691"
+ },
+ "drawings/polarisation/goutte_arc_en_ciel.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "aa068aa7c7ec90412e50132355bc674f2fa9be2f12f7a7f2473700a881729aef"
+ },
+ "drawings/polarisation/lame_a_retard.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "29eac465add4b7f606af4fddc20f8f598877f9605354c8bdc58466356e1e0562"
+ },
+ "drawings/polarisation/loi_de_malus.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "a8e4f42b09d0362a1102a9169ea4e223a04f49a97f774f99d69e50dde7f2d329"
+ },
+ "drawings/polarisation/microscope_polarisant.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "3fd33cee7a6e798de14e7a5964ff2d68eea7c9d0642edbdbc282222bc35995c7"
+ },
  "drawings/polarisation/montage.tex": {
   "licence": "Apache-2.0",
   "sha256": "997111964ff6269b458a8c799cf64a2a61079946298f2e3fd689978b0b73a5ed"
+ },
+ "drawings/polarisation/onde_plane.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "1139dceb544e3443289e551fc0ac0e19e221eff2526ddf8271c1ab3cf013c2cd"
+ },
+ "drawings/polarisation/polariseurs_croises.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "47318b7f2d6d6c0340599999b4bc8c01da4a096b75b75948dfcaa5e640515778"
  },
  "drawings/polarisation/rectiligne.tex": {
   "licence": "Apache-2.0",
@@ -3871,6 +4195,66 @@
   "licence": "Apache-2.0",
   "sha256": "2378a6c3c23685f80b2ea8c1d3588d579b0255f1b1b23ea1bbd331b885a516dc"
  },
+ "formula-sheets/exercises/gr_diode_axes.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "04f9a15d1346acbbf16e919e8bd84ca76fa57c7c7afc4d810a858b0ffdb6844e"
+ },
+ "formula-sheets/exercises/gr_diode_bon.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "5fd48e66357c1236d66cf7a7b22e96bc589d4666219f8554fe41b08e235191a2"
+ },
+ "formula-sheets/exercises/gr_diode_lineaire.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "230080e4a73f841dbb7a798019d0cbaecf95f728c3da26de8ea00114a3d683d9"
+ },
+ "formula-sheets/exercises/gr_diode_log_log.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "add04dc9a3ad7047e7537345bf0f9a56f5ad41b3aeb14d8b4c7282542c3dd7f5"
+ },
+ "formula-sheets/exercises/gr_diode_log_unite.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "e6e063bf13e334a76a7a58e7f9be5397d35d0c06015edc3e5ab0998f11f5af1b"
+ },
+ "formula-sheets/exercises/gr_laser_bon.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "d799f4f1bca28080898abe5d2d1820b1bdb261e4bfe9bcea01fc6293a1ec38e7"
+ },
+ "formula-sheets/exercises/gr_laser_point_perdu.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "4e7ce3a85e5cdf90b51717c284f59717a882e8b643119bc1ec5b4938e3b5b27d"
+ },
+ "formula-sheets/exercises/gr_laser_polynome.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "a039c14159b2e037a45fe71c6a8c8d6020658f4b07b49c9a2ca2db74ad3069d7"
+ },
+ "formula-sheets/exercises/gr_laser_sans_unite.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "bc1e2628348714f44493f8c47a0691793cb0bc17782d5152da4835ddc018fa89"
+ },
+ "formula-sheets/exercises/gr_laser_une_droite.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "638d3774a9608c27ff8717a9b6d2c86a9102243ea3125ece792f6f640abe5c63"
+ },
+ "formula-sheets/exercises/gr_ohm_bon.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "19281661d6d168282062020060a0bdc30f1adade41b244ea5be6a422a707a1d4"
+ },
+ "formula-sheets/exercises/gr_ohm_brise.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "8f9d873fa0759866b98f1e3db5181717ae8b30d64e32800d79941dab2b88a119"
+ },
+ "formula-sheets/exercises/gr_ohm_coin.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "6eb6c77bad9b44539dff929ae77e7553f2d3d9040841eabe1f19c21bd19915dd"
+ },
+ "formula-sheets/exercises/gr_ohm_sans_barres.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "c81443b8484ec66c23078eb871eede8b8c391cf0addab30767c8e366156f060f"
+ },
+ "formula-sheets/exercises/gr_ohm_sans_unite.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "0364a4b1ef95898e9bcc0b9cdc96534ddb029d7a3fda361fa4cd1e1b1f04c077"
+ },
  "formula-sheets/exercises/ind_aberration_chromatique.tex": {
   "licence": "Apache-2.0",
   "sha256": "a156d408065c478c2c7dbd99bb5fe76fde4cdddd3c5e8cd95c2811aa3d0dd427"
@@ -4002,6 +4386,46 @@
  "formula-sheets/exercises/ind_volume.tex": {
   "licence": "Apache-2.0",
   "sha256": "b53d6bf7bb7d3f06aa8292acc8dd40b4678be967cb04bae943fd137817600529"
+ },
+ "formula-sheets/exercises/mode_hg11.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "f1d2393155cd0adfb3fb992597bd5c513dd20a95ad32bc5adf05e225ab391bb2"
+ },
+ "formula-sheets/exercises/mode_hg12.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "3a527bf035fee55e1d878e47cf67415f885d6a496113123b4d1744e1a339babd"
+ },
+ "formula-sheets/exercises/mode_hg21.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "bf3da763b76d54d35e19b423bf7d962cdfebac1fb706b6f1397deed0313ec182"
+ },
+ "formula-sheets/exercises/mode_hg22.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "c968782af2ceee5f57ff8150fefdfca68adbf3bc235e37c44b902647abe38285"
+ },
+ "formula-sheets/exercises/mode_lp02.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "b8a8a5b4439141655e5f944e98d0c4b05bcd0a8db1f848583dd19b520b50c420"
+ },
+ "formula-sheets/exercises/mode_lp03.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "e8c5eca816cb81d682729f8b471a388c20cb9c5437181f185fbcad7bb21963e9"
+ },
+ "formula-sheets/exercises/mode_lp11.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "2acdb65c816a3d63154ff265bebedff62e4278a05cad6fcf83e720887c88ec6f"
+ },
+ "formula-sheets/exercises/mode_lp12.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "54c60ab41935a76c1ad6004820543e5c7a4aa8a29702ebb430e40135424fc8b3"
+ },
+ "formula-sheets/exercises/mode_lp21.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "126f5425d0b544e98be88f0d2bf224bb9cb02c8c8b66264ff39d28778b271c71"
+ },
+ "formula-sheets/exercises/mode_lp22.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "22d20b32993f888a210ac02ccbd6fa47153bd60b5a72162ebb10e58ab4e337d1"
  },
  "formula-sheets/exercises/opt_deux_f_bon.tex": {
   "licence": "Apache-2.0",
@@ -4194,6 +4618,50 @@
  "formula-sheets/exercises/opt_spectre_sommet.tex": {
   "licence": "Apache-2.0",
   "sha256": "fd5d6df7a1ba378537be120cac8e6f1a4eeb3c1b892917529e7ab9f97fc551fd"
+ },
+ "formula-sheets/exercises/spm_1.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "b5002871baa86187dffc06e81057e08e67d1e8664b18ce91268322ecf54bdf3a"
+ },
+ "formula-sheets/exercises/spm_2.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "4bf221d3e31a484c04e9f89867d7dede86937c571b90c69747a5ca0fc838baed"
+ },
+ "formula-sheets/exercises/spm_3.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "7538d540bddeef954aa905b49440a93d1d4567d243cffc4237b3c6913b69e162"
+ },
+ "formula-sheets/exercises/spm_4.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "24ca79061fffa410b4d829ae3182ca4b7f12d01286660ac9931229260d131324"
+ },
+ "formula-sheets/laboratory/graphe_echelles.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "2e616fe1779954e0f5c4c5f12ff522b7e48e922c811915faa32bdc0c16d1a10f"
+ },
+ "formula-sheets/laboratory/graphe_log_lobes.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "8303277f3da1feb669a0ad5658c3601821c3e07f74fcd78cddee706029c8927e"
+ },
+ "formula-sheets/laboratory/graphe_log_pentes.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "213e9788d86a523c415f12d3c6065e4ec5af6b1379f3819434559bb790f37917"
+ },
+ "formula-sheets/laboratory/graphe_modele.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "2dcaba57f487ca34197e2e10f1d9b11a2be0ce885607662e2cbc724eeab46bc2"
+ },
+ "formula-sheets/laboratory/graphe_pas.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "ae2dd16c976421c2be34909dbcd3d0244a815b02182637dba5b88af15dc1f6ce"
+ },
+ "formula-sheets/laboratory/graphe_residus.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "eb2551a4a17854ba2e33af9208268e63237364390ff3cb3344532147fbf8aeb7"
+ },
+ "formula-sheets/laboratory/graphe_suivi.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "f09138671eb106ea4fbf140cad797909b1c2f312f8cc5e22975b37afa480a866"
  },
  "formula-sheets/mathematics/arithmetique_bezout.tex": {
   "licence": "Apache-2.0",
@@ -5265,7 +5733,7 @@
  },
  "formula-sheets/mathematics/laguerre_hermite_modes.tex": {
   "licence": "Apache-2.0",
-  "sha256": "b1a4dbc24e6b1694d8d5ea5b1c12c71424f3a4173c5c3ebc0687f1dee4c1d930"
+  "sha256": "a3f08cc496aa60bbb22c07887d82db1ec379b189ba548a68905c3e7c2851393f"
  },
  "formula-sheets/mathematics/laguerre_hydrogene.tex": {
   "licence": "Apache-2.0",
@@ -5282,6 +5750,10 @@
  "formula-sheets/mathematics/laplace_diffusion.tex": {
   "licence": "Apache-2.0",
   "sha256": "95e696394c68a077cff0af9c7a004c2c1f3ed7944927b7e27cfd9d2e91fff697"
+ },
+ "formula-sheets/mathematics/laplace_dipoles.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "a9345174a173af01e307c406a87c71950c0aa9d9e009dac581ac4ecbe27ee805"
  },
  "formula-sheets/mathematics/laplace_fractions.tex": {
   "licence": "Apache-2.0",
@@ -6435,9 +6907,17 @@
   "licence": "Apache-2.0",
   "sha256": "126ae309cbd3640407ff6eaeeb1543f5f413791b09ef4e0b6b50b8f5df141fc6"
  },
+ "formula-sheets/mathematics/z_bilineaire.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "9dc7360ed8fc1a51b60ad4be23ce88d2fc7eaba3718681440202c6689b88514b"
+ },
  "formula-sheets/mathematics/z_filtre.tex": {
   "licence": "Apache-2.0",
   "sha256": "18a0c4dbb49b472dc2940a05e258a6407dee75bf42aed8ed2ca7b4bf16d7f7a8"
+ },
+ "formula-sheets/mathematics/z_integrateurs.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "10918f060568f710afa1f876ee375804ccecc405b3f9c8f256f77e0e2d35745e"
  },
  "formula-sheets/mathematics/z_plan.tex": {
   "licence": "Apache-2.0",
@@ -6506,6 +6986,38 @@
  "formula-sheets/physics/alim_zero_instable.tex": {
   "licence": "Apache-2.0",
   "sha256": "5e9f49f74de434c7cf0f4bfa124d97eac0ce12dce85990acae8bd643a7396c3a"
+ },
+ "formula-sheets/physics/ampli_deux_etages.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "c0a68f574ebc3faed8607b99e7cedd1c540d03021c6b7ff21c9300b12142dad3"
+ },
+ "formula-sheets/physics/ampli_distorsion.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "ad76691e4c73ff42132489d3f36f3a178665a65308966b88d34ee0e70e8367cb"
+ },
+ "formula-sheets/physics/ampli_gain_bande.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "b73e369d1a1f9ae179a493df038289109d690fd73c2c3f573d08b7e2119c1c5f"
+ },
+ "formula-sheets/physics/ampli_impulsion.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "17e21006365588ab02a159aa1e98da5ff7dc319541e22b7408b8e76c381d6874"
+ },
+ "formula-sheets/physics/ampli_linearisation.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "be0ea3864cad7d95a2a0252aa931d24aedebe47b35d58084bb9174fe52187604"
+ },
+ "formula-sheets/physics/ampli_marge_phase.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "10c2cc4f42df2bc725b6974e9dd27d2f089d0096d015f254834dc1d836eab818"
+ },
+ "formula-sheets/physics/ampli_mos_caracteristique.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "8d43241938ff253a50d6c14b5131ece309ab4578fd43701c1649251f5dce5990"
+ },
+ "formula-sheets/physics/ampli_mos_schema.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "bae764fac79f10b7d1a7ffef2480bcc342849d88b19b8b9d9083585df9fc6bf4"
  },
  "formula-sheets/physics/analyse_divergence.tex": {
   "licence": "Apache-2.0",
@@ -6919,6 +7431,10 @@
   "licence": "Apache-2.0",
   "sha256": "e2d162f3fd2a84f9d8f98a8c5c01d425e900ac141dc659eee5020d19506c8edf"
  },
+ "formula-sheets/physics/brillouin_principe.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "de5a6d228c20763970a61ce3636feffd612e69d085e89565dfa41e91c50c4cb6"
+ },
  "formula-sheets/physics/bruit_amplificateur.tex": {
   "licence": "Apache-2.0",
   "sha256": "d574c258621956e1d1c2128bb9f7ba1cf4245a871f289f84b8ffbc719265b149"
@@ -6934,6 +7450,86 @@
  "formula-sheets/physics/bruit_spectre.tex": {
   "licence": "Apache-2.0",
   "sha256": "3cb6b603b56e5adcb28bc40ca10eded55ee7e11a778c0e36624ae80462ba3e29"
+ },
+ "formula-sheets/physics/can_caracteristique.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "78766f40c84ae4f516a1760bc7585b73e94232bf6a3987baea5cf97bfe3f65f7"
+ },
+ "formula-sheets/physics/can_chaine.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "8a101b8472746b05d2a6835db1818d9073488bea30606ba657aefa4fc74b31de"
+ },
+ "formula-sheets/physics/can_decalage_gain.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "90dd36ab3f29c5cb6d39038ac767ea55c0c4daf579bb7ea8659472bb7b00fc87"
+ },
+ "formula-sheets/physics/can_domaines.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "4a2605e9317bb57df03bf5cc23243da2a4574ef01448eb16abbfd630cddcfbc7"
+ },
+ "formula-sheets/physics/can_echantillonneur.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "815ef33d9c96d5638009f24fee48d8bc3781925185a33fbe5d272e73f5122a0b"
+ },
+ "formula-sheets/physics/can_echantillonneur_signaux.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "2c8597a0f094308615bf5263d6edda443252e15e04591871cb97bc360706cfbe"
+ },
+ "formula-sheets/physics/can_flash.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "5eb93f014ad8148a1c62a8ad13927e13deb807747c003bdfb8bf72d63a5c481c"
+ },
+ "formula-sheets/physics/can_gigue.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "b1b6c242598973d855bbd6f8d01cca8d8d4663adba823382897b80c266615e1c"
+ },
+ "formula-sheets/physics/can_mise_en_forme.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "087089761f5e9c336be4bc915cf2c30f64735ee2c8d8a5027deb32605bb54a06"
+ },
+ "formula-sheets/physics/can_non_linearite.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "023ab64defc7d529f6241f49e82ff0c2b20c479a046643bf2b144eaee5705051"
+ },
+ "formula-sheets/physics/can_pipeline.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "157ff86a795dfe228e83d3957ea7ed40a13ba118f70a0cdc628470320ed9e7f9"
+ },
+ "formula-sheets/physics/can_recepteurs.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "1c61726bd1e822545891a1173ca41159eaf7a89e1e5bf73a50f125b4d945f341"
+ },
+ "formula-sheets/physics/can_residu.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "464c841e8c8b3c69600c7e6d9515248af1364dd5b00e1a2ca0e3257409fe50b4"
+ },
+ "formula-sheets/physics/can_sar.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "9b4a4728056fb6ccc5ee0463c9de2fc9e77f0effe93bfd2f6760d416f2836f38"
+ },
+ "formula-sheets/physics/can_secteur.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "f355c80dabf2f4d6429a7c91e4da3b2df1f92da31ec2d1f1cf7494c21160c39b"
+ },
+ "formula-sheets/physics/can_sigma_delta.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "acd83b93758fd2c6ba123374a4703180f8688e83813784eb05391eacf5677e83"
+ },
+ "formula-sheets/physics/can_sigma_delta_signal.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "95715871d13202e1da57b1ec7d6ca0464d997f2411972c1979124f229cad3c37"
+ },
+ "formula-sheets/physics/can_signaux.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "07d656815c18b60dd1382d0e46431461935cdbc9041c4b304e45e50256fecfd4"
+ },
+ "formula-sheets/physics/can_spectre.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "ca748c52b98aa6eb717a059f72a32c88998d325953a8df5de5a286582e94e247"
+ },
+ "formula-sheets/physics/can_surechantillonnage.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "487d5bada996ae9a60a1156d6f4c6b196bda06098a764c07962956ca7176466f"
  },
  "formula-sheets/physics/cascade_attenuateur.tex": {
   "licence": "Apache-2.0",
@@ -7134,6 +7730,14 @@
  "formula-sheets/physics/corde_verticale.tex": {
   "licence": "Apache-2.0",
   "sha256": "7ed1aaa4c73059fc26c6290fe6f5c10a5229a1a80c30e1e90f54ae80de93addb"
+ },
+ "formula-sheets/physics/cpa_chaine.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "7bb354ffceeaccb2046e15a66081b4ff9d3e4cd9d8a5fd0ecfdd0b35fc70088b"
+ },
+ "formula-sheets/physics/cpa_reseaux.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "941aa92d7d49fcb46e4749ee2523b1f8fe080b7564875724942f19aefba1b412"
  },
  "formula-sheets/physics/diffraction_abbe.tex": {
   "licence": "Apache-2.0",
@@ -7835,6 +8439,10 @@
   "licence": "Apache-2.0",
   "sha256": "4b95e3311f112e2de13d5cdf4702016b83196bc7723b041e4ce7395bf8b20494"
  },
+ "formula-sheets/physics/fibre_battement.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "3f612081e74126210a0a79301e86b68e8c802658d3e67e50b077491ce3753224"
+ },
  "formula-sheets/physics/fibre_bilan.tex": {
   "licence": "Apache-2.0",
   "sha256": "421ce1d2d2e8bc35cec3d726002f082bfa20a233e821beb44f982074f16f5f25"
@@ -7843,6 +8451,18 @@
   "licence": "Apache-2.0",
   "sha256": "d5797479b3942e91365bbb994a8c0a06058002f9a0bd85c0e0c87cea2da4d6a8"
  },
+ "formula-sheets/physics/fibre_compensation.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "0f7ca56ce372cf1b0dc439cee21bba9daeaa301f90e0f9184de87bd2767ae5da"
+ },
+ "formula-sheets/physics/fibre_constitution.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "b55a6a34e3ea1d2c1c797472f57673f3aa6d17433de7857dc104f1a4fe67ce47"
+ },
+ "formula-sheets/physics/fibre_courbure.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "09d590826b6cdc77783401ca7c9dcbdb95303f4b1b3cadcce7aaf28c70b1133a"
+ },
  "formula-sheets/physics/fibre_dispersion.tex": {
   "licence": "Apache-2.0",
   "sha256": "45e2dac156b780fb6b14d808cbe9f54176e629ce9401c141cac3d29096f52b3d"
@@ -7850,6 +8470,26 @@
  "formula-sheets/physics/fibre_dispersion_modes.tex": {
   "licence": "Apache-2.0",
   "sha256": "c76615ba94991c28faa64fcb11eb1801a54c203333591da4e95f8141ee7bec5a"
+ },
+ "formula-sheets/physics/fibre_dispersion_types.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "4e9f0ac2f5c82644f41363507a9f2b3a22fef0110ecf7048ed039eb85ce7aa20"
+ },
+ "formula-sheets/physics/fibre_double_gaine.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "f9c10fb362995a58479e0b2ea372c2f7e938792cf5dcf96290d8e3f2c1dddb9a"
+ },
+ "formula-sheets/physics/fibre_duree.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "cb3ca0f1676495eb77c5a4ba7d822743614e0f04a17f0db2cb05bd4c5bad806e"
+ },
+ "formula-sheets/physics/fibre_embout.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "a78db652dac704483c8ac5358a98111d6ed4ca2d5dc0f20d6b8b1fa9eeb471d4"
+ },
+ "formula-sheets/physics/fibre_gamma.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "1a399b4291e6f517dfe5c8abb7ef8b44d6671baabf8952588da2cc990b6090d6"
  },
  "formula-sheets/physics/fibre_gradient.tex": {
   "licence": "Apache-2.0",
@@ -7861,7 +8501,19 @@
  },
  "formula-sheets/physics/fibre_modes.tex": {
   "licence": "Apache-2.0",
-  "sha256": "63c925a049f81495da06a303dc28796fd7aed4be938d1d0a0ea1095d36c97782"
+  "sha256": "cc284fea1b7e1ee564b8d0817cba825b739dd4962d324b31f1ebefa35625b128"
+ },
+ "formula-sheets/physics/fibre_modes_gradient.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "d034297f5145c163974495f5633a1e71568952faae62711bffdf6c520060c550"
+ },
+ "formula-sheets/physics/fibre_silice_beta2.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "1e99746d316f4b02b4638ad8dd5dad9c81a8a1992aedce9aeb1180ba3987b2f6"
+ },
+ "formula-sheets/physics/filtre_ampli_reel.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "a4a215ccb1faa97d45cc4d66db4e20e55b17b160e2db0a42f36e86d7716b7ba1"
  },
  "formula-sheets/physics/filtre_bessel.tex": {
   "licence": "Apache-2.0",
@@ -7882,6 +8534,18 @@
  "formula-sheets/physics/filtre_cellules.tex": {
   "licence": "Apache-2.0",
   "sha256": "bbee064afac6e111899bf342d9ce2604c498ade81a3d21bec2529a6e72480faf"
+ },
+ "formula-sheets/physics/filtre_commute_integrateur.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "00ab494a6262d1def458c084c822d05e82bd08345ebf19a807c2a4c2f3d42e95"
+ },
+ "formula-sheets/physics/filtre_commute_passe_bas.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "1a76d72147d72ffb2c4ec15fb9df0d2728b3a263354f948f9c17c069e7f34b7c"
+ },
+ "formula-sheets/physics/filtre_commute_reponse.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "fb92983961bc5989405f6034ec42baf89db71afbfdd989bf733cbf58953de062"
  },
  "formula-sheets/physics/filtre_comparaison.tex": {
   "licence": "Apache-2.0",
@@ -8361,7 +9025,7 @@
  },
  "formula-sheets/physics/guide_cartes.tex": {
   "licence": "Apache-2.0",
-  "sha256": "0f8599e91b0dfc1e8e6830db40ea0901e58e2f2ef6760376a1849102656a9d7f"
+  "sha256": "755ac5f2163b95ac85e7cefc294000a65b4d78b5215ba3041c4847aa9857153e"
  },
  "formula-sheets/physics/guide_cavite.tex": {
   "licence": "Apache-2.0",
@@ -8373,7 +9037,7 @@
  },
  "formula-sheets/physics/guide_circulaire.tex": {
   "licence": "Apache-2.0",
-  "sha256": "031ae6bcde38933100fe748ee0a788c69f68f77b1d240a5e6bff214c4eb30017"
+  "sha256": "0f59eaeabf2e0b3636fa76228931177a676b9da169cefe597ae94738e697b86f"
  },
  "formula-sheets/physics/guide_dispersion.tex": {
   "licence": "Apache-2.0",
@@ -8499,6 +9163,10 @@
   "licence": "Apache-2.0",
   "sha256": "b44a618894a5920e8863dadd1cd5ddab620cdcd9fd80a03ca43cc619aa7a2f35"
  },
+ "formula-sheets/physics/instabilites_modales.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "fb1995e562021b8f588335c00f13e0b83f585d1845034ce01d46acc2dc145ea1"
+ },
  "formula-sheets/physics/interference_bifente.tex": {
   "licence": "Apache-2.0",
   "sha256": "aa2c76fc036d06d9edaaf39b5113611a2fd23c0b5ce15b21805660899e2f648f"
@@ -8613,11 +9281,11 @@
  },
  "formula-sheets/physics/laser_modes_hermite.tex": {
   "licence": "Apache-2.0",
-  "sha256": "322e72dd88ceb1b07f0e15435855a2aaeb1b5fc337b6966254286bbc047951ec"
+  "sha256": "5fcfb0e7dbf0a3896362b2c20e3387a88439a12ff215f104c1815cd4efb0165a"
  },
  "formula-sheets/physics/laser_modes_laguerre.tex": {
   "licence": "Apache-2.0",
-  "sha256": "dd278aa2fd1dbde26b9fc1373c14de04cdc6f3de2be13314f3aa5141f98ed7b4"
+  "sha256": "176f24750f1a67e081188106dc949d88932fe9943eaceb428a08f4591bdfe1d2"
  },
  "formula-sheets/physics/laser_modes_longitudinaux.tex": {
   "licence": "Apache-2.0",
@@ -9163,6 +9831,14 @@
   "licence": "Apache-2.0",
   "sha256": "3152f0a0e865bcd6a1fcf9af6a2680d5848800061e5e2913796682b1af947533"
  },
+ "formula-sheets/physics/mesure_justesse.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "37af28772753f3087feb36ef2a2eb88f5f851d8e5d96c4cddc9125961483a29d"
+ },
+ "formula-sheets/physics/mesure_moyenner.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "b8aa7b57bb286fe2fbb9f3cb6d41e1433c7408710b50c8cf54cfa9374ca0a9c7"
+ },
  "formula-sheets/physics/milieux_airy.tex": {
   "licence": "Apache-2.0",
   "sha256": "5580fe3db0a4bb4f6b853d07c27a10fe740a64a5b7beb399943c0b78ac600047"
@@ -9518,6 +10194,14 @@
  "formula-sheets/physics/mq_zeeman.tex": {
   "licence": "Apache-2.0",
   "sha256": "03836e459c54cf6db4bd7fbb042360d70acb0448bda12161b203c99d3cb16e09"
+ },
+ "formula-sheets/physics/nls_perturbation.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "05e60b78b58038e4d5243a0c0e4f1887ef3ea9b05b88d98b6c9cabd24eb42137"
+ },
+ "formula-sheets/physics/nls_perturbation_erreur.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "46e7ff26fb76590e56af077861bdf13a98abc41b58bdb8fd54fd60530236c55d"
  },
  "formula-sheets/physics/onde_antenne.tex": {
   "licence": "Apache-2.0",
@@ -9999,6 +10683,10 @@
   "licence": "Apache-2.0",
   "sha256": "0b427c7bf36377f272bd2f5821a19941395df5083075b466910a97dce754dabc"
  },
+ "formula-sheets/physics/photonoircissement.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "ffdcbffcf1ff219ba4851b6a5977f9d85556ecbb46cace6edfba1bd13b781bfa"
+ },
  "formula-sheets/physics/point_aires.tex": {
   "licence": "Apache-2.0",
   "sha256": "2773a9a34fb0e8a57de1507c26f4283393e0d4402dbe27a4713b234571f0e49e"
@@ -10410,6 +11098,22 @@
  "formula-sheets/physics/quantique_tunnel.tex": {
   "licence": "Apache-2.0",
   "sha256": "645ec1b8d890d40c320cdeff499bbd794cac95d7ffa65ca90362c89fcd5bb002"
+ },
+ "formula-sheets/physics/quatre_ondes_gain.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "ae625eaa1503f3b9e8be776fa702aaa4fa22fcfa8c1cf634e803b9bc42dfb260"
+ },
+ "formula-sheets/physics/raman_gain.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "0099a714aeb74353a1b69e815fc992fbcf5ce6a2890dc5d628487b859619add8"
+ },
+ "formula-sheets/physics/raman_reponse.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "538ac9c06edb66b4fd3f7b8503fbf826d1d96cd6237ef15b8bec54fe7e31eec7"
+ },
+ "formula-sheets/physics/raman_seuil.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "6e9603fb3412b200397c2e2c5fe504f13cd926bd9219b94b5ed020b483f6ae52"
  },
  "formula-sheets/physics/rayonnement_bande.tex": {
   "licence": "Apache-2.0",
@@ -11014,6 +11718,10 @@
  "formula-sheets/physics/semi_trou.tex": {
   "licence": "Apache-2.0",
   "sha256": "c3d97f8f6096f9865a7d3916eb3e5ca8a41b0f9241f5f3d6335c086b1c4b1fae"
+ },
+ "formula-sheets/physics/seuils_largeur.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "d727942262749129a1c896806b96172d6ef3b67406ba3b7d90fdc2dc6720d633"
  },
  "formula-sheets/physics/solaire_caracteristique.tex": {
   "licence": "Apache-2.0",
@@ -11967,6 +12675,10 @@
   "licence": "Apache-2.0",
   "sha256": "3050fc1f7c6de16bf3604fed19cf5420dffd4d2edfa9eb8a275a94827493c63d"
  },
+ "formula-sheets/physics/transistor_mos_modeles.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "2a66e6015fafe66e7bb0a8f27847b58a39e58bf9a994b0ffb268053e36b06b35"
+ },
  "formula-sheets/physics/transistor_paire.tex": {
   "licence": "Apache-2.0",
   "sha256": "5e07be36ac27f8cb73987a32c04f3ee533c1c41316a2209e2e493c72db63b8ab"
@@ -11986,6 +12698,14 @@
  "formula-sheets/physics/transistor_polarisation.tex": {
   "licence": "Apache-2.0",
   "sha256": "3fc64558007d27e31f9819de9cd0f6873a07910ad4bed05ad0872996cd646677"
+ },
+ "formula-sheets/physics/transistor_porte.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "276e0c26f47e1e28bc5b5a35c17cb2fab5e44a56dc8128aac203b9f83fc788d4"
+ },
+ "formula-sheets/physics/transistor_porte_graphe.tex": {
+  "licence": "Apache-2.0",
+  "sha256": "d7614c47397bc445282c01dec793ebc5fc614d8cf0487a1caab8b53c4c894854"
  },
  "formula-sheets/physics/transistor_push_pull.tex": {
   "licence": "Apache-2.0",
@@ -12047,284 +12767,12 @@
   "licence": "Apache-2.0",
   "sha256": "73b4fdd0816827cf9c03ae59a4d4a27b8cce387113ba5a7e362c95d4301e571e"
  },
- "thesis/algorithms_calculus/AEV_ComNums_FR.tex": {
+ "formula-sheets/physics/ytterbium_gain.tex": {
   "licence": "Apache-2.0",
-  "sha256": "ede69561ef23e6c089a9679ece58ff37b7cd206d6a450f5bac2ddcba256e8836"
+  "sha256": "d54b0c15ac940ea311d28e27aa42c323442e59867984a91866824d1cf0329b9b"
  },
- "thesis/algorithms_calculus/AEV_EN.tex": {
+ "formula-sheets/physics/ytterbium_sections.tex": {
   "licence": "Apache-2.0",
-  "sha256": "c99652785310be0fb147cfddf6454fdb584a31afa7b728ff67d2b78f1f5ced1a"
- },
- "thesis/algorithms_calculus/AEV_FR.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "49e11c94451e90646ba27d122288f0cd7b13e554f15f1131b1ba956cb027773c"
- },
- "thesis/algorithms_calculus/AEV_IA-ComNums_FR.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "0b4841afac473559083727d4c430ab61507cd766529b28b755ebef65478a3f1a"
- },
- "thesis/algorithms_calculus/AEV_IA-IA_FR.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "8567e3bb6a96d1507868c038de0a58306b69554d2711d83025b4306232372286"
- },
- "thesis/algorithms_calculus/NN_243.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "204f64663df21dbf39d9bcbfb2987187fbe46d1001f12e281a320b5459d6b0fb"
- },
- "thesis/algorithms_calculus/NN_342.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "7deb4630aa8bcf3e9b4b2a07c5beab8e045c52db3ef43d26087f5e3b3d2147e3"
- },
- "thesis/algorithms_calculus/RP1.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "8465a11594f6c8bec385684fb97c791b024e476103b077be9892f60592ed328f"
- },
- "thesis/algorithms_calculus/RP1_backward.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "ccdfe48b9ca2446fd159a5a613a44c8f49981520bc21f4c7bfaa1e43d76d1005"
- },
- "thesis/algorithms_calculus/algo_Tanimura_light.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "4823928973eac23d093d4c08721945f83231e317d998b6a994de1f5a6964c4da"
- },
- "thesis/algorithms_calculus/algo_Tanimura_visu_Dacc.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "d089584fa9d3a3a8722481f158889d9268bf45c3fe5b437cc68591fe3fb6b1dc"
- },
- "thesis/algorithms_calculus/algo_get_NLI_full.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "2551b5aa7d8c6baf0098744e16026f01920a160a005ba7070357e67dd89da947"
- },
- "thesis/algorithms_calculus/algo_get_NLI_light.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "545c73e0669bc82ca67b98f7c15e2ad62d4f8b7bb09e258ccca184df19f93b1a"
- },
- "thesis/algorithms_calculus/calc_angles_equater.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "fa1b54ddf55893b777eb8b42457f5c29c2dd18386cad8e55a3e9794d3d586ea5"
- },
- "thesis/algorithms_calculus/calc_angles_qcq.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "607dee7b939bfb3ebb0f353c1998718df665746c9ed1cd2a125dbe8a7f9e28f3"
- },
- "thesis/algorithms_calculus/distance_decoder.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "62645359149787bb246aaae080e3b83ba9e78a7df86c4028e30149967fe3609c"
- },
- "thesis/algorithms_calculus/gauss_maxwell-boltzman.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "ad60f5d9f8c850bccd40203fc71e043fd771a4da072e5c28b1c85472ba3a503d"
- },
- "thesis/algorithms_calculus/gaussian_pulses_flow.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "9148a25c3c5e1922a1894d2760de94a2264513539e3c4b6e2c6b66b474be76b7"
- },
- "thesis/algorithms_calculus/mimo_butterfly.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "44a223bd69ce67608035d15862a3e7ce06adcf932c278c0cd327ffab20a3d459"
- },
- "thesis/algorithms_calculus/poincare_spheres.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "9acb5b9c75b94094c026f3e473c2011a800757bda343340bd4b687b3025b2c7b"
- },
- "thesis/algorithms_calculus/process_IA.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "f9e5b0b38029490dc07c0c0f91d321d7cbbee0a9483f0c7d845ebd80ab8a1862"
- },
- "thesis/algorithms_calculus/q_search.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "16179a2eb3166c88532ce3ff47c0238f8de5bffb48c982f087bcc0d03457ef45"
- },
- "thesis/communication_systems/Classic_DSP.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "6a50a2f6e45e58afcbfc69a1ac765b2dcf6fab322c513484c8d96a6e99545721"
- },
- "thesis/communication_systems/Constellations.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "eda251482413828f3bfa69381951e2334b37eb4ab7cb51cb8639f4db641688cc"
- },
- "thesis/communication_systems/FrameComposition-FR.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "e976549f4139d5f0a93094e9fa7bff68f1b7be8113988f91c78e44eae84fd3e1"
- },
- "thesis/communication_systems/FrameComposition.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "f7a09f37607d7def77a7e46073b65ea4f422d4e2141d8739a510d7c41ed9735b"
- },
- "thesis/communication_systems/MZM_QPSK.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "95b6d6f4e7688671ee96e3a96e53786d0b3cf1b65850fa69f5426d1a5b74a62d"
- },
- "thesis/communication_systems/MZM_QPSK_PDM.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "a2e95aad7f0c33a40b25837eafd3c8a2a421db64deb387c68f1e7b7c52bf26e2"
- },
- "thesis/communication_systems/Rx_dsp.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "e3c5f5b53d584e8b9e72835a957c7c50a6b3086b6a64c75d1f106e6ef72752a3"
- },
- "thesis/communication_systems/cohdet_mat.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "1550f9a7c8fc6bafffd9b5c67fd24104813431ca1ac38f836fae00ddd11881bb"
- },
- "thesis/communication_systems/constellation_kerr.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "b18daa191a97d2536bce031685afc83d0de6c1aa17b18b7eafb231648202adaf"
- },
- "thesis/communication_systems/decoupage-symboles-ppt.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "60fc73043d8cdecbbb2a1353ea068e750b748887022d1efab70a9e02b913fea5"
- },
- "thesis/communication_systems/decoupage-symboles.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "1f460612807a9295b0a6f1fb15b418c383ae0033b68af154640d678cc0bc2957"
- },
- "thesis/communication_systems/detection_equilibree.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "7224e98175bfd32ea00f8ec32b74b73ad44dd125c834a6f47d0e36aafae14174"
- },
- "thesis/communication_systems/dual_polarisation_receiver.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "3090a2d7d062c1ca2b18412e496d3727a572dc74b84c150edb4d43796c4d9d0c"
- },
- "thesis/communication_systems/hybride_90.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "e166f8468cb6b96db5e5a7afb7114b32aab3f427150f17945ee49a6def25b958"
- },
- "thesis/communication_systems/noise_sig_sp.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "5343d8422e8faa6786fe11a10fd764d92ca705d57843d724eeac0e7c149d420f"
- },
- "thesis/communication_systems/noise_sp_sp.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "1e61396be5c067ed8ed7fbe5254e00e7563fbe0059573dc7183259c287ca77f4"
- },
- "thesis/communication_systems/pilot_aided.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "3194346f5da8564a995d00e13499e5ff27bb3fc463523cfacd7c335730982159"
- },
- "thesis/communication_systems/pilot_aided_phase.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "5696f3554e09c2d1348c713db6f56458cbaa011616263c8520e0de55dc49f00f"
- },
- "thesis/communication_systems/pilot_aided_phase_and_equation.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "cef8807f6ec67feb814ea42b21333e0f47710b9e48ff38ca9348788dd21d4e35"
- },
- "thesis/communication_systems/pulse_CD.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "fb3ed06ccef3d9bb3881400cbf9ababf8d22a8fdf7e015dd9f15eb76f8c962ee"
- },
- "thesis/communication_systems/pulse_duration_CD.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "28de197666cde6fed7ffb9a3a6bbeccf11d1ef71871d6917a91c58fcd1f45b0a"
- },
- "thesis/communication_systems/rot_max.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "572ba90ccc7bc2845c5cc857764432184d45cbec2274e91743fb52d12575f7e0"
- },
- "thesis/communication_systems/rot_max_plot.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "1006769004241d1faa69af9194c716db7dfbe0e622afd5d079b29c90ee5e9c2e"
- },
- "thesis/communication_systems/schema_tx.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "12687121ae6e6a8b0b1c1a94ddca4d8abd67ea4eafd8c8cc2ccde8e6db16e0eb"
- },
- "thesis/communication_systems/simu_setup.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "a945326c52ab456ae6cfa5222fa24424aacea1684d31e03b0a519b94d1862b17"
- },
- "thesis/communication_systems/simu_setup_big.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "541c78c234cd48e02846c9e72d1c290885167f854615235effcb82ec68cf22c8"
- },
- "thesis/communication_systems/trame_OTN.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "62141d031f1eabd4829a47067a0211963940e87812dab508d52be42ded72b36a"
- },
- "thesis/diffraction/reseau_1D_cercles.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "18aa402306a308d9b20d675ef601f8fcf901ad149cfc201466070cfe0aa38e6c"
- },
- "thesis/diffraction/reseau_1D_rect.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "92177fe6c5cd61cde883361a51cf8a9bec06929d853e8bb29a8b1256ced5bc07"
- },
- "thesis/diffraction/reseau_2D_cercles.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "bdd62bfc8e8a8b7d20876ebca3e36cfed97a035f7a1f09334cac946ee4cc49eb"
- },
- "thesis/diffraction/reseau_2D_circ_cercles.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "fac21d2e5d9922f2bc7a1c9821623666e8345c4a20971d88056bf58815e9be81"
- },
- "thesis/diffraction/reseau_2D_rect.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "d6ece6dec7f352295a921fa61bde5f2e33647cc564180a1bca19cf4678ae955e"
- },
- "thesis/diffraction/reseau_diffraction.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "fd57d67897b2f18b9f14c6ecc6c6a34a03441f411fea95fc79edbacfd8fef3c8"
- },
- "thesis/diffraction/reseau_diffraction_ook.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "d69af0973f06af8ace2bea6f1a754f0ea35c1f468329883dba754428cca3cc48"
- },
- "thesis/fibre/BeatingVSCorrelation_lengths.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "eb5efbd426b2a4464c79de152b0ca38048480d4ccc7571e2a05bbef8a9e5ec49"
- },
- "thesis/fibre/capa_nlin.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "5788ffdb64979545e440801492f5181c98280adf9ef187b582e8b6801fff84e1"
- },
- "thesis/fibre/hollow_core_fibre.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "a6d5ce653ca17e6f5f64127195d04039b5c1d1a52df32909134c9c12e0ab0d73"
- },
- "thesis/fibre/monomode_fibre.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "d0eb7b3d05a37d98424575a07115a6fc7b5516ceeba7835b616fb631fd869e43"
- },
- "thesis/fibre/multi_core_fibre.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "7309a71352bb2a471c14e24ce030c06e494891b62f776d3c91358009fa763c17"
- },
- "thesis/fibre/phase_NL.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "de224447362da8c961b2c3cd6172d46f8bb7d2b6279297a7a6ac973d2ee99dc9"
- },
- "thesis/polarisation/controleur_polarisation.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "20214d8022cc48e590e705e01ba60a424913a2a05f9d79dd319e42b0f9a66ad7"
- },
- "thesis/polarisation/etats_de_polarisation.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "b1265ff2683c8db1ebb2b8ec9f3671de3079408d119593f06738bf05585fc691"
- },
- "thesis/polarisation/goutte_arc_en_ciel.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "aa068aa7c7ec90412e50132355bc674f2fa9be2f12f7a7f2473700a881729aef"
- },
- "thesis/polarisation/lame_a_retard.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "29eac465add4b7f606af4fddc20f8f598877f9605354c8bdc58466356e1e0562"
- },
- "thesis/polarisation/loi_de_malus.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "a8e4f42b09d0362a1102a9169ea4e223a04f49a97f774f99d69e50dde7f2d329"
- },
- "thesis/polarisation/microscope_polarisant.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "3fd33cee7a6e798de14e7a5964ff2d68eea7c9d0642edbdbc282222bc35995c7"
- },
- "thesis/polarisation/onde_plane.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "1139dceb544e3443289e551fc0ac0e19e221eff2526ddf8271c1ab3cf013c2cd"
- },
- "thesis/polarisation/polariseurs_croises.tex": {
-  "licence": "Apache-2.0",
-  "sha256": "47318b7f2d6d6c0340599999b4bc8c01da4a096b75b75948dfcaa5e640515778"
+  "sha256": "22bcd057eb6528f5f542ad750110e6108a41ac16aa5ea058e81b6e74379a1877"
  }
 }

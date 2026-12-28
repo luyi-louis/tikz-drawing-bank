@@ -1,4 +1,4 @@
-% Preamble common to every drawing of drawings/, thesis/ and earlier-drawings/. Copyright 2015-2026 ℓouis
+% Preamble common to every drawing of drawings/ and earlier-drawings/. Copyright 2015-2026 ℓouis
 % SPDX-License-Identifier: Apache-2.0
 \documentclass[10pt]{article}
 \usepackage[T1]{fontenc}
@@ -14,6 +14,11 @@
 \input{Settings/0_Mathematics}
 \input{Settings/0_Graphs}
 \input{Settings/1_Dessins}
+\usepackage{pdflscape}
+\newcommand{\Emph}[1]{\textcolor{redTelecom}{#1}}
+\input{Settings/1_ALGO-Organigrammes}
+\input{Settings/1_COMNUM-Constellations}
+\input{Settings/1_OPTIQUE-FibresComposants}
 \DeclareUnicodeCharacter{00C5}{\symbol{197}} % the shortcuts redefine \r, the ring accent
 % one page per drawing, cut to its size
 \usepackage[active,tightpage]{preview}\PreviewEnvironment{tikzpicture}\setlength\PreviewBorder{4pt}\pagestyle{empty}
